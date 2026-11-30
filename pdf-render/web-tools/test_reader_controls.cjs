@@ -19,6 +19,89 @@ async function route(page,reference=false){
   await page.route('**/*',async r=>{const u=new URL(r.request().url()),name=decodeURIComponent(u.pathname.slice(1));assert.ok(u.origin===origin&&!name.includes('..'));await r.fulfill({body:asset(name,reference),contentType:types[path.extname(name)]||'application/octet-stream'});});return errors;
 }
 async function settle(page){await page.evaluate(async()=>{await document.fonts.ready;for(let i=0;i<4;i++)await new Promise(r=>requestAnimationFrame(r));});}
+async function checkQuestionNumberBorders(browser){
+  let painted=0;
+  for(const dpr of [2,3]){
+    const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:dpr,isMobile:true});
+    try{
+      const page=await context.newPage();await route(page);
+      await page.route('**/assets/app.js*',r=>r.abort());
+      await page.goto(origin+'/papers/N1_12_2025.html');await settle(page);
+      const fixture=await page.evaluate(()=>{
+        const label=document.querySelector('.question-no'),style=getComputedStyle(label);
+        const keys=['--question-box-rule-pt','--question-box-width-pt','--question-box-height-pt','--question-label-pt','--body-pt','--baseline-pt','--glyph-scale','--line-preset','--line-adjust'];
+        return {styles:[...document.querySelectorAll('link[rel=stylesheet]')].map(n=>'<link rel="stylesheet" href="'+n.href+'">').join(''),
+          variables:Object.fromEntries(keys.map(key=>[key,style.getPropertyValue(key)])),label:label.outerHTML};
+      });
+      let boxes='';
+      for(let row=0;row<16;row++)for(let col=0;col<2;col++){
+        boxes+='<article class="question" data-row="'+row+'" data-reference="'+col+'" style="position:absolute;left:'+(24+col*190)+'px;top:'+(45+row*48+row/16)+'px;padding:0;margin:0;width:100px"><div class="q-stem">'+fixture.label+'</div></article>';
+      }
+      await page.setContent('<html><head>'+fixture.styles+'<style>.paper{position:relative;width:390px;max-width:none;height:1650px;margin:0;padding:0}</style></head><body class="reader-page"><div class="paper editorial">'+boxes+'</div></body></html>');
+      await page.evaluate(variables=>{
+        const paper=document.querySelector('.paper');
+        for(const [key,value]of Object.entries(variables))paper.style.setProperty(key,value);
+        for(const label of paper.querySelectorAll('.question-no')){
+          const article=label.closest('article');label.textContent=['7','8','9','46'][Number(article.dataset.row)%4];
+          if(article.dataset.reference==='1'){
+            // Keep the former border as a geometry reference, including its reserved width.
+            label.style.borderWidth='calc(var(--point) * var(--question-box-rule-pt))';label.style.boxShadow='none';
+          }
+        }
+      },fixture.variables);
+      for(const scale of [.75,1,1.177,1.5,2,2.5])for(const dark of [true,false]){
+        await page.evaluate(({scale,dark})=>{
+          document.body.style.setProperty('--text-scale',String(scale));
+          document.body.style.setProperty('--bg',dark?'#171a21':'#f5f2e8');
+          document.body.style.setProperty('--text',dark?'#d5d9e2':'#252b35');window.scrollTo(0,0);
+        },{scale,dark});await settle(page);
+        const geometry=await page.locator('.question-no').evaluateAll(ns=>ns.map(n=>{
+          const rect=n.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(n);const text=range.getBoundingClientRect();
+          return [rect.width,rect.height,rect.y,text.x-rect.x,text.y-rect.y,getComputedStyle(n).font];
+        }));
+        for(let row=0;row<16;row++){
+          for(let i=0;i<5;i++)assert.ok(Math.abs(geometry[row*2][i]-geometry[row*2+1][i])<.04,'Question-number geometry at DPR '+dpr+', scale '+scale);
+          assert.equal(geometry[row*2][5],geometry[row*2+1][5]);
+        }
+        for(const scroll of [0,73]){
+          await page.evaluate(y=>window.scrollTo(0,y),scroll);await settle(page);
+          const rects=await page.locator('article[data-reference="0"] .question-no').evaluateAll(ns=>ns.map(n=>({label:n.textContent,...n.getBoundingClientRect().toJSON()})).filter(r=>r.top>=4&&r.bottom<=innerHeight-4));
+          assert.ok(rects.length>=14);
+          const png=(await page.screenshot()).toString('base64');
+          // Inspect the actual screenshot pixels, not the computed border declaration.
+          const missing=await page.evaluate(async({png,rects,dpr,dark})=>{
+            const image=new Image();image.src='data:image/png;base64,'+png;await image.decode();
+            const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;
+            const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+            const background=dark?[23,26,33]:[245,242,232],failures=[];
+            for(const r of rects)for(const edge of ['top','bottom','left','right']){
+              const vertical=edge==='left'||edge==='right',start=(vertical?r.top:r.left)*dpr,end=(vertical?r.bottom:r.right)*dpr,cross=r[edge]*dpr;
+              let total=0,visible=0;
+              for(let p=Math.ceil(start+(end-start)*.2);p<Math.floor(start+(end-start)*.8);p++){
+                let contrast=0;
+                for(let q=Math.floor(cross)-2;q<Math.ceil(cross)+2;q++){
+                  const x=vertical?q:p,y=vertical?p:q,index=(y*canvas.width+x)*4;
+                  for(let c=0;c<3;c++)contrast=Math.max(contrast,Math.abs(pixels[index+c]-background[c]));
+                }
+                total++;if(contrast>25)visible++;
+              }
+              if(!total||visible/total<.9)failures.push({label:r.label,edge,top:r.top,coverage:visible/total});
+            }
+            return failures;
+          },{png,rects,dpr,dark});
+          assert.deepEqual(missing,[],'Painted question-number edges: '+JSON.stringify({dpr,scale,dark,scroll}));painted+=rects.length;
+        }
+      }
+      for(const unit of ['N1_1999','N3_1999','N3_2008']){
+        await page.goto(origin+'/papers/'+unit+'.html');await settle(page);
+        const unboxed=await page.locator('.old-label-answer>.question-no,.old-question:not([data-label-kind=boxed]) .question-no').evaluateAll(ns=>ns.map(n=>({border:getComputedStyle(n).borderTopWidth,shadow:getComputedStyle(n).boxShadow})));
+        if(unit!=='N3_2008')assert.ok(unboxed.length>0);
+        assert.ok(unboxed.every(n=>parseFloat(n.border)===0&&n.shadow==='none'),'Preserve unboxed historical labels in '+unit);
+      }
+    }finally{await context.close();}
+  }
+  console.log('PASS all four painted question-number edges in '+painted+' fractional-position renders');
+}
 async function preferences(page){return page.evaluate(key=>JSON.parse(localStorage.getItem(key)).values,prefix+'preferences');}
 async function enter(page,key,value,action='Enter'){
   const field=page.locator('#'+key+'-percent');await field.fill(value);await field.press(action);await settle(page);
@@ -665,6 +748,7 @@ async function palette(page,id,scripting){
 (async()=>{
   const browser=await browsers[engine].launch({headless:true,...(process.env.ASTRA_BROWSER?{executablePath:process.env.ASTRA_BROWSER}:{})});let checks=0;
   try{
+    await checkQuestionNumberBorders(browser);checks++;
     await checkRubiFirstPaint(browser);checks++;console.log('PASS saved rubi readings and PDF in the first visible frame');
     await checkEnlargedHeadings(browser);checks++;console.log('PASS enlarged instruction headings fit the mobile paper');
     await checkExampleAnswerLabels(browser);checks++;console.log('PASS 67 N4 and N5 answer-sheet labels and their bubbles at seven sizes');

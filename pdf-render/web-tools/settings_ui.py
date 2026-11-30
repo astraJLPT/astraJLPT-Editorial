@@ -2,6 +2,11 @@
 from html import escape
 import re
 
+SETTINGS_ICON=('<svg viewBox="-12 -12 24 24" width="1em" height="1em" fill="currentColor" focusable="false">'
+               '<circle r="5.75" fill="none" stroke="currentColor" stroke-width="4.5"/>'
+               +''.join(f'<rect x="-1.5" y="-11" width="3" height="4" transform="rotate({angle})"/>'
+                        for angle in range(0,360,45))+'</svg>')
+
 MARKS=[('cell','Cell'),('rounded-cell','Rounded Cell'),('hollow-cell','Hollow Cell'),
        ('fill','Fill'),('rounded-fill','Rounded Fill'),('hollow-rounded-cell','Hollow Rounded Cell'),
        ('neon','Neon'),('flame','Flame'),('great-flame','Great Flame'),
@@ -70,7 +75,7 @@ def settings(themes,reader=False,labelled=False):
     content+=timer_settings(reader)
     content+='''<section data-settings="browser"><div class="setting-row js-only"><div><h3>(danger zone) remember this browser</h3><p id="save-status">Saving is on by default. No account required.</p></div><label class="switch"><input id="remember" type="checkbox" checked>save settings, answers, timers and position</label></div><div class="button-row browser-actions js-only"><button id="reset-preferences" type="button">reset settings</button><button id="forget" type="button">forget all saved data</button></div><div class="developer-only developer-settings"><h3>developer mode</h3><p>Principal differences and editorial cases are visible. This local switch is not authentication.</p><button id="disable-dev" type="button">hide developer tools</button></div></section>'''
     label='<span class="settings-label-text">settings</span>' if reader or labelled else '<span class="sr-only">Settings</span>'
-    return '<details id="settings" class="settings"><summary aria-label="Open settings" title="Settings"><span aria-hidden="true">⚙</span>'+label+'</summary><div class="settings-panel"><div class="settings-title"><h2>settings</h2><button type="button" id="close-settings" class="js-only" aria-label="Close settings">×</button></div>'+content+'</div></details>'
+    return '<details id="settings" class="settings"><summary aria-label="Open settings" title="Settings"><span aria-hidden="true">'+SETTINGS_ICON+'</span>'+label+'</summary><div class="settings-panel"><div class="settings-title"><h2>settings</h2><button type="button" id="close-settings" class="js-only" aria-label="Close settings">×</button></div>'+content+'</div></details>'
 
 
 def timer_settings(reader):

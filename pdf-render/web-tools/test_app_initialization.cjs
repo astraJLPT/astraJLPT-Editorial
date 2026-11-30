@@ -49,6 +49,63 @@ function checkShell(state,reader){
 async function settle(page){
   await page.evaluate(async()=>{await document.fonts.ready;for(let i=0;i<3;i++)await new Promise(r=>requestAnimationFrame(r));});
 }
+async function checkSettingsIcons(browser){
+  let cases=0;
+  for(const width of [320,1280])for(const dpr of [2,3]){
+    const context=await browser.newContext({viewport:{width,height:844},deviceScaleFactor:dpr,hasTouch:width<650});
+    try{
+      const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await routePage(page,()=>false);
+      for(const file of ['index.html','levels/N5.html','papers/N1_12_2025.html','reviews/N1_12_2025.html','sources/N3_2018.workbook.html']){
+        await page.goto(origin+'/'+file);await settle(page);
+        for(const theme of ['astraJLPT_dark','jlpt_paper']){
+          await page.locator('[name=theme][value="'+theme+'"]').evaluate(n=>n.click());await settle(page);
+          const state=await page.locator('#settings>summary').evaluate(summary=>{
+            const svg=summary.querySelector('svg');if(!svg)return null;
+            const icon=summary.querySelector('span[aria-hidden]'),circle=svg.querySelector('circle'),s=getComputedStyle(svg);
+            return {box:summary.getBoundingClientRect().toJSON(),svg:svg.getBoundingClientRect().toJSON(),
+              icon:icon.getBoundingClientRect().toJSON(),color:getComputedStyle(summary).color,fill:s.fill,
+              shrink:getComputedStyle(icon).flexShrink,hidden:icon.getAttribute('aria-hidden'),focusable:svg.getAttribute('focusable'),
+              label:summary.getAttribute('aria-label'),title:summary.title,
+              viewBox:[svg.viewBox.baseVal.x,svg.viewBox.baseVal.y,svg.viewBox.baseVal.width,svg.viewBox.baseVal.height],
+              circle:circle?{x:circle.cx.baseVal.value,y:circle.cy.baseVal.value,r:circle.r.baseVal.value,
+                stroke:getComputedStyle(circle).stroke,width:parseFloat(getComputedStyle(circle).strokeWidth)}:null,
+              teeth:[...svg.querySelectorAll('rect')].map(n=>({x:n.getAttribute('x'),y:n.getAttribute('y'),
+                width:n.getAttribute('width'),height:n.getAttribute('height'),transform:n.getAttribute('transform')}))};
+          });
+          assert.ok(state,'Settings must use the shared SVG instead of a font glyph');
+          assert.equal(state.svg.width,22);assert.equal(state.svg.height,22);assert.equal(state.box.height,36);
+          assert.ok(state.box.left>=0&&state.box.right<=width);
+          for(const axis of ['x','y']){
+            const size=axis==='x'?'width':'height';
+            assert.ok(Math.abs(state.svg[axis]+state.svg[size]/2-state.icon[axis]-state.icon[size]/2)<.1);
+          }
+          assert.ok(Math.abs(state.svg.y+state.svg.height/2-state.box.y-state.box.height/2)<.1);
+          assert.equal(state.shrink,'0');assert.equal(state.fill,state.color);
+          assert.equal(state.hidden,'true');assert.equal(state.focusable,'false');assert.equal(state.label,'Open settings');assert.equal(state.title,'Settings');
+          assert.equal(state.viewBox[2],state.viewBox[3]);assert.ok(state.circle);
+          assert.equal(state.circle.x,state.viewBox[0]+state.viewBox[2]/2);assert.equal(state.circle.y,state.viewBox[1]+state.viewBox[3]/2);
+          assert.equal(state.circle.stroke,state.color);assert.ok(state.circle.width>0&&state.circle.width<state.circle.r*2);
+          assert.equal(state.teeth.length,8);
+          for(const [i,tooth]of state.teeth.entries()){
+            assert.equal(tooth.transform,'rotate('+i*45+')');
+            for(const key of ['x','y','width','height'])assert.equal(tooth[key],state.teeth[0][key]);
+          }
+          await page.locator('#settings>summary svg').click();assert.equal(await page.locator('#settings').evaluate(n=>n.open),true);
+          await page.locator('#close-settings').click();await page.locator('#settings>summary').focus();await page.keyboard.press('Space');
+          assert.equal(await page.locator('#settings').evaluate(n=>n.open),true);await page.locator('#close-settings').click();cases++;
+        }
+        if(file==='index.html'){
+          // The generator also supports the existing icon-only 42px control.
+          await page.locator('#settings>summary .settings-label-text').evaluate(n=>n.className='sr-only');
+          const sizes=await page.locator('#settings>summary').evaluate(n=>[n.offsetWidth,n.offsetHeight,n.querySelector('svg').getBoundingClientRect().width]);
+          assert.deepEqual(sizes,[42,42,24]);
+        }
+      }
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
+  console.log('PASS symmetric settings SVG, themes, sizing and activation in '+cases+' page configurations');
+}
 async function checkPalette(page,kind){
   const state=await page.evaluate(()=>{
     const inputs=[...document.querySelectorAll('.theme-catalog input')];
@@ -221,6 +278,7 @@ async function checkBrowserWarnings(browser){
   const browser=await browsers[engine].launch({headless:true,...(process.env.ASTRA_BROWSER?{executablePath:process.env.ASTRA_BROWSER}:{})});
   let pageCases=0,legacyAnswerCases=0;
   try{
+    await checkSettingsIcons(browser);
     await checkCatalogTimers(browser);
     console.log('PASS latest paper timer durations on nine catalogs in every sort order');
     await checkBrowserWarnings(browser);

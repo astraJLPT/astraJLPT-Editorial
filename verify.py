@@ -24,7 +24,8 @@ def main():
     installed=json.loads((ROOT/'pdf-render/contracts/installed-pdfs.json').read_text('utf-8'))
     if len(installed)!=402:failures.append('Expected 402 installed PDFs')
     for name,record in installed.items():
-        if digest(ROOT/name)!=record['sha256']:failures.append('Installed PDF differs: '+name)
+        target=ROOT/name
+        if not target.is_file() or digest(target)!=record['sha256']:failures.append('Installed PDF differs: '+name)
     links=0
     for path in SITE.rglob('*.html'):
         parser=Links();parser.feed(path.read_text('utf-8'))
@@ -38,7 +39,8 @@ def main():
         for href in re.findall(r'url\([\"\']?([^\)\"\']+)',path.read_text('utf-8')):
             u=urlsplit(href)
             if u.scheme or u.netloc or not u.path:continue
-            if not (path.parent/unquote(u.path)).resolve().is_file():failures.append('Broken CSS asset: '+href)
+            target=(path.parent/unquote(u.path)).resolve()
+            if not target.is_relative_to(SITE) or not target.is_file():failures.append('Broken CSS asset: '+href)
     size=sum(p.stat().st_size for p in SITE.rglob('*') if p.is_file())
     if size>1_000_000_000:failures.append('Website exceeds the conservative 1 GB budget')
     result={'result':'fail' if failures else 'pass','packaged_files':len(manifest['files']),'paired_pdf_files':len(installed),'local_html_links':links,'website_bytes':size,'failures':failures[:30]}

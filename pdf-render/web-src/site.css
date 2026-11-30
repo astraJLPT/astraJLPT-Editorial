@@ -28,6 +28,7 @@ body{--font-ui:system-ui,sans-serif}.option-number{position:relative}html{scroll
 .reader-actions{display:flex;align-items:center;gap:28px;justify-self:end;min-width:0}
 .reader-actions .settings{margin:0}
 .settings>summary:has(.settings-label-text){display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:36px;height:36px;padding:0 7px;border-radius:3px;font:13px/1.4 "Roboto Mono",ui-monospace,monospace}.settings>summary:has(.settings-label-text)>span[aria-hidden]{font-size:22px}
+.settings>summary>span[aria-hidden]{display:flex;flex:none}
 .return-top{text-decoration:none;white-space:nowrap}
 .reader-subbar #progress{min-width:0;white-space:nowrap}
 .progress-correct:before{content:' '}
@@ -102,6 +103,8 @@ body{--point:calc(1.328352px * var(--text-scale));--line-preset:.9;--block-prese
 .question{display:flow-root;margin:0;padding-top:calc(var(--point) * var(--question-gap-pt) * var(--block-preset) * var(--block-adjust))}
 .q-stem{gap:calc(var(--point) * var(--body-pt) * var(--question-indent-em) - var(--point) * var(--question-box-width-pt));margin:0}
 .question-no{font-size:calc(var(--point) * var(--question-label-pt));flex:0 0 calc(var(--point) * var(--question-box-width-pt));min-width:0;height:calc(var(--point) * var(--question-box-height-pt));border-width:calc(var(--point) * var(--question-box-rule-pt));padding:0}
+/* Inset ink avoids dropped fractional border edges in WebKit; historical answer markers stay unboxed. */
+.question:is(:not([data-label-kind]),[data-label-kind="boxed"]) :not(.old-label-answer)>.question-no{border-width:0;box-shadow:inset 0 0 0 calc(var(--point) * var(--question-box-rule-pt)) currentColor}
 .options-grid{margin:0 0 0 calc(var(--point) * var(--body-pt) * var(--option-indent-em));gap:calc(var(--point) * var(--option-row-gap-pt,0) * var(--block-preset)) .45em;line-height:max(1.5em,calc(var(--point) * var(--option-baseline-pt) * var(--line-preset) * var(--line-adjust)))}
 /* Feedback occupies a full, reserved trailing column, as in the handoff.
    Decoration is drawn inward; answering never changes the row geometry. */
