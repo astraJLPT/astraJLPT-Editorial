@@ -437,6 +437,14 @@ def present_example(soup,m,item):
             explanation_seen=True
     opts=soup.select_one('.example-options,.example-source-options,.example-native-options')
     target=old['examples'].get(bid);grid=old['example_options'].get(bid)
+    # The historical AnswerLine starts at an inset from the example's left
+    # edge. Only the modern AnswerLine centers its caption and bubble strip.
+    indent=3
+    if grid:indent=cfg.get('ordinary_options_answer_indent_em',indent)
+    if target:indent=cfg.get('ordinary_target_answer_indent_em',indent)
+    for line in soup.select('.example-answer-line'):
+        add_style(line,justify_content='flex-start',padding_right='0',
+                  padding_left=f'clamp(0px, calc(100% - 18em), calc(var(--nominal-em) * {indent}))')
     if target:
         if opts is None:raise ValueError('Old target example lost choices')
         paragraphs=soup.find_all('p',recursive=False);p=paragraphs[target['target_part']]
@@ -536,10 +544,16 @@ def present_question(markup,m,q,task,kind):
     from historical_metrics import parameters as component_metrics
     metrics=component_metrics(m['style'],task)
     if not s.get('image_panels') and not special:
+        # The native grid hangs ordinary paragraphs. Its multi-column historical
+        # panels, multiline arrangements and numbered artwork have their own anchors.
+        hangs=(q['id'] not in old['options'] or
+               (s['kind']=='grid' and s['columns']==1 and not s.get('source_numbered')
+                and not s.get('multiline') and s.get('sequence_arrow_indent_em') is None))
+        if hangs:add_class(grid,'hanging-options')
         for option in grid.select('.option'):
             label_width=1.5 if s['kind']=='combination' else s.get('label_width_em',metrics['option_label_width_em'])
             add_style(option,grid_template_columns=f'calc(var(--nominal-em) * {label_width}) minmax(0,1fr) 1em')
-            add_style(option.select_one('.option-text'),margin_left='0')
+            add_style(option.select_one('.option-text'),margin_left='var(--historical-option-wrap-margin,0px)' if hangs else '0')
     local=m['style'].get('task_overrides',{}).get(task,{})
     baseline=local.get('option_baseline_pt',m['style']['option_baseline_pt']);body=local.get('body_pt',m['style']['body_pt'])
     if not s.get('image_panels') and not special:add_style(grid,margin_top=gap(baseline*.3-body*.2))

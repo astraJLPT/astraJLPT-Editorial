@@ -1858,14 +1858,15 @@
             ]
           ]
         },
-        "typography_family": "notice",
-        "page_flow": "whole_or_continue"
+        "page_flow": "whole_or_continue",
+        "body_pt": 10.8,
+        "baseline_pt": 14.25
       }
     },
     "table_styles": {
       "reading-b011": {
         "0": {
-          "row_sep_pt": 2.5,
+          "row_sep_pt": 1.25,
           "column_sep_pt": 3,
           "before_pt": 3,
           "after_pt": 3,
@@ -1890,10 +1891,11 @@
             "left",
             "left"
           ],
-          "typography_family": "notice"
+          "body_pt": 10.8,
+          "baseline_pt": 14.25
         },
         "1": {
-          "row_sep_pt": 2.5,
+          "row_sep_pt": 1.25,
           "column_sep_pt": 3,
           "before_pt": 3,
           "after_pt": 3,
@@ -1914,7 +1916,8 @@
             "left",
             "left"
           ],
-          "typography_family": "notice"
+          "body_pt": 10.8,
+          "baseline_pt": 14.25
         }
       }
     }

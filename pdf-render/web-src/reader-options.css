@@ -131,56 +131,74 @@ body[data-marking=bold] .option-text .jp {
   font-weight: inherit;
 }
 
-/* Number marks live on the numeral alone. No answer-cell fill or border. */
-body[data-marking=number] .answer-radio:is(:checked,[data-spoiled]) + .option .option-number,
+/* Native radios and enhanced grading activate the same number artwork. */
+body[data-marking=number] .answer-radio:is(:checked,[data-spoiled]) + .option,
+.mark-preview[data-style=number] .sample-option {
+  --number-mark-content: "";
+}
+body[data-marking=number] .answer-radio:is(:checked,[data-spoiled]) + .option .option-number:not(.sr-only),
 .mark-preview[data-style="number"] .sample-option .option-number {
+  inline-size: var(--number-anchor-width, max-content);
   color: var(--state-ink, var(--state));
-}
-body[data-marking=number] .answer-radio[data-correct="true"]:is(:checked,[data-spoiled]) + .option .option-number::before,
-.mark-preview[data-style="number"] .sample-option[data-correct="true"] .option-number::before {
-  content: "";
-  position: absolute;
-  left: 50%; top: 50%;
-  width: 1.65em; height: 1.65em;
-  border: 1.8px solid var(--state);
-  border-radius: 46% 54% 50% 48%;
-  transform: translate(-50%, -50%) rotate(-11deg);
-  pointer-events: none;
-}
-body[data-marking=number] .answer-radio[data-correct="false"]:is(:checked,[data-spoiled]) + .option .option-number::before,
-.mark-preview[data-style="number"] .sample-option[data-correct="false"] .option-number::before,
-body[data-marking=number] .answer-radio[data-correct="false"]:is(:checked,[data-spoiled]) + .option .option-number::after,
-.mark-preview[data-style="number"] .sample-option[data-correct="false"] .option-number::after {
-  content: "";
-  position: absolute;
-  left: 50%; top: 50%;
-  width: 1.7em;
-  border-top: 1.8px solid var(--state);
-  transform: translate(-50%, -50%) rotate(48deg);
-  pointer-events: none;
-}
-body[data-marking=number] .answer-radio[data-correct="false"]:is(:checked,[data-spoiled]) + .option .option-number::after,
-.mark-preview[data-style="number"] .sample-option[data-correct="false"] .option-number::after {
-  transform: translate(-50%, -50%) rotate(-48deg);
 }
 
 body[data-marking=margin] .question {
-  padding-inline-start: 2.15em;
+  --margin-gutter: 1.3em;
+  padding-inline-start: var(--margin-gutter);
+  anchor-scope: --choice-1, --choice-2, --choice-3, --choice-4;
+}
+/* Spend spare paper margin on the second digit before narrowing the text. */
+body[data-marking=margin][data-auto-spoil=true] .question {
+  --margin-gutter: max(1.3em, calc(2.1em - max(0px, var(--reader-left, 0px) - 3px)));
 }
 body[data-marking=margin] .margin-answer {
-  display: block;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  gap: .22em;
   position: absolute;
-  inset-inline-start: 0;
-  inset-block-start: var(--margin-mark-offset, .05em);
-  inline-size: 1.4em;
-  block-size: 1.5em;
-  font: italic 700 1.25em/1.5 Georgia, serif;
+  inset-inline-start: calc(var(--margin-gutter) - .3em);
+  /* Its static position is centered on the choices even without anchor support. */
+  inset-block-start: auto;
+  align-self: center;
+  inline-size: max-content;
+  font: italic 700 1em/1 Georgia, serif;
   font-variant-numeric: tabular-nums;
   color: var(--margin-state, transparent);
-  transform: rotate(-8deg);
-  transform-origin: center;
+  translate: -100% var(--margin-adjust-y, 0px);
   pointer-events: none;
+}
+@supports (anchor-scope: all) and (top: anchor(--choice-1 center)) {
+  body[data-marking=margin] .option-number:not(.sr-only),
+  body[data-marking=margin] .printed-choice::after {
+    anchor-name: var(--choice-anchor);
+  }
+  body[data-marking=margin] .printed-choice::after {
+    content: "";
+    position: absolute;
+    top: var(--printed-y);
+    left: var(--printed-x);
+    pointer-events: none;
+  }
+  body[data-marking=margin] .margin-answer {
+    inset-block-start: calc((anchor(--choice-1 center) + anchor(--choice-2 center) +
+                             anchor(--choice-3 center) + anchor(--choice-4 center)) / 4);
+    translate: -100% -50%;
+  }
+}
+
+body[data-circle-correct]:not([data-grades-hidden=true]) .question:has(.answer-radio[data-correct=true]:checked),
+body[data-circle-correct] .mark-preview[data-style=margin] .sample-question[data-correct=true],
+.question-mark-sample[data-mark=circle] {
+  --question-mark: "";
+  --question-mark-row: 0%;
+  --question-mark-color: var(--correct);
+}
+body[data-cross-wrong]:not([data-grades-hidden=true]) .question:has(.answer-radio[data-correct=false]:checked),
+body[data-cross-wrong] .mark-preview[data-style=margin] .sample-question[data-correct=false],
+.question-mark-sample[data-mark=cross] {
+  --question-mark: "";
+  --question-mark-row: 100%;
+  --question-mark-color: var(--wrong);
 }
 
 /* These styles supply their own non-color cue. Keep its original space so
@@ -193,7 +211,7 @@ body[data-marking=margin] .option-feedback {
 body[data-spacing=original]{--line-preset:1;--block-preset:1}
 body[data-spacing=standard]{--line-preset:.9;--block-preset:.75}
 body[data-spacing=compact]{--line-preset:.8;--block-preset:.5}
-body[data-visible-paper] .paper{outline:1px solid var(--edge)}
+body[data-visible-paper] .paper{outline:1px solid var(--edge);outline-offset:-1px}
 body[data-marking=cell] .answer-radio:is(:checked,[data-spoiled]) + .option,
 body[data-marking=rounded-cell] .answer-radio:is(:checked,[data-spoiled]) + .option,
 body[data-marking=hollow-cell] .answer-radio:is(:checked,[data-spoiled]) + .option,

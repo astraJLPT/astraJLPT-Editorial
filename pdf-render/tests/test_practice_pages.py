@@ -4,7 +4,7 @@ import hashlib,json,re,sys,unittest
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'pdf-render/web-tools'))
 from practice_pages import Content,PAGE_DATA,minutes,timer_metadata,reader,catalog,catalog_timer_example,dialogs
-from question_data import read_page_data,asset_path
+from question_data import read_page_data,asset_path,question_version
 from web_assets import inline_resources,theme_data
 from bs4 import BeautifulSoup
 
@@ -170,6 +170,9 @@ class PracticePages(unittest.TestCase):
             data=read_page_data(markup);paper=data['paper'];unit=paper['unit']
             self.assertNotIn('questions',json.loads(match[2]),page.name)
             self.assert_reader_controls(markup,unit,page.name)
+            scripts=BeautifulSoup(markup[match.end():],'html.parser').select('script')
+            self.assertEqual([s.get('id') for s in scripts[:2]],['question-data','question-version'],page.name)
+            self.assertEqual(scripts[0]['data-question-version'],question_version(unit,data['questions']),page.name)
             self.assertGreater(paper['timer']['seconds'],0)
             self.assertTrue(all(q['domain'] in {'vocab','grammar','reading'} for q in data['questions']))
             tokens=[{k:v for k,v in q.items() if k!='domain'} for q in data['questions']]

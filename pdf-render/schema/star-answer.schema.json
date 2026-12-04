@@ -47,6 +47,11 @@
           "reviewed_question_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
           "review_binding_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
           "record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "reviewed_stem_wrap_offsets": {
+            "description": "Unicode code-point offsets of verified single line wraps in the historical reviewed stem.",
+            "type": "array", "minItems": 1, "uniqueItems": true,
+            "items": {"type": "integer", "minimum": 1}
+          },
           "reviewed_question": {
             "type": "object", "additionalProperties": false,
             "required": ["id", "stem", "options", "key"],
@@ -61,6 +66,12 @@
           "source_url": {"type": "string", "format": "uri"},
           "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
           "physical_page": {"type": "integer", "minimum": 1}
+        },
+        "dependentSchemas": {
+          "reviewed_stem_wrap_offsets": {
+            "required": ["reviewed_question"],
+            "properties": {"method": {"const": "independent_linguistic_review"}}
+          }
         },
         "allOf": [{
           "if": {"properties": {"method": {"const": "independent_linguistic_review"}}},

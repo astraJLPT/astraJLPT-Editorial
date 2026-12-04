@@ -154,8 +154,8 @@ globalThis.AstraBrowserMemory = class {
   }
   read(key) {
     let raw;
-    try {raw=this.getStorage().getItem(this.prefix+key);}
-    catch (_) {this.available=false;return null;}
+    try {raw=this.getStorage().getItem(this.prefix+key);this.readable=true;}
+    catch (_) {this.readable=false;this.available=false;return null;}
     try {return JSON.parse(raw);} catch (_) {return null;}
   }
   write(key, value, onQuota) {
@@ -165,6 +165,7 @@ globalThis.AstraBrowserMemory = class {
       catch (error) {
         if(error.name!=='QuotaExceededError'||!onQuota?.(store,encoded))throw error;
       }
+      this.available=true;
       return true;
     } catch (_) {this.available=false;return false;}
   }
@@ -189,17 +190,27 @@ globalThis.AstraBrowserMemory = class {
   openPractice(kind, paper, remember, epoch) {
     if(!paper)return null;
     const suffix=':'+(paper.storage_unit||paper.unit)+(paper.variant==='norubi'?':norubi':'');
-    const key=kind+'2'+suffix,openedEpoch=epoch();
-    // Import this visit's old save until the first current write. Older tabs
-    // can still save to their key and Forget invalidates the imported snapshot.
-    const legacyKey=kind+suffix;
-    let legacy=remember&&this.read(key)===null?this.read(legacyKey):null;
+    const key=kind+'3'+suffix,previousKey=kind+'2'+suffix,openedEpoch=epoch();
+    const existing=remember?this.read(key):null;
+    const previous=remember&&(existing===null||kind==='timer')?this.read(previousKey):null;
+    const fromPrevious=kind==='timer'?[1,2].includes(previous?.version):Boolean(previous?.answers||Number.isFinite(previous?.position));
+    const legacyKey=fromPrevious?previousKey:kind+suffix;
+    let legacy=remember&&existing===null?(fromPrevious?previous:this.read(legacyKey)):null;
+    let wroteLegacy=false,pending=null;
+    const retirePaper=()=>{
+      try{
+        const store=this.getStorage();
+        store.removeItem(this.prefix+previousKey);
+        store.removeItem(this.prefix+kind+suffix);
+      }catch{this.available=false;}
+    };
     const recoverQuota=(store,encoded,legacyValue)=>{
       if(paper.variant==='norubi'||epoch()!==openedEpoch||(kind!=='paper'&&kind!=='timer'))return false;
-      const source=this.prefix+legacyKey,target=this.prefix+key,original=store.getItem(source);
+      const target=this.prefix+key,current=store.getItem(target);
+      const redundantPaper=kind==='paper'&&current!==null?store.getItem(this.prefix+previousKey):null;
+      const source=this.prefix+(redundantPaper===null?legacyKey:previousKey),original=redundantPaper??store.getItem(source);
       if(original===null)return false;
-      if(legacy&&JSON.stringify(JSON.parse(original))!==JSON.stringify(legacy))return false;
-      const current=store.getItem(target);
+      if(redundantPaper===null&&legacy&&JSON.stringify(JSON.parse(original))!==JSON.stringify(legacy))return false;
       if(current!==null){
         // A successful migration can leave two copies. The current save stays
         // durable throughout the retry, including after reopening the reader.
@@ -215,32 +226,70 @@ globalThis.AstraBrowserMemory = class {
         legacy=null;
       }else{
         // Without a current copy, replace the imported record atomically.
-        if(!legacy)return false;
-        const replacement=legacyValue?JSON.stringify(legacyValue()):encoded;
+        // Stable tabs can rewrite paper2 at any time. Keep their last good
+        // record until a separate paper3 write fits.
+        if(!legacy||(kind==='paper'&&fromPrevious))return false;
+        const replacement=legacyValue?JSON.stringify(legacyValue(fromPrevious?2:1)):encoded;
         store.setItem(source,replacement);
         legacy=JSON.parse(replacement);
+        wroteLegacy=true;
       }
       return true;
     };
-    return {key,read:()=>this.read(key)??(epoch()===openedEpoch?legacy:null),
-      save:(value,expectedEpoch,legacyValue)=>this.savePaper(key,value,expectedEpoch,
-        (store,encoded)=>recoverQuota(store,encoded,legacyValue))};
+    const save=(value,expectedEpoch,legacyValue)=>{
+      wroteLegacy=false;
+      const stored=this.savePaper(key,value,expectedEpoch,(store,encoded)=>recoverQuota(store,encoded,legacyValue));
+      if(kind==='paper'){
+        pending=!stored&&!this.available?{
+          value:JSON.stringify(value),epoch:expectedEpoch,base:this.read(key)??legacy
+        }:null;
+        if(stored&&!wroteLegacy){
+          legacy=null;
+          retirePaper();
+        }
+      }
+      return stored;
+    };
+    if(kind==='paper'&&fromPrevious)save(previous,openedEpoch);
+    else if(kind==='paper'&&(existing?.answers||Number.isFinite(existing?.position)))retirePaper();
+    const read=()=>{
+      const current=this.read(key)??(epoch()===openedEpoch?legacy:null);
+      if(pending?.epoch!==epoch())return current;
+      const draft=JSON.parse(pending.value),base=pending.base;
+      if(!current||JSON.stringify(current)===JSON.stringify(base))return draft;
+      // A bookmark and an answer can be edited independently in different tabs.
+      const sameBookmark=current.position===base?.position&&current.positionUpdatedAt===base?.positionUpdatedAt
+        &&JSON.stringify(current.anchor)===JSON.stringify(base?.anchor);
+      const bookmark=sameBookmark||(draft.positionUpdatedAt??0)>(current.positionUpdatedAt??0)?draft:current;
+      const merged={...bookmark,answers:{...current.answers},bindings:{...current.bindings}};
+      for(const id of new Set([...Object.keys(base?.answers||{}),...Object.keys(draft.answers||{})])){
+        if(JSON.stringify(base?.answers?.[id])===JSON.stringify(draft.answers?.[id])&&
+            base?.bindings?.[id]===draft.bindings?.[id])continue;
+        if(draft.answers?.[id])merged.answers[id]=draft.answers[id];else delete merged.answers[id];
+        if(draft.bindings?.[id])merged.bindings[id]=draft.bindings[id];else delete merged.bindings[id];
+      }
+      return merged;
+    };
+    return {key,save,read,get unsaved(){return pending?.epoch===epoch();}};
   }
   savePaper(key, value, epoch, onQuota) {
     const current=this.preferences();
     return current.remember&&current.epoch===epoch&&this.write(key,value,onQuota);
   }
-  forget() {
-    const epoch=this.preferences().epoch+1;
-    // Publish opt-out before clearing records so open tabs cannot recreate them.
-    this.write('preferences',{remember:false,epoch});
+  removeKeys(matches) {
     try {
       const store=this.getStorage();
       for(let i=store.length-1;i>=0;i--) {
         const key=store.key(i);
-        if(key?.startsWith(this.prefix)&&key!==this.prefix+'preferences')store.removeItem(key);
+        if(key?.startsWith(this.prefix)&&matches(key.slice(this.prefix.length)))store.removeItem(key);
       }
     } catch (_) {this.available=false;}
+  }
+  forget() {
+    const epoch=this.preferences().epoch+1;
+    // Publish opt-out before clearing records so open tabs cannot recreate them.
+    this.write('preferences',{remember:false,epoch});
+    this.removeKeys(key=>key!=='preferences');
   }
 };
 
@@ -261,22 +310,29 @@ globalThis.AstraPractice = (() => {
       if(!legacy&&saved?.version!==2)saved=null;
       const limit=finite(saved?.limit,limitSeconds*1000);
       let elapsed=finite(saved?.elapsed);
-      if(saved?.running&&!frozen&&!saved.frozen){
-        // Old timestamps excluded intervals when the timer was disabled.
-        const clockNow=legacy?now-legacyOffset:now;
-        const away=Math.max(0,clockNow-finite(saved.startedAt,clockNow));
+      // Old timestamps excluded intervals when the timer was disabled.
+      const clockNow=legacy?now-legacyOffset:now;
+      const away=saved?.running?Math.max(0,clockNow-finite(saved.startedAt,clockNow)):0;
+      if(!frozen&&!saved?.frozen){
         elapsed+=legacy&&saved.direction==='down'?Math.min(away,Math.max(0,limit-elapsed)):away;
       }
+      // Older completed saves contain no record of the time spent reviewing.
+      let realElapsed=finite(saved?.realElapsed,null);
+      if(realElapsed!==null)realElapsed+=away;
+      else if(saved?.realElapsed===undefined&&!frozen&&!saved?.frozen)realElapsed=elapsed;
       const stoppedAtDeadline=legacy&&saved.direction==='down'&&saved.expired===true&&elapsed>=limit;
-      this.state={version:2,limit,elapsed,startedAt:now,direction:direction(mode),frozen,
+      this.state={version:2,limit,elapsed,realElapsed,startedAt:now,direction:direction(mode),frozen,
         running:!saved||saved.running===true||stoppedAtDeadline,
         notified:saved?.notified===true,revision:finite(saved?.revision)};
     }
-    legacyRecord(offset=0){
-      const record={...this.state,version:1};
+    legacyRecord(offset=0,version=1){
+      const record={...this.state,version};
+      // Leave room for in-place saves near quota when both times can be restored from elapsed.
+      if(!record.frozen&&record.realElapsed===record.elapsed)delete record.realElapsed;
       // Both readers default to countdown and an unannounced deadline.
       if(record.direction==='down')delete record.direction;
       if(!record.notified)delete record.notified;
+      if(version===2)return record;
       const running=this.advancing&&!this.expired;
       if(running!==record.running||this.expired){
         record.manualRunning=record.running;
@@ -295,7 +351,9 @@ globalThis.AstraPractice = (() => {
     get expired(){return this.state.direction==='down'&&this.state.elapsed>=this.state.limit;}
     tick(now, mode=this.state.direction) {
       const s=this.state;
-      if(this.advancing)s.elapsed+=Math.max(0,now-s.startedAt);
+      const delta=Math.max(0,now-s.startedAt);
+      if(this.advancing)s.elapsed+=delta;
+      if(s.running&&s.realElapsed!==null)s.realElapsed+=delta;
       s.startedAt=now;s.direction=direction(mode);
       return this.seconds();
     }
@@ -306,12 +364,13 @@ globalThis.AstraPractice = (() => {
     setFrozen(frozen,now){this.tick(now);this.state.frozen=frozen;}
     pause(now){if(!this.state.frozen){this.tick(now);this.state.running=false;}}
     resume(now){if(!this.state.frozen){this.tick(now);this.state.running=true;}}
-    reset(now){const s=this.state;s.elapsed=0;s.startedAt=now;s.notified=false;}
+    reset(now){const s=this.state;s.elapsed=0;s.realElapsed=0;s.startedAt=now;s.notified=false;}
     setLimit(seconds, now){this.tick(now);this.state.limit=seconds*1000;this.state.notified=false;}
     setCurrent(seconds, now){
       this.tick(now);const s=this.state;
       if(s.direction==='down'){s.limit=Math.max(s.limit,seconds*1000);s.elapsed=s.limit-seconds*1000;}
       else s.elapsed=seconds*1000;
+      s.realElapsed=s.elapsed;
       s.notified=false;
     }
   }
@@ -324,15 +383,33 @@ globalThis.AstraPractice = (() => {
     return match?Number(match[1])*3600+Number(match[2])*60+Number(match[3]):null;
   }
   const option=value=>Number.isInteger(value)&&value>=1&&value<=4;
-  const gradable=q=>option(q.key);
   function restoreAnswer(saved) {
     const next={selected:saved.selected};
     if(typeof saved.firstCorrect==='boolean')next.firstCorrect=saved.firstCorrect;
+    if(option(saved.firstSelected))next.firstSelected=saved.firstSelected;
+    if(saved.firstUnknown===true)next.firstUnknown=true;
+    return next;
+  }
+  function restoreBoundAnswer(saved, binding, question) {
+    if(!question||!option(saved?.selected))return null;
+    const current=binding===question.binding;
+    const prior=question.previous;
+    if(!current&&(!prior||binding!==prior.binding||!option(prior.key)))return null;
+    const next=restoreAnswer(saved);
+    // Only the old binding proves which key a boolean-only hit was graded against.
+    if(!current&&!option(next.firstSelected)&&next.firstCorrect===true)next.firstSelected=prior.key;
+    if(option(next.firstSelected))next.firstCorrect=next.firstSelected===question.key;
+    else if(prior&&typeof next.firstCorrect==='boolean'){
+      // A cached runtime could write its old verdict under the corrected binding.
+      delete next.firstCorrect;
+      next.firstUnknown=true;
+    }
     return next;
   }
   function firstFeedback(record, key) {
-    if(!record||typeof record.firstCorrect==='boolean'||!option(record.selected)||!option(key))return false;
+    if(!record||record.firstUnknown||typeof record.firstCorrect==='boolean'||!option(record.selected))return false;
     record.firstCorrect=record.selected===key;
+    record.firstSelected=record.selected;
     return true;
   }
   function answer(previous, selected, key, feedbackVisible) {
@@ -347,10 +424,8 @@ globalThis.AstraPractice = (() => {
     return changed;
   }
   function progress(questions, answers) {
-    const counts={total:0,answered:0,correct:0,firstCorrect:0,firstTotal:0};
+    const counts={total:questions.length,answered:0,correct:0,firstCorrect:0,firstTotal:0};
     for(const q of questions){
-      if(!gradable(q))continue;
-      counts.total++;
       const record=answers[q.id];
       if(!option(record?.selected))continue;
       counts.answered++;
@@ -361,6 +436,40 @@ globalThis.AstraPractice = (() => {
       }
     }
     return counts;
+  }
+  function exportAnswer(question, record, firstTry) {
+    let selected=record?.selected ?? null;
+    if(firstTry)question={...question,current_answer:selected};
+    if(firstTry&&record?.firstUnknown)return {...question,user_answer:null,result:'unknown',answer_note:'The original first-try choice was not recorded.'};
+    if(firstTry && typeof record?.firstCorrect==='boolean'){
+      // An older first-try miss has no recoverable option, even if the current choice is wrong.
+      selected=record.firstSelected ?? (record.firstCorrect ? question.key : null);
+      if(selected===null)return {...question,user_answer:null,result:'wrong',answer_note:'The original first-try choice was not recorded.'};
+    }
+    const result=selected===null?'unanswered':selected===question.key?'correct':'wrong';
+    return {...question,user_answer:selected,result};
+  }
+  function exportPaper(unit,title,sections,answers,firstTry,scope) {
+    const exported=[];
+    let correctAnswers=0,totalQuestions=0;
+    for(const section of sections){
+      const groups=[];
+      for(const group of section.groups){
+        const questions=[];
+        totalQuestions+=group.questions.length;
+        for(const question of group.questions){
+          const row=exportAnswer(question,answers[question.id],firstTry);
+          if(row.result==='correct')correctAnswers++;
+          if(scope==='full'||row.result==='wrong')questions.push(row);
+        }
+        if(!questions.length && scope!=='full')continue;
+        const context=group.context.filter(item=>scope==='full'||item.type!=='example');
+        groups.push(context.length?{context,questions}:{questions});
+      }
+      if(groups.length)exported.push({...section,groups});
+    }
+    return {unit,title,export_scope:scope,option_numbering:'1-based',answer_basis:firstTry?'first_graded_choice':'grade_now_snapshot',
+      correct_answers:correctAnswers,total_questions:totalQuestions,sections:exported};
   }
   function score(questions, answers, paper) {
     const old=paper.generation?.startsWith('historical');
@@ -375,24 +484,34 @@ globalThis.AstraPractice = (() => {
       ['reading','読解',60,q=>q.domain==='reading']
     ];
     const sections=definitions.map(([id,label,maximum,belongs])=>{
-      const all=questions.filter(belongs),rows=all.filter(gradable);
+      const rows=questions.filter(belongs);
       const profile=paper.scoring?.sections?.[id];
-      const weighted=Boolean(profile&&all.every(q=>finite(profile.weights[q.id])>0));
+      const weighted=Boolean(profile&&rows.every(q=>finite(profile.weights[q.id])>0));
       const weight=q=>weighted?profile.weights[q.id]:1;
       const denominator=rows.reduce((n,q)=>n+weight(q),0);
       const correct=rows.filter(q=>answers[q.id]?.selected===q.key);
       const earned=correct.reduce((n,q)=>n+weight(q),0);
       return {id,label,maximum,total:rows.length,correct:correct.length,
         answered:rows.filter(q=>option(answers[q.id]?.selected)).length,
-        excluded:all.length-rows.length,weighted,denominator,earned,
-        exact:weighted&&all.length===rows.length&&!paper.partial&&denominator===profile.raw_maximum,
+        weighted,denominator,earned,
+        exact:weighted&&!paper.partial&&denominator===profile.raw_maximum,
         score:denominator?Math.round(earned/denominator*maximum):null};
     });
     const available=sections.filter(s=>s.score!==null);
-    return {sections,old,combined,total:available.reduce((n,s)=>n+s.score,0),
+    const subjects=old?[]:[['vocab','語彙'],['grammar','文法']];
+    if(combined)subjects.push(['reading','読解']);
+    // JLPT reference bands use raw correct responses per subject, including blanks in the denominator.
+    const letters=subjects.map(([domain,label])=>{
+      const rows=questions.filter(q=>q.domain===domain);
+      const correct=rows.filter(q=>answers[q.id]?.selected===q.key).length;
+      let grade='—';
+      if(rows.length)grade=correct*100>=67*rows.length?'A':correct*100>=34*rows.length?'B':'C';
+      return label+' '+grade;
+    });
+    return {sections,letters,old,combined,total:available.reduce((n,s)=>n+s.score,0),
       maximum:available.reduce((n,s)=>n+s.maximum,0),expectedMaximum:sections.reduce((n,s)=>n+s.maximum,0),
       correct:available.reduce((n,s)=>n+s.correct,0),answered:available.reduce((n,s)=>n+s.answered,0),
-      questions:available.reduce((n,s)=>n+s.total,0),excluded:sections.reduce((n,s)=>n+s.excluded,0),
+      questions:available.reduce((n,s)=>n+s.total,0),
       exact:available.length===sections.length&&available.every(s=>s.exact)};
   }
   function compare(a,b,mode) {
@@ -402,8 +521,243 @@ globalThis.AstraPractice = (() => {
     }
     return Number(a.rank)-Number(b.rank);
   }
-  return {Timer,format,parse,answer,restoreAnswer,recordFirstFeedback,progress,score,gradable,compare};
+  return {Timer,format,parse,answer,restoreAnswer,restoreBoundAnswer,recordFirstFeedback,progress,score,exportPaper,compare};
 })();
+
+/* Clipboard export is built from the current paper. All prompt editing stays in the reader. */
+globalThis.AstraLlmExport = function(context) {
+  'use strict';
+  const {$,$$,data,prefs,persist,syncPreferences,storage,answers,syncPaper,reportAnswers,toast}=context;
+  const defaultPrompt='I’ve finished {unit_name}. For each question marked wrong, give the question number, my choice, and the correct answer. In one or two sentences, point to the Japanese word, grammar pattern, or passage detail that explains why the correct answer fits and what rules out my choice.';
+  const paper=data.paper, title=$('#score-title')?.textContent || '';
+  const template=()=>prefs().llmPrompt ?? defaultPrompt;
+  const expand=text=>text.replaceAll('{unit_name}',()=>title);
+  const warnOnUnload=event=>{event.preventDefault();event.returnValue='';};
+  let paperDraft=null, loadedTemplate=template(), confirmedAction=null;
+
+  function choices(name, label, help, options) {
+    const cards=options.map(([value,text,preview])=>
+      `<label><input type="radio" name="${name}" value="${value}"><span>${text}${preview?'<small aria-hidden="true">'+preview+'</small>':''}</span></label>`
+    ).join('');
+    return `<div class="setting-row"><div><h3>${label}</h3><p>${help}</p></div>
+      <div class="segmented" role="group" aria-label="${label}">${cards}</div></div>`;
+  }
+  $('[name=settings-view][value=browser]').closest('label').insertAdjacentHTML('beforebegin',
+    '<label><input type="radio" name="settings-view" value="llm"><span>LLM</span></label>');
+  const wrong='<span class="score-wrong">✕</span>',correct='<span class="score-correct">✓</span>';
+  $('[data-settings=browser]').insertAdjacentHTML('beforebegin',`<section data-settings="llm">
+    ${choices('llm-enabled','LLM','Show an “Export to LLM” button at the bottom of the paper, or in the "Grade now" screen if you use exam mode.',[
+      ['yes','enabled','<i class="grade-button sample-button llm-export-button">Export to LLM</i>'],['no','disabled','']])}
+    ${choices('llm-scope','export behavior','use <span class="score-wrong">wrong</span> only to save your tokens. full includes <span class="score-correct">correct</span> and <span class="score-unanswered">unanswered</span> questions.',[
+      ['wrong','wrong only','Q3 '+wrong],['full','full','Q1 '+correct+' · Q2 <span class="score-unanswered" title="unanswered">—</span> · Q3 '+wrong]])}
+    ${choices('llm-position','insert location','Choose where the prompt appears in the copied text.',[
+      ['beginning','beginning','Prompt → { … }'],['end','end','{ … } → Prompt']])}
+    <div class="llm-settings-editor"><h3><label for="llm-default-prompt">prompt</label></h3>
+    <p class="control-help">Save a starting prompt for all papers. {unit_name} inserts the paper title. Leave the prompt blank to copy JSON only.</p>
+    <textarea id="llm-default-prompt" class="llm-prompt" rows="6" autocomplete="off"></textarea>
+    <div class="button-row"><button type="button" id="llm-save">save settings prompt</button><button type="button" id="llm-reset-default">reset website prompt</button><span id="llm-save-error" role="alert" hidden>Could not save this prompt. Check browser storage and try again.</span></div></div></section>`);
+  document.body.insertAdjacentHTML('beforeend',`<dialog id="llm-confirm" class="practice-dialog practice-confirm" aria-labelledby="llm-confirm-title" aria-describedby="llm-confirm-text">
+    <h2 id="llm-confirm-title">are you sure?</h2><p id="llm-confirm-text"></p>
+    <div class="button-row"><button type="button" class="warning-cancel" autofocus>cancel</button>
+    <button type="button" class="warning-confirm"></button></div></dialog>`);
+  const confirmDialog=$('#llm-confirm'),confirmButton=$('.warning-confirm',confirmDialog);
+  const field=$('#llm-default-prompt'),save=$('#llm-save');
+  field.value=loadedTemplate;
+  const dirty=()=>field.value!==loadedTemplate;
+  function updateDirty() {
+    save.disabled=!dirty();
+    if(save.disabled)$('#llm-save-error').hidden=true;
+    if(dirty())window.addEventListener('beforeunload',warnOnUnload);
+    else window.removeEventListener('beforeunload',warnOnUnload);
+  }
+  function confirm(message, label, action) {
+    if(confirmDialog.open)return;
+    $('#llm-confirm-text').textContent=message;
+    confirmButton.textContent=label;
+    confirmedAction=action;
+    confirmDialog.showModal();
+  }
+  $('.warning-cancel',confirmDialog).addEventListener('click',()=>confirmDialog.close());
+  confirmButton.addEventListener('click',()=>{
+    const action=confirmedAction;
+    confirmDialog.close();
+    action?.();
+  });
+  confirmDialog.addEventListener('close',()=>{if(!confirmDialog.open)confirmedAction=null;});
+  function discardDraft() {
+    loadedTemplate=template();
+    field.value=loadedTemplate;
+    updateDirty();
+  }
+  function leave(action) {
+    if(!dirty()){action();return;}
+    confirm('Your prompt has unsaved changes. Close without saving them?', 'close without saving', ()=>{
+      discardDraft();
+      action();
+    });
+  }
+  $('#settings').addEventListener('change',event=>{
+    const tab=event.target;
+    if(tab.name!=='settings-view'||tab.value==='llm'||!dirty())return;
+    const current=$('[name=settings-view][value=llm]');
+    current.checked=true;
+    current.focus({preventScroll:true});
+    leave(()=>{tab.checked=true;tab.focus({preventScroll:true});});
+  });
+  field.addEventListener('input',updateDirty);
+  function setTemplate(value) {
+    if(typeof value!=='string'||value===defaultPrompt)delete prefs().llmPrompt;
+    else prefs().llmPrompt=value;
+  }
+  function saveTemplate(value, fromPaper=false) {
+    syncPreferences();
+    const previous=template();
+    setTemplate(value);
+    if(value!==previous&&!persist()){
+      setTemplate(previous);
+      if(fromPaper)paperResetError.hidden=false;
+      else{
+        field.value=value;
+        updateDirty();
+        $('#llm-save-error').hidden=false;
+      }
+      return false;
+    }
+    if(paperResetError)paperResetError.hidden=true;
+    discardDraft();
+    apply();
+    return true;
+  }
+  save.addEventListener('click',()=>saveTemplate(field.value));
+  function confirmWebsiteReset(event) {
+    const fromPaper=event.currentTarget.id==='llm-reset-paper-website';
+    const affected=paper?'your settings prompt and the prompt in this paper':'your settings prompt';
+    confirm('Restore the recommended prompt for all papers? This will replace '+affected+' with the website prompt. This action cannot be undone.',
+      'reset website prompt',()=>{
+        if(saveTemplate(defaultPrompt,fromPaper)){paperDraft=null;displayPrompt();}
+      });
+  }
+  $('#llm-reset-default').addEventListener('click',confirmWebsiteReset);
+  for(const [name,key] of [['llm-enabled','llmEnabled'],['llm-scope','llmScope'],['llm-position','llmPosition']]){
+    for(const radio of $$('[name='+name+']'))radio.addEventListener('change',()=>{
+      prefs()[key]=name==='llm-enabled'?radio.value==='yes':radio.value;
+      persist();
+      apply();
+    });
+  }
+
+  let editor,paperField,paperResetError,exportButton,bottom,disclosure,reportButtons;
+  function displayPrompt() {
+    const value=paperDraft ?? expand(template());
+    if(paperField && paperField.value!==value)paperField.value=value;
+  }
+  function apply() {
+    const editing=dirty();
+    loadedTemplate=template();
+    if(!editing)field.value=loadedTemplate;
+    updateDirty();
+    for(const [name,value] of [['llm-enabled',prefs().llmEnabled?'yes':'no'],
+                              ['llm-scope',prefs().llmScope],['llm-position',prefs().llmPosition]]){
+      $('[name='+name+'][value='+value+']').checked=true;
+    }
+    if(!paper)return;
+    const auto=prefs().autoGrade;
+    const host=auto?bottom:reportButtons;
+    if(exportButton.parentElement!==host)host.prepend(exportButton);
+    if(auto && editor.previousElementSibling!==bottom)bottom.after(editor);
+    if(!auto && editor.parentElement!==disclosure)disclosure.append(editor);
+    exportButton.hidden=!prefs().llmEnabled;
+    editor.hidden=!prefs().llmEnabled;
+    disclosure.hidden=auto||!prefs().llmEnabled;
+    if(disclosure.hidden)disclosure.open=false;
+    displayPrompt();
+  }
+  if(paper){
+    bottom=$('[data-practice=bottom]');
+    bottom.insertAdjacentHTML('afterend',`<div class="llm-paper-editor">
+      <label for="llm-paper-prompt">Prompt</label><textarea id="llm-paper-prompt" class="llm-prompt" rows="6" autocomplete="off" aria-describedby="llm-paper-help"></textarea>
+      <p id="llm-paper-help" class="control-help">Edits last until you reload or leave this paper. To change the starting prompt for future visits, use Settings → LLM.</p>
+      <div class="button-row"><button type="button" id="llm-reset-paper">reset settings prompt</button>
+      <button type="button" id="llm-reset-paper-website">reset website prompt</button>
+      <span id="llm-paper-reset-error" role="alert" hidden>Could not reset the website prompt. Check browser storage and try again.</span></div></div>`);
+    editor=bottom.nextElementSibling;
+    paperField=$('#llm-paper-prompt');
+    paperResetError=$('#llm-paper-reset-error');
+    $('#score-explanation').insertAdjacentHTML('afterend','<details id="llm-disclosure"><summary>Show Export to LLM prompt</summary></details>');
+    disclosure=$('#llm-disclosure');
+    $('#score-dialog').addEventListener('close',()=>{disclosure.open=false;});
+    const close=$('#score-dialog [data-dialog-close]');
+    reportButtons=document.createElement('div');
+    reportButtons.className='llm-report-buttons';
+    close.before(reportButtons);reportButtons.append(close);
+    exportButton=document.createElement('button');
+    exportButton.type='button';exportButton.className='grade-button llm-export-button';
+    exportButton.id='llm-export';exportButton.textContent='Export to LLM';
+    exportButton.addEventListener('click',copy);
+    paperField.addEventListener('input',()=>{
+      paperDraft=paperField.value===expand(template())?null:paperField.value;
+    });
+    $('#llm-reset-paper').addEventListener('click',()=>confirm(
+      "Restore the prompt from settings for this paper? This won't reset the default website's global prompt and it won't change your saved prompt in settings. This action cannot be undone.",
+      'reset settings prompt',()=>{syncPreferences();paperDraft=null;paperResetError.hidden=true;displayPrompt();}));
+    $('#llm-reset-paper-website').addEventListener('click',confirmWebsiteReset);
+  }
+  window.addEventListener('pageshow',event=>{
+    if(!event.persisted)return;
+    // Back/Forward can resume this same document. Use the settings that a new visit would load.
+    confirmDialog.close();
+    $('#llm-manual-copy')?.remove();
+    const saved=storage.preferences();
+    syncPreferences(saved);
+    setTemplate(saved.values.llmPrompt);
+    if(paperResetError)paperResetError.hidden=true;
+    paperDraft=null;
+    discardDraft();
+    displayPrompt();
+  });
+
+  async function copy() {
+    syncPaper();
+    const auto=prefs().autoGrade;
+    const sections=globalThis.AstraQuestions?.sections;
+    if(!sections){toast('Reload this paper to load its export data.',exportButton.closest('dialog'));return;}
+    const payload=AstraPractice.exportPaper(paper.unit,title,sections,auto?answers():reportAnswers(),auto,prefs().llmScope);
+    const json=JSON.stringify(payload,null,2);
+    const prompt=expand(paperField.value);
+    let text=json;
+    if(prompt.trim()){
+      const fenced='```json\n'+json+'\n```';
+      text=(prefs().llmPosition==='end'?[fenced,prompt]:[prompt,fenced]).join('\n\n');
+    }
+    const host=exportButton.closest('dialog')||document.body;
+    try{
+      await navigator.clipboard.writeText(text);
+    }catch{
+      // Local files and browsers without clipboard permission may still allow a user-initiated copy.
+      const temporary=document.createElement('textarea');
+      temporary.className='llm-copy-buffer';temporary.value=text;host.append(temporary);
+      temporary.focus({preventScroll:true});temporary.select();
+      let copied=false;
+      try{copied=document.execCommand('copy');}catch{}
+      temporary.remove();exportButton.focus({preventScroll:true});
+      if(!copied){
+        let manual=$('#llm-manual-copy');
+        if(!manual){
+          document.body.insertAdjacentHTML('beforeend',`<dialog id="llm-manual-copy" class="practice-dialog" aria-labelledby="llm-copy-label">
+            <h2 id="llm-copy-label">Copy your export</h2><p>Clipboard access is unavailable. Copy the selected text.</p>
+            <textarea class="llm-prompt" aria-label="Export text" rows="8" readonly></textarea>
+            <button type="button" data-dialog-close>Close</button></dialog>`);
+          manual=$('#llm-manual-copy');
+          $('button',manual).addEventListener('click',()=>manual.close());
+        }
+        const output=$('textarea',manual);output.value=text;manual.showModal();output.focus();output.select();
+        return;
+      }
+    }
+    toast('Copied to clipboard',host);
+  }
+  return {apply, dirty, leave};
+};
 
 /* Practice controls use the same browser-memory contract as the reader. */
 globalThis.AstraPracticeUI = function(context) {
@@ -411,6 +765,7 @@ globalThis.AstraPracticeUI = function(context) {
   const {$,$$,data,storage,prefix,prefs,persist,progress,remember,epoch}=context;
   const model=AstraPractice, paper=data.paper;
   let revealed=false,lastAuto=prefs().autoGrade;
+  let reportAnswers={};
   const feedbackVisible=()=>prefs().autoGrade||revealed;
   const banner=$('.reader-subbar');
   let fitBanner;
@@ -451,13 +806,13 @@ globalThis.AstraPracticeUI = function(context) {
   }
   function showDialog(id){
     const dialog=$(id);if(!dialog||dialog.open)return;
-    $('#settings').open=false;
+    if(!context.exportUI?.dirty())$('#settings').open=false;
     dialog.showModal();
   }
   // These controls require scripting. Share their markup across both editions
   // and initialize it against the same anchors in previously cached readers.
-  function timeUsed(id){
-    return 'Time used: <span class="time-used-value" id="'+id+'"></span>';
+  function timeValue(label,id){
+    return label+': <span class="time-used-value" id="'+id+'"></span>';
   }
   // The level chooser has a generic example. A cached level with no metadata can still describe the paper limit.
   const seconds=paper?.timer.seconds??data.catalog_timer_seconds??($('main.catalog')?null:110*60);
@@ -483,7 +838,7 @@ globalThis.AstraPracticeUI = function(context) {
       <div class="segmented grade-behavior" role="group" aria-label="unclick answer">
       <label><input type="radio" name="unclick-answer" value="allow" checked><span>allow<small><b class="unclick-click">click</b> again to <b class="unclick-clear">unclick</b></small></span></label>
       <label><input type="radio" name="unclick-answer" value="disable"><span>disable<small>don't allow unclick</small></span></label></div></div>`);
-    $('[data-settings=marking]').insertAdjacentHTML('beforeend',
+    $('[name=star-behavior]').closest('section').insertAdjacentHTML('beforeend',
       `<div class="setting-row"><div><h3>auto-spoil</h3><p>(Not recommended) shows the correct answer even when you choose the wrong answer. you shouldn't use this; just try again if you get a question wrong.</p></div>
       <div class="segmented grade-behavior" role="group" aria-label="auto-spoil">
       <label><input type="radio" name="auto-spoil" value="no" checked><span>don't<small aria-hidden="true"><b class="wrong-badge">✕</b> ⟶ try again</small></span></label>
@@ -501,9 +856,9 @@ globalThis.AstraPracticeUI = function(context) {
     $('[data-practice=top]').insertAdjacentHTML('beforeend','<button type="button" data-paper-action="clear" hidden>Clear answers</button>');
     $('#clear-answers').insertAdjacentHTML('beforebegin',spoilButton);
     $('#score-total').insertAdjacentHTML('afterend',
-      '<p id="score-timing">'+timeUsed('score-time')+'<span id="score-warning" hidden></span></p>');
+      '<p id="score-timing">'+timeValue('Time used','score-time')+'<br>'+timeValue('Real time','score-real-time')+'<span id="score-warning" hidden></span></p>');
     scoreDialog.insertAdjacentHTML('afterend',
-      `<dialog id="timer-frozen-dialog" class="practice-dialog" aria-labelledby="timer-frozen-title" aria-describedby="timer-frozen-timing timer-frozen-description"><h2 id="timer-frozen-title">Timer frozen</h2><p id="timer-frozen-timing">${timeUsed('timer-frozen-time')}</p><p id="timer-frozen-description">You have attempted every question in the paper, your timer has been frozen.</p><button type="button" data-dialog-close autofocus>Close</button></dialog>
+      `<dialog id="timer-frozen-dialog" class="practice-dialog" aria-labelledby="timer-frozen-title" aria-describedby="timer-frozen-timing timer-frozen-description"><h2 id="timer-frozen-title">Timer frozen</h2><p id="timer-frozen-timing">${timeValue('Time used','timer-frozen-time')}</p><p id="timer-frozen-description"></p><button type="button" data-dialog-close autofocus>Close</button></dialog>
       <dialog id="timer-reset-dialog" class="practice-dialog practice-confirm" aria-labelledby="timer-reset-title" aria-describedby="timer-reset-description"><h2 id="timer-reset-title">are you sure?</h2><p id="timer-reset-description"></p>
       <label class="reset-warning-choice"><input id="timer-reset-skip" type="checkbox"> Don't show warning again</label>
       <div class="button-row"><button type="button" class="warning-cancel" data-dialog-close autofocus>cancel</button><button type="button" class="warning-confirm" id="confirm-timer-reset">reset timer</button></div></dialog>
@@ -556,15 +911,16 @@ globalThis.AstraPracticeUI = function(context) {
     context.applyPaperAction(actionDialog.dataset.action);
     actionDialog.close();
   });
-  function renderTimeUsed(node){
-    const elapsed=Math.floor(timer.state.elapsed/1000),limit=timer.state.limit/1000;
+  function renderElapsed(node,milliseconds=timer.state.elapsed){
+    if(milliseconds===null){node.textContent='Not recorded';delete node.dataset.overtime;return false;}
+    const elapsed=Math.floor(milliseconds/1000),limit=timer.state.limit/1000;
     const value=model.format(elapsed)+' / '+model.format(limit),overtime=elapsed>limit;
     if(node.textContent!==value)node.textContent=value;
     if(node.dataset.overtime!==String(overtime))node.dataset.overtime=String(overtime);
     return overtime;
   }
   function renderScoreTime(){
-    const overtime=renderTimeUsed(scoreTime);
+    const overtime=renderElapsed(scoreTime);
     if(scoreWarning.hidden!==(unanswered===0))scoreWarning.hidden=unanswered===0;
     if(!unanswered)return;
     let status='The timer is still running down.';
@@ -577,7 +933,7 @@ globalThis.AstraPracticeUI = function(context) {
   }
   function refreshScore(){
     if(!paper)return;
-    const score=model.score(data.questions,context.answers(),paper);
+    const score=model.score(data.questions,reportAnswers,paper);
     const target=$('#score-sections');target.replaceChildren();
     for(const section of score.sections){
       const row=document.createElement('tr');
@@ -590,26 +946,30 @@ globalThis.AstraPracticeUI = function(context) {
         correct.className='score-correct';correct.textContent=section.correct+' correct';
         wrong.className='score-wrong';wrong.textContent=(section.answered-section.correct)+' wrong';
         answers.append(correct,' · ',wrong,' · '+(section.total-section.answered)+' unanswered');
-        method.textContent=section.exact?'Verified historical weights':section.weighted?'Adjusted practice estimate':score.old?'Historical-scale estimate':'Practice estimate';
+        method.textContent=section.exact?'Verified historical weights':section.weighted?'Adjusted practice estimate':'Simple linear';
       }
       row.append(label,points,answers,method);target.append(row);
     }
-    $('#score-total').textContent=score.questions?'Written subtotal: '+score.total+' / '+score.maximum:'Written subtotal: Unavailable';
+    const subtotal=score.questions?score.total+' / '+score.maximum:'Unavailable';
+    $('#score-total').textContent='Subtotal: '+subtotal+(score.letters.length?'  ( '+score.letters.join(' • ')+' )':'');
     unanswered=score.questions-score.answered;
     timer.tick(Date.now(),prefs().timerDirection);renderScoreTime();
-    $('#score-explanation').textContent=score.old?
-      'Historical scores use vocabulary /100 and reading + grammar /200. Verified sections use the original question weights, normalized to the section maximum and rounded to the nearest whole number. Other sections estimate correct answers ÷ scored questions × the section maximum.':
-      'Practice estimate: correct answers ÷ scored questions × the section maximum, rounded to the nearest whole number. This is a simple estimate, not the official JLPT scaled score.';
-    $('#score-coverage').textContent=[
-      score.excluded?score.excluded+' question'+(score.excluded===1?' is':'s are')+' excluded because the answer key is unconfirmed.':'',
-      paper.partial?'This paper is partial; available questions are scored as a practice estimate.':''
-    ].filter(Boolean).join(' ');
+    const notes=[];
+    if(score.old)notes.push('Historical scores use vocabulary /100 and reading + grammar /200.');
+    if(score.sections.some(s=>s.score!==null&&s.weighted))notes.push('Weighted sections use the original question weights for the scored questions, normalized to the section maximum and rounded to the nearest whole number.');
+    if(score.sections.some(s=>s.score!==null&&!s.weighted))notes.push('Simple linear: correct answers ÷ scored questions × the section maximum.');
+    notes.push('Time used: stops when you attempted the last question.','Real time: snapshots when you click Grade now.');
+    $('#score-explanation').innerText=notes.join('\n');
+    $('#score-coverage').textContent=paper.partial?'This paper is partial. Only available questions are scored.':'';
     const source=$('#score-source');source.replaceChildren();
     if(paper.scoring?.source_path){const link=document.createElement('a');link.href='../'+paper.scoring.source_path;link.target='_blank';link.rel='noopener';link.textContent='Original point-allocation tables ↗';source.append(link);}
     return score;
   }
   function grading(){
     const auto=prefs().autoGrade;
+    context.exportUI?.apply();
+    if(paper)$('#timer-frozen-description').textContent='You have attempted every question in the paper, your timer has been frozen.'+
+      (auto?'':' Real time is still running until the moment you click Grade now.');
     if(auto!==lastAuto){revealed=false;lastAuto=auto;$('#score-dialog')?.close();}
     if(paper&&feedbackVisible()){
       context.syncPaper();
@@ -623,15 +983,30 @@ globalThis.AstraPracticeUI = function(context) {
   }
   for(const input of $$('[name=auto-grade]'))input.addEventListener('change',()=>{prefs().autoGrade=input.value==='show';grading();persist();});
   for(const input of $$('[name=unclick-answer]'))input.addEventListener('change',()=>{prefs().allowUnclick=input.value==='allow';persist();});
-  for(const button of $$('[data-grade]'))button.addEventListener('click',()=>{revealed=!revealed;grading();if(revealed){refreshScore();showDialog('#score-dialog');renderTimer();}});
+  for(const button of $$('[data-grade]'))button.addEventListener('click',()=>{
+    revealed=!revealed;
+    if(revealed){
+      const now=Date.now();
+      if(remember())adoptTimer(timerRecord.read(),now);
+      timer.tick(now,prefs().timerDirection);
+      // Only this click sets the report's Real time and limit. Live refreshes update Time used.
+      renderElapsed($('#score-real-time'),timer.state.realElapsed);
+      saveTimer();
+    }
+    grading();
+    if(revealed){
+      reportAnswers=Object.fromEntries(Object.entries(context.answers()).map(([id,record])=>[id,{selected:record.selected}]));
+      refreshScore();showDialog('#score-dialog');renderTimer();
+    }
+  });
 
   const timerRecord=storage.openPractice('timer',paper,remember(),epoch);
   function paperComplete(){
     const counts=model.progress(data.questions,context.answers());
     return counts.total>0&&counts.answered===counts.total;
   }
-  function readTimer(record,frozen){
-    return new model.Timer(record,paper.timer.seconds,Date.now(),prefs().timerDirection,frozen,prefs().timerDisabledTotal||0);
+  function readTimer(record,frozen,now=Date.now()){
+    return new model.Timer(record,paper.timer.seconds,now,prefs().timerDirection,frozen,prefs().timerDisabledTotal||0);
   }
   const savedTimer=timerRecord&&remember()?timerRecord.read():null;
   let timer=paper?readTimer(savedTimer,paperComplete()):null;
@@ -647,11 +1022,11 @@ globalThis.AstraPracticeUI = function(context) {
     const revision=Number.isFinite(existing?.revision)?existing.revision:0;
     if(existing?.version===2&&revision>timerRevision&&!edited){adoptTimer(existing);return;}
     timer.state.revision=timerRevision=Math.max(Date.now(),timerRevision+1,revision+1);
-    timerRecord.save(timer.state,epoch(),()=>timer.legacyRecord(prefs().timerDisabledTotal||0));
+    timerRecord.save(timer.state,epoch(),version=>timer.legacyRecord(prefs().timerDisabledTotal||0,version));
   }
-  function adoptTimer(record){
+  function adoptTimer(record,now=Date.now()){
     if(record?.version!==2||!Number.isFinite(record.revision)||record.revision<=timerRevision)return;
-    timer=readTimer(record,record.frozen);timerRevision=record.revision;
+    timer=readTimer(record,record.frozen,now);timerRevision=record.revision;
   }
   function restoreTimer(){
     if(!paper)return;
@@ -661,7 +1036,7 @@ globalThis.AstraPracticeUI = function(context) {
   }
   function setComplete(frozen,now=Date.now()){
     if(!timer||timer.state.frozen===frozen)return;
-    if(remember())adoptTimer(timerRecord.read());
+    if(remember())adoptTimer(timerRecord.read(),now);
     if(timer.state.frozen!==frozen){
       timer.setFrozen(frozen,now);
       saveTimer();
@@ -701,7 +1076,7 @@ globalThis.AstraPracticeUI = function(context) {
     if(prefs().timerEnabled)renderBanner();
     if(scoreDialog.open)renderScoreTime();
     if(frozenDialog.open){
-      if(timer.state.frozen)renderTimeUsed(frozenTime);else frozenDialog.close();
+      if(timer.state.frozen)renderElapsed(frozenTime);else frozenDialog.close();
     }
     if(resetDialog.open)renderResetDescription();
     // Elapsed time comes from timestamps. A hidden timer and a countdown at
@@ -714,7 +1089,7 @@ globalThis.AstraPracticeUI = function(context) {
     if(!timer)return;
     context.syncPaper();
     adoptTimer(remember()?timerRecord.read():null);
-    if(action==='pause'&&timer.state.frozen){renderTimeUsed(frozenTime);showDialog('#timer-frozen-dialog');return;}
+    if(action==='pause'&&timer.state.frozen){renderElapsed(frozenTime);showDialog('#timer-frozen-dialog');return;}
     const now=Date.now();
     timer.tick(now,prefs().timerDirection);
     if(action==='pause')timer.state.running?timer.pause(now):timer.resume(now);
@@ -827,10 +1202,35 @@ globalThis.AstraPracticeUI = function(context) {
     window.addEventListener('focus',wakeTimer);
     window.addEventListener('pageshow',wakeTimer);
     document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timerWake);timerWake=0;}else wakeTimer();});
-    if(![1,2].includes(savedTimer?.version)||savedTimer.frozen!==timer.state.frozen)saveTimer();
+    if(![1,2].includes(savedTimer?.version)||savedTimer.realElapsed===undefined||savedTimer.frozen!==timer.state.frozen)saveTimer();
   }
-  return {apply,refreshScore,setComplete,restoreTimer,get revealed(){return revealed;},get feedbackVisible(){return feedbackVisible();},save:()=>saveTimer(true)};
+  return {apply,refreshScore,setComplete,restoreTimer,get reportAnswers(){return reportAnswers;},get revealed(){return revealed;},get feedbackVisible(){return feedbackVisible();},save:()=>saveTimer(true)};
 };
+
+// The data script also runs this check before a cached application can grade.
+function matchingReaderQuestions(shared) {
+  const script = document.getElementById('question-data');
+  if (shared?.version && shared.version === script?.dataset.questionVersion) return true;
+
+  if (!document.getElementById('question-reload')) {
+    for (const control of document.querySelectorAll('.answer-radio, [data-grade]')) control.disabled = true;
+    const notice = document.createElement('p');
+    notice.id = 'question-reload';
+    notice.setAttribute('role', 'alert');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Reload paper';
+    button.addEventListener('click', () => location.reload());
+    notice.append('This paper and its answer data are from different versions. Reload before answering. ', button);
+    document.querySelector('.reader-subbar').after(notice);
+  }
+  return false;
+}
+
+// New shells also load this after the deferred data script. That covers an
+// unversioned payload followed by a cached application, or a missing payload.
+if (typeof document !== 'undefined' && document.getElementById('question-data') &&
+    !matchingReaderQuestions(globalThis.AstraQuestions)) globalThis.AstraQuestions = null;
 
 /* Local progressive enhancement. No network, account, or model dependency. */
 (() => {
@@ -850,6 +1250,7 @@ globalThis.AstraPracticeUI = function(context) {
   const themes = [...themeData.originals, ...themeData.monkeytype];
   if(data.paper&&!data.questions){
     const shared=globalThis.AstraQuestions;
+    if(!matchingReaderQuestions(shared))return;
     if(shared?.unit!==data.paper.unit||!Array.isArray(shared.questions))throw new Error('Missing question data for '+data.paper.unit);
     data.questions=shared.questions;
   }
@@ -888,13 +1289,20 @@ globalThis.AstraPracticeUI = function(context) {
   });
   let effectiveColors={};
   const spacingPresets={original:{line:100,block:100},standard:{line:90,block:75},compact:{line:80,block:50}};
-  const defaults = {theme:'astraJLPT_dark', rubi:'show', spacing:'standard', marking:'cell', star:true, border:false, text:'auto', textSource:'auto', zoom:'auto', line:90, block:75, spacingVersion:2,autoGrade:true,allowUnclick:true,timerEnabled:true,timerDirection:'down',catalogSort:'recommended'};
-  let practiceUI=null;
+  const questionMarkControls=[['circle-correct','circleCorrect','circle'],['cross-wrong','crossWrong','cross']];
+  const defaults = {theme:'astraJLPT_dark', rubi:'show', spacing:'standard', marking:'cell', circleCorrect:false, crossWrong:true, star:true, border:false, text:'auto', textSource:'auto', zoom:'auto', line:90, block:75, spacingVersion:2,autoGrade:true,allowUnclick:true,timerEnabled:true,timerDirection:'down',catalogSort:'recommended',
+    llmEnabled:true,llmScope:'wrong',llmPosition:'beginning'};
+  let practiceUI=null,exportUI=null;
   const storage = new AstraBrowserMemory(()=>localStorage,prefix);
+  // Earlier readers saved a prompt for each unit, including units a user might never reopen.
+  storage.removeKeys(key=>key.startsWith('llm-prompt:'));
   function normalizePreferences(values={}) {
     const next={...defaults,...values};
     if(next.rubi!=='hide')next.rubi='show';
-    for(const key of ['autoGrade','allowUnclick','timerEnabled'])if(typeof next[key]!=='boolean')next[key]=defaults[key];
+    for(const key of ['autoGrade','allowUnclick','timerEnabled','llmEnabled','circleCorrect','crossWrong'])if(typeof next[key]!=='boolean')next[key]=defaults[key];
+    if(next.llmScope!=='full')next.llmScope='wrong';
+    if(next.llmPosition!=='end')next.llmPosition='beginning';
+    if(typeof next.llmPrompt!=='string')delete next.llmPrompt;
     // Old saves wrote timerControls=false even when untouched. Both controls
     // now default to show. Only an explicit hide needs space in the record.
     delete next.timerControls;
@@ -937,10 +1345,10 @@ globalThis.AstraPracticeUI = function(context) {
   }
   if(data.paper)displayRubi(rubiControls.length?preferences.rubi:'show');
   function status() {
-    setText($('#save-status'),!storage.available?'Browser storage is unavailable. You can still read and answer.':remember?'Saved on this browser. Settings are shared across pages. Your answers and position are saved in each paper.':'Saving is off. This visit stays in memory.');
+    setText($('#save-status'),remember&&paperRecord?.unsaved?'Paper progress could not be saved. Free browser storage and try again.':!storage.available?'Browser storage is unavailable. You can still read and answer.':remember?'Saved on this browser. Settings are shared across pages. Your answers and position are saved in each paper.':'Saving is off. This visit stays in memory.');
   }
   function persist(enable=false) {
-    if(!remember&&!enable)return;
+    if(!remember&&!enable)return true;
     const record=storage.savePreferences(preferences,enable?null:previousPreferences,enable);
     if(record){
       const next=normalizePreferences(record.values),changed=JSON.stringify(next)!==JSON.stringify(preferences);
@@ -948,10 +1356,11 @@ globalThis.AstraPracticeUI = function(context) {
       if(changed)apply();
     } else if(storage.available){remember=false;$('#remember').checked=false;}
     status();
+    return Boolean(record)||!remember;
   }
   function syncPreferences(record=storage.preferences()) {
     const serialized=JSON.stringify(record);
-    if(!storage.available){status();return;}
+    if(!storage.readable){status();return;}
     const newSession=record.remember&&(!remember||record.epoch!==sessionEpoch);
     if(serialized===observedPreferences&&!newSession)return;
     observedPreferences=serialized;remember=record.remember;
@@ -968,7 +1377,11 @@ globalThis.AstraPracticeUI = function(context) {
       apply();
     }else{$('#remember').checked=false;status();}
   }
-  function toast(message) {const t=$('#toast');t.textContent=message;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,4200);}
+  function toast(message,host) {
+    const t=$('#toast'),parent=host||document.body;
+    if(t.parentElement!==parent)parent.append(t);
+    t.textContent=message;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,4200);
+  }
   function select(name,value) {const input=$$('input[name="'+name+'"]').find(i=>i.value===String(value));if(input)input.checked=true;}
   function wcagLuminance(rgb) {
     const f=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4;
@@ -1072,14 +1485,21 @@ globalThis.AstraPracticeUI = function(context) {
     const anchor=readingAnchor,generation=settingsGeneration;readingAnchor=null;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!settings.open&&generation===settingsGeneration&&anchor)alignReading(anchor);}));
   });
-  const closeSettings=()=>{settings.open=false;settings.querySelector('summary').focus({preventScroll:true});};
+  const closeSettings=()=>exportUI.leave(()=>{settings.open=false;settings.querySelector('summary').focus({preventScroll:true});});
   $('#close-settings')?.addEventListener('click',closeSettings);
+  settings.querySelector('summary').addEventListener('click',event=>{
+    if(settings.open&&exportUI.dirty()){event.preventDefault();closeSettings();}
+  });
+  document.addEventListener('click',event=>{
+    if(!settings.open||settings.contains(event.target)||event.target.closest('dialog')||!exportUI.dirty())return;
+    event.preventDefault();event.stopPropagation();closeSettings();
+  },true);
   document.addEventListener('click',e=>{if(settings.open&&!settings.contains(e.target)&&!e.target.closest?.('dialog'))settings.open=false;});
   document.addEventListener('keydown',e=>{
     if(e.target.closest?.('dialog'))return;
     if(e.key==='Escape'&&settings.open){e.preventDefault();closeSettings();}
     if((e.altKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==='d'){e.preventDefault();setDev(!document.body.classList.contains('developer'));}
-    if(e.key==='Tab'&&settings.open){const focus=$$('a,button,input,summary,[tabindex="0"]',settings).filter(x=>x.getClientRects().length);if(e.shiftKey&&document.activeElement===focus[0]){e.preventDefault();focus.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===focus.at(-1)){e.preventDefault();focus[0].focus();}}
+    if(e.key==='Tab'&&settings.open){const focus=$$('a,button,input,textarea,summary,[tabindex="0"]',settings).filter(x=>!x.disabled&&x.getClientRects().length);if(e.shiftKey&&document.activeElement===focus[0]){e.preventDefault();focus.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===focus.at(-1)){e.preventDefault();focus[0].focus();}}
   });
   let dev=false;
   try{dev=sessionStorage.getItem(prefix+'developer')==='true';}catch(_){}
@@ -1116,17 +1536,96 @@ globalThis.AstraPracticeUI = function(context) {
   function filterReview(){const kind=$('#review-filter')?.value||'all',term=($('#review-search')?.value||'').trim().toLowerCase();const groups=$$('.review-group');let shown=0;for(const group of groups){group.hidden=!(kind==='all'||group.dataset.kinds.split(' ').includes(kind))||!group.textContent.toLowerCase().includes(term);if(!group.hidden)shown++;}if($('#review-count'))$('#review-count').textContent=shown+' / '+groups.length+' item groups';}
   $('#review-filter')?.addEventListener('change',filterReview);$('#review-search')?.addEventListener('input',filterReview);filterReview();
   const paper=$('.paper'), stage=$('.paper-stage');
+  // Cached readers put the gutter before the stem. Its native grid alignment
+  // and the printed anchors both use the mark after the four choices.
+  for(const mark of paper?$$('.question > .margin-answer',paper):[]){
+    const question=mark.parentElement;
+    $('.options-grid',question).append(mark);
+    const hiddenLabel=$('.question-no.sr-only',question);
+    if(hiddenLabel){
+      const number=$$('.dialogue-utterance u > .tex-latin',question).find(n=>n.textContent===hiddenLabel.textContent);
+      number?.classList.add('inline-question-no');
+    }
+  }
+  // One seed per document. An answer ID reproduces the same mark after a restore,
+  // a theme switch or a reselect, independent of the order in which answers appear.
+  const numberMarkSeed=Math.floor(Math.random()*0x100000000);
+  const drawnMarks=new WeakMap();
+  function setNumberMark(target,key,correct){
+    if(drawnMarks.get(target)===correct)return;
+    drawnMarks.set(target,correct);
+    let state=numberMarkSeed;
+    for(const ch of key)state=Math.imul(state^ch.charCodeAt(0),16777619);
+    function random(){
+      state=(Math.imul(state,1664525)+1013904223)>>>0;
+      return state/0x100000000;
+    }
+    const column=Math.floor(random()*16);
+    const angle=correct?360*random():10*random()-5;
+    // Percent translations use the square's width and height, in 48 viewBox units.
+    const offset=()=>((2*random()-1)*(correct?2:1.5)*100/48).toFixed(4)+'%';
+    target.style.setProperty('--number-column',String(column));
+    target.style.setProperty('--number-jitter',`translate(${offset()}, ${offset()}) rotate(${angle.toFixed(3)}deg)`);
+  }
+  function prepareAnswerMarks(scope,marking){
+    const choices=marking==='number'?'.answer-radio:is(:checked,[data-spoiled])':'.answer-radio:checked';
+    for(const input of $$(choices,scope)){
+      const correct=input.dataset.correct==='true';
+      if(input.checked)setNumberMark(input.closest('.question'),input.name,correct);
+      if(marking==='number')setNumberMark(input.nextElementSibling,input.id,correct);
+    }
+  }
+  for(const sample of $$('.mark-preview[data-style=number] .sample-option')){
+    setNumberMark(sample,'preview-'+sample.dataset.correct,sample.dataset.correct==='true');
+  }
   let rubiAnchor=null;
   const sizingContainers=paper?[$('.exam-section',paper),...$$('.cloze-frame',paper)].filter(Boolean):[];
   let paperZoom=1, sizingFrame=0, paperFrame, currentLayout,lastSizingKey='',fittedLayoutKey='',fittedRubi,fontGeneration=0;
+  const nativeMarginAnchors=CSS.supports('anchor-scope: all')&&CSS.supports('top: anchor(--choice-1 center)');
+  function alignMarginAnswers(){
+    if(nativeMarginAnchors||document.body.dataset.marking!=='margin')return;
+    const offsets=[];
+    for(const grid of $$('.options-grid',paper)){
+      const numbers=$$('.option-number:not(.sr-only), .printed-choice',grid);
+      if(!numbers.length)continue;
+      const row=grid.getBoundingClientRect();
+      let sum=0;
+      for(const number of numbers){
+        const rect=number.getBoundingClientRect();
+        const fraction=number.classList.contains('printed-choice')
+          ?parseFloat(getComputedStyle(number).getPropertyValue('--printed-y'))/100:.5;
+        sum+=rect.top+rect.height*fraction;
+      }
+      offsets.push([$('.margin-answer',grid),(sum/numbers.length-row.top-row.height/2)/paperZoom]);
+    }
+    for(const [mark,offset] of offsets)mark.style.setProperty('--margin-adjust-y',offset+'px');
+  }
   // Keep one set of intrinsic widths per mode. Typography changes still
   // invalidate measurements through metricsKey, and each element has at most two entries.
   const rubiMetrics={
     show:{tables:new WeakMap(),options:new WeakMap()},
     hide:{tables:new WeakMap(),options:new WeakMap()}
   };
+  // Keep a circled reference on the same line as the start of its underline.
+  // Move ruby and other inline elements intact so their readings stay attached.
+  for(const label of paper?$$('u[data-reference-label]>.old-reference-label',paper):[]){
+    if(!/^[①-⑳]$/.test(label.textContent))continue;
+    const start=document.createElement('span');start.className='old-reference-start';
+    label.before(start);start.append(label);
+    while(start.nextSibling){
+      const next=start.nextSibling;
+      if(next.nodeType===Node.TEXT_NODE){
+        const first=next.data.match(/^\s*\S\p{M}*/u);
+        if(first&&first[0].length<next.length)next.splitText(first[0].length);
+      }
+      start.append(next);
+      if(next.textContent.trim())break;
+    }
+  }
   const annotationOriginals=new WeakMap();
+  const spacedClozes=new Set();
   const wordColumns=new Map();
+  const stemBlanks=paper?$$(':is(.dialogue-utterance,.question-content) :is(.cloze-punctuation,.context-blank)',paper):[];
   for(const word of paper?$$('.wakachi',paper):[]){
     const column=word.closest('.option-text,.example-options>span,.example-native-options>span,.example-source-options>span,p,h2,h3,h4,li,td,th,div');
     if(!column)continue;
@@ -1342,10 +1841,14 @@ globalThis.AstraPracticeUI = function(context) {
     // Keep ordinary Japanese groups intact. Only measure individual words
     // when their column actually overflows, then apply all breaks together.
     const overflowing=[],breakBefore=[],splitRuby=[];
-    // A long task label can leave too little room for an instruction word
-    // or its choice sequence. Reclaim the hanging indent only on overflow.
-    for(const heading of $$('.section-heading',paper)){
-      if(heading.scrollWidth>heading.clientWidth+1)tightColumns.add(heading);
+    // Reflow a printed row only when it overflows. Two timetable columns can
+    // also overlap inside the row, even when their outer edges still fit.
+    for(const row of $$('.section-heading,.notice-label-row,.old-target-row,.old-example-target,.old-note-definition,.document-metadata-row,.notice-time-grid',paper)){
+      if(row.scrollWidth>row.clientWidth+1||(row.matches('.notice-time-grid')&&[...row.children].some(cell=>cell.scrollWidth>cell.clientWidth+1)))tightColumns.add(row);
+    }
+    for(const group of stemBlanks){
+      const line=group.closest('.dialogue-utterance,.question-content');
+      if(group.getBoundingClientRect().right>line.getBoundingClientRect().right+1)tightColumns.add(line.closest('.dialogue')||line);
     }
     for(const entry of wordColumns){
       const [column,words]=entry;
@@ -1408,6 +1911,7 @@ globalThis.AstraPracticeUI = function(context) {
     const probes=[];
     for(const term of terms){
       const base=$(':scope>.annotation-base',term),initial=$('.annotation-initial',base);
+      $('.annotation-label',term).style.removeProperty('--note-shift');
       if(initial){
         const label=$('.annotation-label',initial),first=$('.annotation-initial-base',initial);
         const splitRuby=initial.closest('ruby');
@@ -1454,12 +1958,91 @@ globalThis.AstraPracticeUI = function(context) {
       term.classList.add('annotation-breakable');
     }
   }
+  function fitNoteEdges(){
+    const range=document.createRange(),pageRight=paper.getBoundingClientRect().right;
+    const nextByLine=new Map(),shifts=[];
+    // Work from the end of the line. Adjacent notes can share the inset
+    // without changing the word spacing or painting over one another.
+    for(const term of $$('.annotated-term',paper).reverse()){
+      if(term.closest('.vertical-frame'))continue;
+      const label=$('.annotation-label',term),container=term.closest('p,td,.source-block')||paper;
+      range.selectNodeContents(label);
+      const box=range.getBoundingClientRect();
+      if(!box.width)continue;
+      const next=nextByLine.get(container);
+      let right=box.right;
+      if(term.classList.contains('annotation-breakable'))right=Math.min(right,container.getBoundingClientRect().right,pageRight);
+      if(next&&box.top<next.bottom&&next.top<box.bottom)right=Math.min(right,next.left);
+      const shift=right-box.right;
+      if(shift<0)shifts.push([label,shift]);
+      nextByLine.set(container,{top:box.top,bottom:box.bottom,left:box.left+shift});
+    }
+    for(const [label,shift] of shifts)label.style.setProperty('--note-shift',shift/paperZoom+'px');
+  }
+  function fitClozeClearance(reflow){
+    for(const slot of spacedClozes){
+      slot.style.removeProperty('--cloze-above');slot.style.removeProperty('--cloze-below');
+    }
+    spacedClozes.clear();
+    if(!reflow)return;
+    const groups=new Map();
+    for(const slot of $$('.cloze-slot[data-cloze-label]',paper)){
+      const block=slot.closest('.source-block,.section-heading,.question');
+      if(!block||slot.closest('.sr-only,.vertical-frame'))continue;
+      if(!groups.has(block))groups.set(block,{slots:[],labels:$$('rt,.annotation-label',block).filter(n=>!n.closest('.sr-only'))});
+      groups.get(block).slots.push(slot);
+    }
+    if(!groups.size)return;
+    const range=document.createRange(),canvas=document.createElement('canvas').getContext('2d');
+    // Font rectangles include unused ascent and descent. Only the visible
+    // ink of a reading below, or a note above, can touch the printed edge.
+    function ink(node){
+      range.selectNodeContents(node);
+      const r=range.getBoundingClientRect(),style=getComputedStyle(node);
+      canvas.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+      const m=canvas.measureText(node.textContent);
+      return {top:r.top+((m.fontBoundingBoxAscent-m.actualBoundingBoxAscent)||0)*paperZoom,
+        bottom:r.bottom+((m.actualBoundingBoxDescent-m.fontBoundingBoxDescent)||0)*paperZoom};
+    }
+    // A different inline element can already own part of a line's ascent or
+    // descent. Remeasure after each batched write so that space is paid once.
+    for(let pass=0;pass<5;pass++){
+      const changes=[];
+      for(const {slots,labels} of groups.values()){
+        const visible=labels.map(node=>({node,rect:node.getBoundingClientRect()})).filter(v=>v.rect.width>0);
+        for(const slot of slots){
+          const frame=$(':scope>.visual-only',slot).getBoundingClientRect(),need={above:0,below:0};
+          for(const v of visible){
+            const {rect,node}=v;
+            if(rect.right<=frame.left||rect.left>=frame.right||rect.bottom<frame.top-paperZoom||rect.top>frame.bottom+paperZoom)continue;
+            const below=node.tagName==='RT';
+            const follows=Boolean(slot.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING);
+            if(below!==follows||(rect.top+rect.bottom>frame.top+frame.bottom)!==below)continue;
+            const bounds=v.ink||(v.ink=ink(node)),side=below?'below':'above';
+            const overlap=below?frame.bottom-bounds.top:bounds.bottom-frame.top;
+            const reserved=slot.style.getPropertyValue('--cloze-'+side);
+            // Account for pixel snapping at contact. Once a row needs space,
+            // finish clearing it even when its existing leading absorbs some.
+            const threshold=reserved ? .95*paperZoom : .5/window.devicePixelRatio;
+            if(overlap>=-threshold)need[side]=Math.max(need[side],1+overlap/paperZoom);
+          }
+          for(const side of ['above','below'])if(need[side]){
+            const name='--cloze-'+side,used=parseFloat(slot.style.getPropertyValue(name))||0;
+            changes.push([slot,name,used+Math.max(need[side],used)]);
+          }
+        }
+      }
+      if(!changes.length)break;
+      for(const [slot,name,value] of changes){slot.style.setProperty(name,value+'px');spacedClozes.add(slot);}
+    }
+  }
   function applySizing(layoutOnly=false){
     cancelAnimationFrame(sizingFrame);sizingFrame=0;
     if(!paper)return;
     const width=sizingPolicy.A4,available=Math.max(1,stage.clientWidth-parseFloat(getComputedStyle(stage).paddingLeft)-parseFloat(getComputedStyle(stage).paddingRight));
     const mobile=window.innerWidth<=650;
-    const key=JSON.stringify([available,mobile,preferences.rubi,preferences.marking==='margin',preferences.text,preferences.zoom,preferences.zoomWidth,preferences.zoomMargins,preferences.line,preferences.block,fontGeneration]);
+    const marginLayout=preferences.marking==='margin'?(preferences.autoSpoil?'pair':'single'):null;
+    const key=JSON.stringify([available,mobile,window.devicePixelRatio,preferences.rubi,marginLayout,preferences.text,preferences.zoom,preferences.zoomWidth,preferences.zoomMargins,preferences.line,preferences.block,fontGeneration]);
     if(key===lastSizingKey){rubiAnchor=null;return;}
     lastSizingKey=key;
     const cs=getComputedStyle(paper),bodyPt=parseFloat(cs.getPropertyValue('--body-pt'))||11.3,glyphScale=parseFloat(cs.getPropertyValue('--glyph-scale'))||1;
@@ -1476,6 +2059,7 @@ globalThis.AstraPracticeUI = function(context) {
     const {zoom,responsive}=currentLayout,layout=currentLayout.width;
     paperZoom=zoom;
     paper.dataset.layout=responsive?'responsive':'fixed';
+    paper.toggleAttribute('data-enlarged-text',scale>1);
     paper.dataset.narrow=String(responsive&&currentLayout.baseWidth<=650);
     // Intrinsic text widths survive a container resize or magnification change.
     // Font completion, text size, spacing and responsive CSS invalidate them.
@@ -1504,7 +2088,7 @@ globalThis.AstraPracticeUI = function(context) {
     // Refit only after typography, responsive rules or that measure change.
     // Cloze frames can extend into trimmed margins. Include their resolved
     // widths, and the browser's rounded column width, before reusing a fit.
-    const layoutKey=JSON.stringify([metricsKey,responsive,preferences.marking==='margin',Math.round((layout-margins[1]-margins[3])*64),...sizingContainers.map(node=>getComputedStyle(node).width)]);
+    const layoutKey=JSON.stringify([metricsKey,responsive,marginLayout,Math.round((layout-margins[1]-margins[3])*64),...sizingContainers.map(node=>getComputedStyle(node).width)]);
     if(layoutKey!==fittedLayoutKey||preferences.rubi!==fittedRubi){
       for(const word of wrappedWords)word.classList.remove('wakachi-wrap');
       for(const br of wordBreaks)br.remove();
@@ -1514,10 +2098,14 @@ globalThis.AstraPracticeUI = function(context) {
       wrappedWords.length=0;wordBreaks.length=0;tightColumns.clear();
       const metrics=rubiMetrics[preferences.rubi];
       fitHeadings(metricsKey+preferences.rubi);fitTables(metricsKey,metrics.tables);fitOptions(metricsKey,metrics.options);
-      fitAnnotations(layoutKey===fittedLayoutKey);fitLongWords();
+      fitAnnotations(layoutKey===fittedLayoutKey);fitLongWords();fitNoteEdges();
       fittedLayoutKey=layoutKey;fittedRubi=preferences.rubi;
     }
+    // A zoom-only change can move painted edges onto different device pixels
+    // even when the column width and line breaks are identical.
+    fitClozeClearance(responsive||Math.abs(scale-1)>.001||Number(preferences.line)!==100);
     sizePaperFrame();
+    alignMarginAnswers();
     if(rubiAnchor){
       alignReading(rubiAnchor);
       rubiAnchor=null;
@@ -1534,7 +2122,12 @@ globalThis.AstraPracticeUI = function(context) {
       }
       displayRubi(mode);
     }
-    body.dataset.marking=$('[name=marking]:checked')?.value||'cell';
+    const marking=$('[name=marking]:checked')?.value||'cell';
+    if(body.dataset.marking!==marking){
+      body.dataset.marking=marking;
+      prepareAnswerMarks(paper,marking);
+    }
+    for(const [name,key] of questionMarkControls)body.toggleAttribute('data-'+name,preferences[key]);
     body.dataset.spacing=preferences.spacing;
     body.toggleAttribute('data-show-star-order',Boolean(preferences.star));
     body.toggleAttribute('data-visible-paper',Boolean(preferences.border));
@@ -1542,6 +2135,7 @@ globalThis.AstraPracticeUI = function(context) {
   function apply(){
     for(const input of rubiControls)input.checked=input.value===preferences.rubi;
     for(const name of ['theme','marking'])select(name,preferences[name]);
+    for(const [name,key,mark] of questionMarkControls)select(name,preferences[key]?mark:'hide');
     select('text-source',preferences.textSource||'auto');
     select('star-behavior',preferences.star?'show':'hide');
     for(const i of $$('[name=spacing]'))i.checked=i.value===preferences.spacing;
@@ -1561,6 +2155,12 @@ globalThis.AstraPracticeUI = function(context) {
   });
   for(const i of $$('input[name="text-source"]'))i.addEventListener('change',()=>{preferences.textSource=i.value;brightness();persist();});
   for(const i of $$('[name=star-behavior]'))i.addEventListener('change',()=>{preferences.star=i.value==='show';reflectReaderOptions();persist();});
+  for(const [name,key,mark] of questionMarkControls){
+    for(const input of $$('[name='+name+']'))input.addEventListener('change',()=>{
+      preferences[key]=input.value===mark;
+      reflectReaderOptions();persist();
+    });
+  }
   $('#visible-paper')?.addEventListener('change',e=>{preferences.border=e.target.checked;reflectReaderOptions();persist();});
   function changeSizing(key,value){
     // Detach Auto from the layout already on screen. Never make the first
@@ -1582,29 +2182,32 @@ globalThis.AstraPracticeUI = function(context) {
   for(const b of $$('[data-zoom]'))b.addEventListener('click',()=>{preferences.zoom=b.dataset.zoom;delete preferences.zoomWidth;delete preferences.zoomMargins;apply();persist();});
   let lastScrollY=window.scrollY,pendingBookmark=null,scrollSaveTimer;
   const paperRecord=storage.openPractice('paper',data.paper,remember,()=>sessionEpoch);
-  const gradableQuestions=(data.questions||[]).filter(AstraPractice.gradable);
-  const bindings=Object.fromEntries(gradableQuestions.map(q=>[q.id,q.binding]));
+  const questions=data.questions||[];
+  const questionById=new Map(questions.map(q=>[q.id,q]));
+  const bindings=Object.fromEntries(questions.map(q=>[q.id,q.binding]));
   let observedAnswers='';
   let autoSpoil=preferences.autoSpoil===true;
   function markSpoiledChoice(question,selected){
-    const key=Number(question.dataset.key);
+    const key=questionById.get(question.id).key;
     const correct=document.getElementById(question.id+'-'+key);
     const show=autoSpoil&&selected!==undefined&&selected!==key;
-    if(!correct||correct.hasAttribute('data-spoiled')===show)return;
-    correct.toggleAttribute('data-spoiled',show);
-    if(show){
-      const mark=document.createElement('span');
-      mark.className='margin-answer spoiled-margin';
-      mark.dataset.choice=String(key);
-      mark.setAttribute('aria-hidden','true');
-      $('.margin-answer',question).after(mark);
-    }else $('.spoiled-margin',question)?.remove();
+    if(correct&&correct.hasAttribute('data-spoiled')!==show){
+      correct.toggleAttribute('data-spoiled',show);
+      if(show){
+        const mark=document.createElement('span');
+        mark.className='spoiled-margin';
+        mark.textContent=String(key);
+        $('.margin-answer',question).append(mark);
+      }else $('.spoiled-margin',question)?.remove();
+    }
+    if(selected!==undefined)prepareAnswerMarks(question,document.body.dataset.marking);
   }
   function applyAutoSpoil(){
     const enabled=preferences.autoSpoil===true;
     if(autoSpoil===enabled)return;
     autoSpoil=enabled;
     for(const [id,record] of Object.entries(answers))markSpoiledChoice(document.getElementById(id),record.selected);
+    if(document.body.dataset.marking==='margin')sizing();
   }
   function replaceSelections(next){
     for(const id of new Set([...Object.keys(answers),...Object.keys(next)])){
@@ -1619,15 +2222,26 @@ globalThis.AstraPracticeUI = function(context) {
     answers=next;
   }
   function restoreSelections(session){
-    const saved=session?.answers||{},signature=JSON.stringify(saved);
+    const saved=session?.answers||{},signature=JSON.stringify([saved,session?.bindings||{}]);
     if(signature===observedAnswers)return false;
     observedAnswers=signature;
     const restored={};
+    let repaired;
     for(const [id,record] of Object.entries(saved)){
-      if(!bindings[id]||session.bindings?.[id]!==bindings[id]||!Number.isInteger(record?.selected))continue;
+      const binding=session.bindings?.[id],question=questionById.get(id);
+      const answer=AstraPractice.restoreBoundAnswer(record,binding,question);
+      if(!answer)continue;
       const input=document.getElementById(id+'-'+record.selected);
-      if(input&&!input.disabled)restored[id]=AstraPractice.restoreAnswer(record);
+      if(!input||input.disabled)continue;
+      restored[id]=answer;
+      if(binding!==question.binding||record.firstCorrect!==answer.firstCorrect){
+        // Repair only this answer. Keep other bindings and the saved bookmark.
+        repaired??={...session,answers:{...saved},bindings:{...session.bindings}};
+        repaired.answers[id]=answer;
+        repaired.bindings[id]=question.binding;
+      }
     }
+    if(repaired&&paperRecord.save(repaired,sessionEpoch))observedAnswers=JSON.stringify([repaired.answers,repaired.bindings]);
     replaceSelections(restored);
     return true;
   }
@@ -1635,10 +2249,10 @@ globalThis.AstraPracticeUI = function(context) {
     if(!paperRecord)return;
     const current=storage.preferences();
     if(current.epoch!==sessionEpoch||current.remember!==remember)syncPreferences(current);
-    if(!remember||!storage.available)return;
+    if(!remember||!storage.readable)return;
     const record=paperRecord.read();
     if(record&&restoreSelections(record)){
-      if(practiceUI?.feedbackVisible&&AstraPractice.recordFirstFeedback(gradableQuestions,answers))saveAnswers();
+      if(practiceUI?.feedbackVisible&&AstraPractice.recordFirstFeedback(questions,answers))saveAnswers();
       progress();
     }
   }
@@ -1648,12 +2262,12 @@ globalThis.AstraPracticeUI = function(context) {
     const record={answers,position:saved?.position??0,bindings:Object.fromEntries(Object.keys(answers).map(id=>[id,bindings[id]]))};
     if(Number.isFinite(saved?.positionUpdatedAt))record.positionUpdatedAt=saved.positionUpdatedAt;
     if(saved?.anchor)record.anchor=saved.anchor;
-    if(paperRecord.save(record,sessionEpoch))observedAnswers=JSON.stringify(answers);
+    if(paperRecord.save(record,sessionEpoch))observedAnswers=JSON.stringify([answers,record.bindings]);
     status();
   }
   function progress(now=Date.now()){
     if(!data.paper)return;
-    const counts=AstraPractice.progress(gradableQuestions,answers),visible=practiceUI?.feedbackVisible??preferences.autoGrade;
+    const counts=AstraPractice.progress(questions,answers),visible=practiceUI?.feedbackVisible??preferences.autoGrade;
     const count=(visible?counts.correct:'?')+' / '+counts.total;
     const detail=preferences.autoGrade?(counts.firstTotal?'First try '+counts.firstCorrect+'/'+counts.firstTotal:''):'Answered '+counts.answered+'/'+counts.total;
     setText(progressCount,count);setText(progressDetail,detail);
@@ -1695,13 +2309,18 @@ globalThis.AstraPracticeUI = function(context) {
     if(!input.matches('.answer-radio:enabled:checked'))return;
     const now=Date.now();
     syncPaper();
-    const q=input.closest('.question'),id=q.id,correct=input.dataset.correct==='true';
+    const q=input.closest('.question'),id=q.id,key=questionById.get(id).key;
+    const selected=Number(input.value),correct=selected===key;
     const visible=practiceUI.feedbackVisible;
     input.checked=true;
-    answers[id]=AstraPractice.answer(answers[id],Number(input.value),Number(q.dataset.key),visible);
-    markSpoiledChoice(q,Number(input.value));
+    answers[id]=AstraPractice.answer(answers[id],selected,key,visible);
+    markSpoiledChoice(q,selected);
     let announcement=visible?(correct?'Correct.':'Incorrect. Try again.'):'Answer selected.';
-    if(autoSpoil&&!correct)announcement=visible?'Incorrect. The correct answer is '+q.dataset.key+'.':'Answer selected. Options '+[Number(input.value),Number(q.dataset.key)].sort().join(' and ')+' are marked.';
+    if(autoSpoil&&!correct){
+      const pair=[selected,key];
+      if(document.body.dataset.marking!=='margin')pair.sort();
+      announcement=visible?'Incorrect. The correct answer is '+key+'.':'Answer selected. Options '+pair.join(' and ')+' are marked.';
+    }
     $('.answer-announcement',q).textContent=announcement;
     saveAnswers();progress(now);
   });
@@ -1734,6 +2353,7 @@ globalThis.AstraPracticeUI = function(context) {
     const edge=readerEdge(),node=bookmark.position>0&&readingNode(edge);
     bookmark.anchor=node?{id:node.id,offset:node.getBoundingClientRect().top-edge}:null;
     paperRecord.save({...saved,...bookmark},sessionEpoch);
+    status();
   }
   window.addEventListener('scroll',()=>{
     if(restoring||rubiAnchor||lastScrollY===window.scrollY)return;
@@ -1781,10 +2401,11 @@ globalThis.AstraPracticeUI = function(context) {
     });
   }
   confirmBrowserAction($('#reset-preferences'),'This will restore your settings for this site to their defaults on this browser. This action cannot be undone.',()=>{
-    preferences=normalizePreferences({timerDisabledTotal:preferences.timerDisabledTotal});
+    const current=preferences,baseline=previousPreferences;
+    preferences=normalizePreferences({timerDisabledTotal:current.timerDisabledTotal});
     previousPreferences=null;
-    apply();
-    persist();
+    if(persist())apply();
+    else{preferences=current;previousPreferences=baseline;}
   });
   confirmBrowserAction($('#forget'),'This will turn off saving and delete all saved data for this site on this browser, including your settings, answers, practice counts, timers, and reading positions. This action cannot be undone.',()=>{
     forget();
@@ -1796,17 +2417,19 @@ globalThis.AstraPracticeUI = function(context) {
     const now=Date.now();
     const next={};
     if(action==='spoil'){
-      for(const q of gradableQuestions)next[q.id]=AstraPractice.answer(answers[q.id],q.key,q.key,practiceUI.feedbackVisible);
+      for(const q of questions)next[q.id]=AstraPractice.answer(answers[q.id],q.key,q.key,practiceUI.feedbackVisible);
     }
     replaceSelections(next);
     saveAnswers();
     progress(now);
   }
-  practiceUI=AstraPracticeUI({$,$$,data,storage,prefix,prefs:()=>preferences,persist,progress,saveAnswers,syncPaper,applyAutoSpoil,applyPaperAction,answers:()=>answers,remember:()=>remember,epoch:()=>sessionEpoch});
+  const practiceContext={$,$$,data,storage,prefix,prefs:()=>preferences,persist,answers:()=>answers,remember:()=>remember,epoch:()=>sessionEpoch,syncPaper};
+  exportUI=AstraLlmExport({...practiceContext,syncPreferences,toast,reportAnswers:()=>practiceUI.reportAnswers});
+  practiceUI=AstraPracticeUI({...practiceContext,exportUI,progress,saveAnswers,applyAutoSpoil,applyPaperAction});
   apply();progress();persist();
   if(paper){
     document.fonts.ready.then(()=>{fontGeneration++;sizing();});
-    new ResizeObserver(sizePaperFrame).observe(paper);
+    new ResizeObserver(()=>{sizePaperFrame();alignMarginAnswers();}).observe(paper);
     let frame;window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(sizing);});
   }
 })();

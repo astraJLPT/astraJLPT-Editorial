@@ -8,14 +8,15 @@ const root=path.resolve(__dirname,'../..'),site=path.join(root,'astraJLPT'),orig
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.woff2':'font/woff2','.png':'image/png','.svg':'image/svg+xml'};
 const cache=new Map(),baseline=process.env.ASTRA_LAYOUT_BASELINE;
 function asset(name,reference){
-  const key=String(reference)+':'+name;if(cache.has(key))return cache.get(key);
-  const body=reference&&baseline&&(name.endsWith('.html')||['assets/app.js','assets/site.css','assets/themes.css','assets/themes-no-script.css','assets/answer-marking.css','assets/pdf-typography.css'].includes(name))
-    ?cp.execFileSync('git',['-c','safe.directory='+root.replaceAll('\\','/'),'show',baseline+':astraJLPT/'+name],{cwd:root,maxBuffer:4e6,windowsHide:true})
+  const revision=reference===true?baseline:reference;
+  const key=String(revision)+':'+name;if(cache.has(key))return cache.get(key);
+  const body=revision
+    ?cp.execFileSync('git',['-c','safe.directory='+root.replaceAll('\\','/'),'show',revision+':astraJLPT/'+name],{cwd:root,maxBuffer:8e6,windowsHide:true})
     :fs.readFileSync(path.join(site,name));cache.set(key,body);return body;
 }
 async function route(page,reference=false){
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!==origin)return r.abort();const name=decodeURIComponent(u.pathname.slice(1));assert.ok(!name.includes('..'));await r.fulfill({body:asset(name,reference),contentType:types[path.extname(name)]||'application/octet-stream'});});
+  await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!==origin)return r.abort();const name=decodeURIComponent(u.pathname.slice(1));assert.ok(!name.includes('..'));await r.fulfill({body:asset(name,typeof reference==='function'?reference(name):reference),contentType:types[path.extname(name)]||'application/octet-stream'});});
   return errors;
 }
 async function settle(page){
@@ -24,6 +25,215 @@ async function settle(page){
 async function setRubi(page,mode){
   await page.locator('[name=rubi][value='+mode+']').evaluate(input=>input.click());
   await settle(page);
+}
+async function checkReaderLineEnds(browser){
+  const page=await browser.newPage({viewport:{width:390,height:844}}),errors=await route(page);
+  async function textSize(percent){
+    await page.locator('#text-size').evaluate((input,value)=>{
+      input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));
+    },percent);
+    await settle(page);
+  }
+  try{
+    await page.goto(origin+'/papers/N3_07_2022.html');await settle(page);
+    for(const width of [390,1280]){
+      await page.setViewportSize({width,height:844});await settle(page);
+      const gaps=await page.locator('#reading-q037 .money-option').evaluateAll(choices=>choices.map(choice=>{
+        const amount=choice.children[3],yen=amount.nextElementSibling.firstChild,range=document.createRange();
+        range.selectNodeContents(amount.firstElementChild);const end=range.getBoundingClientRect().right;
+        range.setStart(yen,0);range.setEnd(yen,1);return range.getBoundingClientRect().left-end;
+      }));
+      assert.equal(gaps.length,4);assert.ok(gaps.every(gap=>gap>=-1),'Discount amounts must clear the yen glyph');
+    }
+    for(const [unit,block,mark,width,size] of [['N2_2004','reading-b003','②',390,null],['N2_2001','reading-b001','④',320,200]]){
+      await page.setViewportSize({width,height:844});await page.goto(origin+'/papers/'+unit+'.html');
+      if(size)await textSize(size);else await settle(page);
+      const attached=await page.locator('#'+block+' u[data-reference-label="'+mark+'"]').evaluate(underline=>{
+        const label=underline.querySelector('.old-reference-label'),walker=document.createTreeWalker(underline,NodeFilter.SHOW_TEXT);
+        while(walker.nextNode()){
+          const text=walker.currentNode;if(text.parentElement.closest('.visual-only')||!text.data.trim())continue;
+          const range=document.createRange();range.setStart(text,0);range.setEnd(text,1);
+          return Math.abs(range.getBoundingClientRect().left-label.getBoundingClientRect().left)<1;
+        }
+      });
+      assert.ok(attached,'The reference must stay under the first character in '+unit);
+    }
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(origin+'/papers/N1_07_2010.html');await page.locator('#auto-text').evaluate(b=>b.click());await settle(page);
+    for(const width of [390,1024]){
+      await page.setViewportSize({width,height:844});
+      if(width===1024)await textSize(275);
+      for(const mode of ['show','hide']){
+        await setRubi(page,mode);
+        const gap=await page.locator('#vocab-b002 .star-worked-table').evaluate(table=>{
+          const cells=table.rows[1].cells,range=document.createRange();
+          range.selectNodeContents(cells[3]);const end=range.getBoundingClientRect().right;
+          range.selectNodeContents(cells[4]);return range.getBoundingClientRect().left-end;
+        });
+        assert.ok(gap>=0,'Worked STAR choices 2 and 4 overlap at '+width+'px with rubi '+mode);
+      }
+    }
+    await page.setViewportSize({width:320,height:844});
+    await page.goto(origin+'/papers/N4_2000.html');await textSize(275);
+    for(const mode of ['show','hide']){
+      await setRubi(page,mode);
+      const result=await page.evaluate(blankPunctuation,false);
+      assert.ok(result.counts.underlined>0);assert.deepEqual(result.failures,[],'Enlarged question stems with rubi '+mode);
+    }
+    await page.goto(origin+'/papers/N2_12_2020.html');await textSize(200);
+    for(const width of [390,768,390]){
+      await page.setViewportSize({width,height:844});await settle(page);
+      const note=page.locator('#reading-b006 [data-note-label="（注 4）"]');
+      const fits=await note.evaluate(term=>{
+        const label=term.querySelector('.annotation-label'),base=label.parentElement.firstElementChild;
+        const range=document.createRange();range.selectNodeContents(label);
+        const ink=range.getBoundingClientRect(),line=term.closest('p').getBoundingClientRect();
+        range.selectNodeContents(base);const word=range.getBoundingClientRect();
+        return ink.left>=line.left-1&&ink.right<=line.right+1&&ink.left<word.right&&ink.right>word.left;
+      });
+      assert.ok(fits,'Glossary note 4 must fit under its word at '+width+'px');
+    }
+    await page.goto(origin+'/papers/N2_07_2022.html');await textSize(150);await setRubi(page,'hide');
+    const separate=await page.locator('#reading-b005 .annotation-label').evaluateAll(labels=>{
+      const range=document.createRange();
+      const [first,second]=labels.slice(0,2).map(label=>{range.selectNodeContents(label);return range.getBoundingClientRect();});
+      return first.bottom<=second.top||first.right<=second.left;
+    });
+    assert.ok(separate,'Adjacent glossary notes must remain distinct near a line end');
+    await page.goto(origin+'/papers/N2_07_2012.html');
+    for(const [width,size,stacked] of [[320,275,true],[390,125,false],[320,300,true],[1280,100,false],[320,275,true]]){
+      await page.setViewportSize({width,height:844});await textSize(size);
+      for(const mode of ['show','hide']){
+        await setRubi(page,mode);
+        const notice=await page.locator('#reading-b012 .notice-label-row').evaluateAll(rows=>{
+          const columns=rows.map(row=>{
+            const [label,body]=[...row.children].map(e=>e.getBoundingClientRect());
+            const box=row.getBoundingClientRect();
+            return {stacked:body.top>=label.bottom-1,fits:body.width>0&&body.left>=box.left-1&&body.right<=box.right+1};
+          });
+          const term=rows[0].querySelector('.annotated-term'),range=document.createRange(),line=rows[0].getBoundingClientRect();
+          const label=term.querySelector('.annotation-label');range.selectNodeContents(label);const note=range.getBoundingClientRect();
+          const fits=r=>r.width>0&&r.left>=line.left-1&&r.right<=line.right+1;
+          const walker=document.createTreeWalker(term.querySelector('.annotation-base'),NodeFilter.SHOW_TEXT),letters=[];
+          while(walker.nextNode())if(walker.currentNode.length&&!walker.currentNode.parentElement.closest('.annotation-label'))letters.push(walker.currentNode);
+          const wordFits=letters.map(n=>n.data).join('')==='JR'&&letters.every(n=>{range.selectNodeContents(n);return fits(range.getBoundingClientRect());});
+          return {columns,wordFits,noteFits:fits(note)};
+        });
+        const reason='July 2012 N2 travel-pass notice at '+width+'px, '+size+'% text, rubi '+mode;
+        assert.equal(notice.columns.length,4);assert.ok(notice.columns.every(c=>c.fits&&c.stacked===stacked),reason);
+        assert.ok(notice.wordFits&&notice.noteFits,reason+' JR and its note');
+      }
+    }
+    await page.setViewportSize({width:1280,height:844});
+    await page.goto(origin+'/papers/N3_07_2010.html');await textSize(100);
+    await page.locator('[data-zoom=reference]').evaluate(button=>button.click());await settle(page);
+    const printedWidths=await page.locator('.star-worked-table').evaluate(table=>{
+      const cells=[...table.rows[0].cells].map(cell=>cell.getBoundingClientRect().width);
+      const total=cells.reduce((sum,width)=>sum+width,0);
+      return [...table.querySelectorAll('col')].every((col,i)=>Math.abs(cells[i]-total*parseFloat(col.style.width)/100)<.5);
+    });
+    assert.ok(printedWidths,'Reference-size A4 must keep the printed STAR column proportions');
+    assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+}
+async function checkPrintedColumns(browser){
+  const page=await browser.newPage({viewport:{width:320,height:844}}),errors=await route(page);
+  try{
+    // Measure the printed characters themselves. A grid can fit its frame while its text is clipped.
+    const samples=[
+      ['N3_07_2022','#reading-q037 .money-option',4],
+      ['N3_12_2023','#reading-b003 .document-metadata-row .literal-identifier',1],
+      ['N2_2008','#reading-b002 .old-note-definition:last-of-type',1],
+      ['N1_07_2014','#reading-b012 .notice-inline-list>span',4],
+      ['N1_1991','#vocab-q002 .option-text',4],
+      ['N4_2003','#vocab-b001 .old-example-target .example-options>span',4],
+      ['N1_07_2017','#vocab-q030 .context-blank',1],
+      ['N1_07_2009','#reading-q003 .sequence-arrow',8]
+    ];
+    for(const [unit,selector,count] of samples){
+      await page.goto(origin+'/papers/'+unit+'.html');
+      for(const auto of [true,false]){
+        if(auto)await page.locator('#auto-text').evaluate(b=>b.click());
+        else await page.locator('#text-size').evaluate(el=>{el.value=200;el.dispatchEvent(new Event('input',{bubbles:true}));});
+        await settle(page);
+        const visible=await page.locator(selector).evaluateAll(nodes=>nodes.map(node=>{
+          const frame=node.closest('.paper').getBoundingClientRect(),range=document.createRange();
+          const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+          while(walker.nextNode()){
+            const text=walker.currentNode;if(!text.data.trim()||text.parentElement.closest('.sr-only'))continue;
+            range.selectNodeContents(text);
+            if([...range.getClientRects()].some(r=>r.width&&(r.left<frame.left-1||r.right>frame.right+1)))return false;
+          }
+          return true;
+        }));
+        assert.equal(visible.length,count,unit);assert.ok(visible.every(Boolean),unit+' clipped at '+(auto?'Auto':'200%'));
+      }
+    }
+    await page.setViewportSize({width:1280,height:844});
+    for(const [unit,selector] of [['N2_2008','.old-note-definition'],['N3_12_2021','.document-metadata-row']]){
+      await page.goto(origin+'/papers/'+unit+'.html');await page.locator('#auto-text').evaluate(b=>b.click());await settle(page);
+      assert.ok(await page.locator(selector).count());
+      assert.equal(await page.locator(selector+'.wide-word-column').count(),0,'Fitting desktop columns in '+unit);
+    }
+    await page.goto(origin+'/papers/N2_07_2018.html');await page.locator('#auto-text').evaluate(b=>b.click());
+    const timetable=page.locator('#reading-b011 .notice-time-grid');
+    const times=['①11:40～12:30','②14:00～14:50','③15:00～15:50','④16:00～16:50','⑤17:00～17:50','⑥18:00～18:50'];
+    for(const width of [390,1280,320]){
+      await page.setViewportSize({width,height:844});await settle(page);
+      const {slots,copied}=await timetable.evaluate(grid=>{
+        const range=document.createRange(),selection=window.getSelection();
+        range.selectNodeContents(grid);selection.removeAllRanges();selection.addRange(range);
+        const copied=selection.toString().replace(/\s/g,'');selection.removeAllRanges();
+        const slots=[...grid.children].map(cell=>{
+          range.selectNodeContents(cell);
+          return {text:cell.textContent,...range.getBoundingClientRect().toJSON()};
+        });
+        return {slots,copied};
+      });
+      assert.deepEqual(slots.map(slot=>slot.text),times);
+      assert.equal(copied,times.join(''),'Copied timetable at '+width);
+      assert.deepEqual((await timetable.ariaSnapshot()).match(/[①-⑥]/g),times.map(time=>time[0]),'Spoken timetable at '+width);
+      if(width===1280){
+        for(let row=0;row<3;row++){
+          const left=slots[row],right=slots[row+3];
+          assert.ok(right.left>=left.right&&Math.abs(right.top-left.top)<1,'Printed timetable row '+(row+1));
+          if(row)assert.ok(slots[row-1].top<left.top);
+        }
+      }else assert.ok(slots.slice(1).every((slot,i)=>slots[i].top<slot.top),'Phone timetable reading order');
+    }
+    const edges=[
+      ['N2_12_2015','#reading-b011 td div>span:has(>[data-japanese-label-colon])',4],
+      ['N3_07_2010','#reading-b009 th>span',11],
+      ['N1_1995','#reading-q016 .old-option-header>span:last-child,#reading-q016 .old-table-values>span:last-child',5],
+      ['N1_1996','#reading-q020 .old-option-header>span:last-child,#reading-q020 .old-table-values>span:last-child',5],
+      ['N2_1996','#reading-q010 .option-text>.visual-only>span:last-child',4]
+    ];
+    for(const [unit,selector,count] of edges){
+      await page.goto(origin+'/papers/'+unit+'.html');
+      await page.locator('#auto-text').evaluate(b=>b.click());
+      for(const width of [320,768]){
+        await page.setViewportSize({width,height:844});await settle(page);
+        const fits=await page.locator(selector).evaluateAll(nodes=>nodes.map(node=>{
+          const cell=node.closest('td,th'),bounds=(cell||node.closest('.paper-frame')).getBoundingClientRect();
+          const inside=r=>r.left>=bounds.left-1&&r.right<=bounds.right+1;
+          if(!cell)return inside(node.getBoundingClientRect());
+          const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),range=document.createRange();
+          let firstTop;
+          while(walker.nextNode()){
+            const text=walker.currentNode;if(!text.data.trim()||text.parentElement.closest('.sr-only'))continue;
+            range.selectNodeContents(text);
+            for(const rect of range.getClientRects()){
+              firstTop??=rect.top;
+              if(!inside(rect)||Math.abs(rect.top-firstTop)>1)return false;
+            }
+          }
+          return true;
+        }));
+        assert.equal(fits.length,count,unit);assert.ok(fits.every(Boolean),unit+' table edge at '+width);
+      }
+    }
+    assert.deepEqual(errors,[]);
+  }finally{await page.close();}
 }
 async function checkExampleBubbles(browser){
   const page=await browser.newPage({viewport:{width:390,height:844}});
@@ -81,20 +291,461 @@ async function checkMobileExamples(browser){
     assert.ok(gap<.5,'The closing punctuation must share the line with the answer blank');
   }finally{await page.close();}
 }
-async function geometry(page){return page.evaluate(()=>{
-  const p=document.querySelector('.paper').getBoundingClientRect();
-  const rect=e=>{const r=e.getBoundingClientRect();return [r.left-p.left,r.top-p.top,r.width,r.height];};
-  const nodes=[...document.querySelectorAll('.question,.section-heading,table[data-column-weights],.options-grid,.annotated-term,.example-options,.example-native-options,.example-source-options')];
-  return {paper:[p.width,p.height],nodes:nodes.map(rect),labels:nodes.map(n=>n.tagName+'#'+n.id+'.'+n.className)};
-});}
+function blankPunctuation(bindReference){
+  const marks=/^[、。，．,.！？!?：:；;）)\]］｝」』｣】〉》〕〗〙〛]+/,range=document.createRange();
+  const failures=[],counts={numbered:0,underlined:0,heading:0};
+  const paperFrame=document.querySelector('.paper-frame')?.getBoundingClientRect();
+  for(const slot of document.querySelectorAll('.cloze-slot,.answer-slot,.star-slot,.old-bound-answer-line')){
+    let end=slot,lastSlot;
+    while(!end.nextSibling&&end.parentElement.matches('b,strong,u,em,i,span')&&
+        (end.parentElement.childNodes.length===1||end.parentElement.hasAttribute('data-kept-star-cluster'))){
+      if(end.parentElement.hasAttribute('data-kept-star-cluster'))lastSlot=end;
+      end=end.parentElement;
+    }
+    let tail=end.nextSibling;
+    while(tail?.matches?.('[data-blank-padding="ascii"],.sr-only')&&!tail.textContent.trim())tail=tail.nextSibling;
+    const mark=tail?.nodeValue?.match(marks);
+    if(!mark)continue;
+    const group=end.closest('.cloze-punctuation');
+    if(bindReference){
+      if(group)continue;
+      const after=tail.splitText(mark[0].length),wrapper=document.createElement('span');
+      const anchor=lastSlot||end;
+      wrapper.className='cloze-punctuation';anchor.before(wrapper);wrapper.append(anchor);
+      const boundary=lastSlot?end:wrapper;
+      while(boundary.nextSibling!==after)wrapper.append(boundary.nextSibling);
+      continue;
+    }
+    const kind=slot.hasAttribute('data-cloze-label')?'numbered':slot.matches('.old-heading-range')?'heading':'underlined';
+    counts[kind]++;
+    range.setStart(tail,0);range.setEnd(tail,mark[0].length);
+    const punctuation=range.getBoundingClientRect();
+    const frame=(slot.querySelector(':scope.cloze-slot > .visual-only')||slot).getBoundingClientRect();
+    if(!group?.contains(tail)||group.querySelectorAll('.answer-slot,.star-slot').length>1||
+        (paperFrame&&slot.closest('.dialogue-utterance,.question-content')&&punctuation.right>paperFrame.right+1)||
+        Math.min(punctuation.bottom,frame.bottom)<=Math.max(punctuation.top,frame.top))
+      failures.push([slot.closest('[id]')?.id,slot.dataset.clozeLabel||kind,mark[0]]);
+  }
+  return {counts,failures};
+}
+async function checkClozePunctuation(browser, units){
+  const page=await browser.newPage(),errors=await route(page);
+  const totals={numbered:0,underlined:0,heading:0};let papers=0;
+  try{
+    for(const unit of units){
+      await page.goto(origin+'/papers/'+unit+'.html');
+      const hasDialogue=await page.locator('.dialogue-utterance .cloze-punctuation').count()>0;
+      for(const width of (hasDialogue?[320,390,1280]:[390,1280])){
+        await page.setViewportSize({width,height:900});
+        if(width===320)await page.locator('#text-size').evaluate(input=>{
+          input.value=175;input.dispatchEvent(new Event('input',{bubbles:true}));
+        });
+        if(hasDialogue&&width===390)await page.locator('#auto-text').evaluate(button=>button.click());
+        for(const rubi of ['show','hide']){
+          await setRubi(page,rubi);
+          const result=await page.evaluate(blankPunctuation,false);
+          assert.deepEqual(result.failures,[],unit+' at '+width+'px with rubi '+rubi);
+          if(width===390&&rubi==='show'){
+            for(const kind in totals)totals[kind]+=result.counts[kind];
+            if(Object.values(result.counts).some(Boolean))papers++;
+          }
+        }
+      }
+    }
+    assert.ok(totals.numbered>0&&totals.underlined>0);assert.deepEqual(errors,[]);
+    console.log('PASS punctuation '+JSON.stringify(totals)+' in '+papers+' papers with rubi shown and hidden, including enlarged dialogue at 320px');
+  }finally{await page.close();}
+}
+async function checkStarPunctuation(browser){
+  const page=await browser.newPage({viewport:{width:320,height:844}}),errors=await route(page);
+  let groups=0;
+  try{
+    for(const unit of ['N2_07_2016','N2_12_2013','N2_12_2014','N3_07_2012','N3_07_2015','N3_07_2017','N3_12_2011','N3_12_2015']){
+      await page.goto(origin+'/papers/'+unit+'.html');
+      for(const rubi of ['show','hide']){
+        await setRubi(page,rubi);
+        const checked=await page.locator('[data-kept-star-cluster] > .cloze-punctuation').evaluateAll(wrappers=>
+          wrappers.map(wrapper=>{
+            const cluster=wrapper.parentElement,slots=[...cluster.querySelectorAll('.answer-slot,.star-slot')];
+            const parent=cluster.closest('.question-content').getBoundingClientRect(),last=slots.at(-1).getBoundingClientRect();
+            const range=document.createRange();range.selectNodeContents(wrapper.lastChild);
+            const mark=range.getBoundingClientRect();
+            return slots.length===4&&wrapper.contains(slots.at(-1))&&wrapper.querySelectorAll('.answer-slot,.star-slot').length===1
+              &&slots.every(slot=>{const box=slot.getBoundingClientRect();return box.left>=parent.left-1&&box.right<=parent.right+1;})
+              &&mark.right<=parent.right+1&&Math.min(last.bottom,mark.bottom)>Math.max(last.top,mark.top);
+          }));
+        assert.ok(checked.length&&checked.every(Boolean),unit+' STAR groups at 320px with rubi '+rubi);
+        if(rubi==='show')groups+=checked.length;
+      }
+    }
+    assert.equal(groups,9);assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+}
+async function checkReviewPunctuation(browser){
+  const page=await browser.newPage(),errors=await route(page);
+  let count=0;
+  try{
+    for(const name of fs.readdirSync(path.join(site,'reviews'))){
+      if(!name.endsWith('.html')||!asset('reviews/'+name,false).includes('cloze-punctuation'))continue;
+      await page.goto(origin+'/reviews/'+name);
+      await page.locator('details.review-context').evaluateAll(rows=>rows.forEach(row=>row.open=true));
+      for(const width of [390,1280]){
+        await page.setViewportSize({width,height:900});await settle(page);
+        const result=await page.evaluate(blankPunctuation,false);
+        assert.deepEqual(result.failures,[],name+' review at '+width+'px');
+        if(width===390)count+=Object.values(result.counts).reduce((sum,n)=>sum+n,0);
+      }
+    }
+    assert.ok(count>0);assert.deepEqual(errors,[]);console.log('PASS '+count+' review-preview blanks at both widths');
+  }finally{await page.close();}
+}
+async function checkWidePassageFrame(browser){
+  for(const javaScriptEnabled of [true,false]){
+    const context=await browser.newContext({javaScriptEnabled});
+    try{
+      const page=await context.newPage(),errors=await route(page);
+      await page.goto(origin+'/papers/N3_12_2023.html');
+      for(const width of [430,700,850,1280]){
+        await page.setViewportSize({width,height:850});
+        if(javaScriptEnabled)await settle(page);
+        const {left,right,expected}=await page.locator('#reading-b002 .section-box').evaluate(frame=>{
+          const paper=frame.closest('.paper'),sheet=paper.getBoundingClientRect();
+          const column=frame.parentElement.getBoundingClientRect(),box=frame.getBoundingClientRect();
+          const scale=sheet.width/parseFloat(getComputedStyle(paper).width);
+          const gutter=Math.min(column.left-sheet.left,sheet.right-column.right);
+          return {left:column.left-box.left,right:box.right-column.right,
+            expected:Math.min(column.width*.025,Math.max(0,gutter-2*scale))};
+        });
+        assert.ok(Math.abs(left-expected)<.15&&Math.abs(right-expected)<.15,
+          'Centered 105% passage fits the paper at '+width+'px, scripting '+javaScriptEnabled);
+      }
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
+}
+async function checkClozeAlignment(browser){
+  const page=await browser.newPage({viewport:{width:390,height:844}}),errors=await route(page);
+  const slot=page.locator('#reading-b001 [data-cloze-display="20"]');
+  const state=()=>slot.evaluate(el=>{
+    const frame=el.querySelector('.visual-only').getBoundingClientRect(),outer=el.getBoundingClientRect();
+    const rt=[...el.closest('p').querySelectorAll('ruby')].find(r=>r.firstChild.textContent==='屋').querySelector('rt');
+    const range=document.createRange();range.selectNodeContents(rt);const r=range.getBoundingClientRect();
+    const canvas=document.createElement('canvas').getContext('2d'),style=getComputedStyle(rt);
+    canvas.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+    const ink=canvas.measureText(rt.textContent),paper=el.closest('.paper');
+    const zoom=paper.getBoundingClientRect().width/parseFloat(getComputedStyle(paper).width);
+    return {touchesX:r.left<frame.right&&r.right>frame.left,followingLine:r.bottom>frame.bottom,
+      gap:(r.top-frame.bottom)/zoom+ink.fontBoundingBoxAscent-ink.actualBoundingBoxAscent,
+      adjusted:el.style.getPropertyValue('--cloze-below'),heightRatio:frame.height/outer.height,
+      bottomInset:(outer.bottom-frame.bottom)/outer.height};
+  });
+  try{
+    await page.goto(origin+'/papers/N4_12_2024.html');
+    for(const width of [390,430]){
+      await page.setViewportSize({width,height:844});await settle(page);
+      for(const spacing of ['standard','compact','original']){
+        await page.locator('[name=spacing][value='+spacing+']').evaluate(el=>el.click());await settle(page);
+        const a=await state();
+        if(a.touchesX&&a.followingLine)assert.ok(a.gap>=-.1,'Box 20 clears the reading over 屋 at '+width+' / '+spacing);
+      }
+      const shown=await state();await setRubi(page,'hide');
+      assert.equal((await state()).adjusted,'','Hiding the reading releases its clearance');
+      await setRubi(page,'show');
+      assert.equal((await state()).adjusted,shown.adjusted,'Repeated reflow must not accumulate clearance');
+    }
+    await page.locator('#source-text').evaluate(el=>el.click());
+    await page.locator('[data-zoom=reference]').evaluate(el=>el.click());await settle(page);
+    const fixed=await state();
+    assert.equal(fixed.adjusted,'','Fixed-size Original PDF spacing keeps the native strut');
+    assert.ok(Math.abs(fixed.heightRatio-19.12/18.5)<.003);
+    assert.ok(Math.abs(fixed.bottomInset-(5.675-4.69)/18.5)<.003);
+    assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+}
+// These blocks changed geometry in the published indentation, example, and
+// printed-document fixes through 339151ac. Every other node uses the stable sheet.
+const approvedSpacing={
+  N1_1999:[
+    'vocab-b010','vocab-b011','vocab-b012', // worked answer rows
+    'vocab-q057','vocab-q059','vocab-q060','reading-q007','reading-q009','reading-q019', // hanging options
+    'reading-b001','reading-b003','reading-b004','reading-b007' // passage indents, notes and table
+  ],
+  N3_07_2012:[
+    'vocab-q031','vocab-q035','reading-q025', // wrapped choices
+    'reading-b001','reading-b010' // cloze passage and worked STAR example
+  ],
+  N5_sample_2009:[
+    'vocab-q006','vocab-b002','vocab-b004', // illustrated stem, STAR example and cloze passage
+    'reading-b004','reading-b005','reading-b006' // travel notice and train/bus schedules
+  ]
+};
+async function geometry(page, beforeClozeCalibration=false, spacingBlocks=[]){return page.evaluate(({legacy,spacingBlocks})=>{
+  const paper=document.querySelector('.paper');
+  const fixed=paper.dataset.layout==='fixed'&&document.querySelector('#text-size').value==='100'&&document.querySelector('#line-adjust').value==='100';
+  let override;
+  if(legacy&&!fixed&&paper.querySelector('.cloze-slot[style*="--cloze-"]')){
+    // A pre-calibration reference has no collision clearance. Compare the same
+    // paragraph struts, leaving the normal tolerance on every coordinate.
+    override=document.createElement('style');
+    override.textContent='.cloze-slot[style*="--cloze-"]{--cloze-above:0px!important;--cloze-below:0px!important}';
+    document.head.append(override);
+  }
+  try{
+    const p=paper.getBoundingClientRect();
+    const rect=e=>{const r=e.getBoundingClientRect();return [r.left-p.left,r.top-p.top,r.width,r.height];};
+    let selector='.question,.section-heading,table[data-column-weights],.options-grid,.annotated-term,.example-options,.example-native-options,.example-source-options';
+    // The recycling rates and the two sample schedules predate their column
+    // weights. Identify the same tables on both sheets, including their cells.
+    const unit=location.pathname.split('/').pop().replace(/\.html$/,'');
+    const tableBlocks={N1_1999:['reading-b007'],N5_sample_2009:['reading-b005','reading-b006']}[unit]||[];
+    const tables=tableBlocks.map(id=>{
+      const target='#'+id+' table.source-table',matches=paper.querySelectorAll(target);
+      if(matches.length!==1)throw new Error('Expected one source table in '+unit+'/'+id);
+      selector+=','+target;
+      return [id,[...matches[0].rows].map(row=>[...row.cells].map(cell=>cell.textContent.trim()))];
+    });
+    const nodes=[...paper.querySelectorAll(selector)];
+    const blocks=[...paper.querySelectorAll('.exam-section > [id]')].filter(n=>spacingBlocks.includes(n.id));
+    if(blocks.length!==spacingBlocks.length)throw new Error('Missing spacing reference in '+unit);
+    const regions=nodes.map(n=>{
+      const block=blocks.findLast(b=>b===n||(b.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING));
+      return block?{id:block.id,inside:block.contains(n)}:null;
+    });
+    const labels=nodes.map(n=>n.closest('.question,.source-block,.exam-section').id+'/'+n.tagName+'.'+n.classList[0]);
+    return {paper:[p.width,p.height],nodes:nodes.map(rect),labels,tables,regions,blocks:blocks.map(b=>[b.id,rect(b)])};
+  }finally{override?.remove();}
+},{legacy:beforeClozeCalibration,spacingBlocks});}
+async function checkClozeZoomReload(browser){
+  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:3}),errors=await route(page);
+  const frames=()=>page.locator('.cloze-slot[data-cloze-label]').evaluateAll(slots=>{
+    const paper=document.querySelector('.paper').getBoundingClientRect();
+    return slots.map(slot=>{
+      const box=slot.querySelector('.visual-only').getBoundingClientRect();
+      return [slot.dataset.clozeLabel,box.left-paper.left,box.top-paper.top,box.width,box.height,
+        slot.style.getPropertyValue('--cloze-above'),slot.style.getPropertyValue('--cloze-below')];
+    });
+  });
+  try{
+    await page.goto(origin+'/papers/N3_12_2023.html');await settle(page);
+    for(const zoom of [25,71,25]){
+      await page.locator('#paper-zoom').evaluate((input,value)=>{
+        input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));
+      },zoom);
+      await settle(page);
+      const interactive=await geometry(page),liveFrames=await frames();
+      await page.reload();await settle(page);
+      assert.equal(await page.locator('#paper-zoom').inputValue(),String(zoom));
+      assert.ok(liveFrames.length>0,'The zoom sample contains cloze frames');
+      assert.deepEqual(await frames(),liveFrames,'Cloze frame coordinates and clearance at '+zoom+'%');
+      compare(interactive,await geometry(page),'Cloze spacing before and after reloading at '+zoom+'%');
+    }
+    assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+}
+async function bindReferencePunctuation(page){
+  // Compare the archived sheet with the released punctuation rule, keeping its own text and sizes.
+  await page.addStyleTag({content:'.cloze-punctuation{white-space:nowrap}'});
+  await page.evaluate(blankPunctuation,true);
+}
+async function checkOriginalClozeSpacing(browser){
+  const units=['N1_workbook_2018','N2_workbook_2018','N3_workbook_2018','N4_workbook_2018','N5_workbook_2018','N4_12_2024'];
+  const current=await browser.newPage({viewport:{width:1280,height:900}});
+  const reference=await browser.newPage({viewport:{width:1280,height:900}});
+  async function surroundingText(page){
+    return page.evaluate(()=>{
+      const paper=document.querySelector('.paper'),sheet=paper.getBoundingClientRect(),range=document.createRange();
+      const slots=[...document.querySelectorAll('.cloze-slot[data-cloze-label]')];
+      const groups=new Map();
+      for(const slot of slots){
+        const block=slot.closest('.source-block,.section-heading,.question');
+        if(!block)throw new Error('Missing block for cloze '+slot.dataset.clozeLabel);
+        if(!groups.has(block))groups.set(block,[]);
+        groups.get(block).push(slot);
+      }
+      const settings=[paper.dataset.layout,...['text-size','paper-zoom','line-adjust','block-adjust'].map(id=>document.getElementById(id).value)];
+      const blocks=[];
+      for(const [block,blockSlots] of groups){
+        // A worked example earlier in the paper can change height independently.
+        const bounds=block.getBoundingClientRect();
+        const rect=r=>[r.left-bounds.left,r.top-bounds.top,r.width,r.height];
+        const struts=blockSlots.map(slot=>[slot.dataset.clozeLabel,rect(slot.getBoundingClientRect())]);
+        const text=[];
+        const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);
+        while(walker.nextNode()){
+          const node=walker.currentNode;
+          if(!node.data.trim()||node.parentElement.closest('.cloze-slot,.sr-only'))continue;
+          range.selectNodeContents(node);
+          const rects=[...range.getClientRects()].map(rect);
+          if(rects.length)text.push([node.data,rects]);
+        }
+        blocks.push({id:block.closest('[id]').id,left:bounds.left-sheet.left,width:bounds.width,height:bounds.height,struts,text});
+      }
+      return {settings,paperWidth:sheet.width,blocks};
+    });
+  }
+  async function fixedPaper(page,afterReflow){
+    if(afterReflow){
+      await page.setViewportSize({width:390,height:844});
+      await page.evaluate(()=>{
+        document.querySelector('#auto-text').click();
+        document.querySelector('[data-zoom=auto]').click();
+        document.querySelector('[name=rubi][value=show]').click();
+        document.querySelector('[name=spacing][value=compact]').click();
+      });
+      await settle(page);await page.setViewportSize({width:1280,height:900});
+    }
+    await page.evaluate(()=>{
+      document.querySelector('#source-text').click();
+      document.querySelector('[name=spacing][value=original]').click();
+      document.querySelector('[data-zoom=reference]').click();
+    });
+    await settle(page);
+  }
+  try{
+    const errors=await route(current),referenceErrors=await route(reference,true);
+    for(const unit of units){
+      for(const page of [current,reference]){
+        await page.goto(origin+'/papers/'+unit+'.html');await settle(page);
+      }
+      if(baseline)await bindReferencePunctuation(reference);
+      // Without a Git reference, use the printed paragraph strut as an
+      // independent reference for the calibrated frame's fixed spacing.
+      if(!baseline)await reference.addStyleTag({content:
+        '.paper[data-layout=fixed] .cloze-slot[data-cloze-label]{height:calc(var(--point) * var(--cloze-box-height-pt))!important;vertical-align:calc(-1 * var(--point) * var(--cloze-box-depth-pt))!important}'});
+      for(const afterReflow of [false,true]){
+        await fixedPaper(current,afterReflow);await fixedPaper(reference,afterReflow);
+        for(const mode of ['show','hide']){
+          await setRubi(current,mode);await setRubi(reference,mode);
+          const actual=await surroundingText(current),expected=await surroundingText(reference);
+          const description=unit+' fixed Original PDF '+(afterReflow?'after reflow':'on load')+', rubi '+mode;
+          assert.deepEqual(actual.settings,['fixed','100','100','100','100'],description);
+          assert.ok(actual.blocks.some(block=>block.text.length>0),unit+' has measurable cloze passages');
+          assert.deepEqual(actual,expected,description);
+          assert.equal(await current.locator('.cloze-slot[style*="--cloze-below"],.cloze-slot[style*="--cloze-above"]').count(),0);
+        }
+      }
+    }
+    assert.deepEqual([...errors,...referenceErrors],[]);
+  }finally{await current.close();await reference.close();}
+}
 function compare(actual,expected,label){
   assert.equal(actual.nodes.length,expected.nodes.length,label+' nodes');let delta=0;
+  assert.deepEqual(actual.labels,expected.labels,label+' node identities');
+  assert.deepEqual(actual.tables,expected.tables,label+' corresponding source tables');
   const a=[...actual.paper,...actual.nodes.flat()],b=[...expected.paper,...expected.nodes.flat()];
   for(let i=0;i<a.length;i++)delta=Math.max(delta,Math.abs(a[i]-b[i]));
   const differences=actual.nodes.map((r,i)=>({node:actual.labels[i],actual:r,expected:expected.nodes[i],delta:Math.max(...r.map((v,j)=>Math.abs(v-expected.nodes[i][j])))})).filter(r=>r.delta>=.15).sort((a,b)=>b.delta-a.delta).slice(0,5);
   assert.ok(delta<.15,label+' geometry delta '+delta+' '+JSON.stringify(differences));return delta;
 }
+function spacingReference(stable,printed,actual,label){
+  assert.deepEqual(printed.labels,stable.labels,label+' published nodes');
+  assert.deepEqual(printed.regions,stable.regions,label+' published block order');
+  assert.deepEqual(actual.regions,stable.regions,label+' reader block order');
+  const shifts=new Map();let shift=0;
+  stable.blocks.forEach(([id,old],i)=>{
+    const [printedId,box]=printed.blocks[i],[actualId,now]=actual.blocks[i];
+    assert.equal(printedId,id);assert.equal(actualId,id);
+    assert.ok(Math.abs(box[1]-old[1]-shift)<.15,label+' stable flow before '+id);
+    assert.ok(now.every((v,j)=>Math.abs(v-box[j])<.15),label+' published bounds of '+id);
+    shift=(box[1]+box[3])-(old[1]+old[3]);
+    shifts.set(id,shift);
+  });
+  // Keep all four stable coordinates outside the named changes. Only carry
+  // forward vertical displacement measured on the two frozen releases.
+  const nodes=stable.nodes.map(([x,y,w,h],i)=>{
+    const region=stable.regions[i];
+    return region?.inside?printed.nodes[i]:[x,y+(shifts.get(region?.id)||0),w,h];
+  });
+  return {...stable,paper:[stable.paper[0],stable.paper[1]+shift],nodes};
+}
 function questions(unit){const context={};vm.runInNewContext(asset('assets/questions/'+unit+'.js',false).toString(),context);return context.AstraQuestions.questions;}
+async function checkCachedGrading(browser){
+  const stable='4d31c8bd', unit='N1_07_2014', id='vocab-q022', path='assets/questions/'+unit+'.js';
+  const url=origin+'/papers/'+unit+'.html';
+  const oldVersion=require('node:crypto').createHash('sha256').update(asset(path,stable)).digest('hex').slice(0,12);
+  const currentBinding=questions(unit).find(q=>q.id===id).binding;
+  async function visit(reader,payload,check,runtime=reader){
+    const context=await browser.newContext(),page=await context.newPage();
+    try{
+      const errors=await route(page,name=>name===path?payload:name==='assets/app.js'?runtime:reader);
+      await page.goto(url);
+      if(reader===stable)assert.ok((await page.locator('#question-data').getAttribute('src')).endsWith('?v='+oldVersion));
+      const choose=n=>page.locator('#'+id+'-'+n).evaluate(input=>input.click());
+      const record=()=>page.evaluate(({key,id})=>{
+        const paper=JSON.parse(localStorage.getItem(key));
+        return paper?.answers?.[id]?{...paper.answers[id],binding:paper.bindings[id]}:null;
+      },{key:prefix+(runtime?'paper2:':'paper3:')+unit,id});
+      const score=async(total,first)=>{
+        assert.equal(await page.locator('#progress-count').textContent(),total+' / 70');
+        assert.equal(await page.locator('#progress-detail').textContent(),first?'First try '+first:'');
+      };
+      const fresh=async()=>{reader=payload=runtime=false;await page.reload();};
+      await check({page,choose,record,score,fresh,errors});
+      assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+  }
+  for(const [reader,payload,runtime] of [[stable,false,stable],[false,stable,false],[false,stable,stable]]){
+    await visit(reader,payload,async({page,choose,record,score,fresh,errors})=>{
+      assert.equal(await page.getByRole('button',{name:'Reload paper'}).isVisible(),true);
+      assert.equal(await page.locator('#'+id+'-2').isDisabled(),true);
+      await choose(2);await page.locator('[data-grade]').first().evaluate(button=>button.click());
+      assert.equal(await record(),null);
+      // This is the released runtime's own early exit when data is withheld.
+      if(runtime===stable)assert.deepEqual(errors.splice(0),['Missing question data for '+unit]);
+      await fresh();await score(0,'');assert.equal(await record(),null);
+      await choose(2);await score(0,'0/1');
+      assert.match(await page.locator('#'+id+' .answer-announcement').textContent(),/^Incorrect\./);
+      await choose(1);await score(1,'0/1');
+      assert.equal(await page.locator('#'+id+' .answer-announcement').textContent(),'Correct.');
+      await fresh();await score(1,'0/1');
+      assert.deepEqual(await record(),{selected:1,firstSelected:2,firstCorrect:false,binding:currentBinding});
+    },runtime);
+  }
+  await visit(false,false,async({choose,score,record})=>{
+    await choose(1);await score(1,'1/1');
+    assert.deepEqual(await record(),{selected:1,firstSelected:1,firstCorrect:true,binding:currentBinding});
+  });
+  // Reproduce the durable bad save with the two unmodified released artifacts.
+  await visit(stable,'c428f1df',async({page,choose,score,record,fresh})=>{
+    await choose(2);await score(0,'1/1');
+    assert.equal(await page.locator('#'+id+' .answer-announcement').textContent(),'Correct.');
+    assert.deepEqual(await record(),{selected:2,firstCorrect:true,binding:currentBinding});
+    await fresh();await score(0,'');
+    assert.deepEqual(await record(),{selected:2,firstUnknown:true,binding:currentBinding});
+    await choose(1);await fresh();await score(1,'');
+  });
+  // Generate real saves on either side of the introduction of firstSelected.
+  for(const [release,first,last,history,detail] of [
+    [stable,2,1,{firstSelected:2,firstCorrect:false},'0/1'],
+    [stable,1,2,{firstUnknown:true},''],
+    ['60f236ad',1,2,{firstSelected:1,firstCorrect:true},'1/1']
+  ]){
+    await visit(release,release,async({choose,record,score,fresh})=>{
+      await choose(first);await choose(last);
+      assert.notEqual((await record()).binding,currentBinding);
+      await fresh();await score(last===1?1:0,detail);
+      assert.deepEqual(await record(),{selected:last,...history,binding:currentBinding});
+      await fresh();await score(last===1?1:0,detail);
+    });
+  }
+  for(const [paper,question,other] of [[unit,id,'vocab-q001'],['N5_sample_2009','vocab-q001','vocab-q002']]){
+    const context=await browser.newContext(),old=await context.newPage(),updated=await context.newPage();
+    try{
+      await route(old,stable);await route(updated);
+      const path=origin+'/papers/'+paper+'.html';
+      const choose=(tab,id,n)=>tab.locator('#'+id+'-'+n).evaluate(input=>input.click());
+      await old.goto(path);
+      if(paper===unit)await choose(old,question,2);
+      await updated.goto(path);
+      if(paper!==unit){await choose(updated,question,2);await choose(updated,question,1);}
+      await choose(old,other,1);await updated.reload();
+      const saved=await updated.evaluate(key=>JSON.parse(localStorage.getItem(key)),prefix+'paper3:'+paper);
+      assert.deepEqual(saved.answers[question],{selected:paper===unit?2:1,firstCorrect:false,firstSelected:2});
+      assert.equal(saved.answers[other],undefined);
+      assert.equal(await updated.locator('#'+question+'-'+saved.answers[question].selected).isChecked(),true);
+    }finally{await context.close();}
+  }
+}
 async function checkTimerPreferences(browser){
   const preferenceKey=prefix+'preferences',saved={remember:true,values:{timerControls:false,allowUnclick:false,spacingVersion:2}};
   const context=await browser.newContext({storageState:{cookies:[],origins:[{origin,localStorage:[{name:preferenceKey,value:JSON.stringify(saved)}]}]}});
@@ -170,7 +821,7 @@ async function checkBanner(browser,rubi){
     await page.goto(origin+'/papers/N1_12_2025.html');await setRubi(page,rubi);
     await page.evaluate(paused=>{
       if(paused){document.querySelector('[name=auto-grade][value=hide]').click();document.querySelector('#timer-banner [data-timer-action=pause]').click();}
-      for(const node of [...document.querySelectorAll('.question[data-gradable=true]')].slice(0,3))node.querySelector('input').click();
+      for(const node of [...document.querySelectorAll('.question[data-question-id]')].slice(0,3))node.querySelector('input').click();
     },rubi==='show');
     const layouts=new Set();
     let previous=[true,true,true],alreadyStacked=false;
@@ -244,8 +895,8 @@ async function assertCopyExceedsQuota(page,source,target){
   assert.equal(result,'QuotaExceededError','Fixture must exceed real browser quota when copying the record');
 }
 async function checkNearQuotaSave(browser){
-  const unit='N1_1999',rows=questions(unit).filter(q=>Number.isInteger(q.key)).slice(0,81);
-  const legacyKey=prefix+'paper:'+unit,currentKey=prefix+'paper2:'+unit;
+  const unit='N1_1999',rows=questions(unit).slice(0,81);
+  const legacyKey=prefix+'paper:'+unit,currentKey=prefix+'paper3:'+unit;
   const answers=Object.fromEntries(rows.slice(0,80).map(q=>[q.id,{selected:1,firstCorrect:false}]));
   const bindings=Object.fromEntries(rows.slice(0,80).map(q=>[q.id,q.binding]));
   const initial=JSON.stringify({answers,bindings,position:0});
@@ -293,27 +944,56 @@ async function checkNearQuotaSave(browser){
       paper:JSON.parse(localStorage.getItem(currentKey)),filler:localStorage.getItem('quota-test-filler').length,
       retired:localStorage.getItem(legacyKey+':norubi')
     }),{legacyKey,currentKey});
-    assert.deepEqual(final.paper.answers,{...answers,[id]:{selected:4,firstCorrect:false},[extra.id]:{selected:extra.key,firstCorrect:true}});
+    assert.deepEqual(final.paper.answers,{...answers,[id]:{selected:4,firstCorrect:false},[extra.id]:{selected:extra.key,firstCorrect:true,firstSelected:extra.key}});
     assert.deepEqual(final.paper.bindings,{...bindings,[extra.id]:extra.binding});
     assert.equal(final.paper.position,800);
     assert.equal(final.filler,remainingFiller);assert.equal(final.retired,'{"position":987}');
     assert.deepEqual(errors,[]);
   }finally{await context.close();}
 }
-async function checkNearQuotaTimer(browser,legacyOffset=0,headroom=150){
-  const unit='N1_1999',legacyKey=prefix+'timer:'+unit,currentKey=prefix+'timer2:'+unit;
-  const now=Date.now(),timer={version:1,limit:8100000,elapsed:12000,startedAt:now-legacyOffset,
+async function checkPendingBookmark(browser){
+  const unit='N1_1999',key=prefix+'paper3:'+unit,url=origin+'/papers/'+unit+'.html';
+  const context=await browser.newContext();
+  try{
+    const reader=await context.newPage(),peer=await context.newPage(),errors=[await route(reader),await route(peer)];
+    await reader.goto(url);await settle(reader);
+    const [first,second]=questions(unit);
+    const select=q=>reader.locator('#'+q.id+'-'+q.key).evaluate(input=>input.click());
+    await select(first);await peer.goto(url);await settle(peer);
+    await fillStorage(reader,0);await select(second);
+    assert.match(await reader.locator('#save-status').textContent(),/could not be saved/);
+    const durable=()=>reader.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
+    assert.equal((await durable()).answers[second.id],undefined);
+    await reader.evaluate(()=>localStorage.removeItem('quota-test-filler'));
+    await peer.evaluate(()=>scrollTo(0,700));
+    await reader.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).position===700,key);
+    assert.match(await reader.locator('#save-status').textContent(),/could not be saved/);
+    assert.equal((await durable()).answers[second.id],undefined);
+    await reader.evaluate(()=>scrollTo(0,1200));
+    await reader.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).position===1200,key);
+    assert.equal((await durable()).answers[second.id].selected,second.key);
+    assert.match(await reader.locator('#save-status').textContent(),/Saved on this browser/);
+    await reader.reload();await settle(reader);
+    assert.ok(await reader.locator('#'+second.id+'-'+second.key).isChecked());
+    assert.deepEqual(errors.flat(),[]);
+  }finally{await context.close();}
+}
+async function checkNearQuotaTimer(browser,legacyOffset=0,headroom=150,version=1,reopened=false){
+  const unit='N1_1999',legacyKey=prefix+(version===2?'timer2:':'timer:')+unit,currentKey=prefix+'timer3:'+unit;
+  const now=Date.now(),timer={version,limit:8100000,elapsed:12000,startedAt:now-legacyOffset,
     running:true,direction:'down',expired:false,notified:false,revision:now};
+  if(version===2)timer.frozen=false;
   const retired=JSON.stringify({...timer,running:false,elapsed:987});
   const entries=[{name:legacyKey,value:JSON.stringify(timer)},
     {name:legacyKey+':norubi',value:retired},
     {name:prefix+'preferences',value:JSON.stringify({remember:true,values:{timerEnabled:true,timerDisabledTotal:legacyOffset,spacingVersion:2}})}];
+  if(reopened)entries.push({name:currentKey,value:JSON.stringify({...timer,elapsed:24000})});
   const context=await browser.newContext({storageState:{cookies:[],origins:[{origin,localStorage:entries}]}});
   try{
     const page=await context.newPage(),errors=await route(page);
     await page.goto(origin+'/levels/N1.html');await settle(page);
     const filler=await fillStorage(page,headroom);
-    await assertCopyExceedsQuota(page,legacyKey,currentKey);
+    if(!reopened)await assertCopyExceedsQuota(page,legacyKey,currentKey);
     await page.goto(origin+'/papers/'+unit+'.html');await settle(page);
     const banner=page.locator('#timer-banner'),pause=banner.locator('[data-timer-action=pause]');
     assert.equal(await banner.getAttribute('data-paused'),'false');
@@ -329,8 +1009,12 @@ async function checkNearQuotaTimer(browser,legacyOffset=0,headroom=150){
       filler:localStorage.getItem('quota-test-filler').length,retired:localStorage.getItem(legacyKey+':norubi')
     }),{legacyKey,currentKey});
     assert.equal(saved.timer.running,false);assert.ok(saved.timer.elapsed>=timer.elapsed);
-    assert.ok(saved.timer.elapsed<=timer.elapsed+Date.now()-now+1000,'The historical clock offset must not count as study time');
+    assert.ok(saved.timer.elapsed<=(reopened?24000:timer.elapsed)+Date.now()-now+1000,'The historical clock offset must not count as study time');
     assert.equal(saved.timer.limit,timer.limit);
+    if(reopened){
+      assert.ok(saved.timer.elapsed>=24000);
+      assert.equal(await page.evaluate(key=>localStorage.getItem(key),legacyKey),null);
+    }
     assert.equal(saved.filler,filler);assert.equal(saved.retired,retired);
     assert.deepEqual(errors,[]);
   }finally{await context.close();}
@@ -338,8 +1022,8 @@ async function checkNearQuotaTimer(browser,legacyOffset=0,headroom=150){
 async function checkSharedSession(browser,rubi){
   const context=await browser.newContext(),reader=await context.newPage(),peer=await context.newPage();
   const errors=[await route(reader),await route(peer)],unit='N1_12_2025';
-  const url=origin+'/papers/'+unit+'.html',session=prefix+'paper2:'+unit;
-  const qs=Array.from(questions(unit)).filter(q=>Number.isInteger(q.key)).slice(0,3);
+  const url=origin+'/papers/'+unit+'.html',session=prefix+'paper3:'+unit;
+  const qs=Array.from(questions(unit)).slice(0,3);
   const click=(page,selector)=>page.locator(selector).first().evaluate(el=>el.click());
   const answer=(page,index)=>click(page,'#'+qs[index].id+'-'+qs[index].key);
   const record=()=>reader.evaluate(key=>JSON.parse(localStorage.getItem(key)),session);
@@ -349,9 +1033,10 @@ async function checkSharedSession(browser,rubi){
     await reader.waitForFunction(key=>JSON.parse(localStorage.getItem(key))?.position===2400,session);
     await answer(peer,0);assert.equal((await record()).position,2400);
     await peer.goto(origin+'/levels/N1.html');assert.equal((await record()).position,2400);
-    await reader.reload();await reader.waitForFunction(()=>window.scrollY===2400);
+    // Native scroll restoration can reach this offset before the reader has finished aligning its bookmark.
+    await reader.reload();await settle(reader);await reader.waitForFunction(()=>window.scrollY===2400);
     // A tab that has merely restored a bookmark must not claim it on unload.
-    await peer.goto(url);await peer.waitForFunction(()=>window.scrollY===2400);
+    await peer.goto(url);await settle(peer);await peer.waitForFunction(()=>window.scrollY===2400);
     await reader.evaluate(()=>window.scrollTo(0,1000));
     await reader.waitForFunction(key=>JSON.parse(localStorage.getItem(key))?.position===1000,session);
     await peer.goto(origin+'/levels/N1.html');assert.equal((await record()).position,1000);
@@ -366,7 +1051,7 @@ async function checkSharedSession(browser,rubi){
     await peer.waitForFunction(id=>document.getElementById(id).checked,qs[2].id+'-'+qs[2].key);
     const saved=await record();
     assert.deepEqual(Object.keys(saved.answers).sort(),qs.slice(1).map(q=>q.id).sort());
-    for(const q of qs.slice(1))assert.deepEqual(saved.answers[q.id],{selected:q.key,firstCorrect:true});
+    for(const q of qs.slice(1))assert.deepEqual(saved.answers[q.id],{selected:q.key,firstCorrect:true,firstSelected:q.key});
     await reader.reload();assert.equal(await reader.locator('.answer-radio:checked').count(),2);
     // Suspend incoming events like a background tab. Its unrelated settings edit
     // can observe the new preferences before its first answer synchronizes.
@@ -384,7 +1069,7 @@ async function checkRubiBookmarks(browser){
   try{
     const older=await context.newPage(),latest=await context.newPage();
     const errors=[await route(older),await route(latest)],url=origin+'/papers/N5_workbook_2012.html';
-    const key=prefix+'paper2:N5_07_2010'; // The workbook's existing storage identity.
+    const key=prefix+'paper3:N5_07_2010'; // The workbook's existing storage identity.
     const offset=node=>node.getBoundingClientRect().top-document.querySelector('.reader-subbar').getBoundingClientRect().bottom;
     async function mark(page,id){
       const target=page.locator('#'+id);
@@ -410,12 +1095,12 @@ async function checkRubiBookmarks(browser){
 async function checkSharedFirstTry(browser,rubi){
   const context=await browser.newContext(),shown=await context.newPage(),hidden=await context.newPage();
   const errors=[await route(shown),await route(hidden)],unit='N1_12_2025';
-  const session=prefix+'paper2:'+unit;
+  const session=prefix+'paper3:'+unit;
   const click=(page,selector)=>page.locator(selector).first().evaluate(node=>node.click());
   try{
     const url=origin+'/papers/'+unit+'.html';
     await shown.goto(url);await setRubi(shown,rubi);await click(shown,'[name=auto-grade][value=hide]');await hidden.goto(url);
-    const q=hidden.locator('.question[data-gradable=true]').first();
+    const q=hidden.locator('.question[data-question-id]').first();
     const id=await q.getAttribute('id'),key=Number(await q.getAttribute('data-key')),wrong=key%4+1;
     await click(hidden,'#'+id+'-'+wrong);
     await shown.waitForFunction(id=>document.getElementById(id).checked,id+'-'+wrong);
@@ -433,13 +1118,210 @@ async function checkSharedFirstTry(browser,rubi){
     assert.ok(await hidden.evaluate(session=>JSON.parse(localStorage.getItem(session)).position>=200,session));
     await click(hidden,'#'+id+'-'+key);await click(hidden,'[name=auto-grade][value=show]');
     await shown.waitForFunction(()=>document.querySelector('#progress-detail').textContent==='First try 0/1');
-    assert.deepEqual(await saved(),{selected:key,firstCorrect:false});
+    assert.deepEqual(await saved(),{selected:key,firstCorrect:false,firstSelected:wrong});
     assert.match(await shown.locator('#progress-count').textContent(),/^1 \/ /);
     await hidden.reload();assert.equal(await hidden.locator('#progress-detail').textContent(),'First try 0/1');
     await click(hidden,'#'+id+'-'+key);await click(hidden,'#'+id+'-'+key);
     await shown.waitForFunction(()=>document.querySelector('#progress-detail').textContent==='First try 1/1');
     assert.deepEqual(errors,[[],[]]);
   }finally{await context.close();}
+}
+async function checkForcedColorMarks(page){
+  const choose=(name,value)=>page.locator('[name='+name+'][value='+value+']').evaluate(input=>input.click());
+  await choose('circle-correct','circle');
+  for(const colorScheme of ['light','dark']){
+    await page.emulateMedia({forcedColors:'active',colorScheme});
+    if(!await page.evaluate(()=>matchMedia('(forced-colors: active)').matches))break;
+    for(const hidden of [false,true]){
+      await choose('auto-grade',hidden?'hide':'show');await settle(page);
+      const paint=await page.evaluate(()=>{
+        const sample=document.createElement('span');sample.style.cssText='forced-color-adjust:none;color:CanvasText';
+        document.querySelector('.paper').append(sample);const ink=getComputedStyle(sample).color;
+        sample.style.cssText='border:1px solid var(--neutral);background:transparent';
+        const neutral=getComputedStyle(sample).borderTopColor,clear=getComputedStyle(sample).backgroundColor;sample.remove();
+        const options=[...document.querySelectorAll('.paper .answer-radio:checked+.option')];
+        const mark=(node,pseudo)=>{
+          const s=getComputedStyle(node,pseudo);
+          return {ink:s.backgroundColor,border:s.borderTopColor,ring:s.borderTopStyle,mask:s.maskImage,content:s.content};
+        };
+        return {ink,neutral,clear,answers:options.map(o=>mark(o.querySelector('.printed-choice,.option-number:not(.sr-only)'),'::before')),
+          questions:options.map(o=>mark(o.closest('.question').querySelector('.question-no:not(.sr-only),.inline-question-no'),'::after')),
+          previews:[...document.querySelectorAll('.mark-preview[data-style=number] .option-number')].map(n=>mark(n,'::before'))};
+      });
+      const visible=m=>m.content==='""'&&m.mask!=='none'&&m.ink===paint.ink;
+      assert.equal(paint.answers.length,2);assert.equal(paint.previews.length,2);
+      assert.ok(paint.previews.every(visible),colorScheme+' forced-color previews');
+      if(hidden){
+        assert.ok(paint.answers.every(m=>m.mask==='none'&&m.ink===paint.clear&&m.ring==='solid'&&m.border===paint.neutral),colorScheme+' neutral rings');
+        assert.ok(paint.questions.every(m=>m.content==='none'));
+      }else{
+        assert.ok([...paint.answers,...paint.questions].every(visible),colorScheme+' forced-color answer and question marks');
+      }
+    }
+  }
+  await page.emulateMedia({forcedColors:null,colorScheme:null});
+  await choose('auto-grade','show');await choose('circle-correct','hide');
+}
+async function checkNumberMarks(browser){
+  const page=await browser.newPage(),errors=await route(page);
+  const click=selector=>page.locator(selector).first().evaluate(el=>el.click());
+  const marks=()=>page.evaluate(()=>[...document.querySelectorAll(
+    '.answer-radio:checked + .option, .mark-preview[data-style=number] .sample-option'
+  )].map(option=>{
+    const number=option.querySelector('.printed-choice')||option.querySelector('.option-number');
+    const style=getComputedStyle(number,'::before');
+    return {column:option.style.getPropertyValue('--number-column'),pose:option.style.getPropertyValue('--number-jitter'),
+      content:style.content,mask:style.maskImage,row:style.maskPosition.split(' ').at(-1),preview:option.matches('.sample-option'),
+      correct:(option.dataset.correct||option.previousElementSibling.dataset.correct)==='true'};
+  }));
+  try{
+    await page.goto(origin+'/papers/N2_1999.html');await settle(page);
+    await click('[name=marking][value=number]');
+    await click('.question .answer-radio[data-correct=true]');
+    await click('#reading-q019 .answer-radio[data-correct=false]');
+    const initial=await marks();
+    assert.equal(initial.length,4);
+    for(const mark of initial){
+      assert.match(mark.mask,/data:image\/svg\+xml/);assert.equal(mark.content,'""');
+      assert.equal(mark.row,mark.correct?'0%':'100%');assert.match(mark.column,/^(?:[0-9]|1[0-5])$/);
+      const [,x,y,angle]=mark.pose.match(/^translate\(([-\d.]+)%, ([-\d.]+)%\) rotate\(([-\d.]+)deg\)$/);
+      const limit=(mark.correct?2:1.5)*100/48+.00005;
+      assert.ok(Math.abs(x)<=limit&&Math.abs(y)<=limit);
+      assert.ok(mark.correct?angle>=0&&angle<=360:Math.abs(angle)<=5);
+    }
+    await checkForcedColorMarks(page);
+    const number=page.locator('.answer-radio:checked+.option .option-number:not(.sr-only)').first();
+    const centered=()=>number.evaluate(n=>{
+      const digit=document.createRange();digit.selectNodeContents(n);
+      const ink=digit.getBoundingClientRect(),anchor=n.getBoundingClientRect();
+      return Math.abs((ink.left+ink.right-anchor.left-anchor.right)/2)<.1;
+    });
+    assert.ok(await centered());
+    await page.evaluate(()=>{for(const [id,value] of [['text-size',160],['paper-zoom',75]]){
+      const slider=document.getElementById(id);slider.value=value;slider.dispatchEvent(new Event('input',{bubbles:true}));
+    }});
+    await settle(page);assert.ok(await centered());
+    await click('[name=marking][value=cell]');await click('[name=marking][value=number]');
+    assert.deepEqual(await marks(),initial,'Sizing and theme switches preserve the page seed');
+    await click('[name=auto-grade][value=hide]');
+    const selections=(await marks()).filter(mark=>!mark.preview);
+    assert.ok(selections.every(mark=>mark.mask==='none'),'Both paper selections use the neutral ring');
+    await click('[name=auto-grade][value=show]');await page.reload();await settle(page);
+    const restored=await marks();assert.equal(restored.length,4);
+    assert.ok(restored.every(mark=>mark.pose&&mark.content==='""'));
+    assert.notDeepEqual(restored.map(m=>m.pose),initial.map(m=>m.pose),'A new document gets fresh ink');
+    assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+}
+
+async function checkChronologyChoices(browser){
+  const page=await browser.newPage(),errors=await route(page);
+  const question=page.locator('#reading-q010');
+  try{
+    await page.goto(origin+'/papers/N2_1996.html');
+    for(const [width,percent] of [[1280,0],[320,0],[320,225],[390,275],[320,275]]){
+      await page.setViewportSize({width,height:844});
+      if(percent)await page.locator('#text-size').evaluate((input,size)=>{
+        input.value=size;input.dispatchEvent(new Event('input',{bubbles:true}));
+      },percent);
+      else await page.locator('#auto-text').evaluate(button=>button.click());
+      await settle(page);
+      const layout=await question.evaluate(q=>{
+        const paper=q.closest('.paper-frame'),frame=paper.getBoundingClientRect();
+        const viewport=q.querySelector('.chronology-scroll')||paper;
+        viewport.scrollLeft=0;
+        const bounds=viewport.getBoundingClientRect();
+        const rows=[...q.querySelectorAll('.option-text>.visual-only')];
+        const range=document.createRange();
+        const glyph=cell=>{range.selectNodeContents(cell);return range.getBoundingClientRect();};
+        const cells=rows.map(row=>[...row.children]);
+        const separated=cells.every(row=>row.every((cell,i)=>{
+          const ink=glyph(cell),box=cell.getBoundingClientRect();
+          return ink.width>0&&ink.left>=box.left-1&&ink.right<=box.right+1&&(!i||ink.left>=glyph(row[i-1]).right);
+        }));
+        const aligned=cells.every(row=>Math.abs(row[4].getBoundingClientRect().left-cells[0][4].getBoundingClientRect().left)<1);
+        const firstVisible=cells.every(row=>glyph(row[0]).left>=bounds.left-1&&glyph(row[0]).right<=bounds.right+1);
+        viewport.scrollLeft=viewport.scrollWidth;
+        const lastVisible=cells.every(row=>glyph(row[6]).left>=bounds.left-1&&glyph(row[6]).right<=bounds.right+1);
+        viewport.scrollLeft=0;
+        const style=getComputedStyle(rows[0]);
+        return {sequences:rows.map(row=>row.textContent),separated,aligned,firstVisible,lastVisible,
+          contained:bounds.left>=frame.left-1&&bounds.right<=frame.right+1,
+          scrolls:viewport!==paper&&viewport.scrollWidth>viewport.clientWidth+1,
+          printed:style.gridTemplateColumns.split(' ').every(track=>Math.abs(parseFloat(track)-2*parseFloat(style.fontSize))<.1)};
+      });
+      const setting=width+'px at '+(percent?percent+'%':'Auto');
+      assert.deepEqual(layout.sequences,['d−c−a−b','d−b−a−c','b−d−a−c','b−c−a−d']);
+      assert.ok(layout.separated&&layout.aligned,'Chronology glyphs and boxed a at '+setting);
+      assert.ok(layout.contained&&layout.firstVisible&&layout.lastVisible,'Reachable chronology choices at '+setting);
+      if(!percent)assert.equal(layout.scrolls,false,'Unnecessary scrolling at '+setting);
+      if(width===1280)assert.ok(layout.printed,'Printed chronology column widths');
+    }
+    const viewport=question.locator('.chronology-scroll');
+    if(await viewport.evaluate(view=>view.scrollWidth>view.clientWidth+1)){
+      await viewport.press('ArrowRight');
+      await page.waitForFunction(()=>document.querySelector('#reading-q010 .chronology-scroll').scrollLeft>0);
+      await viewport.evaluate(view=>{view.scrollLeft=0;});
+    }
+    await question.locator('label[for=reading-q010-1] .option-number').click();
+    await question.locator('input[value="1"]').focus();await page.keyboard.press('ArrowDown');
+    assert.equal(await question.locator('input:checked').getAttribute('data-correct'),'true');
+    assert.equal(await question.locator('input[value="2"]').isChecked(),true);
+    assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+}
+
+async function checkMarginPlacement(browser){
+  const page=await browser.newPage(),errors=await route(page);
+  const click=selector=>page.locator(selector).first().evaluate(el=>el.click());
+  try{
+    for(const [unit,ids] of [
+      ['N1_07_2026',['vocab-q001']],
+      ['N2_1996',['reading-q010']],
+      ['N2_1999',['vocab-q001','vocab-q004','reading-q019']],
+      ['N3_1991',['reading-q031','reading-q041']],
+      ['N3_1993',['reading-q046']]
+    ]){
+      await page.goto(origin+'/papers/'+unit+'.html');
+      await click('[name=marking][value=margin]');
+      await click('[name=circle-correct][value=circle]');
+      for(const [width,text,zoom] of [[1440,100,100],[390,165,85]]){
+        await page.setViewportSize({width,height:900});
+        await page.evaluate(([text,zoom])=>{
+          for(const [id,value] of [['text-size',text],['paper-zoom',zoom]]){
+            const input=document.getElementById(id);input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));
+          }
+        },[text,zoom]);
+        await settle(page);
+        for(const id of ids){
+          const q=page.locator('#'+id);
+          await click('#'+id+' .answer-radio[data-correct=false]');
+          const state=await q.evaluate(q=>{
+            const mark=q.querySelector('.margin-answer').getBoundingClientRect();
+            const numbers=[...q.querySelectorAll('.option-number:not(.sr-only),.printed-choice')];
+            const centers=numbers.map(n=>{
+              const box=n.getBoundingClientRect(),printed=getComputedStyle(n).getPropertyValue('--printed-y');
+              return box.top+box.height*(printed?parseFloat(printed)/100:.5);
+            });
+            const target=q.querySelector('.inline-question-no,.question-no:not(.sr-only)');
+            const cross=getComputedStyle(target,'::after');
+            return {error:mark.top+mark.height/2-centers.reduce((a,b)=>a+b,0)/centers.length,
+              clear:mark.right<q.querySelector('.options-grid').getBoundingClientRect().left,
+              content:cross.content,mask:cross.maskImage,row:cross.maskPosition.split(' ').at(-1)};
+          });
+          assert.ok(Math.abs(state.error)<1&&state.clear,unit+' '+id+' at '+width+'px: '+JSON.stringify(state));
+          assert.equal(state.content,'""');assert.match(state.mask,/data:image\/svg\+xml/);assert.equal(state.row,'100%');
+          await click('#'+id+' .answer-radio[data-correct=true]');
+          const circle=await q.locator('.inline-question-no,.question-no:not(.sr-only)').evaluate(n=>{
+            const ink=getComputedStyle(n,'::after');
+            return [ink.content,ink.maskPosition.split(' ').at(-1)];
+          });
+          assert.deepEqual(circle,['""','0%'],unit+' '+id+' correct');
+        }
+      }
+    }
+    assert.deepEqual(errors,[]);
+  }finally{await page.close();}
 }
 async function checkSpoiling(browser,rubi){
   const unit='N1_workbook_2018',rows=questions(unit),mobile=rubi==='hide';
@@ -477,13 +1359,17 @@ async function checkSpoiling(browser,rubi){
     assert.equal(await checked(),1);
     assert.equal(await order.isVisible(),true);
     const graded=await styles();
-    const gutter=await question.locator('.margin-answer').evaluateAll(nodes=>nodes.map(node=>{
-      const content=getComputedStyle(node,'::before').content;
-      return {digit:content==='attr(data-choice)'?JSON.stringify(node.dataset.choice):content,
-        symbol:getComputedStyle(node,'::after').content,y:node.getBoundingClientRect().top};
-    }));
-    assert.deepEqual(gutter.map(m=>[m.digit,m.symbol]),[['"'+wrong+'"','"✕"'],['"'+key+'"','"✓"']]);
-    assert.ok(gutter[1].y>gutter[0].y);
+    const gutter=()=>question.locator('.margin-answer').evaluate(mark=>{
+      const selected=getComputedStyle(mark,'::before'),revealed=mark.querySelector('.spoiled-margin');
+      const label=mark.closest('.question').querySelector('.question-no');
+      const box=mark.getBoundingClientRect(),right=revealed?.getBoundingClientRect();
+      return {selected:selected.content,revealed:revealed?.textContent??null,
+        pairFits:right?right.left>box.left+box.width/3&&Math.abs((right.top+right.bottom-box.top-box.bottom)/2)<1:false,
+        sameInk:revealed?selected.color===getComputedStyle(revealed).color:false,
+        cross:getComputedStyle(label,'::after').content,symbol:getComputedStyle(mark,'::after').content};
+    });
+    const visiblePair={selected:'"'+wrong+'"',revealed:String(key),pairFits:true,sameInk:false,cross:'""',symbol:'none'};
+    assert.deepEqual(await gutter(),visiblePair);
     await select('star-behavior','hide');assert.equal(await order.isVisible(),false);
     await select('star-behavior','show');await select('auto-grade','hide');
     const neutral=await styles();
@@ -493,11 +1379,16 @@ async function checkSpoiling(browser,rubi){
     await select('marking','margin');
     assert.equal(await order.isVisible(),true);
     assert.equal(await question.locator('.option-feedback:visible').count(),0);
-    assert.equal(await question.locator('.spoiled-margin').evaluate(n=>getComputedStyle(n,'::after').content),'"•"');
+    const neutralPair={...visiblePair,sameInk:true,cross:'none'};
+    assert.deepEqual(await gutter(),neutralPair,'Exam mode keeps the selected and revealed digits in order');
+    await click('[data-grade]');await click('#score-dialog [data-dialog-close]');
+    assert.deepEqual(await gutter(),visiblePair);
+    await click('[data-grade]');assert.deepEqual(await gutter(),neutralPair);
     await choose(key);assert.equal(await extra.count(),0);assert.equal(await checked(),1);
     assert.deepEqual(await styles(),neutral,'Neutral revealed and selected choices use the same twelve styles');
     await select('auto-grade','show');
     assert.deepEqual(await styles(),graded,'Revealed correct choices use the real markings');
+    assert.equal((await gutter()).cross,'none','A corrected question has a plain label');
     await choose(key);assert.equal(await checked(),0);assert.equal(await order.isVisible(),false);
     await choose(wrong);await page.reload();await settle(page);
     assert.equal(await extra.count(),1);
@@ -529,7 +1420,7 @@ async function checkSpoiling(browser,rubi){
     assert.equal(await page.locator('[name=clear-spoil-warning]:checked').inputValue(),'show');
     // A neutral bulk fill stays pending until the first explicit grade.
     await click('.paper-end [data-paper-action=spoil]');await click('#confirm-paper-action');
-    const paperKey=await page.evaluate(prefix=>Object.keys(localStorage).find(k=>k.startsWith(prefix+'paper2:')),prefix);
+    const paperKey=await page.evaluate(prefix=>Object.keys(localStorage).find(k=>k.startsWith(prefix+'paper3:')),prefix);
     const savedAnswers=()=>page.evaluate(k=>JSON.parse(localStorage[k]).answers,paperKey);
     assert.equal(Object.values(await savedAnswers()).filter(a=>'firstCorrect' in a).length,0);
     await click('[data-grade]');await click('#score-dialog [data-dialog-close]');
@@ -565,7 +1456,7 @@ async function checkSpoiling(browser,rubi){
     });
     assert.equal(await dialog.isVisible(),true);
     await click('#confirm-paper-action');
-    assert.equal(await checked(),rows.filter(q=>Number.isInteger(q.key)).length);
+    assert.equal(await checked(),rows.length);
     assert.equal(await dialog.isVisible(),false);
     assert.deepEqual(errors,[]);
   }finally{await context.close();}
@@ -575,8 +1466,11 @@ async function checkTimedPaper(browser,rubi){
   const context=await browser.newContext({viewport:{width:rubi==='show'?1280:390,height:900}});
   const page=await context.newPage(),errors=await route(page);
   await context.addInitScript(()=>{
-    let now=Date.UTC(2026,10,20);Date.now=()=>now;
-    window.advancePracticeTime=seconds=>{now+=seconds*1000;window.dispatchEvent(new Event('focus'));};
+    Date.now=()=>Number(localStorage.getItem('test-clock')??Date.UTC(2026,10,20));
+    window.advancePracticeTime=seconds=>{
+      localStorage.setItem('test-clock',String(Date.now()+seconds*1000));
+      window.dispatchEvent(new Event('focus'));
+    };
   });
   const click=selector=>page.locator(selector).first().evaluate(node=>node.click());
   const answer=(q,value)=>page.locator('label[for="'+q.id+'-'+value+'"]').click();
@@ -590,14 +1484,14 @@ async function checkTimedPaper(browser,rubi){
   try{
     await page.goto(origin+'/papers/'+unit+'.html');await setRubi(page,rubi);
     assert.equal(await page.locator('[name=unclick-answer]:checked').inputValue(),'allow');
-    const settings=await page.locator('[data-settings=marking]').evaluate(root=>({
-      headings:[...root.querySelectorAll('h3')].slice(0,3).map(h=>h.textContent),
+    const settings=await page.locator('[data-settings=behavior]').evaluate(root=>({
+      headings:[...root.querySelectorAll('h3')].map(h=>h.textContent),
       labels:[...root.querySelectorAll('[name=unclick-answer]+span')].map(el=>el.firstChild.textContent),
       descriptions:[...root.querySelectorAll('[name=unclick-answer]+span small')].map(el=>el.textContent),
       font:getComputedStyle(root.querySelector('.unclick-click')).font,
       reference:getComputedStyle(root.querySelector('[name=auto-grade][value=hide]+span small')).font
     }));
-    assert.deepEqual(settings.headings,['answer mode','unclick answer','STAR behavior']);
+    assert.deepEqual(settings.headings,['answer mode','unclick answer','STAR behavior','auto-spoil','spoil all','clear/spoil warning']);
     assert.deepEqual(settings.labels,['allow','disable']);
     assert.deepEqual(settings.descriptions,['click again to unclick',"don't allow unclick"]);
     assert.equal(settings.font,settings.reference);
@@ -630,8 +1524,14 @@ async function checkTimedPaper(browser,rubi){
     await click('[name=auto-grade][value=hide]');
     await click('[name=timer-enabled][value=no]');
     await advance(5519);await grade();
-    assert.equal(await page.locator('#score-total').textContent(),'Written subtotal: 1 / 120');
+    assert.equal(await page.locator('#score-total').textContent(),'Subtotal: 1 / 120  ( 語彙 C • 文法 C )');
     assert.equal(await page.locator('#score-time').textContent(),'1:31:59 / 1:50:00');
+    assert.equal(await page.locator('#score-real-time').textContent(),'1:31:59 / 1:50:00');
+    assert.equal(await page.locator('#score-sections tr').first().locator('td').last().textContent(),'Simple linear');
+    assert.equal(await page.locator('#score-explanation').innerText(),[
+      'Simple linear: correct answers ÷ scored questions × the section maximum.',
+      'Time used: stops when you attempted the last question.','Real time: snapshots when you click Grade now.'
+    ].join('\n'));
     const breakdown=await page.locator('#score-sections tr').first().locator('td').nth(1).evaluate(cell=>({
       text:cell.textContent,correct:cell.querySelector('.score-correct').textContent,wrong:cell.querySelector('.score-wrong').textContent,
       correctColor:getComputedStyle(cell.querySelector('.score-correct')).color,wrongColor:getComputedStyle(cell.querySelector('.score-wrong')).color,
@@ -645,6 +1545,8 @@ async function checkTimedPaper(browser,rubi){
     await advance(1081);assert.equal(await page.locator('#score-time').textContent(),'1:50:00 / 1:50:00');
     assert.equal(await page.locator('#score-time').getAttribute('data-overtime'),'false');
     await advance(1264);assert.equal(await page.locator('#score-time').textContent(),'2:11:04 / 1:50:00');
+    assert.equal(await page.locator('#score-real-time').textContent(),'1:31:59 / 1:50:00');
+    assert.equal(await page.locator('#score-real-time').getAttribute('data-overtime'),'false');
     assert.equal(await page.locator('#score-time').getAttribute('data-overtime'),'true');
     assert.match(await page.locator('#score-warning').textContent(),/overtime/);
     assert.equal(await page.locator('#time-up-dialog').isVisible(),false);
@@ -656,16 +1558,40 @@ async function checkTimedPaper(browser,rubi){
     await advance(600);await click('[name=timer-enabled][value=yes]');
     assert.equal(await page.locator('#timer-display').textContent(),'1:40:00');
     if(rubi==='show')await click('[name=auto-grade][value=show]');
+    await advance(25*60);
     await page.evaluate(()=>{
-      for(const q of document.querySelectorAll('.question[data-gradable=true]')){
+      for(const q of document.querySelectorAll('.question[data-question-id]')){
         if(!q.querySelector(':checked'))q.querySelector('.answer-radio').click();
       }
     });
-    await advance(300);assert.equal(await page.locator('#timer-display').textContent(),'1:40:00');
-    await click('[data-timer-action=pause]');assert.equal(await page.locator('#timer-frozen-dialog').isVisible(),true);
-    assert.equal(await page.locator('#timer-frozen-description').textContent(),'You have attempted every question in the paper, your timer has been frozen.');
-    assert.equal(await page.locator('#timer-frozen-time').textContent(),'0:10:00 / 1:50:00');
-    await click('#timer-frozen-dialog [data-dialog-close]');
+    await advance(4*60);assert.equal(await page.locator('#timer-display').textContent(),'1:15:00');
+    const frozenMessage='You have attempted every question in the paper, your timer has been frozen.';
+    for(const [mode,message] of [
+      ['show',frozenMessage],
+      ['hide',frozenMessage+' Real time is still running until the moment you click Grade now.']
+    ]){
+      await click('[name=auto-grade][value='+mode+']');
+      for(const scope of ['#timer-banner','#timer-settings']){
+        await click(scope+' [data-timer-action=pause]');
+        assert.equal(await page.locator('#timer-frozen-dialog').isVisible(),true);
+        assert.equal(await page.locator('#timer-frozen-description').textContent(),message);
+        assert.equal(await page.locator('#timer-frozen-time').textContent(),'0:35:00 / 1:50:00');
+        await click('#timer-frozen-dialog [data-dialog-close]');
+      }
+    }
+    await answer(second,second.key);await grade();
+    assert.equal(await page.locator('#score-time').textContent(),'0:35:00 / 1:50:00');
+    assert.equal(await page.locator('#score-real-time').textContent(),'0:39:00 / 1:50:00');
+    assert.equal(await page.locator('[data-grade]').first().textContent(),'Hide grade');
+    await advance(60);await closeScore();await grade();await advance(3*60);await grade();
+    assert.equal(await page.locator('#score-real-time').textContent(),'0:43:00 / 1:50:00');
+    await page.goto(origin+'/levels/N1.html');await advance(24*3600);
+    await page.goto(origin+'/papers/'+unit+'.html');await grade();
+    assert.equal(await page.locator('#score-time').textContent(),'0:35:00 / 1:50:00');
+    assert.equal(await page.locator('#score-real-time').textContent(),'24:43:00 / 1:50:00');
+    assert.equal(await page.locator('#score-real-time').getAttribute('data-overtime'),'true');
+    assert.equal(await page.locator('#time-up-dialog').isVisible(),false);
+    await closeScore();await grade();
     await click('[name=timer-direction][value=up]');await setTime('current','2:11:04');await click('[data-timer-action=pause]');
     assert.equal(await page.locator('#timer-frozen-time').textContent(),'2:11:04 / 1:50:00');
     assert.equal(await page.locator('#timer-frozen-time').getAttribute('data-overtime'),'true');
@@ -676,6 +1602,7 @@ async function checkTimedPaper(browser,rubi){
     await setTime('limit','2:00:00');await setTime('current','1:45:00');await advance(30);
     await click('[name=auto-grade][value=hide]');await grade();
     assert.equal(await page.locator('#score-time').textContent(),'0:15:00 / 2:00:00');
+    assert.equal(await page.locator('#score-real-time').textContent(),'0:15:30 / 2:00:00');
     assert.equal(await page.locator('#score-warning').isVisible(),false);
     await closeScore();await page.reload();await advance(60);
     assert.equal(await page.locator('#timer-display').textContent(),'1:45:00');
@@ -692,8 +1619,18 @@ async function checkTimedPaper(browser,rubi){
       await peer.goto(page.url());
       await answer(first,first.key);
       await peer.waitForFunction(()=>document.querySelectorAll('.answer-radio:checked').length===70);
+      await grade();await grade();
+      const submitted=await page.locator('#score-real-time').textContent();
       await peer.locator('label[for="'+first.id+'-'+first.key+'"]').click();
-      await page.waitForFunction(()=>document.querySelectorAll('.answer-radio:checked').length===69);
+      await peer.locator('#timer-limit-form').evaluate(form=>{
+        form.querySelector('input').value='3:00:00';form.requestSubmit();
+      });
+      await peer.locator('[data-grade]').first().evaluate(button=>button.click());
+      assert.match(await peer.locator('#score-real-time').textContent(),/ \/ 3:00:00$/);
+      await page.bringToFront();
+      await page.waitForFunction(()=>document.querySelectorAll('.answer-radio:checked').length===69&&document.querySelector('#score-time').textContent.endsWith(' / 3:00:00'));
+      assert.equal(await page.locator('#score-real-time').textContent(),submitted,'Another tab cannot rewrite the open report’s snapshot or its limit');
+      await closeScore();
       await peer.close();await page.reload();
       assert.equal(await page.locator('.answer-radio:checked').count(),69);
       assert.equal(await page.locator('#timer-banner').getAttribute('data-paused'),'true');
@@ -702,54 +1639,432 @@ async function checkTimedPaper(browser,rubi){
     assert.deepEqual(errors,[]);
   }finally{await context.close();}
 }
+async function checkHistoricalScoring(browser){
+  const page=await browser.newPage(),errors=await route(page);
+  const click=selector=>page.locator(selector).first().evaluate(button=>button.click());
+  const methods=()=>page.locator('#score-sections tr td:last-child').allTextContents();
+  try{
+    const unit='N1_1996',rows=questions(unit);
+    const selectCorrect=id=>click('#'+id+'-'+rows.find(q=>q.id===id).key);
+    await page.goto(origin+'/papers/'+unit+'.html');await click('[name=auto-grade][value=hide]');
+    await selectCorrect('vocab-q001');await click('[data-grade]');
+    const vocabulary=page.locator('#score-sections tr').first().locator('td').first();
+    assert.equal(await vocabulary.textContent(),'1 / 100');
+    assert.deepEqual(await methods(),['Verified historical weights','Verified historical weights']);
+    await click('#score-dialog [data-dialog-close]');await click('[data-grade]');
+    await selectCorrect('vocab-q001');await selectCorrect('vocab-q041');await click('[data-grade]');
+    assert.equal(await vocabulary.textContent(),'2 / 100');
+    await page.goto(origin+'/papers/N4_2001.html');await click('[data-grade]');
+    assert.deepEqual(await methods(),['Verified historical weights','Simple linear']);
+    assert.match(await page.locator('#score-source a').getAttribute('href'),/N_3-4_2001\.pdf$/);
+    assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+}
+async function checkLlmPromptVisits(browser){
+  const first=origin+'/papers/N1_07_2022.html',second=origin+'/papers/N3_workbook_2018.html';
+  const legacy=prefix+'llm-prompt:',template='Study {unit_name}';
+  const saved=[
+    {name:prefix+'preferences',value:JSON.stringify({remember:true,values:{llmPrompt:template,timerEnabled:false,spacingVersion:2}})},
+    {name:legacy+'N1_07_2022',value:'"Old draft"'},{name:legacy+'unopened',value:'null'},
+    {name:prefix+'paper2:unopened',value:'{"position":42}'},{name:'other:llm-prompt:keep',value:'keep'}
+  ];
+  const context=await browser.newContext({storageState:{cookies:[],origins:[{origin,localStorage:saved}]}});
+  await context.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copiedExport=text;}}}));
+  const page=await context.newPage(),errors=await route(page);
+  const editor=page.locator('#llm-paper-prompt'),settingsField=page.locator('#llm-default-prompt');
+  const activate=selector=>page.locator(selector).first().evaluate(el=>el.click());
+  const saveTemplate=async text=>{
+    await page.locator('#settings>summary').click();
+    await page.locator('[name=settings-view][value=llm]+span').click();
+    await settingsField.fill(text);
+    await page.locator('#llm-save').click();await page.locator('#close-settings').click();
+  };
+  const copiedJson=async()=>{
+    await activate('#llm-export');
+    const text=await page.evaluate(()=>window.copiedExport),json=JSON.parse(text);
+    assert.equal(text,JSON.stringify(json,null,2),'A blank prompt copies plain JSON');
+    return json;
+  };
+  try{
+    await page.goto(origin+'/index.html');
+    const stored=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+    assert.ok(!Object.keys(stored).some(key=>key.startsWith(legacy)));
+    assert.equal(stored[prefix+'paper2:unopened'],'{"position":42}');
+    assert.equal(stored['other:llm-prompt:keep'],'keep');
+    await page.goto(first);
+    const firstPrompt=template.replace('{unit_name}',await page.locator('#score-title').textContent());
+    assert.equal(await editor.inputValue(),firstPrompt);
+    await editor.fill('Keep this while Export is hidden');
+    await activate('[name=llm-enabled][value=no]');await activate('[name=llm-enabled][value=yes]');
+    await activate('[name=auto-grade][value=hide]');await activate('[name=auto-grade][value=show]');
+    assert.equal(await editor.inputValue(),'Keep this while Export is hidden');
+    await page.goto(second);
+    const secondTitle=await page.locator('#score-title').textContent();
+    await editor.fill('Another visit');
+    await page.goBack();assert.equal(await editor.inputValue(),firstPrompt);
+    await page.goForward();assert.equal(await editor.inputValue(),template.replace('{unit_name}',secondTitle));
+
+    // Exercise the restored-document path even when the automation browser disables its history cache.
+    await editor.fill('Cached draft');
+    await page.evaluate(()=>{
+      navigator.clipboard.writeText=async()=>{throw new Error('Permission denied');};
+      document.execCommand=()=>false;
+    });
+    await activate('#llm-export');
+    await page.locator('#llm-manual-copy[open]').waitFor();
+    await page.evaluate(prefix=>{
+      const key=prefix+'preferences',record=JSON.parse(localStorage.getItem(key));
+      record.values.llmPrompt='Latest {unit_name}';localStorage.setItem(key,JSON.stringify(record));
+      window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+    },prefix);
+    assert.equal(await editor.inputValue(),'Latest '+secondTitle);
+    assert.equal(await page.locator('#llm-manual-copy').count(),0);
+    await page.evaluate(()=>{navigator.clipboard.writeText=async text=>{window.copiedExport=text;};});
+    await activate('#remember');
+    await editor.fill('Draft while browser saving is off');
+    await saveTemplate('My shared prompt');
+    await activate('#remember');
+    assert.equal(await editor.inputValue(),'Draft while browser saving is off');
+    await page.reload();assert.equal(await editor.inputValue(),'My shared prompt');
+    for(const [scope,position,value] of [['wrong','beginning',''],['full','end',' \t\n ']]){
+      await activate('[name=llm-scope][value='+scope+']');await activate('[name=llm-position][value='+position+']');
+      await editor.fill(value);
+      assert.equal((await copiedJson()).export_scope,scope);
+    }
+    await saveTemplate('');await page.goto(first);
+    assert.equal(await editor.inputValue(),'');
+    assert.equal((await copiedJson()).unit,'N1_07_2022');
+    assert.ok(!(await page.evaluate(()=>Object.keys(localStorage))).some(key=>key.startsWith(legacy)));
+    await page.locator('#settings>summary').click();await activate('[name=settings-view][value=llm]');
+    await fillStorage(page,16);
+    const retryPrompt='Review my answers. '.repeat(30),save=page.locator('#llm-save');
+    await settingsField.fill(retryPrompt);await save.click();
+    assert.equal(await save.isEnabled(),true);assert.equal(await settingsField.inputValue(),retryPrompt);
+    assert.equal(await page.locator('#llm-save-error').isVisible(),true);
+    assert.equal(await page.evaluate(()=>!window.dispatchEvent(new Event('beforeunload',{cancelable:true}))),true);
+    await page.evaluate(()=>localStorage.removeItem('quota-test-filler'));await save.click();
+    assert.equal(await save.isDisabled(),true);assert.equal(await page.locator('#llm-save-error').isVisible(),false);
+    await page.reload();assert.equal(await settingsField.inputValue(),retryPrompt);
+    const reset=async(selector='#llm-reset-paper-website')=>{await activate(selector);await activate('#llm-confirm .warning-confirm');};
+    const error=page.locator('#llm-paper-reset-error');
+    const denyWrites=()=>page.evaluate(()=>{
+      window.realSetItem=Storage.prototype.setItem;window.prefAttempts=0;
+      Storage.prototype.setItem=function(key,value){
+        if(key.endsWith(':preferences')){window.prefAttempts++;throw new DOMException('Denied','SecurityError');}
+        return window.realSetItem.call(this,key,value);
+      };
+    });
+    await editor.fill('Keep my paper draft');await denyWrites();
+    await page.locator('#settings>summary').click();await activate('[name=settings-view][value=browser]');
+    await activate('#reset-preferences');await activate('#reset-preferences-dialog .warning-confirm');
+    await page.locator('#close-settings').click();await reset();
+    assert.equal(await error.isVisible(),true);assert.equal(await editor.inputValue(),'Keep my paper draft');
+    assert.equal(await settingsField.inputValue(),retryPrompt);
+    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).values.llmPrompt,prefix+'preferences'),retryPrompt);
+    await page.locator('#settings>summary').click();await activate('[name=settings-view][value=llm]');
+    const settingsError=page.locator('#llm-save-error');
+    await reset('#llm-reset-default');
+    assert.ok(await settingsError.isVisible());assert.ok(await save.isEnabled());
+    await save.click();assert.ok(await settingsError.isVisible());
+    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).values.llmPrompt,prefix+'preferences'),retryPrompt);
+    await page.evaluate(()=>Storage.prototype.setItem=window.realSetItem);await reset('#llm-reset-default');
+    assert.equal(await settingsError.isVisible(),false);
+    assert.equal(await page.evaluate(key=>Object.hasOwn(JSON.parse(localStorage.getItem(key)).values,'llmPrompt'),prefix+'preferences'),false);
+    await page.locator('#close-settings').click();
+    assert.equal(await error.isVisible(),false);assert.equal(await save.isDisabled(),true);
+    const builtIn=await editor.inputValue();assert.notEqual(builtIn,'Keep my paper draft');
+    await editor.fill('Only this paper changed');await denyWrites();await reset();
+    assert.equal(await editor.inputValue(),builtIn);assert.equal(await page.evaluate(()=>window.prefAttempts),0);
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+}
+async function checkLlmExport(browser){
+  const context=await browser.newContext({viewport:{width:390,height:844}});
+  await context.addInitScript(()=>{
+    Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copiedExport=text;}}});
+  });
+  const page=await context.newPage(),errors=await route(page);
+  const click=selector=>page.locator(selector).click();
+  const radio=(name,value)=>click('label:has(>input[name='+name+'][value='+value+'])');
+  const settings=async tab=>{
+    await click('#settings>summary');
+    await radio('settings-view',tab);
+  };
+  const copy=async()=>{
+    await page.evaluate(()=>{window.copiedExport=null;});
+    await click('#llm-export');
+    const copied=await page.evaluate(()=>window.copiedExport);
+    assert.ok(copied,'The button wrote a clipboard message');
+    return {copied,data:JSON.parse(copied.split('```json\n')[1].split('\n```')[0])};
+  };
+  const allQuestions=result=>result.sections.flatMap(s=>s.groups.flatMap(g=>g.questions));
+  const choose=(where,id,value)=>where.locator('#'+id+'-'+value).evaluate(input=>input.click());
+  const unit='N3_workbook_2018',url=origin+'/papers/'+unit+'.html',title='N3 2018 · Official Practice Workbook Vol. 2';
+  try{
+    await page.goto(url);
+    const editor=page.locator('#llm-paper-prompt'),globalPrompt=page.locator('#llm-default-prompt');
+    const builtIn=await globalPrompt.inputValue();
+    const widths=async()=>{
+      const result=[];
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});
+        result.push(await editor.evaluate(node=>node.getBoundingClientRect().width));
+      }
+      return result;
+    };
+    assert.equal(await editor.inputValue(),builtIn.replace('{unit_name}',title));
+    assert.equal(await page.locator('#llm-paper-help').textContent(),'Edits last until you reload or leave this paper. To change the starting prompt for future visits, use Settings → LLM.');
+    assert.equal(await page.locator('[data-practice=bottom] #llm-export').isVisible(),true);
+    const paperWidths=await widths();
+    const blank=(await copy()).data;
+    assert.deepEqual([blank.correct_answers,blank.total_questions,blank.sections],[0,questions(unit).length,[]]);
+    const resetLabels=['reset settings prompt','reset website prompt'];
+    assert.deepEqual(await page.locator('.llm-paper-editor .button-row button').allTextContents(),resetLabels);
+    const gap=selector=>page.locator(selector).evaluate(el=>getComputedStyle(el).columnGap);
+    assert.equal(await gap('.llm-paper-editor .button-row'),await gap('.browser-actions'));
+    assert.deepEqual(await page.locator('[name=settings-view]+span').allTextContents(),['paper','behavior','marking','theme','timer','LLM','browser']);
+    await settings('llm');
+    assert.deepEqual(await page.locator('[data-settings=llm] h3').allTextContents(),['LLM','export behavior','insert location','prompt']);
+    assert.deepEqual(await page.locator('[name=llm-scope]+span small').allTextContents(),['Q3 ✕','Q1 ✓ · Q2 — · Q3 ✕']);
+    assert.deepEqual(await page.locator('[data-settings=llm] p span').allTextContents(),['wrong','correct','unanswered']);
+    const textColor=await page.locator('body').evaluate(el=>getComputedStyle(el).color);
+    assert.equal(await page.locator('[data-settings=llm] p .score-unanswered').evaluate(el=>getComputedStyle(el).color),textColor);
+    assert.equal(await page.locator('[name=llm-scope][value=full]+span [title=unanswered]').evaluate(el=>getComputedStyle(el).color),textColor);
+    assert.deepEqual(await page.locator('.llm-settings-editor button').allTextContents(),['save settings prompt','reset website prompt']);
+    await globalPrompt.fill('unsaved');
+    await radio('settings-view','timer');
+    assert.equal(await page.locator('#llm-confirm').isVisible(),true);
+    await click('#llm-confirm .warning-cancel');
+    assert.equal(await globalPrompt.inputValue(),'unsaved');
+    await radio('settings-view','timer');
+    await click('#llm-confirm .warning-confirm');
+    assert.equal(await page.locator('[name=settings-view][value=timer]').isChecked(),true);
+    await radio('settings-view','llm');
+    assert.equal(await globalPrompt.inputValue(),builtIn);
+    await globalPrompt.fill('discard when closing');
+    await page.keyboard.press('Escape');
+    await click('#llm-confirm .warning-confirm');
+    assert.equal(await page.locator('#settings').getAttribute('open'),null);
+    await settings('llm');
+    assert.equal(await globalPrompt.inputValue(),builtIn);
+    await globalPrompt.fill('Review {unit_name}');
+    await click('#llm-save');
+    await click('#close-settings');
+    assert.equal(await editor.inputValue(),'Review '+title);
+    await editor.fill('This paper only');
+    await page.reload();
+    assert.equal(await editor.inputValue(),'Review '+title);
+    await editor.fill('This paper only');
+    const peer=await context.newPage(),peerErrors=await route(peer);
+    await peer.goto(origin+'/papers/N4_workbook_2018.html');
+    assert.match(await peer.locator('#llm-paper-prompt').inputValue(),/^Review N4 2018/);
+    await peer.locator('#llm-paper-prompt').fill('Keep this other paper’s prompt');
+    await click('#llm-reset-paper');
+    assert.equal(await page.locator('#llm-confirm-text').textContent(),"Restore the prompt from settings for this paper? This won't reset the default website's global prompt and it won't change your saved prompt in settings. This action cannot be undone.");
+    await click('#llm-confirm .warning-cancel');
+    assert.equal(await editor.inputValue(),'This paper only');
+    await click('#llm-reset-paper');
+    await click('#llm-confirm .warning-confirm');
+    assert.equal(await editor.inputValue(),'Review '+title);
+    const reading=questions(unit).find(q=>q.id==='reading-q028');
+    await choose(page,'vocab-q001',2);await choose(page,'vocab-q001',4);
+    await choose(page,reading.id,reading.key%4+1);
+    const storedAnswers=()=>page.evaluate(prefix=>{
+      const {paper}=JSON.parse(document.getElementById('page-data').textContent);
+      return JSON.parse(localStorage.getItem(prefix+'paper3:'+(paper.storage_unit||paper.unit))).answers;
+    },prefix);
+    const beforeCopy=await storedAnswers(),wrong=await copy();
+    assert.deepEqual(await storedAnswers(),beforeCopy);
+    assert.ok(wrong.copied.startsWith('Review '+title+'\n\n'));
+    assert.equal(wrong.data.answer_basis,'first_graded_choice');
+    assert.deepEqual([wrong.data.correct_answers,wrong.data.total_questions],[0,questions(unit).length]);
+    assert.deepEqual(allQuestions(wrong.data).map(q=>[q.id,q.user_answer,q.current_answer,q.key,q.result]),
+      [['vocab-q001',2,4,4,'wrong'],[reading.id,reading.key%4+1,reading.key%4+1,reading.key,'wrong']]);
+    assert.match(allQuestions(wrong.data)[0].stem,/<u>観客<\/u>/);
+    assert.equal(wrong.data.sections[1].groups[0].context[0].id,'reading-b006');
+    assert.equal(await page.locator('#toast').textContent(),'Copied to clipboard');
+    await settings('llm');
+    await radio('llm-scope','full');await radio('llm-position','end');
+    await radio('settings-view','behavior');await radio('auto-grade','hide');await click('#close-settings');
+    assert.equal(await page.locator('#llm-export').isVisible(),false);
+    await click('[data-practice=top] [data-grade]');
+    assert.equal(await page.locator('#llm-disclosure').getAttribute('open'),null);
+    await click('#llm-disclosure summary');
+    assert.deepEqual(await widths(),paperWidths,'The bottom and report editors have the same width across breakpoints');
+    assert.deepEqual(await page.locator('#llm-disclosure .button-row button').allTextContents(),resetLabels);
+    assert.equal(await editor.inputValue(),'Review '+title);
+    await editor.fill('Report prompt');
+    await peer.goto(url);
+    assert.equal(await peer.locator('#llm-paper-prompt').inputValue(),'Review '+title);
+    await choose(peer,'vocab-q001',3);
+    await peer.locator('[data-grade]').first().evaluate(button=>button.click());
+    await peer.locator('#llm-disclosure summary').click();
+    await peer.locator('#llm-paper-prompt').fill('Separate draft in the same paper');
+    await page.waitForFunction(()=>document.querySelector('#vocab-q001-3').checked);
+    const full=await copy(),all=allQuestions(full.data);
+    assert.ok(full.copied.endsWith('\n\nReport prompt'));
+    assert.equal(full.data.answer_basis,'grade_now_snapshot');
+    assert.deepEqual([full.data.correct_answers,full.data.total_questions],[1,questions(unit).length]);
+    assert.equal(all.length,questions(unit).length);assert.ok(all.every(q=>!Object.hasOwn(q,'current_answer')));
+    assert.deepEqual([all[0].user_answer,all[0].key,all[0].result],[4,4,'correct']);
+    assert.equal(all[1].user_answer,null);assert.equal(all[1].result,'unanswered');
+    assert.equal(await page.locator('#score-dialog #toast').isVisible(),true);
+    assert.equal(await page.locator('#score-dialog').isVisible(),true);
+    await page.evaluate(()=>{
+      navigator.clipboard.writeText=async()=>{throw new Error('Permission denied');};
+      document.execCommand=command=>{
+        if(command!=='copy')return false;
+        window.copiedExport=document.activeElement.value;return true;
+      };
+    });
+    assert.equal((await copy()).copied,full.copied);
+    await page.evaluate(()=>{document.execCommand=()=>false;});
+    await click('#llm-export');
+    assert.equal(await page.locator('#llm-manual-copy textarea').inputValue(),full.copied);
+    await click('#llm-manual-copy button');
+    await page.evaluate(()=>{navigator.clipboard.writeText=async text=>{window.copiedExport=text;};});
+    await click('#score-dialog [data-dialog-close]');
+    await click('[data-practice=bottom] [data-grade]');await click('[data-practice=bottom] [data-grade]');
+    assert.equal(await page.locator('#llm-disclosure').getAttribute('open'),null);
+    assert.equal(allQuestions((await copy()).data)[0].user_answer,3);
+    await click('#llm-disclosure summary');
+    const websiteWarning='Restore the recommended prompt for all papers? This will replace your settings prompt and the prompt in this paper with the website prompt. This action cannot be undone.';
+    await click('#llm-reset-paper-website');
+    assert.equal(await page.locator('#llm-confirm-text').textContent(),websiteWarning);
+    await click('#llm-confirm .warning-cancel');
+    assert.equal(await editor.inputValue(),'Report prompt');
+    assert.equal(await globalPrompt.inputValue(),'Review {unit_name}');
+    await click('#llm-reset-paper-website');await click('#llm-confirm .warning-confirm');
+    assert.equal(await page.locator('#score-dialog').isVisible(),true);
+    assert.equal(await editor.inputValue(),builtIn.replace('{unit_name}',title));
+    assert.equal(await globalPrompt.inputValue(),builtIn);
+    await peer.waitForFunction(expected=>document.querySelector('#llm-default-prompt').value===expected,builtIn);
+    assert.equal(await peer.locator('#llm-paper-prompt').inputValue(),'Separate draft in the same paper');
+    await editor.fill('Draft before resetting in Settings');
+    await peer.goto(origin+'/papers/N4_workbook_2018.html');
+    assert.equal(await peer.locator('#llm-paper-prompt').inputValue(),builtIn.replace('{unit_name}',await peer.locator('#score-title').textContent()));
+    assert.equal(await peer.locator('#llm-default-prompt').inputValue(),builtIn);
+    await peer.goto(url);
+    assert.equal(await peer.locator('#llm-paper-prompt').inputValue(),builtIn.replace('{unit_name}',title));
+    await click('#score-dialog [data-dialog-close]');
+    await settings('llm');
+    await globalPrompt.fill('A different default');await click('#llm-save');
+    assert.equal(await editor.inputValue(),'Draft before resetting in Settings');
+    await peer.waitForFunction(()=>document.querySelector('#llm-paper-prompt').value==='A different default');
+    await click('#llm-reset-default');
+    assert.equal(await page.locator('#llm-confirm-text').textContent(),websiteWarning);
+    await click('#llm-confirm .warning-confirm');
+    assert.equal(await globalPrompt.inputValue(),builtIn);
+    assert.equal(await editor.inputValue(),builtIn.replace('{unit_name}',title));
+    await radio('llm-enabled','no');await click('#close-settings');
+    for(const [other,letters] of [['N4_workbook_2018','( 語彙 C • 文法 C • 読解 C )'],['N4_1996',null]]){
+      await page.goto(origin+'/papers/'+other+'.html');await click('[data-practice=bottom] [data-grade]');
+      const subtotal=await page.locator('#score-total').textContent();
+      assert.ok(subtotal.startsWith('Subtotal:'));
+      if(letters)assert.ok(subtotal.endsWith(letters));else assert.ok(!subtotal.includes('('));
+      assert.equal(await page.locator('#llm-export').isVisible(),false);
+    }
+    assert.deepEqual(errors,[]);assert.deepEqual(peerErrors,[]);
+  }finally{await context.close();}
+}
 (async()=>{
   const browser=await browsers[engine].launch({headless:true,...(process.env.ASTRA_BROWSER?{executablePath:process.env.ASTRA_BROWSER}:{})});let checks=0;
   try{
-    await checkNearQuotaSave(browser);checks++;console.log('PASS edited answers, bookmarks, and answer 81 after near-quota migration');
-    await checkNearQuotaTimer(browser);await checkNearQuotaTimer(browser,54000,16);
+    if(process.argv.includes('--cloze-punctuation')){
+      const units=fs.readdirSync(path.join(site,'assets/questions')).filter(name=>name.endsWith('.js')).map(name=>name.slice(0,-3));
+      await checkStarPunctuation(browser);await checkClozePunctuation(browser,units);
+      return await checkReviewPunctuation(browser);
+    }
+    await checkReaderLineEnds(browser);checks++;console.log('PASS worked STAR choices, punctuation, glossary notes, currency and passage references');
+    await checkPrintedColumns(browser);checks++;console.log('PASS printed rows and answer choices at Auto and enlarged text');
+    await checkChronologyChoices(browser);checks++;console.log('PASS historical chronology glyphs, scrolling and answer selection');
+    if(baseline){await checkCachedGrading(browser);checks++;console.log('PASS cached grading, corrected first tries and genuine pre-correction saves');}
+    await checkLlmPromptVisits(browser);checks++;console.log('PASS visit-only paper prompts, legacy cleanup, navigation and JSON-only exports');
+    await checkLlmExport(browser);checks++;console.log('PASS LLM settings, paper prompts, clipboard contents and report snapshots');
+    if(process.argv.includes('--llm-export'))return;
+    await checkNumberMarks(browser);checks++;console.log('PASS handwritten marks, preview, illustrated answers and page seeds');
+    await checkMarginPlacement(browser);checks++;console.log('PASS margin digits and question crosses in modern and historical layouts');
+    await checkHistoricalScoring(browser);checks++;console.log('PASS historical weights and section-specific linear fallback');
+    await checkPendingBookmark(browser);await checkNearQuotaSave(browser);checks++;console.log('PASS edited answers, bookmarks, and answer 81 after near-quota migration');
+    await checkNearQuotaTimer(browser);await checkNearQuotaTimer(browser,54000,16);await checkNearQuotaTimer(browser,0,16,2);await checkNearQuotaTimer(browser,0,0,2,true);
     checks++;console.log('PASS paused imported timers survive near-quota reloads with and without a clock offset');
     await checkExampleBubbles(browser);checks++;
-    await checkMobileExamples(browser);checks++;
+    await checkMobileExamples(browser);await checkStarPunctuation(browser);checks++;
+    await checkClozePunctuation(browser,['N5_sample_2009','N3_2000','N3_1996','N4_1998','N1_2006']);checks++;
+    await checkWidePassageFrame(browser);checks++;console.log('PASS centered passage frame at four widths with and without JavaScript');
+    await checkClozeAlignment(browser);checks++;console.log('PASS calibrated cloze frame and reflow clearance');
+    await checkClozeZoomReload(browser);checks++;console.log('PASS cloze spacing across interactive zoom and reload');
+    await checkOriginalClozeSpacing(browser);checks++;console.log('PASS fixed Original PDF geometry in six readers with both rubi settings');
+    const referenceCommit=baseline&&cp.execFileSync('git',['rev-parse',baseline],{cwd:root,encoding:'utf8',windowsHide:true}).trim();
     for(const unit of ['N1_1999','N3_07_2012','N5_sample_2009']){
       const context=await browser.newContext({viewport:{width:1280,height:900}}),page=await context.newPage(),errors=await route(page);
       await context.addInitScript(({prefix})=>{if(!localStorage.getItem(prefix+'preferences'))localStorage.setItem(prefix+'preferences',JSON.stringify({remember:true,values:{timerEnabled:false,spacingVersion:2}}));},{prefix});
       await page.goto(origin+'/papers/'+unit+'.html');await settle(page);
-      const referenceContext=await browser.newContext({storageState:await context.storageState(),viewport:{width:1280,height:900}}),reference=await referenceContext.newPage();
+      const settings={storageState:await context.storageState(),viewport:{width:1280,height:900}};
+      const reference=await browser.newPage(settings);
       const referenceErrors=await route(reference,true);await reference.goto(origin+'/papers/'+unit+'.html');await settle(reference);
+      const printed=referenceCommit==='4d31c8bd9214cc7e5170cb3b90cb8e70b5a682ff'?await browser.newPage(settings):null;
+      let printedErrors=[];
+      if(printed){
+        printedErrors=await route(printed,'339151ac');
+        await printed.goto(origin+'/papers/'+unit+'.html');await settle(printed);
+      }
+      if(baseline)await Promise.all([reference,printed].filter(Boolean).map(bindReferencePunctuation));
+      const pages=printed?[page,reference,printed]:[page,reference];
+      const settlePages=()=>Promise.all(pages.map(settle));
+      const resize=async width=>{
+        await Promise.all(pages.map(target=>target.setViewportSize({width,height:900})));await settlePages();
+      };
+      // Older sheets wrap the kana answer label. Give that reference the
+      // single-line measure before comparing the rest of the paper on resize.
+      if(baseline&&!asset('assets/pdf-typography.css',true).includes('--printed-label-width')){
+        await reference.addStyleTag({content:
+          '.answer-example-label:has(>.wakachi){width:max-content;min-width:calc(var(--nominal-em) * var(--example-answer-label-width-em,2.8))}'});
+        await settle(reference);
+      }
+      const beforeCalibration=Boolean(baseline)&&await reference.evaluate(()=>{
+        const slot=document.querySelector('.cloze-slot[data-cloze-label]');
+        return Boolean(slot&&!getComputedStyle(slot).getPropertyValue('--cloze-box-frame-height-pt').trim());
+      });
+      const compareReference=async label=>{
+        const blocks=printed?approvedSpacing[unit]:[];
+        const [actual,stable,accepted]=await Promise.all(pages.map(p=>geometry(p,p!==reference&&beforeCalibration,blocks)));
+        const reason=unit+' '+label;
+        compare(actual,printed?spacingReference(stable,accepted,actual,reason):stable,reason);
+      };
       for(const width of [1280,1100,390,900,650,1280]){
-        await page.setViewportSize({width,height:900});await settle(page);
-        await reference.setViewportSize({width,height:900});await settle(reference);
-        compare(await geometry(page),await geometry(reference),unit+' at '+width);assert.deepEqual(referenceErrors,[]);checks++;
+        await resize(width);
+        await compareReference('at '+width);assert.deepEqual(referenceErrors,[]);checks++;
       }
       await page.evaluate(()=>{window.auditProbes=0;new MutationObserver(rows=>{for(const row of rows)for(const n of row.addedNodes)if(n.nodeType===1&&n.getAttribute('aria-hidden')==='true'&&n.style.visibility==='hidden')window.auditProbes++;}).observe(document.querySelector('.paper'),{subtree:true,childList:true});document.querySelector('#settings').open=true;window.dispatchEvent(new Event('resize'));});
       await settle(page);assert.equal(await page.evaluate(()=>window.auditProbes),0,'Opening settings must reuse measurements');
       await page.evaluate(()=>{const field=document.querySelector('#text-size');field.value=130;field.dispatchEvent(new Event('input',{bubbles:true}));});await settle(page);
       assert.ok(await page.evaluate(()=>window.auditProbes)>0,'Text changes must invalidate measurements');
-      await reference.evaluate(()=>{document.querySelector('#settings').open=true;const field=document.querySelector('#text-size');field.value=130;field.dispatchEvent(new Event('input',{bubbles:true}));});await settle(reference);
-      compare(await geometry(page),await geometry(reference),unit+' enlarged text');
-      for(const target of [page,reference])await target.evaluate(()=>{document.querySelector('#auto-text').click();const field=document.querySelector('#paper-zoom');field.value=170;field.dispatchEvent(new Event('input',{bubbles:true}));});
-      await settle(page);await settle(reference);compare(await geometry(page),await geometry(reference),unit+' detached manual zoom');
-      for(const width of [780,690,650,390]){await page.setViewportSize({width,height:900});await reference.setViewportSize({width,height:900});await settle(page);await settle(reference);compare(await geometry(page),await geometry(reference),unit+' manual zoom at '+width);}
-      for(const target of [page,reference])await target.evaluate(()=>{document.querySelector('[name=spacing][value=compact]').click();document.querySelector('[data-zoom=fit]').click();});
-      await settle(page);await settle(reference);compare(await geometry(page),await geometry(reference),unit+' compact spacing and fit width');
+      for(const target of pages.slice(1))await target.evaluate(()=>{document.querySelector('#settings').open=true;const field=document.querySelector('#text-size');field.value=130;field.dispatchEvent(new Event('input',{bubbles:true}));});await settlePages();
+      await compareReference('enlarged text');
+      for(const target of pages)await target.evaluate(()=>{document.querySelector('#auto-text').click();const field=document.querySelector('#paper-zoom');field.value=170;field.dispatchEvent(new Event('input',{bubbles:true}));});
+      await settlePages();await compareReference('detached manual zoom');
+      for(const width of [780,690,650,390]){await resize(width);await compareReference('manual zoom at '+width);}
+      for(const target of pages)await target.evaluate(()=>{document.querySelector('[name=spacing][value=compact]').click();document.querySelector('[data-zoom=fit]').click();});
+      await settlePages();await compareReference('compact spacing and fit width');
       for(const width of [390,1280]){
-        for(const target of [page,reference]){
+        for(const target of pages){
           await target.setViewportSize({width,height:900});
           await target.evaluate(()=>{document.querySelector('#source-text').click();document.querySelector('[name=spacing][value=standard]').click();document.querySelector('[data-zoom=auto]').click();});await settle(target);
         }
         for(const percent of [25,100,140,151,175,250,500,100]){
-          for(const target of [page,reference]){await target.evaluate(value=>{const slider=document.querySelector('#paper-zoom');slider.value=value;slider.dispatchEvent(new Event('input',{bubbles:true}));},percent);await settle(target);}
-          compare(await geometry(page),await geometry(reference),unit+' zoom '+percent+' at '+width);checks++;
+          for(const target of pages){await target.evaluate(value=>{const slider=document.querySelector('#paper-zoom');slider.value=value;slider.dispatchEvent(new Event('input',{bubbles:true}));},percent);await settle(target);}
+          await compareReference('zoom '+percent+' at '+width);checks++;
         }
         // Two controls can change before a paint on a busy machine. Auto must
         // establish the same layout before manual magnification detaches it.
-        for(const target of [page,reference])await target.evaluate(()=>{document.querySelector('[data-zoom=fit]').click();document.querySelector('[data-zoom=auto]').click();const slider=document.querySelector('#paper-zoom');slider.value=170;slider.dispatchEvent(new Event('input',{bubbles:true}));});
-        await settle(page);await settle(reference);compare(await geometry(page),await geometry(reference),unit+' pending Auto at '+width);checks++;
+        for(const target of pages)await target.evaluate(()=>{document.querySelector('[data-zoom=fit]').click();document.querySelector('[data-zoom=auto]').click();const slider=document.querySelector('#paper-zoom');slider.value=170;slider.dispatchEvent(new Event('input',{bubbles:true}));});
+        await settlePages();await compareReference('pending Auto at '+width);checks++;
       }
-      await referenceContext.close();
+      assert.deepEqual([...referenceErrors,...printedErrors],[]);await printed?.close();await reference.close();
       assert.deepEqual(errors,[]);await context.close();checks++;console.log('PASS resize and text-size geometry '+unit);
     }
-    const unit='N5_sample_2009',q=questions(unit).filter(q=>Number.isInteger(q.key)),record={answers:{[q[0].id]:{selected:q[0].key,firstCorrect:false,attempts:2},[q[1].id]:{selected:q[1].key,firstCorrect:null}},position:1300,bindings:Object.fromEntries(q.map(q=>[q.id,q.binding]))};
+    const unit='N5_sample_2009',q=questions(unit),record={answers:{[q[0].id]:{selected:q[0].key,firstCorrect:false,attempts:2},[q[1].id]:{selected:q[1].key,firstCorrect:null}},position:1300,bindings:Object.fromEntries(q.map(q=>[q.id,q.binding]))};
     const rows=[{name:prefix+'preferences',value:JSON.stringify({remember:true,values:{autoGrade:false,timerEnabled:false,spacingVersion:2}})},{name:prefix+'paper:'+unit,value:JSON.stringify(record)}];
     const context=await browser.newContext({storageState:{cookies:[],origins:[{origin,localStorage:rows}]} ,viewport:{width:1280,height:900}}),page=await context.newPage();const errors=await route(page);
     await page.goto(origin+'/papers/'+unit+'.html');await settle(page);
@@ -757,7 +2072,7 @@ async function checkTimedPaper(browser,rubi){
     assert.ok(Math.abs(await page.evaluate(()=>scrollY)-1300)<2,'Reading position restored');
     assert.equal(await page.locator('.answer-radio:checked').count(),2);
     await page.evaluate(()=>document.querySelector('[data-grade]').click());
-    const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),prefix+'paper2:'+unit);
+    const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),prefix+'paper3:'+unit);
     assert.equal(saved.answers[q[0].id].firstCorrect,false);assert.equal(saved.answers[q[1].id].firstCorrect,true);assert.equal(Object.keys(saved.bindings).length,2);
     assert.equal(saved.position,1300);assert.deepEqual(Object.keys(saved.answers[q[0].id]).sort(),['firstCorrect','selected']);
     await page.evaluate(()=>document.querySelector('#score-dialog').close());
@@ -776,7 +2091,7 @@ async function checkTimedPaper(browser,rubi){
       await checkSpoiling(browser,rubi);checks++;console.log('PASS auto-spoil, bulk fill and shared warnings '+rubi);
       await checkTimedPaper(browser,rubi);checks++;console.log('PASS answer selection and timed scoring '+rubi);
       await checkSharedSession(browser,rubi);checks++;console.log('PASS forget, new answers and bookmarks across tabs '+rubi);
-      await checkSharedFirstTry(browser,rubi);checks++;console.log('PASS first feedback across graded and ungraded tabs '+rubi);
+      await checkSharedFirstTry(browser,rubi);checks++;console.log('PASS first feedback across tabs with visible and hidden grades '+rubi);
       await checkBanner(browser,rubi);checks++;console.log('PASS responsive banner '+rubi);
     }
     await checkTimerPreferences(browser);checks++;console.log('PASS timer controls, migration, and reset confirmation');

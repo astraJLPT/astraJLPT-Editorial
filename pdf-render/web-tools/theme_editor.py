@@ -68,7 +68,7 @@ def editor_css():
         if correct == 'true':
             selectors.append('.marking-grid .mark-icon')
         rules.append(','.join(selectors)+'{'+''.join(f'--state-{key}:var(--{state}-{key});' for key, *_ in STATE_ROLES)+'}')
-    rules.append('body[data-grades-hidden="true"] .paper :is(.answer-radio:is(:checked,[data-spoiled])+.option,.question:has(.answer-radio:checked)){--state:var(--neutral);--state-ink:var(--neutral);--margin-state:var(--neutral);--margin-symbol:"•";'+''.join(f'--state-{key}:var(--neutral-{key});' for key, *_ in STATE_ROLES)+'}')
+    rules.append('body[data-grades-hidden="true"] .paper :is(.answer-radio:is(:checked,[data-spoiled])+.option,.question:has(.answer-radio:checked)){--state:var(--neutral);--state-ink:var(--neutral);--margin-state:var(--neutral);'+''.join(f'--state-{key}:var(--neutral-{key});' for key, *_ in STATE_ROLES)+'}')
     return '\n'.join(rules)
 
 

@@ -5,8 +5,8 @@ globalThis.AstraBrowserMemory = class {
   }
   read(key) {
     let raw;
-    try {raw=this.getStorage().getItem(this.prefix+key);}
-    catch (_) {this.available=false;return null;}
+    try {raw=this.getStorage().getItem(this.prefix+key);this.readable=true;}
+    catch (_) {this.readable=false;this.available=false;return null;}
     try {return JSON.parse(raw);} catch (_) {return null;}
   }
   write(key, value, onQuota) {
@@ -16,6 +16,7 @@ globalThis.AstraBrowserMemory = class {
       catch (error) {
         if(error.name!=='QuotaExceededError'||!onQuota?.(store,encoded))throw error;
       }
+      this.available=true;
       return true;
     } catch (_) {this.available=false;return false;}
   }
@@ -40,17 +41,27 @@ globalThis.AstraBrowserMemory = class {
   openPractice(kind, paper, remember, epoch) {
     if(!paper)return null;
     const suffix=':'+(paper.storage_unit||paper.unit)+(paper.variant==='norubi'?':norubi':'');
-    const key=kind+'2'+suffix,openedEpoch=epoch();
-    // Import this visit's old save until the first current write. Older tabs
-    // can still save to their key and Forget invalidates the imported snapshot.
-    const legacyKey=kind+suffix;
-    let legacy=remember&&this.read(key)===null?this.read(legacyKey):null;
+    const key=kind+'3'+suffix,previousKey=kind+'2'+suffix,openedEpoch=epoch();
+    const existing=remember?this.read(key):null;
+    const previous=remember&&(existing===null||kind==='timer')?this.read(previousKey):null;
+    const fromPrevious=kind==='timer'?[1,2].includes(previous?.version):Boolean(previous?.answers||Number.isFinite(previous?.position));
+    const legacyKey=fromPrevious?previousKey:kind+suffix;
+    let legacy=remember&&existing===null?(fromPrevious?previous:this.read(legacyKey)):null;
+    let wroteLegacy=false,pending=null;
+    const retirePaper=()=>{
+      try{
+        const store=this.getStorage();
+        store.removeItem(this.prefix+previousKey);
+        store.removeItem(this.prefix+kind+suffix);
+      }catch{this.available=false;}
+    };
     const recoverQuota=(store,encoded,legacyValue)=>{
       if(paper.variant==='norubi'||epoch()!==openedEpoch||(kind!=='paper'&&kind!=='timer'))return false;
-      const source=this.prefix+legacyKey,target=this.prefix+key,original=store.getItem(source);
+      const target=this.prefix+key,current=store.getItem(target);
+      const redundantPaper=kind==='paper'&&current!==null?store.getItem(this.prefix+previousKey):null;
+      const source=this.prefix+(redundantPaper===null?legacyKey:previousKey),original=redundantPaper??store.getItem(source);
       if(original===null)return false;
-      if(legacy&&JSON.stringify(JSON.parse(original))!==JSON.stringify(legacy))return false;
-      const current=store.getItem(target);
+      if(redundantPaper===null&&legacy&&JSON.stringify(JSON.parse(original))!==JSON.stringify(legacy))return false;
       if(current!==null){
         // A successful migration can leave two copies. The current save stays
         // durable throughout the retry, including after reopening the reader.
@@ -66,31 +77,69 @@ globalThis.AstraBrowserMemory = class {
         legacy=null;
       }else{
         // Without a current copy, replace the imported record atomically.
-        if(!legacy)return false;
-        const replacement=legacyValue?JSON.stringify(legacyValue()):encoded;
+        // Stable tabs can rewrite paper2 at any time. Keep their last good
+        // record until a separate paper3 write fits.
+        if(!legacy||(kind==='paper'&&fromPrevious))return false;
+        const replacement=legacyValue?JSON.stringify(legacyValue(fromPrevious?2:1)):encoded;
         store.setItem(source,replacement);
         legacy=JSON.parse(replacement);
+        wroteLegacy=true;
       }
       return true;
     };
-    return {key,read:()=>this.read(key)??(epoch()===openedEpoch?legacy:null),
-      save:(value,expectedEpoch,legacyValue)=>this.savePaper(key,value,expectedEpoch,
-        (store,encoded)=>recoverQuota(store,encoded,legacyValue))};
+    const save=(value,expectedEpoch,legacyValue)=>{
+      wroteLegacy=false;
+      const stored=this.savePaper(key,value,expectedEpoch,(store,encoded)=>recoverQuota(store,encoded,legacyValue));
+      if(kind==='paper'){
+        pending=!stored&&!this.available?{
+          value:JSON.stringify(value),epoch:expectedEpoch,base:this.read(key)??legacy
+        }:null;
+        if(stored&&!wroteLegacy){
+          legacy=null;
+          retirePaper();
+        }
+      }
+      return stored;
+    };
+    if(kind==='paper'&&fromPrevious)save(previous,openedEpoch);
+    else if(kind==='paper'&&(existing?.answers||Number.isFinite(existing?.position)))retirePaper();
+    const read=()=>{
+      const current=this.read(key)??(epoch()===openedEpoch?legacy:null);
+      if(pending?.epoch!==epoch())return current;
+      const draft=JSON.parse(pending.value),base=pending.base;
+      if(!current||JSON.stringify(current)===JSON.stringify(base))return draft;
+      // A bookmark and an answer can be edited independently in different tabs.
+      const sameBookmark=current.position===base?.position&&current.positionUpdatedAt===base?.positionUpdatedAt
+        &&JSON.stringify(current.anchor)===JSON.stringify(base?.anchor);
+      const bookmark=sameBookmark||(draft.positionUpdatedAt??0)>(current.positionUpdatedAt??0)?draft:current;
+      const merged={...bookmark,answers:{...current.answers},bindings:{...current.bindings}};
+      for(const id of new Set([...Object.keys(base?.answers||{}),...Object.keys(draft.answers||{})])){
+        if(JSON.stringify(base?.answers?.[id])===JSON.stringify(draft.answers?.[id])&&
+            base?.bindings?.[id]===draft.bindings?.[id])continue;
+        if(draft.answers?.[id])merged.answers[id]=draft.answers[id];else delete merged.answers[id];
+        if(draft.bindings?.[id])merged.bindings[id]=draft.bindings[id];else delete merged.bindings[id];
+      }
+      return merged;
+    };
+    return {key,save,read,get unsaved(){return pending?.epoch===epoch();}};
   }
   savePaper(key, value, epoch, onQuota) {
     const current=this.preferences();
     return current.remember&&current.epoch===epoch&&this.write(key,value,onQuota);
   }
-  forget() {
-    const epoch=this.preferences().epoch+1;
-    // Publish opt-out before clearing records so open tabs cannot recreate them.
-    this.write('preferences',{remember:false,epoch});
+  removeKeys(matches) {
     try {
       const store=this.getStorage();
       for(let i=store.length-1;i>=0;i--) {
         const key=store.key(i);
-        if(key?.startsWith(this.prefix)&&key!==this.prefix+'preferences')store.removeItem(key);
+        if(key?.startsWith(this.prefix)&&matches(key.slice(this.prefix.length)))store.removeItem(key);
       }
     } catch (_) {this.available=false;}
+  }
+  forget() {
+    const epoch=this.preferences().epoch+1;
+    // Publish opt-out before clearing records so open tabs cannot recreate them.
+    this.write('preferences',{remember:false,epoch});
+    this.removeKeys(key=>key!=='preferences');
   }
 };

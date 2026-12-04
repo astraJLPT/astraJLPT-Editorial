@@ -1,12 +1,14 @@
 """One catalog presentation with separate modern and old-level groups."""
 import html
+from catalog_coverage import question_summary
 from collection import CONFIG, HISTORICAL
+from practice_rankings import sort_key
 from public_paths import html_path
-from source_links import official_link, official_warning, principal_target
+from source_links import official_link, principal_target
 
 COLLECTION_NOTE='Written components are available, listening is excluded. Partial papers are labelled.'
 QUALITY_NOTE=('Ordered with higher quality papers presented first.\n'
-              'Principal source PDF available here for good units, also in Github additional-assets/')
+              'Principal source PDF available here for good units, also in GitHub additional-assets/')
 OLD_NOTE='The old level label is preserved; it is not a modern N-level equivalence.'
 
 # Full painted frames in the two original 1983 x 793 hanafuda atlases.
@@ -32,13 +34,6 @@ def homepage(catalog):
                 f'--card-{theme}-position:{x/(1983-w)*100:.8f}% {y/(793-h)*100:.8f}%'])
         art.append(f'<a class="level-card level-n{n}" href="levels/N{n}.html" aria-label="Choose N{n}"><span class="card-art" style="'+ ';'.join(variables)+f'" role="img" aria-label="N{n} hanafuda">'+card_fallback(n)+f'</span><span class="level-card-caption">Explore N{n} <span aria-hidden="true">↗</span></span></a>')
     return ('<main id="content" class="entrance"><div class="entrance-title"><span class="ornament" aria-hidden="true">✧</span><h1>Choose your level.</h1></div><div class="level-grid">'+''.join(art)+'</div><div class="entrance-foot"><span>WRITTEN COLLECTION</span><p>'+COLLECTION_NOTE+'</p></div>'+historical_section(catalog)+'</main>')
-
-
-def sort_key(row):
-    index=row['uncertainty_assessment']
-    return (index['evidence_tier'] if index['evidence_tier'] is not None else 5,
-            index['concern_points'] if index['concern_points'] is not None else 0,
-            -row['year'], -(row['month'] or 0), row['unit'])
 
 
 def historical_section(catalog, prefix=''):
@@ -79,8 +74,7 @@ def cards(rows, level, principal_assets):
         )
         result += (f'<article class="paper-card" data-rank="{rank}" data-year="{c["year"]}" data-month="{c["month"] or 0}"><a class="paper-cover" href="../{regular}"><img src="../assets/covers/{u}.png" alt="{level} {c["sitting"]} PDF cover"></a>'
                    f'<div class="paper-card-info"><span class="badge">{badge}</span><h2><a href="../{regular}">{title} <span>↗</span></a></h2>'
-                   f'<p>{c["questions"]} questions · {", ".join(c["domains"])}{official_warning(u)}</p>'
-                   + (f'<p>{c["questions"] - c["gradable_questions"]} without a confirmed answer key</p>' if c['questions'] != c['gradable_questions'] else '')
+                   + question_summary(u, c['questions'], ', '.join(c['domains']))
                    + f'<div class="developer-only"><p>Uncertainty index: {uncertainty}</p>{diagnostics}<a href="../reviews/{u}.html">Cases & principal differences →</a></div>'
                    f'<div class="paper-launch-links"><a class="start-link" href="../{regular}">Start paper →</a>'
                    + source_links +

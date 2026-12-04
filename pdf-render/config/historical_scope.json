@@ -2672,11 +2672,10 @@
         "vocab": 65,
         "reading": 57
       },
-      "gradable_questions": 121,
-      "ungraded_questions": [
+      "original_scoring_exclusions": [
         {
           "item_id": "vocab-q044",
-          "reason": "Explicit source exclusion from scoring; retained question with null key and zero points.",
+          "reason": "The original point table excluded vocabulary Q44. The practice edition grades all 65 vocabulary questions using simple linear scoring.",
           "source_sha256": "2a476e4c1747052d01d348c0197849443150aa2834d32812c62793c88efe3083",
           "physical_pages": [
             36

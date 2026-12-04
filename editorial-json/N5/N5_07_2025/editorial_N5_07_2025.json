@@ -908,7 +908,7 @@
           },
           "options": [
             {
-              "html": "2<ruby>週間後<rt>しゅうかんあと</rt></ruby>に <ruby>国<rt>くに</rt></ruby>へ <ruby>帰<rt>かえ</rt></ruby>ります。"
+              "html": "2<ruby>週間後<rt>しゅうかんご</rt></ruby>に <ruby>国<rt>くに</rt></ruby>へ <ruby>帰<rt>かえ</rt></ruby>ります。"
             },
             {
               "html": "2<ruby>年間<rt>ねんかん</rt></ruby> レストラン「<ruby>花<rt>はな</rt></ruby>」で はたらきます。"
@@ -1560,7 +1560,13 @@
             "scope": "whole block"
           }
         },
-        "example_variant": "ordinary"
+        "example_variant": "ordinary",
+        "example_layout": {
+          "projection_sha256": "a3ea5d692882a1ca51c5dec06cbd15e3e40a5ee0098fff40ed81e88b9fa70fd1",
+          "state": "observed",
+          "basis": "The installed July 2025 N5 practice PDF, page 5, sets スプーン and ストーブ on the first row, followed by デパート and ニュース on the second.",
+          "pdf_max_choice_columns": 2
+        }
       },
       "vocab-q013": {
         "printed_label": {
@@ -5724,8 +5730,8 @@
         "slot": "options/0",
         "task": "reading",
         "role": "option",
-        "canonical_sha256": "d3e5c71c84615f1f86d2d8ecc5e41186dff25d1a65e15ecfbd7a1d063ce48907",
-        "rendered_sha256": "d3e5c71c84615f1f86d2d8ecc5e41186dff25d1a65e15ecfbd7a1d063ce48907",
+        "canonical_sha256": "d4c5b5e8494a8575c4d825bb436bc6f0565eacd9acdd705d07b925222a74e786",
+        "rendered_sha256": "d4c5b5e8494a8575c4d825bb436bc6f0565eacd9acdd705d07b925222a74e786",
         "projection_sha256": "b8d4621449d3fd67d4865a3db400b4c84425d4781adcdb57fdbfd0c9ef5bc577",
         "basis": "retain_audited_groups",
         "rationale": "Retain existing audited groups and separate structural spacing. No missing boundary authored for this field; labels, blanks, choice fragments, titles, numeric/contact/Latin and table geometry retain their existing roles.",

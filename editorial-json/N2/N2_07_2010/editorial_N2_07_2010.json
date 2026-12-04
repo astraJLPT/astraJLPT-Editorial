@@ -1562,7 +1562,7 @@
           ],
           "vertical_align": "top",
           "column_sep_pt": 3,
-          "row_sep_pt": 1.8,
+          "row_sep_pt": 1.5,
           "before_pt": 6,
           "after_pt": 4,
           "cell_styles": [
@@ -1599,7 +1599,8 @@
               ]
             }
           ],
-          "typography_family": "notice"
+          "body_pt": 10.8,
+          "baseline_pt": 15
         }
       }
     },
@@ -1664,11 +1665,9 @@
             "after_pt": 1
           }
         ],
-        "typography_family": "notice",
         "page_flow": "whole_or_continue",
-        "table_row_breaks": [
-          6
-        ]
+        "body_pt": 10.8,
+        "baseline_pt": 15
       }
     },
     "paired_passages": {

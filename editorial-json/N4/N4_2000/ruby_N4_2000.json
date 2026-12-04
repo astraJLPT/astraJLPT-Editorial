@@ -465,16 +465,16 @@
       "start": 3,
       "end": 5,
       "base": "何時",
-      "reading": "なんどき",
+      "reading": "なんじ",
       "origin": "project_rubi_restore",
       "basis": "inferred",
       "decision": "accepted",
-      "acceptance_route": "pass4_ranked_allowance_and_full_context_review",
-      "rule": "frozen_policy_with_exact_bound_contextual_verdicts",
+      "acceptance_route": "occurrence_specific_editorial_review",
+      "rule": "contextual_clock_time",
       "model_score": 0.7818057914,
       "score_is_calibrated_probability": false,
-      "release_id": "rubi-pass4-20261106-v1",
-      "review_record_id": "P4-FINAL:rr4-75cac0bc7a4379d3676e"
+      "release_id": "furigana-context-20261204",
+      "review_record_id": "N4_2000-FURIGANA-20261204-R51"
     },
     {
       "annotation_id": "rr4-e0f47a704179860a8bac",
@@ -1456,6 +1456,20 @@
       "path": "rubi-restore/releases/rubi-typography-20261109-v1/authorization.json",
       "sha256": "3508327043a2724e1a100581860e6363e51bc2cdb6a5aaec8c3110d06d12c1d3",
       "bytes": 127215
-    }
+    },
+    "reading_review": [
+      {
+        "annotation_id": "rr4-75cac0bc7a4379d3676e",
+        "previous": {
+          "reading": "なんどき",
+          "release_id": "rubi-pass4-20261106-v1",
+          "acceptance_route": "pass4_ranked_allowance_and_full_context_review",
+          "rule": "frozen_policy_with_exact_bound_contextual_verdicts",
+          "review_record_id": "P4-FINAL:rr4-75cac0bc7a4379d3676e"
+        },
+        "review_record_id": "N4_2000-FURIGANA-20261204-R51",
+        "reason": "The speaker asks approximately what time the addressee arrived at work this morning. Choice 3, ごろ, completes けさ、何時ごろかいしゃにつきましたか. This elementary clock-time question reads なんじごろ."
+      }
+    ]
   }
 }

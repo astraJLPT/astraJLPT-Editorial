@@ -5,13 +5,33 @@ from model import Projection
 from semantic_html import add_style, pt, gap
 from historical_flow_html import em
 
+# These panels already contain the answer digit. Coordinates are in the
+# displayed artwork's own pixels (SVG units for the two vector sets):
+# width, height, digit center x/y, digit ink height.
+PRINTED_DIGITS = {
+    ('N1_1999','reading-q022'): [(180,106,2.8,3,8.25)] * 4,
+    ('N2_1999','reading-q019'): [(160,170,2.8,5.7,8.25)] * 4,
+    ('N2_1996','reading-q013'): [
+        (214,360,21.5,24,16),(214,360,20.5,24,16),
+        (214,360,20.5,24,16),(217,360,19.5,24,16)],
+    ('N3_2007','reading-q047'): [
+        (1038,643,72,63,98),(1033,643,90.5,60.5,97),
+        (1038,657,74.5,60.5,99),(1033,657,86.5,63,98)],
+    ('N4_2007','reading-q041'): [
+        (2147,361,46,192,98),(2147,361,51.5,186.5,97),
+        (2147,339,48,169.5,99),(2147,334,46,166,98)],
+}
+
 
 def special_grid(soup,m,q,s):
     article=soup.article;grid=article.select_one('.options-grid');kind=s['kind']
     if kind not in ('shared_header_table','chronology'):return False
     article['data-native-cols']='1';grid['style']+='--option-columns:1;'
     add_style(grid,grid_template_columns='1fr',gap='0',width=f'{s.get("width_fraction",1)*100}%')
+    # An indented grid can use the paper gutter until its right rule reaches the edge.
+    right_limit='calc(100% - var(--nominal-em) * var(--option-indent-em) + var(--reader-right,0px) - 2px)'
     if kind=='shared_header_table':
+        if s.get('width_fraction',1)==1:add_style(grid,max_width=right_limit)
         headers=None
         for option in grid.select('.option'):
             text=option.select_one('.option-text');table=text.table
@@ -37,18 +57,22 @@ def special_grid(soup,m,q,s):
             header.append(cell)
         grid.insert(0,header);add_style(grid,margin_top=gap(s.get('before_pt',8)))
     else:
+        article['class'].append('chronology-question')
+        viewport=soup.new_tag('div',attrs={'class':'chronology-scroll','role':'region','aria-labelledby':grid['aria-labelledby'],'tabindex':'0'})
+        grid.wrap(viewport)
+        add_style(grid,grid_template_columns='minmax(min-content,1fr)',width='max-content',min_width='min-content',
+                  max_width='calc(100% - var(--nominal-em) * var(--option-indent-em))')
         for index,option in enumerate(grid.select('.option')):
             text=option.select_one('.option-text');raw=text.decode_contents();plain=Projection({'html':raw}).text
             match=re.fullmatch(r'([a-d]) − ([a-d]) − a − ([a-d])',plain)
             if not match:raise ValueError('Historical chronology lost its bound order')
             text.clear();literal=soup.new_tag('span',attrs={'class':'source-literal sr-only'});literal.append(BeautifulSoup(raw,'html.parser'));text.append(literal)
-            visual=soup.new_tag('span',attrs={'class':'visual-only','aria-hidden':'true'});add_style(visual,display='grid',grid_template_columns='repeat(7,2em)',text_align='center')
+            visual=soup.new_tag('span',attrs={'class':'visual-only','aria-hidden':'true'})
             for j,value in enumerate([match[1],'−',match[2],'−','a','−',match[3]]):
                 cell=soup.new_tag('span');cell.string=value
                 if j==4:add_style(cell,border_left=f'{pt(.4)} solid currentColor',border_right=f'{pt(.4)} solid currentColor',border_top=f'{pt(.4)} solid currentColor' if index==0 else '0',border_bottom=f'{pt(.4)} solid currentColor' if index==3 else '0')
                 visual.append(cell)
             text.append(visual)
-        add_style(grid,width='max-content',max_width='100%')
     return True
 
 
@@ -65,10 +89,19 @@ def enhance(soup,m,q,s):
                 add_style(option,align_items='start')
                 add_style(option.select_one('.option-number'),align_self='start')
     if s.get('source_numbered'):
-        for option in grid.select('.option'):
+        digits=PRINTED_DIGITS.get((m['unit'],q['id']))
+        panel_width=s.get('panel_width_fraction',1)*100
+        for index,option in enumerate(grid.select('.option')):
             label=option.select_one('.option-number');label['class'].append('sr-only')
-            add_style(option,display='block');add_style(option.select_one('.option-text'),display='block',margin='0')
-            for im in option.select('.source-image'):add_style(im,width=f'{s.get("panel_width_fraction",1)*100}%',margin='0')
+            text=option.select_one('.option-text')
+            add_style(option,display='block');add_style(text,display='block',margin='0')
+            for im in option.select('.source-image'):add_style(im,width=f'{panel_width}%',margin='0')
+            if digits:
+                w,h,x,y,ink_height=digits[index]
+                text['class'].append('printed-choice')
+                add_style(text,**{'--printed-x':f'{panel_width*x/w:.3f}%',
+                                  '--printed-y':f'{100*y/h:.3f}%',
+                                  '--printed-mark':f'{panel_width*3.25*ink_height/w:.3f}%'})
     if s.get('contiguous_strip'):
         from PIL import Image
         import io,base64
@@ -76,6 +109,8 @@ def enhance(soup,m,q,s):
         if len({h for w,h in sizes})!=1:raise ValueError('Contiguous strip height changed')
         add_style(grid,grid_template_columns=' '.join(f'{w}fr' for w,h in sizes),gap='0',width='100%',margin='0');grid['data-column-weights']=','.join(str(w/sum(w for w,h in sizes)) for w,h in sizes)
         for option in grid.select('.option'):add_style(option,padding='0',border='0')
+    if s.get('sequence_arrow_indent_em'):
+        add_style(grid,**{'--sequence-arrow-indent':em(s['sequence_arrow_indent_em'])})
     for index,text in enumerate(grid.select('.option-text'),1):
         if str(index) in s.get('text_horizontal_scales',{}):
             scale=s['text_horizontal_scales'][str(index)];wrapper=soup.new_tag('span')
@@ -96,7 +131,7 @@ def enhance(soup,m,q,s):
         if s.get('sequence_arrow_indent_em'):
             for node in text.find_all(string=True):
                 if str(node).strip()=='↓':
-                    arrow=soup.new_tag('span');arrow.string=str(node);add_style(arrow,display='inline-block',margin_left=em(s['sequence_arrow_indent_em']));node.replace_with(arrow)
+                    arrow=soup.new_tag('span',attrs={'class':'sequence-arrow'});arrow.string=str(node);node.replace_with(arrow)
     if s.get('row_gap_pt') is not None:add_style(grid,row_gap=gap(s['row_gap_pt']))
     sides=[side for side in ('prefix','suffix') if 'braced_'+side in s]
     if sides:
@@ -145,3 +180,5 @@ def question_flow(soup,m,q,old):
         # The source label is part of the final dialogue line, not a separate
         # boxed question before the first speaker.
         label['class'].append('sr-only');add_style(stem,padding='0');add_style(content,padding='0',text_indent='0')
+        number, = (n for n in content.select('u > .tex-latin') if n.get_text()==old['dialogue_questions'][q['id']]['label'])
+        number['class'].append('inline-question-no')

@@ -645,7 +645,7 @@
         },
         {
           "id": "reading-q013",
-          "stem": "13. うちには3歳の娘がいるので、間違って（ ）、薬は子供の手の届かないところに 置いています。",
+          "stem": "13. うちには3歳の娘がいるので、間違って（ ）、薬は子供の手の届かないところに置いています。",
           "options": [
             "飲み終わらないように",
             "飲み終わらないようで",
@@ -945,7 +945,7 @@
         },
         {
           "id": "reading-q018",
-          "stem": "18. （電話で）\nA「もしもし、ちょっと話したいことがあるんだけど、今、時間ある?」\nB「ごめん。ちょうど出かける_ _ ★ _私から電話する ね。」",
+          "stem": "18. （電話で）\nA「もしもし、ちょっと話したいことがあるんだけど、今、時間ある?」\nB「ごめん。ちょうど出かける_ _ ★ _私から電話するね。」",
           "options": [
             "ゆっくり話す",
             "あとで",
@@ -965,7 +965,7 @@
               2
             ],
             "star_position": 3,
-            "question_sha256": "4c98fedfe41b877f4855face414a125b78a4126d71984d0857ae5788e8bb1ae5",
+            "question_sha256": "76451a621f7f682432f9034b0201201e6ccfb07feb5e6dae9f6b2cd7a3af4d6f",
             "order_evidence": [
               {
                 "method": "independent_linguistic_review",
@@ -980,7 +980,18 @@
                 ],
                 "reviewed_question_sha256": "4c98fedfe41b877f4855face414a125b78a4126d71984d0857ae5788e8bb1ae5",
                 "basis": "Blind initial judgment; high confidence. 出かけるところでゆっくり話す時間がないからあとで.",
-                "review_binding_sha256": "f098e5d9ac33827946955046202b16a805e70e2d185dc3763c46a813b528f48e"
+                "review_binding_sha256": "f098e5d9ac33827946955046202b16a805e70e2d185dc3763c46a813b528f48e",
+                "reviewed_question": {
+                  "id": "reading-q018",
+                  "stem": "18. （電話で）\nA「もしもし、ちょっと話したいことがあるんだけど、今、時間ある?」\nB「ごめん。ちょうど出かける_ _ ★ _私から電話する ね。」",
+                  "options": [
+                    "ゆっくり話す",
+                    "あとで",
+                    "ところで",
+                    "時間がないから"
+                  ],
+                  "key": 4
+                }
               },
               {
                 "method": "independent_linguistic_review",
@@ -995,7 +1006,18 @@
                 ],
                 "reviewed_question_sha256": "4c98fedfe41b877f4855face414a125b78a4126d71984d0857ae5788e8bb1ae5",
                 "basis": "Blind initial judgment; high confidence. 出かけるところでゆっくり話す時間がないからあとで電話する.",
-                "review_binding_sha256": "932b1278f781074997825c98e6f79b9799e606a21239e670b9c872bffe467734"
+                "review_binding_sha256": "932b1278f781074997825c98e6f79b9799e606a21239e670b9c872bffe467734",
+                "reviewed_question": {
+                  "id": "reading-q018",
+                  "stem": "18. （電話で）\nA「もしもし、ちょっと話したいことがあるんだけど、今、時間ある?」\nB「ごめん。ちょうど出かける_ _ ★ _私から電話する ね。」",
+                  "options": [
+                    "ゆっくり話す",
+                    "あとで",
+                    "ところで",
+                    "時間がないから"
+                  ],
+                  "key": 4
+                }
               }
             ],
             "position_evidence": [
@@ -1486,7 +1508,7 @@
         ]
       },
       "reading-q018": {
-        "content_sha256": "71daefd6c741b4bf871761f0abd22f10118f2c348991f620e725733479f64503",
+        "content_sha256": "cd7da7aaab572a35036642d4242c3276b2c622e15879f44e79fe6706d6023631",
         "evidence": {
           "source_path": "src/Yuuki Bui/Đề thi N3 các năm Yuuki Bùi/N3 7-2014/Đề N3 7-2014.pdf",
           "source_sha256": "cf6efd4863890b6b7df5455e123e32f5621aef1c9f0fe2f9802fc092a1f0c1c6",
@@ -2559,7 +2581,7 @@
           "basis": "explicit_stem_prefix"
         },
         "dialogue": {
-          "projection_sha256": "839894577be9fc20c87e0168419165505f6f589f2d9d443b77a0c5b82a255809",
+          "projection_sha256": "8294a4822c0cb40fa8c67a95aaee994898835156946308138d3baf8d76237019",
           "state": "inferred",
           "turns": [
             {

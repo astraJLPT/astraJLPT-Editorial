@@ -58,6 +58,17 @@ def native_answer_rows(soup,meta):
             text=Projection({'html':str(cell)}).text
             if len(re.findall('['+circles+']',text))!=1 or re.sub('['+circles+r'\s]','',text):continue
             add_class(cell,'answer-bubble-cell')
+            if not cell.find(['ruby','a','img','svg']) and not cell.select('[id]') and text!=text.strip():
+                # TeX discards the captured inter-bubble whitespace once it
+                # installs tabular colsep. Keep the source spelling for copy.
+                mark=text.strip()
+                cell.clear()
+                lead,_,tail=text.partition(mark)
+                for part in (lead,mark,tail):
+                    if part==mark:cell.append(part)
+                    elif part:
+                        hidden=soup.new_tag('span',attrs={'class':'source-literal sr-only'})
+                        hidden.string=part;cell.append(hidden)
             for space in cell.select('.tex-word-space'):space['class']='source-literal sr-only'
             for node in list(cell.find_all(string=True)):
                 if node.strip() or node.find_parent(class_='source-literal'):continue
@@ -175,7 +186,7 @@ def present(soup, style, meta, task, *, center_bubbles=False):
             add_class(wrap,'example-answer-line')
             cap=table.find('caption')
             first_cell=rows[0].find(['td','th'],recursive=False)
-            answer_label=r'\s*[（(](?:解答用紙|かいとうようし|解答|答え)[）)]\s*'
+            answer_label=r'\s*[（(](?:(?:解答|かいとう)(?:用紙|ようし)|解答|答え)[）)]\s*'
             if cap:cap.extract();cap.name='span';wrap.insert(0,cap)
             elif first_cell and re.fullmatch(answer_label,Projection({'html':str(first_cell)}).text):
                 # The TeX emitter places a captured first-cell sheet label
@@ -186,11 +197,13 @@ def present(soup, style, meta, task, *, center_bubbles=False):
                 if prev and re.fullmatch(answer_label,Projection({'html':str(prev)}).text):
                     prev.extract();prev.name='span';wrap.insert(0,prev)
             first_cell=rows[0].find(['td','th'],recursive=False)
-            if first_cell and re.fullmatch(r'\s*[（(](?:例|れい)[）)]\s*',Projection({'html':str(first_cell)}).text):
+            example_label=first_cell and re.fullmatch(r'\s*[（(](例|れい)[）)]\s*',Projection({'html':str(first_cell)}).text)
+            if example_label:
                 if center_bubbles:add_class(table,'centered-bubbles')
                 for border in list(first_cell.find_all('span')):
                     if 'border:' in border.get('style',''):border.unwrap()
                 label=soup.new_tag('span',attrs={'class':'answer-example-label'})
+                if example_label[1]=='れい':label['data-label-script']='kana'
                 for child in list(first_cell.contents):label.append(child.extract())
                 first_cell.append(label)
             add_style(wrap,margin_top=gap(ex.get('answer_before_pt',7)),margin_bottom=0,
@@ -213,9 +226,26 @@ def present(soup, style, meta, task, *, center_bubbles=False):
             while following and following.name=='p' and re.match(r'^[A-ZＡ-Ｚ]\s*[「｢]',Projection({'html':str(following)}).text.strip()):
                 nxt=following.find_next_sibling();row=soup.new_tag('tr');cell=soup.new_tag('td',colspan='6')
                 for child in list(following.contents):cell.append(child.extract())
-                following.decompose();row.append(cell);table.append(row);following=nxt
+                following.decompose();row.append(cell);rows[-1].insert_after(row);rows.append(row);following=nxt
+            # RichTeX draws a single tblr frame around the solution. Some
+            # source captures also enclose that same table in an unbound box.
+            parent=wrap.parent
+            if 'source-native-frame' in parent.get('class',[]) and all(n is wrap or not str(n).strip() for n in parent.contents):
+                add_class(parent,'star-frame-container')
+            first=rows[0].find_all(['td','th'],recursive=False)
+            edges=[Projection({'html':str(cell)}).text.strip() for cell in (first[0],first[-1])]
+            natural=table.get('data-star-unbroken-edges')=='true'
+            weights=[max(4,len(edges[0])+2),5.5,5.5,5.5,5.5,max(4,len(edges[1])+1)]
+            columns=soup.new_tag('colgroup')
+            for i,weight in enumerate(weights):
+                col=soup.new_tag('col')
+                portion=(0 if i in (0,5) else 25) if natural else 100*weight/sum(weights)
+                add_style(col,width=f'{portion:.6f}%')
+                columns.append(col)
+            for captured in table.find_all(['col','colgroup'],recursive=False):captured.decompose()
+            table.insert(0,columns)
             add_style(wrap,width=f'{ex.get("star_box_width_fraction",1)*100}%',
-                      padding=pt(ex.get('star_box_padding_pt',15)),
+                      padding='0',
                       margin_top=gap(ex.get('star_frame_before_pt',ex.get('star_solution_before_pt',20))),
                       margin_bottom=gap(ex.get('star_solution_after_pt',14)))
             if ex.get('star_box_align','left')=='center':add_style(wrap,margin_left='auto',margin_right='auto')

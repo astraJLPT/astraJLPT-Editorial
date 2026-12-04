@@ -5,9 +5,15 @@
   "required": ["format", "method_version", "label", "formula", "sort", "issuer_threshold", "weights", "evidence_bases", "inputs", "scope", "entries"],
   "properties": {
     "format": {"const": "uncertainty_index_v1"},
-    "method_version": {"const": 2},
+    "method_version": {"const": 3},
     "label": {"const": "Uncertainty index"},
     "issuer_threshold": {"const": 0.9},
+    "evidence_bases": {
+      "const": {
+        "authenticated_edition": 0, "predominantly_issuer_corroborated": 100,
+        "user_approved_reference_scan": 500, "unverified": 1000, "known_reconstruction": 1000
+      }
+    },
     "entries": {
       "type": "array", "minItems": 201, "maxItems": 201,
       "items": {
@@ -18,8 +24,8 @@
           "sample": {"type": "boolean"},
           "year": {"type": "integer", "minimum": 1990},
           "month": {"type": ["integer", "null"], "minimum": 1, "maximum": 12},
-          "evidence_base": {"enum": [0, 100, 500, 1000, 2000, null]},
-          "evidence_tier": {"enum": [0, 1, 2, 3, 4, null]},
+          "evidence_base": {"enum": [0, 100, 500, 1000, null]},
+          "evidence_tier": {"enum": [0, 1, 2, 3, null]},
           "concern_points": {"type": ["integer", "null"], "minimum": 0},
           "index": {"type": ["integer", "null"], "minimum": 0},
           "evidence": {"type": "array"}

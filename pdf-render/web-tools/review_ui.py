@@ -42,7 +42,7 @@ def registers(m,registers,principal,decorate,source_links=None):
             if not difference and old is None:
                 old_label='Alternative'
                 old=next((a['value'] for a in row.get('alternatives',[]) if 'value'in a),None)
-            left,right=comparison(old,new);label='Principal difference' if difference else status.replace('_',' ').capitalize()
+            left,right=comparison(old,new);status_label='Principal difference' if difference else status.replace('_',' ').capitalize()
             if old is None:left='No alternative recorded';right=esc(value_text(new))
             where=p.get('locator',row.get('context',''));pages=p.get('physical_pages',[])
             selected=source_links.get(p.get('witness_id'),source_links.get(p.get('path'),principal))
@@ -51,10 +51,17 @@ def registers(m,registers,principal,decorate,source_links=None):
             for e in row.get('evidence',[]):
                 url=e.get('url');page=e.get('physical_pages',[])
                 selected=source_links.get(e.get('witness_id'),source_links.get(e.get('path'),principal))
-                href=url if url and url.startswith(('https://','http://')) else selected+('#page='+str(page[0]) if page else '')
-                evidence+=f'<li><a href="{esc(href)}" target="_blank" rel="noopener">{esc(e.get("source_label","Source"))}</a> · {esc(e.get("locator",""))}<p>{esc(e.get("reading",""))}</p></li>'
+                label=esc(e.get('source_label','Source'))
+                if url and url.startswith(('https://','http://')):
+                    label=f'<a href="{esc(url)}" target="_blank" rel="noopener">{label}</a>'
+                elif e.get('availability')!='reference_only':
+                    href=selected+('#page='+str(page[0]) if page else '')
+                    label=f'<a href="{esc(href)}" target="_blank" rel="noopener">{label}</a>'
+                elif page:
+                    label+=' · physical '+('page ' if len(page)==1 else 'pages ')+esc(', '.join(map(str,page)))
+                evidence+=f'<li>{label} · {esc(e.get("locator",""))}<p>{esc(e.get("reading",""))}</p></li>'
             uncertainty=f'<p class="remaining"><strong>Remaining uncertainty</strong><br>{esc(row["remaining_uncertainty"])}</p>' if row.get('remaining_uncertainty') else ''
-            blocks.append(f'<div class="review-record" id="{esc(rid)}"><div class="review-label">{label} · {esc(row.get("field",""))} · {esc(row.get("comparison_confidence",row.get("confidence","")))}</div><div class="comparison"><div><h4>{old_label}</h4><pre>{left}</pre></div><div><h4>Editorial</h4><pre>{right}</pre></div></div><p>{esc(row.get("rationale",""))}</p>{uncertainty}<a href="{esc(link)}" target="_blank" rel="noopener">Source ↗</a> <span class="control-help">{esc(where)}</span>'+('<ul class="evidence-list">'+evidence+'</ul>' if evidence else '')+f'<details><summary>Full published record · {esc(rid)}</summary><pre>{esc(json.dumps(row,ensure_ascii=False,indent=2))}</pre></details></div>')
+            blocks.append(f'<div class="review-record" id="{esc(rid)}"><div class="review-label">{status_label} · {esc(row.get("field",""))} · {esc(row.get("comparison_confidence",row.get("confidence","")))}</div><div class="comparison"><div><h4>{old_label}</h4><pre>{left}</pre></div><div><h4>Editorial</h4><pre>{right}</pre></div></div><p>{esc(row.get("rationale",""))}</p>{uncertainty}<a href="{esc(link)}" target="_blank" rel="noopener">Source ↗</a> <span class="control-help">{esc(where)}</span>'+('<ul class="evidence-list">'+evidence+'</ul>' if evidence else '')+f'<details><summary>Full published record · {esc(rid)}</summary><pre>{esc(json.dumps(row,ensure_ascii=False,indent=2))}</pre></details></div>')
         item=allitems.get(target);preview=''
         if item:
             preview=decorate(item.get('stem',item.get('content',item.get('heading',''))))

@@ -355,10 +355,12 @@
   },
   "final_package_verification": {
     "result": "pass",
-    "packaged_files": 5007,
+    "practice_rankings": "pass",
+    "ai_ready_json": "pass",
+    "packaged_files": 5036,
     "paired_pdf_files": 402,
-    "local_html_links": 16086,
-    "website_bytes": 878442481,
+    "local_html_links": 16301,
+    "website_bytes": 889972738,
     "failures": []
   },
   "documentation_and_unit_identity_migration": {
@@ -2948,5 +2950,112 @@
     "diagram_image_comparisons_per_browser": 30,
     "standalone_reader": "Both modes passed with and without JavaScript in all three browsers.",
     "workbook_interaction": "No requests on switch, one layout fit per switch, zero additional fits when answering or scrolling."
+  },
+  "cloze_alignment_20261126": {
+    "baseline_git": "e0cbe638",
+    "workbook_reference_measurements": [
+      {
+        "reference_id": "OW2018_N1_G",
+        "physical_page": 5,
+        "median_frame_height_error_pdf_pt": 0.006,
+        "median_baseline_depth_error_pdf_pt": 0.002
+      },
+      {
+        "reference_id": "OW2018_N2_G",
+        "physical_page": 5,
+        "median_frame_height_error_pdf_pt": 0.007,
+        "median_baseline_depth_error_pdf_pt": 0.001
+      },
+      {
+        "reference_id": "OW2018_N3_G",
+        "physical_page": 8,
+        "median_frame_height_error_pdf_pt": 0.006,
+        "median_baseline_depth_error_pdf_pt": 0.006
+      },
+      {
+        "reference_id": "OW2018_N4_G",
+        "physical_page": 8,
+        "median_frame_height_error_pdf_pt": 0.003,
+        "median_baseline_depth_error_pdf_pt": 0.005
+      },
+      {
+        "reference_id": "OW2018_N5_G",
+        "physical_page": 8,
+        "median_frame_height_error_pdf_pt": 0.002,
+        "median_baseline_depth_error_pdf_pt": 0.001
+      }
+    ],
+    "reader_units": 121,
+    "pdfs_with_and_without_rubi": 242,
+    "pdf_pages_compared": 6806,
+    "pdf_pages_with_cloze_changes": 260,
+    "printed_cloze_frames": 1608,
+    "digital_page_comparison": "All text and page dimensions were preserved. At 72 dpi all pixels outside the old and new frames and numerals matched the installed checkpoint.",
+    "browser_reflow": {
+      "viewport_css_px": 390,
+      "spacing": [
+        "standard",
+        "compact"
+      ],
+      "engines": {
+        "chromium": {
+          "layouts_checked": 242,
+          "layouts_requiring_clearance": 8
+        },
+        "firefox": {
+          "layouts_checked": 242,
+          "layouts_requiring_clearance": 22
+        },
+        "webkit": {
+          "layouts_checked": 242,
+          "layouts_requiring_clearance": 32
+        }
+      }
+    },
+    "original_pdf_reader_geometry": "At 100% text, fixed paper and Original PDF spacing, surrounding text coordinates and paper dimensions matched the checkpoint in all five 2018 workbooks and N4_12_2024, with rubi shown and hidden, in Chromium, Firefox and WebKit.",
+    "retained_page": "N5_07_2025, physical page 5, both PDFs. A fresh build of the checkpoint also changes the published vocabulary example from two columns to four. The installed page retains its original content stream. Physical page 14 contains the cloze correction."
+  },
+  "kana_labels_and_cloze_zoom": {
+    "reader_units": 31,
+    "printed_kana_labels": 157,
+    "labels_by_level": {
+      "N4": 35,
+      "N5": 37,
+      "4級": 85
+    },
+    "reference_example": "N5_07_2025, vocabulary example vocab-b003",
+    "reader_checks": "Chromium, Firefox and WebKit. All 157 labels were measured from rendered pixels at a 390 CSS pixel viewport. Seven text and zoom combinations checked single-line labels and the centers of their four bubbles. Enlarged labels were also measured in N4_1997 and N5_07_2025.",
+    "interactive_zoom": {
+      "unit": "N3_12_2023",
+      "viewport_css_px": 390,
+      "device_scale_factor": 3,
+      "paper_zoom_percent": [
+        25,
+        71,
+        25
+      ],
+      "comparison": "Frame coordinates and clearance compared with reloading at each zoom."
+    },
+    "original_pdf_spacing": "Exact sheet dimensions, space reserved by each cloze and visible text, furigana and note rectangles matched e0cbe638 in the five 2018 workbooks and N4_12_2024, with furigana shown and hidden. Checked on load and after returning from phone-width compact spacing.",
+    "installed_pdfs_changed_by_html_followup": 0
+  },
+  "written_furigana_context_review": {
+    "owners": 201,
+    "audited_text_annotations": 28086,
+    "delivered_text_annotations": 28092,
+    "changed_existing_text_readings": 44,
+    "restored_printed_readings": 6,
+    "affected_text_papers": 23,
+    "inline_body_changes": 44,
+    "historical_cover_changes": 4,
+    "project_added_changes": 2,
+    "supplemental_illustration": {
+      "unit": "N1_1994",
+      "item_id": "reading-b002",
+      "base": "後甲板",
+      "reading": "こうかんぱん"
+    },
+    "regular_pdfs_updated": 24,
+    "paired_no_rubi_pdfs_identical_in_text_and_rendered_pages": 24
   }
 }

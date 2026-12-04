@@ -36,10 +36,6 @@ PARTIAL_COVER_DISCLOSURES = {
     'N4_2000': ((39, 7, 40), [
         '文字・語彙の第21問は未収録です。原番号と回収済みの例題5件を保持しています。']),
 }
-UNGRADED_COVER_DISCLOSURES = {
-    'N1_12_2009': (['reading-q008'], '読解の第8問は採点対象外です。'),
-    'N2_2004': (['vocab-q044'], '文字・語彙の第44問は取消問題で、採点対象外です。'),
-}
 
 
 def facts(model):
@@ -51,15 +47,12 @@ def facts(model):
     if identity['historical_level'] != admitted['historical_level'] or identity['sitting'] != admitted['sitting']:
         raise ValueError('Historical title identity differs from admission')
     counts = {'vocabulary': 0, 'reading': 0, 'grammar': 0}
-    ungraded = []
     for section in model['document']['sections']:
         task = model['tasks'][section['id']]
         kind = 'vocabulary' if section['part'] == 'vocab' else 'grammar' if task == 'grammar' else 'reading'
         for item in section['items']:
             if 'stem' in item:
                 counts[kind] += 1
-                if item['key'] is None:
-                    ungraded.append(item['id'])
     if sum(counts.values()) != model['preservation']['question_count']:
         raise ValueError('Cover counts differ from current editorial')
     partial = model['coverage'] == 'partial_available_written'
@@ -73,11 +66,6 @@ def facts(model):
         if reviewed is None or tuple(counts.values()) != reviewed[0]:
             raise ValueError('Unreviewed historical partial-cover counts')
         notes.extend(reviewed[1])
-    if ungraded:
-        reviewed = UNGRADED_COVER_DISCLOSURES.get(unit)
-        if reviewed is None or ungraded != reviewed[0]:
-            raise ValueError('Unreviewed ungraded historical question')
-        notes.append(reviewed[1])
     if unit == 'N3_2009':
         notes.append('12月実施の帰属は公式日程に基づきます。')
     return {'unit': unit, 'year': admitted['sitting']['year'], 'month': admitted['sitting']['month'],

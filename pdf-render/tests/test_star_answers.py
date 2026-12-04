@@ -50,6 +50,40 @@ def accept(q):
 
 
 class StarAnswers(unittest.TestCase):
+    def test_historical_stem_wrap_is_bound_to_the_original_review(self):
+        def repaired(original):
+            q = question(3)
+            q['stem'] = original
+            snapshot = {k: copy.deepcopy(q[k]) for k in ('id', 'stem', 'options', 'key')}
+            reviews = [independent_review(q, name, q['star']['order']) for name in ('a', 'b')]
+            for review in reviews:
+                review.update(reviewed_question=snapshot, reviewed_stem_wrap_offsets=[2])
+            q['star']['order_evidence'] = reviews
+            q['stem'] = original.replace('\n', '', 1)
+            q['star']['question_sha256'] = question_binding(q)
+            return q
+
+        q = repaired('彼は\n_ _ ★ _。')
+        self.assertEqual(validate(q)['status'], 'verified')
+        for original in ('彼は\n\n_ _ ★ _。', '彼は \n_ _ ★ _。'):
+            with self.assertRaises(ValueError):
+                validate(repaired(original))
+        for field, value in [('stem', '彼は_ _ ★ _\n。'), ('options', ['を', '買う', '本', '人だ'])]:
+            changed = copy.deepcopy(q)
+            changed[field] = value
+            changed['star']['question_sha256'] = question_binding(changed)
+            with self.assertRaises(ValueError):
+                validate(changed)
+        review = q['star']['order_evidence'][0]
+        for offsets in ([1], [2.0], [2, 2]):
+            review['reviewed_stem_wrap_offsets'] = offsets
+            with self.assertRaises(ValueError):
+                validate(q)
+        review['reviewed_stem_wrap_offsets'] = [2]
+        del review['reviewed_question']
+        with self.assertRaises(ValueError):
+            validate(q)
+
     def test_accepted_decision_preserves_dissent_without_claiming_consensus(self):
         q = question(3)
         q['star']['order_evidence'][0] = independent_review(q, 'solver', [1, 3, 2, 4])

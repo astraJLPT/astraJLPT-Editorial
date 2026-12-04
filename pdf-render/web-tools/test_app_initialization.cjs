@@ -39,7 +39,7 @@ async function snapshot(page){
     currentLabels:document.querySelectorAll('.progress-correct').length,
     selected:[...document.querySelectorAll('.answer-radio:checked')].map(e=>e.id),
     autoGrade:document.querySelector('[name=auto-grade]:checked')?.value,
-    answers:Object.fromEntries(Object.keys(localStorage).filter(k=>k.includes(':paper2:')).map(k=>[k,JSON.parse(localStorage[k]).answers]))
+    answers:Object.fromEntries(Object.keys(localStorage).filter(k=>k.includes(':paper3:')).map(k=>[k,JSON.parse(localStorage[k]).answers]))
   }));
 }
 function checkShell(state,reader){
@@ -255,10 +255,10 @@ async function checkBrowserWarnings(browser){
       if(reader){
         // Seed a fresh context: unloading an active page would otherwise save
         // its current records over a fixture written directly to localStorage.
-        for(const savedOrigin of storageState.origins)for(const entry of savedOrigin.localStorage)if(entry.name.includes(':paper2:')){
-          entry.name=entry.name.replace(':paper2:',':paper:');
+        for(const savedOrigin of storageState.origins)for(const entry of savedOrigin.localStorage)if(entry.name.includes(':paper3:')){
+          entry.name=entry.name.replace(':paper3:',':paper:');
           const record=JSON.parse(entry.value);
-          for(const answer of Object.values(record.answers)){delete answer.firstFeedbackVersion;answer.completed=true;answer.firstCorrect=true;}
+          for(const answer of Object.values(record.answers)){delete answer.firstFeedbackVersion;delete answer.firstSelected;answer.completed=true;answer.firstCorrect=true;}
           entry.value=JSON.stringify(record);
         }
         const legacyContext=await browser.newContext({storageState,viewport:{width,height:900}}),legacy=await legacyContext.newPage(),legacyErrors=[];

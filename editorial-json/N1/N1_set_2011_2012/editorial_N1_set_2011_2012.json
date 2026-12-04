@@ -1222,7 +1222,7 @@
           "options": [
             "新たな気質を見いだすことができる学問や思想",
             {
-              "html": "人それぞれの気質の中で<ruby>育<rt>はぐ</rt></ruby>まれた学問や思想"
+              "html": "人それぞれの気質の中で<ruby>育<rt>はぐく</rt></ruby>まれた学問や思想"
             },
             "生きていくうえで必要な専門的な知識",
             "書物や学問から得られた多くの知識"
@@ -1540,7 +1540,7 @@
             "left"
           ],
           "header_align": "center",
-          "row_sep_pt": 3.5,
+          "row_sep_pt": 2,
           "column_sep_pt": 3,
           "caption_style": {
             "text": "アルバイト情報　7月号",
@@ -1562,9 +1562,6 @@
         "word_space_em": 0,
         "paragraph_skip_pt": 2,
         "frame_padding_pt": 8,
-        "table_row_breaks": [
-          6
-        ],
         "title": {
           "selector": "none",
           "line_sizes_pt": [],

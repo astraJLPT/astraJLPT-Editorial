@@ -1,10 +1,119 @@
 """Bound document lines, metadata columns and rule families for the shared reader."""
 import re
+import json
+from functools import lru_cache
+from pathlib import Path
 from bs4 import BeautifulSoup
 from model import Projection,digest
 from presentation_slice import slice_inline
 from notice_layout import html_lines
 from semantic_html import add_style,add_class,pt,gap,reject_unknown
+
+
+@lru_cache(maxsize=1)
+def reference_bindings():
+    return json.loads(Path(__file__).with_name('document-reference.json').read_bytes())
+
+
+def mark_printed_line(soup, region, line):
+    """Limit a measured spacing correction to one complete native line."""
+    matches=[]
+    for block in region.select('p, td, th'):
+        groups=[[]]
+        for child in block.contents:
+            if child.name=='br':
+                groups.append([])
+            else:
+                groups[-1].append(child)
+        for group in groups:
+            if not group or any(child.name in ('p','div','table') for child in group):
+                continue
+            raw=''.join(str(child) for child in group)
+            if Projection({'html':raw}).text.strip()==line['text']:
+                matches.append(group)
+    if len(matches)!=1:
+        raise ValueError('Printed line must match one complete source line')
+    children=matches[0]
+    span=soup.new_tag('span',attrs={'data-print-punctuation':line.get('spacing','half-width')})
+    children[0].insert_before(span)
+    span.extend(children)
+
+
+def apply_reference_spacing(soup, reference, source):
+    """Apply typography measured in both published editions to the matched text."""
+    if digest(Projection(source).text)!=reference['text_sha256']:
+        raise ValueError('Printed document spacing binding no longer matches its source')
+    for row in reference['regions']:
+        nodes=soup.select(row['selector'])
+        node=nodes[row['ordinal']]
+        if row.get('punctuation'):
+            node['data-print-punctuation']='half-width'
+        for line in row.get('printed_lines',[]):
+            mark_printed_line(soup,node,line)
+        if 'width_pt' in row:
+            if 'star-worked-frame' not in node.parent.get('class',[]):
+                raise ValueError('Measured width requires a worked STAR solution frame')
+            node.parent['style']+='--printed-star-width:'+pt(row['width_pt'])+';'
+        if 'choice_continuation' in row:
+            choice=row['choice_continuation']
+            cell=node.find_all('tr')[1].find_all(['td','th'],recursive=False)[choice['column']]
+            raw=cell.decode_contents();text=Projection({'html':raw}).text
+            if not text.endswith(choice['suffix']):raise ValueError('Printed choice continuation no longer matches')
+            at=len(text)-len(choice['suffix']);cell.clear()
+            cell.append(BeautifulSoup(slice_inline(raw,0,at),'html.parser'))
+            cell.append(soup.new_tag('br',attrs={'class':'print-choice-break'}))
+            cell.append(BeautifulSoup(slice_inline(raw,at,len(text)),'html.parser'))
+
+
+def group_frame_lines(container):
+    """Group bare inline runs at native paragraph boundaries in a raw box."""
+    from section_layout import flow_lines
+    original=list(container.contents)
+    if not any(getattr(n,'name',None)=='br' or (not getattr(n,'name',None) and str(n).strip()) for n in original):
+        return
+    lines=flow_lines(original);container.clear()
+    for line in lines:
+        if line.name=='p' and not line.get_text(strip=True) and not line.find(['img','svg','table']):
+            container.extend(list(line.contents))
+        else:container.append(line)
+
+
+def document_frame_lines(frame):
+    """Apply the native reading indent to the paragraphs after a document lead."""
+    # A capture can wrap the entire letter in a neutral div.
+    for container in [frame,*[d for d in frame.find_all('div') if not d.attrs]]:
+        group_frame_lines(container)
+    first=next((p for p in frame.find_all(['p','div','center','table','h3']) if p.name!='div' or not p.find(['p','div','center','table','h3'])),None)
+    for para in frame.find_all('p'):
+        if not para.attrs and not para.find_parent(['td','th']):
+            add_style(para,text_indent='0' if para is first else 'calc(var(--nominal-em) * var(--paragraph-indent-em,1))')
+
+
+def captured_frame_paragraphs(soup):
+    """Recover the native paragraph starts in a raw reading-passage box."""
+    for frame in soup.select('[data-native-frame="box"].source-native-frame'):
+        if set(frame.get('class',[]))!={'source-native-frame'} or frame.find_parent(['td','th']):
+            continue
+        group_frame_lines(frame)
+
+
+def normalize_document_breaks(soup):
+    """Match native paragraph boundaries inside document frames and table cells."""
+    block_tags = {'p', 'div', 'section', 'center', 'h1', 'h2', 'h3', 'h4', 'table', 'ul', 'ol', 'li'}
+    containers = soup.select('td,th,.document-section,.notice-frame,.source-native-frame,.email-frame,.embedded-document-frame')
+    for container in containers:
+        for br in list(container.find_all('br')):
+            if br.parent is None or br.attrs or br.contents or br.find_parent(['pre', 'ruby']):
+                continue
+            # Whitespace between serialized tags contributes no line of its own.
+            previous = next((n for n in br.previous_siblings if str(n).strip()), None)
+            following = next((n for n in br.next_siblings if str(n).strip()), None)
+            parent_is_block = br.parent.name in block_tags | {'td', 'th'}
+            # A break inside an inline span can have visible siblings outside
+            # that span. Only trim the actual edges of a block.
+            at_edge = parent_is_block and (previous is None or following is None)
+            if at_edge or getattr(previous, 'name', None) in block_tags or getattr(following, 'name', None) in block_tags | {'br'}:
+                br.decompose()
 
 
 def bound_lines(raw,before=None):
@@ -71,7 +180,7 @@ def rule_style(node,rule,edge='bottom'):
     add_style(node,**{'border_'+edge:f'{pt(rule["width_pt"])} {rule["pattern"]} color-mix(in srgb,currentColor {(1-rule["gray"])*100}%,var(--paper))'})
 
 
-def metadata_html(fragments,rows,width=5):
+def metadata_html(fragments,rows,width=5,*,printed_colon=False):
     soup=BeautifulSoup('','html.parser');out=[];texts=[Projection({'html':raw}).text for raw in fragments];covered=[[] for _ in fragments];previous=(-1,-1)
     for row in rows:
         sep=row.get('separator',row.get('colon'));text=row['label']+sep+row['value']
@@ -81,9 +190,12 @@ def metadata_html(fragments,rows,width=5):
         if (i,a)<=previous:raise ValueError('Metadata rows changed order')
         previous=(i,a);covered[i].append((a,b));l=a+len(row['label']);v=l+len(sep)
         node=soup.new_tag('div',attrs={'class':'document-metadata-row'})
-        add_style(node,grid_template_columns=f'calc(var(--nominal-em) * {width}) .8em minmax(0,1fr)')
+        colon_track='calc(var(--nominal-em) * 1.15)' if printed_colon else '.8em'
+        add_style(node,grid_template_columns=f'calc(var(--nominal-em) * {width}) {colon_track} minmax(0,1fr)')
         for x,y in [(a,l),(l,v),(v,b)]:
             part=soup.new_tag('span');part.append(BeautifulSoup(slice_inline(fragments[i],x,y),'html.parser'));node.append(part)
+        if printed_colon:
+            add_style(node.find_all('span',recursive=False)[1],text_align='center')
         out.append(str(node))
     for text,ranges in zip(texts,covered):
         if ''.join(c for n,c in enumerate(text) if not any(a<=n<b for a,b in ranges)).strip():raise ValueError('Metadata would omit content')

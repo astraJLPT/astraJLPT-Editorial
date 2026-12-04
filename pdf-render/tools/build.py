@@ -118,6 +118,9 @@ def generate(model,work):
  if source_targets:public_title=model['public_output']['public_title']
  from embedded_images import configure
  conv.embedded_image_styles=configure(doc,style.get('embedded_image_styles',{}))
+ from renditions import variant as rendition_variant
+ from rendition_assets import illustration_readings
+ conv.illustration_readings=illustration_readings() if rendition_variant(model)=='regular' else {}
  from example_policy import validate as validate_examples
  validate_examples(style['examples'])
  conv.underlined_word_groups=style.get('underlined_word_groups',False)
@@ -240,7 +243,13 @@ def generate(model,work):
  if 'cloze_box'in style:
   box=style['cloze_box'];rule=box.get('rule_pt',.4);inner=box['height_pt']-3.4-2*rule
   if not 20<=box['width_pt']<=60 or not 12<=box['height_pt']<=30 or not 8<=box['font_pt']<=16:raise ValueError('Invalid cloze box geometry')
-  lines.append(r'\renewcommand\Cloze[1]{\leavevmode\hbox{\hspace{\ClozeClearance}{\setlength\fboxsep{1.7pt}\setlength\fboxrule{'+str(rule)+r'pt}\fbox{\makebox[\dimexpr '+str(box['width_pt'])+r'pt-2\fboxsep-2\fboxrule\relax]{\raisebox{0pt}['+str(inner*.75)+'pt]['+str(inner*.25)+r'pt]{\BoxNumerals\fontsize{'+str(box['font_pt'])+'}{'+str(box['font_pt'])+r'}\selectfont #1}}}}\hspace{\ClozeClearance}}}')
+  if 'frame_height_pt' in box:
+   from inline_layout import cloze_line_depth
+   dimensions=(box['width_pt'],box['frame_height_pt'],box['frame_depth_pt'],
+               box['height_pt'],cloze_line_depth(box),box['font_pt'],rule)
+   lines.append(r'\renewcommand\Cloze[1]{\CalibratedCloze{#1}'+''.join('{'+f'{n:g}pt'+'}' for n in dimensions)+'}')
+  else:
+   lines.append(r'\renewcommand\Cloze[1]{\leavevmode\hbox{\hspace{\ClozeClearance}{\setlength\fboxsep{1.7pt}\setlength\fboxrule{'+str(rule)+r'pt}\fbox{\makebox[\dimexpr '+str(box['width_pt'])+r'pt-2\fboxsep-2\fboxrule\relax]{\raisebox{0pt}['+str(inner*.75)+'pt]['+str(inner*.25)+r'pt]{\BoxNumerals\fontsize{'+str(box['font_pt'])+'}{'+str(box['font_pt'])+r'}\selectfont #1}}}}\hspace{\ClozeClearance}}}')
  # Independent geometry; no font-dependent square fallback in revised profiles.
  if 'font_roles' in style:
   from font_roles import declarations
@@ -416,7 +425,11 @@ def generate(model,work):
     from dialogue import render as render_dialogue
     turn_style=style.get('reading_dialogue_turns')if source_targets and task=='reading'else None
     stem_tex=render_dialogue(conv,stem,structure,dialogue_source,turn_style=turn_style)
-   else:stem_tex=conv.question(stem,i['id'])
+   else:
+    stem_tex=conv.question(stem,i['id'])
+    if not source_targets:
+     # A printed line beginning with the answer blank continues the preceding clause.
+     stem_tex=re.sub(r'\\Para\s+(?=\\ContextBlank\{)',lambda _:r'\par\noindent ',stem_tex)
    question_display=any(f['kind']=='question_table_clearance' and f['target']==i['id'] for f in conv.features[feature_start:])
    if source_targets or conv.embedded_document_binding or question_display or re.match(r'^(?:\s*\\Para\s*)+\\SceneParagraph\{',stem_tex):
     # A bound opening scene or selected memo may follow an HTML paragraph break.
@@ -892,6 +905,12 @@ def generate(model,work):
     if continues:raise ValueError('Target-example inset requires a complete example scope')
     lines.append(r'\renewcommand\HistoricalExampleAnswerIndent{'+str(inset)+'em}')
     conv.features.append(dict(kind='historical_target_example_answer_inset',target=bid,inset_em=inset,canonical_changed=False))
+   if structure and 'pdf_max_choice_columns' in structure:
+    columns=structure['pdf_max_choice_columns']
+    if continues or variant!='ordinary' or type(columns) is not int or columns not in (2,4):
+     raise ValueError('Invalid worked-example choice column limit')
+    if columns==2:
+     lines.append(r'\renewcommand\ExampleFourColumnLimit[1]{0pt}')
    if structure and 'answer_before_pt'in structure:
     if continues:raise ValueError('Local answer clearance requires a complete example scope')
     gap=structure['answer_before_pt']

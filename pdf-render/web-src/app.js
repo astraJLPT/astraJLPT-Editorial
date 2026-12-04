@@ -16,6 +16,7 @@
   const themes = [...themeData.originals, ...themeData.monkeytype];
   if(data.paper&&!data.questions){
     const shared=globalThis.AstraQuestions;
+    if(!matchingReaderQuestions(shared))return;
     if(shared?.unit!==data.paper.unit||!Array.isArray(shared.questions))throw new Error('Missing question data for '+data.paper.unit);
     data.questions=shared.questions;
   }
@@ -54,13 +55,20 @@
   });
   let effectiveColors={};
   const spacingPresets={original:{line:100,block:100},standard:{line:90,block:75},compact:{line:80,block:50}};
-  const defaults = {theme:'astraJLPT_dark', rubi:'show', spacing:'standard', marking:'cell', star:true, border:false, text:'auto', textSource:'auto', zoom:'auto', line:90, block:75, spacingVersion:2,autoGrade:true,allowUnclick:true,timerEnabled:true,timerDirection:'down',catalogSort:'recommended'};
-  let practiceUI=null;
+  const questionMarkControls=[['circle-correct','circleCorrect','circle'],['cross-wrong','crossWrong','cross']];
+  const defaults = {theme:'astraJLPT_dark', rubi:'show', spacing:'standard', marking:'cell', circleCorrect:false, crossWrong:true, star:true, border:false, text:'auto', textSource:'auto', zoom:'auto', line:90, block:75, spacingVersion:2,autoGrade:true,allowUnclick:true,timerEnabled:true,timerDirection:'down',catalogSort:'recommended',
+    llmEnabled:true,llmScope:'wrong',llmPosition:'beginning'};
+  let practiceUI=null,exportUI=null;
   const storage = new AstraBrowserMemory(()=>localStorage,prefix);
+  // Earlier readers saved a prompt for each unit, including units a user might never reopen.
+  storage.removeKeys(key=>key.startsWith('llm-prompt:'));
   function normalizePreferences(values={}) {
     const next={...defaults,...values};
     if(next.rubi!=='hide')next.rubi='show';
-    for(const key of ['autoGrade','allowUnclick','timerEnabled'])if(typeof next[key]!=='boolean')next[key]=defaults[key];
+    for(const key of ['autoGrade','allowUnclick','timerEnabled','llmEnabled','circleCorrect','crossWrong'])if(typeof next[key]!=='boolean')next[key]=defaults[key];
+    if(next.llmScope!=='full')next.llmScope='wrong';
+    if(next.llmPosition!=='end')next.llmPosition='beginning';
+    if(typeof next.llmPrompt!=='string')delete next.llmPrompt;
     // Old saves wrote timerControls=false even when untouched. Both controls
     // now default to show. Only an explicit hide needs space in the record.
     delete next.timerControls;
@@ -103,10 +111,10 @@
   }
   if(data.paper)displayRubi(rubiControls.length?preferences.rubi:'show');
   function status() {
-    setText($('#save-status'),!storage.available?'Browser storage is unavailable. You can still read and answer.':remember?'Saved on this browser. Settings are shared across pages. Your answers and position are saved in each paper.':'Saving is off. This visit stays in memory.');
+    setText($('#save-status'),remember&&paperRecord?.unsaved?'Paper progress could not be saved. Free browser storage and try again.':!storage.available?'Browser storage is unavailable. You can still read and answer.':remember?'Saved on this browser. Settings are shared across pages. Your answers and position are saved in each paper.':'Saving is off. This visit stays in memory.');
   }
   function persist(enable=false) {
-    if(!remember&&!enable)return;
+    if(!remember&&!enable)return true;
     const record=storage.savePreferences(preferences,enable?null:previousPreferences,enable);
     if(record){
       const next=normalizePreferences(record.values),changed=JSON.stringify(next)!==JSON.stringify(preferences);
@@ -114,10 +122,11 @@
       if(changed)apply();
     } else if(storage.available){remember=false;$('#remember').checked=false;}
     status();
+    return Boolean(record)||!remember;
   }
   function syncPreferences(record=storage.preferences()) {
     const serialized=JSON.stringify(record);
-    if(!storage.available){status();return;}
+    if(!storage.readable){status();return;}
     const newSession=record.remember&&(!remember||record.epoch!==sessionEpoch);
     if(serialized===observedPreferences&&!newSession)return;
     observedPreferences=serialized;remember=record.remember;
@@ -134,7 +143,11 @@
       apply();
     }else{$('#remember').checked=false;status();}
   }
-  function toast(message) {const t=$('#toast');t.textContent=message;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,4200);}
+  function toast(message,host) {
+    const t=$('#toast'),parent=host||document.body;
+    if(t.parentElement!==parent)parent.append(t);
+    t.textContent=message;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,4200);
+  }
   function select(name,value) {const input=$$('input[name="'+name+'"]').find(i=>i.value===String(value));if(input)input.checked=true;}
   function wcagLuminance(rgb) {
     const f=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4;
@@ -238,14 +251,21 @@
     const anchor=readingAnchor,generation=settingsGeneration;readingAnchor=null;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!settings.open&&generation===settingsGeneration&&anchor)alignReading(anchor);}));
   });
-  const closeSettings=()=>{settings.open=false;settings.querySelector('summary').focus({preventScroll:true});};
+  const closeSettings=()=>exportUI.leave(()=>{settings.open=false;settings.querySelector('summary').focus({preventScroll:true});});
   $('#close-settings')?.addEventListener('click',closeSettings);
+  settings.querySelector('summary').addEventListener('click',event=>{
+    if(settings.open&&exportUI.dirty()){event.preventDefault();closeSettings();}
+  });
+  document.addEventListener('click',event=>{
+    if(!settings.open||settings.contains(event.target)||event.target.closest('dialog')||!exportUI.dirty())return;
+    event.preventDefault();event.stopPropagation();closeSettings();
+  },true);
   document.addEventListener('click',e=>{if(settings.open&&!settings.contains(e.target)&&!e.target.closest?.('dialog'))settings.open=false;});
   document.addEventListener('keydown',e=>{
     if(e.target.closest?.('dialog'))return;
     if(e.key==='Escape'&&settings.open){e.preventDefault();closeSettings();}
     if((e.altKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==='d'){e.preventDefault();setDev(!document.body.classList.contains('developer'));}
-    if(e.key==='Tab'&&settings.open){const focus=$$('a,button,input,summary,[tabindex="0"]',settings).filter(x=>x.getClientRects().length);if(e.shiftKey&&document.activeElement===focus[0]){e.preventDefault();focus.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===focus.at(-1)){e.preventDefault();focus[0].focus();}}
+    if(e.key==='Tab'&&settings.open){const focus=$$('a,button,input,textarea,summary,[tabindex="0"]',settings).filter(x=>!x.disabled&&x.getClientRects().length);if(e.shiftKey&&document.activeElement===focus[0]){e.preventDefault();focus.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===focus.at(-1)){e.preventDefault();focus[0].focus();}}
   });
   let dev=false;
   try{dev=sessionStorage.getItem(prefix+'developer')==='true';}catch(_){}
@@ -282,17 +302,96 @@
   function filterReview(){const kind=$('#review-filter')?.value||'all',term=($('#review-search')?.value||'').trim().toLowerCase();const groups=$$('.review-group');let shown=0;for(const group of groups){group.hidden=!(kind==='all'||group.dataset.kinds.split(' ').includes(kind))||!group.textContent.toLowerCase().includes(term);if(!group.hidden)shown++;}if($('#review-count'))$('#review-count').textContent=shown+' / '+groups.length+' item groups';}
   $('#review-filter')?.addEventListener('change',filterReview);$('#review-search')?.addEventListener('input',filterReview);filterReview();
   const paper=$('.paper'), stage=$('.paper-stage');
+  // Cached readers put the gutter before the stem. Its native grid alignment
+  // and the printed anchors both use the mark after the four choices.
+  for(const mark of paper?$$('.question > .margin-answer',paper):[]){
+    const question=mark.parentElement;
+    $('.options-grid',question).append(mark);
+    const hiddenLabel=$('.question-no.sr-only',question);
+    if(hiddenLabel){
+      const number=$$('.dialogue-utterance u > .tex-latin',question).find(n=>n.textContent===hiddenLabel.textContent);
+      number?.classList.add('inline-question-no');
+    }
+  }
+  // One seed per document. An answer ID reproduces the same mark after a restore,
+  // a theme switch or a reselect, independent of the order in which answers appear.
+  const numberMarkSeed=Math.floor(Math.random()*0x100000000);
+  const drawnMarks=new WeakMap();
+  function setNumberMark(target,key,correct){
+    if(drawnMarks.get(target)===correct)return;
+    drawnMarks.set(target,correct);
+    let state=numberMarkSeed;
+    for(const ch of key)state=Math.imul(state^ch.charCodeAt(0),16777619);
+    function random(){
+      state=(Math.imul(state,1664525)+1013904223)>>>0;
+      return state/0x100000000;
+    }
+    const column=Math.floor(random()*16);
+    const angle=correct?360*random():10*random()-5;
+    // Percent translations use the square's width and height, in 48 viewBox units.
+    const offset=()=>((2*random()-1)*(correct?2:1.5)*100/48).toFixed(4)+'%';
+    target.style.setProperty('--number-column',String(column));
+    target.style.setProperty('--number-jitter',`translate(${offset()}, ${offset()}) rotate(${angle.toFixed(3)}deg)`);
+  }
+  function prepareAnswerMarks(scope,marking){
+    const choices=marking==='number'?'.answer-radio:is(:checked,[data-spoiled])':'.answer-radio:checked';
+    for(const input of $$(choices,scope)){
+      const correct=input.dataset.correct==='true';
+      if(input.checked)setNumberMark(input.closest('.question'),input.name,correct);
+      if(marking==='number')setNumberMark(input.nextElementSibling,input.id,correct);
+    }
+  }
+  for(const sample of $$('.mark-preview[data-style=number] .sample-option')){
+    setNumberMark(sample,'preview-'+sample.dataset.correct,sample.dataset.correct==='true');
+  }
   let rubiAnchor=null;
   const sizingContainers=paper?[$('.exam-section',paper),...$$('.cloze-frame',paper)].filter(Boolean):[];
   let paperZoom=1, sizingFrame=0, paperFrame, currentLayout,lastSizingKey='',fittedLayoutKey='',fittedRubi,fontGeneration=0;
+  const nativeMarginAnchors=CSS.supports('anchor-scope: all')&&CSS.supports('top: anchor(--choice-1 center)');
+  function alignMarginAnswers(){
+    if(nativeMarginAnchors||document.body.dataset.marking!=='margin')return;
+    const offsets=[];
+    for(const grid of $$('.options-grid',paper)){
+      const numbers=$$('.option-number:not(.sr-only), .printed-choice',grid);
+      if(!numbers.length)continue;
+      const row=grid.getBoundingClientRect();
+      let sum=0;
+      for(const number of numbers){
+        const rect=number.getBoundingClientRect();
+        const fraction=number.classList.contains('printed-choice')
+          ?parseFloat(getComputedStyle(number).getPropertyValue('--printed-y'))/100:.5;
+        sum+=rect.top+rect.height*fraction;
+      }
+      offsets.push([$('.margin-answer',grid),(sum/numbers.length-row.top-row.height/2)/paperZoom]);
+    }
+    for(const [mark,offset] of offsets)mark.style.setProperty('--margin-adjust-y',offset+'px');
+  }
   // Keep one set of intrinsic widths per mode. Typography changes still
   // invalidate measurements through metricsKey, and each element has at most two entries.
   const rubiMetrics={
     show:{tables:new WeakMap(),options:new WeakMap()},
     hide:{tables:new WeakMap(),options:new WeakMap()}
   };
+  // Keep a circled reference on the same line as the start of its underline.
+  // Move ruby and other inline elements intact so their readings stay attached.
+  for(const label of paper?$$('u[data-reference-label]>.old-reference-label',paper):[]){
+    if(!/^[①-⑳]$/.test(label.textContent))continue;
+    const start=document.createElement('span');start.className='old-reference-start';
+    label.before(start);start.append(label);
+    while(start.nextSibling){
+      const next=start.nextSibling;
+      if(next.nodeType===Node.TEXT_NODE){
+        const first=next.data.match(/^\s*\S\p{M}*/u);
+        if(first&&first[0].length<next.length)next.splitText(first[0].length);
+      }
+      start.append(next);
+      if(next.textContent.trim())break;
+    }
+  }
   const annotationOriginals=new WeakMap();
+  const spacedClozes=new Set();
   const wordColumns=new Map();
+  const stemBlanks=paper?$$(':is(.dialogue-utterance,.question-content) :is(.cloze-punctuation,.context-blank)',paper):[];
   for(const word of paper?$$('.wakachi',paper):[]){
     const column=word.closest('.option-text,.example-options>span,.example-native-options>span,.example-source-options>span,p,h2,h3,h4,li,td,th,div');
     if(!column)continue;
@@ -508,10 +607,14 @@
     // Keep ordinary Japanese groups intact. Only measure individual words
     // when their column actually overflows, then apply all breaks together.
     const overflowing=[],breakBefore=[],splitRuby=[];
-    // A long task label can leave too little room for an instruction word
-    // or its choice sequence. Reclaim the hanging indent only on overflow.
-    for(const heading of $$('.section-heading',paper)){
-      if(heading.scrollWidth>heading.clientWidth+1)tightColumns.add(heading);
+    // Reflow a printed row only when it overflows. Two timetable columns can
+    // also overlap inside the row, even when their outer edges still fit.
+    for(const row of $$('.section-heading,.notice-label-row,.old-target-row,.old-example-target,.old-note-definition,.document-metadata-row,.notice-time-grid',paper)){
+      if(row.scrollWidth>row.clientWidth+1||(row.matches('.notice-time-grid')&&[...row.children].some(cell=>cell.scrollWidth>cell.clientWidth+1)))tightColumns.add(row);
+    }
+    for(const group of stemBlanks){
+      const line=group.closest('.dialogue-utterance,.question-content');
+      if(group.getBoundingClientRect().right>line.getBoundingClientRect().right+1)tightColumns.add(line.closest('.dialogue')||line);
     }
     for(const entry of wordColumns){
       const [column,words]=entry;
@@ -574,6 +677,7 @@
     const probes=[];
     for(const term of terms){
       const base=$(':scope>.annotation-base',term),initial=$('.annotation-initial',base);
+      $('.annotation-label',term).style.removeProperty('--note-shift');
       if(initial){
         const label=$('.annotation-label',initial),first=$('.annotation-initial-base',initial);
         const splitRuby=initial.closest('ruby');
@@ -620,12 +724,91 @@
       term.classList.add('annotation-breakable');
     }
   }
+  function fitNoteEdges(){
+    const range=document.createRange(),pageRight=paper.getBoundingClientRect().right;
+    const nextByLine=new Map(),shifts=[];
+    // Work from the end of the line. Adjacent notes can share the inset
+    // without changing the word spacing or painting over one another.
+    for(const term of $$('.annotated-term',paper).reverse()){
+      if(term.closest('.vertical-frame'))continue;
+      const label=$('.annotation-label',term),container=term.closest('p,td,.source-block')||paper;
+      range.selectNodeContents(label);
+      const box=range.getBoundingClientRect();
+      if(!box.width)continue;
+      const next=nextByLine.get(container);
+      let right=box.right;
+      if(term.classList.contains('annotation-breakable'))right=Math.min(right,container.getBoundingClientRect().right,pageRight);
+      if(next&&box.top<next.bottom&&next.top<box.bottom)right=Math.min(right,next.left);
+      const shift=right-box.right;
+      if(shift<0)shifts.push([label,shift]);
+      nextByLine.set(container,{top:box.top,bottom:box.bottom,left:box.left+shift});
+    }
+    for(const [label,shift] of shifts)label.style.setProperty('--note-shift',shift/paperZoom+'px');
+  }
+  function fitClozeClearance(reflow){
+    for(const slot of spacedClozes){
+      slot.style.removeProperty('--cloze-above');slot.style.removeProperty('--cloze-below');
+    }
+    spacedClozes.clear();
+    if(!reflow)return;
+    const groups=new Map();
+    for(const slot of $$('.cloze-slot[data-cloze-label]',paper)){
+      const block=slot.closest('.source-block,.section-heading,.question');
+      if(!block||slot.closest('.sr-only,.vertical-frame'))continue;
+      if(!groups.has(block))groups.set(block,{slots:[],labels:$$('rt,.annotation-label',block).filter(n=>!n.closest('.sr-only'))});
+      groups.get(block).slots.push(slot);
+    }
+    if(!groups.size)return;
+    const range=document.createRange(),canvas=document.createElement('canvas').getContext('2d');
+    // Font rectangles include unused ascent and descent. Only the visible
+    // ink of a reading below, or a note above, can touch the printed edge.
+    function ink(node){
+      range.selectNodeContents(node);
+      const r=range.getBoundingClientRect(),style=getComputedStyle(node);
+      canvas.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+      const m=canvas.measureText(node.textContent);
+      return {top:r.top+((m.fontBoundingBoxAscent-m.actualBoundingBoxAscent)||0)*paperZoom,
+        bottom:r.bottom+((m.actualBoundingBoxDescent-m.fontBoundingBoxDescent)||0)*paperZoom};
+    }
+    // A different inline element can already own part of a line's ascent or
+    // descent. Remeasure after each batched write so that space is paid once.
+    for(let pass=0;pass<5;pass++){
+      const changes=[];
+      for(const {slots,labels} of groups.values()){
+        const visible=labels.map(node=>({node,rect:node.getBoundingClientRect()})).filter(v=>v.rect.width>0);
+        for(const slot of slots){
+          const frame=$(':scope>.visual-only',slot).getBoundingClientRect(),need={above:0,below:0};
+          for(const v of visible){
+            const {rect,node}=v;
+            if(rect.right<=frame.left||rect.left>=frame.right||rect.bottom<frame.top-paperZoom||rect.top>frame.bottom+paperZoom)continue;
+            const below=node.tagName==='RT';
+            const follows=Boolean(slot.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING);
+            if(below!==follows||(rect.top+rect.bottom>frame.top+frame.bottom)!==below)continue;
+            const bounds=v.ink||(v.ink=ink(node)),side=below?'below':'above';
+            const overlap=below?frame.bottom-bounds.top:bounds.bottom-frame.top;
+            const reserved=slot.style.getPropertyValue('--cloze-'+side);
+            // Account for pixel snapping at contact. Once a row needs space,
+            // finish clearing it even when its existing leading absorbs some.
+            const threshold=reserved ? .95*paperZoom : .5/window.devicePixelRatio;
+            if(overlap>=-threshold)need[side]=Math.max(need[side],1+overlap/paperZoom);
+          }
+          for(const side of ['above','below'])if(need[side]){
+            const name='--cloze-'+side,used=parseFloat(slot.style.getPropertyValue(name))||0;
+            changes.push([slot,name,used+Math.max(need[side],used)]);
+          }
+        }
+      }
+      if(!changes.length)break;
+      for(const [slot,name,value] of changes){slot.style.setProperty(name,value+'px');spacedClozes.add(slot);}
+    }
+  }
   function applySizing(layoutOnly=false){
     cancelAnimationFrame(sizingFrame);sizingFrame=0;
     if(!paper)return;
     const width=sizingPolicy.A4,available=Math.max(1,stage.clientWidth-parseFloat(getComputedStyle(stage).paddingLeft)-parseFloat(getComputedStyle(stage).paddingRight));
     const mobile=window.innerWidth<=650;
-    const key=JSON.stringify([available,mobile,preferences.rubi,preferences.marking==='margin',preferences.text,preferences.zoom,preferences.zoomWidth,preferences.zoomMargins,preferences.line,preferences.block,fontGeneration]);
+    const marginLayout=preferences.marking==='margin'?(preferences.autoSpoil?'pair':'single'):null;
+    const key=JSON.stringify([available,mobile,window.devicePixelRatio,preferences.rubi,marginLayout,preferences.text,preferences.zoom,preferences.zoomWidth,preferences.zoomMargins,preferences.line,preferences.block,fontGeneration]);
     if(key===lastSizingKey){rubiAnchor=null;return;}
     lastSizingKey=key;
     const cs=getComputedStyle(paper),bodyPt=parseFloat(cs.getPropertyValue('--body-pt'))||11.3,glyphScale=parseFloat(cs.getPropertyValue('--glyph-scale'))||1;
@@ -642,6 +825,7 @@
     const {zoom,responsive}=currentLayout,layout=currentLayout.width;
     paperZoom=zoom;
     paper.dataset.layout=responsive?'responsive':'fixed';
+    paper.toggleAttribute('data-enlarged-text',scale>1);
     paper.dataset.narrow=String(responsive&&currentLayout.baseWidth<=650);
     // Intrinsic text widths survive a container resize or magnification change.
     // Font completion, text size, spacing and responsive CSS invalidate them.
@@ -670,7 +854,7 @@
     // Refit only after typography, responsive rules or that measure change.
     // Cloze frames can extend into trimmed margins. Include their resolved
     // widths, and the browser's rounded column width, before reusing a fit.
-    const layoutKey=JSON.stringify([metricsKey,responsive,preferences.marking==='margin',Math.round((layout-margins[1]-margins[3])*64),...sizingContainers.map(node=>getComputedStyle(node).width)]);
+    const layoutKey=JSON.stringify([metricsKey,responsive,marginLayout,Math.round((layout-margins[1]-margins[3])*64),...sizingContainers.map(node=>getComputedStyle(node).width)]);
     if(layoutKey!==fittedLayoutKey||preferences.rubi!==fittedRubi){
       for(const word of wrappedWords)word.classList.remove('wakachi-wrap');
       for(const br of wordBreaks)br.remove();
@@ -680,10 +864,14 @@
       wrappedWords.length=0;wordBreaks.length=0;tightColumns.clear();
       const metrics=rubiMetrics[preferences.rubi];
       fitHeadings(metricsKey+preferences.rubi);fitTables(metricsKey,metrics.tables);fitOptions(metricsKey,metrics.options);
-      fitAnnotations(layoutKey===fittedLayoutKey);fitLongWords();
+      fitAnnotations(layoutKey===fittedLayoutKey);fitLongWords();fitNoteEdges();
       fittedLayoutKey=layoutKey;fittedRubi=preferences.rubi;
     }
+    // A zoom-only change can move painted edges onto different device pixels
+    // even when the column width and line breaks are identical.
+    fitClozeClearance(responsive||Math.abs(scale-1)>.001||Number(preferences.line)!==100);
     sizePaperFrame();
+    alignMarginAnswers();
     if(rubiAnchor){
       alignReading(rubiAnchor);
       rubiAnchor=null;
@@ -700,7 +888,12 @@
       }
       displayRubi(mode);
     }
-    body.dataset.marking=$('[name=marking]:checked')?.value||'cell';
+    const marking=$('[name=marking]:checked')?.value||'cell';
+    if(body.dataset.marking!==marking){
+      body.dataset.marking=marking;
+      prepareAnswerMarks(paper,marking);
+    }
+    for(const [name,key] of questionMarkControls)body.toggleAttribute('data-'+name,preferences[key]);
     body.dataset.spacing=preferences.spacing;
     body.toggleAttribute('data-show-star-order',Boolean(preferences.star));
     body.toggleAttribute('data-visible-paper',Boolean(preferences.border));
@@ -708,6 +901,7 @@
   function apply(){
     for(const input of rubiControls)input.checked=input.value===preferences.rubi;
     for(const name of ['theme','marking'])select(name,preferences[name]);
+    for(const [name,key,mark] of questionMarkControls)select(name,preferences[key]?mark:'hide');
     select('text-source',preferences.textSource||'auto');
     select('star-behavior',preferences.star?'show':'hide');
     for(const i of $$('[name=spacing]'))i.checked=i.value===preferences.spacing;
@@ -727,6 +921,12 @@
   });
   for(const i of $$('input[name="text-source"]'))i.addEventListener('change',()=>{preferences.textSource=i.value;brightness();persist();});
   for(const i of $$('[name=star-behavior]'))i.addEventListener('change',()=>{preferences.star=i.value==='show';reflectReaderOptions();persist();});
+  for(const [name,key,mark] of questionMarkControls){
+    for(const input of $$('[name='+name+']'))input.addEventListener('change',()=>{
+      preferences[key]=input.value===mark;
+      reflectReaderOptions();persist();
+    });
+  }
   $('#visible-paper')?.addEventListener('change',e=>{preferences.border=e.target.checked;reflectReaderOptions();persist();});
   function changeSizing(key,value){
     // Detach Auto from the layout already on screen. Never make the first
@@ -748,29 +948,32 @@
   for(const b of $$('[data-zoom]'))b.addEventListener('click',()=>{preferences.zoom=b.dataset.zoom;delete preferences.zoomWidth;delete preferences.zoomMargins;apply();persist();});
   let lastScrollY=window.scrollY,pendingBookmark=null,scrollSaveTimer;
   const paperRecord=storage.openPractice('paper',data.paper,remember,()=>sessionEpoch);
-  const gradableQuestions=(data.questions||[]).filter(AstraPractice.gradable);
-  const bindings=Object.fromEntries(gradableQuestions.map(q=>[q.id,q.binding]));
+  const questions=data.questions||[];
+  const questionById=new Map(questions.map(q=>[q.id,q]));
+  const bindings=Object.fromEntries(questions.map(q=>[q.id,q.binding]));
   let observedAnswers='';
   let autoSpoil=preferences.autoSpoil===true;
   function markSpoiledChoice(question,selected){
-    const key=Number(question.dataset.key);
+    const key=questionById.get(question.id).key;
     const correct=document.getElementById(question.id+'-'+key);
     const show=autoSpoil&&selected!==undefined&&selected!==key;
-    if(!correct||correct.hasAttribute('data-spoiled')===show)return;
-    correct.toggleAttribute('data-spoiled',show);
-    if(show){
-      const mark=document.createElement('span');
-      mark.className='margin-answer spoiled-margin';
-      mark.dataset.choice=String(key);
-      mark.setAttribute('aria-hidden','true');
-      $('.margin-answer',question).after(mark);
-    }else $('.spoiled-margin',question)?.remove();
+    if(correct&&correct.hasAttribute('data-spoiled')!==show){
+      correct.toggleAttribute('data-spoiled',show);
+      if(show){
+        const mark=document.createElement('span');
+        mark.className='spoiled-margin';
+        mark.textContent=String(key);
+        $('.margin-answer',question).append(mark);
+      }else $('.spoiled-margin',question)?.remove();
+    }
+    if(selected!==undefined)prepareAnswerMarks(question,document.body.dataset.marking);
   }
   function applyAutoSpoil(){
     const enabled=preferences.autoSpoil===true;
     if(autoSpoil===enabled)return;
     autoSpoil=enabled;
     for(const [id,record] of Object.entries(answers))markSpoiledChoice(document.getElementById(id),record.selected);
+    if(document.body.dataset.marking==='margin')sizing();
   }
   function replaceSelections(next){
     for(const id of new Set([...Object.keys(answers),...Object.keys(next)])){
@@ -785,15 +988,26 @@
     answers=next;
   }
   function restoreSelections(session){
-    const saved=session?.answers||{},signature=JSON.stringify(saved);
+    const saved=session?.answers||{},signature=JSON.stringify([saved,session?.bindings||{}]);
     if(signature===observedAnswers)return false;
     observedAnswers=signature;
     const restored={};
+    let repaired;
     for(const [id,record] of Object.entries(saved)){
-      if(!bindings[id]||session.bindings?.[id]!==bindings[id]||!Number.isInteger(record?.selected))continue;
+      const binding=session.bindings?.[id],question=questionById.get(id);
+      const answer=AstraPractice.restoreBoundAnswer(record,binding,question);
+      if(!answer)continue;
       const input=document.getElementById(id+'-'+record.selected);
-      if(input&&!input.disabled)restored[id]=AstraPractice.restoreAnswer(record);
+      if(!input||input.disabled)continue;
+      restored[id]=answer;
+      if(binding!==question.binding||record.firstCorrect!==answer.firstCorrect){
+        // Repair only this answer. Keep other bindings and the saved bookmark.
+        repaired??={...session,answers:{...saved},bindings:{...session.bindings}};
+        repaired.answers[id]=answer;
+        repaired.bindings[id]=question.binding;
+      }
     }
+    if(repaired&&paperRecord.save(repaired,sessionEpoch))observedAnswers=JSON.stringify([repaired.answers,repaired.bindings]);
     replaceSelections(restored);
     return true;
   }
@@ -801,10 +1015,10 @@
     if(!paperRecord)return;
     const current=storage.preferences();
     if(current.epoch!==sessionEpoch||current.remember!==remember)syncPreferences(current);
-    if(!remember||!storage.available)return;
+    if(!remember||!storage.readable)return;
     const record=paperRecord.read();
     if(record&&restoreSelections(record)){
-      if(practiceUI?.feedbackVisible&&AstraPractice.recordFirstFeedback(gradableQuestions,answers))saveAnswers();
+      if(practiceUI?.feedbackVisible&&AstraPractice.recordFirstFeedback(questions,answers))saveAnswers();
       progress();
     }
   }
@@ -814,12 +1028,12 @@
     const record={answers,position:saved?.position??0,bindings:Object.fromEntries(Object.keys(answers).map(id=>[id,bindings[id]]))};
     if(Number.isFinite(saved?.positionUpdatedAt))record.positionUpdatedAt=saved.positionUpdatedAt;
     if(saved?.anchor)record.anchor=saved.anchor;
-    if(paperRecord.save(record,sessionEpoch))observedAnswers=JSON.stringify(answers);
+    if(paperRecord.save(record,sessionEpoch))observedAnswers=JSON.stringify([answers,record.bindings]);
     status();
   }
   function progress(now=Date.now()){
     if(!data.paper)return;
-    const counts=AstraPractice.progress(gradableQuestions,answers),visible=practiceUI?.feedbackVisible??preferences.autoGrade;
+    const counts=AstraPractice.progress(questions,answers),visible=practiceUI?.feedbackVisible??preferences.autoGrade;
     const count=(visible?counts.correct:'?')+' / '+counts.total;
     const detail=preferences.autoGrade?(counts.firstTotal?'First try '+counts.firstCorrect+'/'+counts.firstTotal:''):'Answered '+counts.answered+'/'+counts.total;
     setText(progressCount,count);setText(progressDetail,detail);
@@ -861,13 +1075,18 @@
     if(!input.matches('.answer-radio:enabled:checked'))return;
     const now=Date.now();
     syncPaper();
-    const q=input.closest('.question'),id=q.id,correct=input.dataset.correct==='true';
+    const q=input.closest('.question'),id=q.id,key=questionById.get(id).key;
+    const selected=Number(input.value),correct=selected===key;
     const visible=practiceUI.feedbackVisible;
     input.checked=true;
-    answers[id]=AstraPractice.answer(answers[id],Number(input.value),Number(q.dataset.key),visible);
-    markSpoiledChoice(q,Number(input.value));
+    answers[id]=AstraPractice.answer(answers[id],selected,key,visible);
+    markSpoiledChoice(q,selected);
     let announcement=visible?(correct?'Correct.':'Incorrect. Try again.'):'Answer selected.';
-    if(autoSpoil&&!correct)announcement=visible?'Incorrect. The correct answer is '+q.dataset.key+'.':'Answer selected. Options '+[Number(input.value),Number(q.dataset.key)].sort().join(' and ')+' are marked.';
+    if(autoSpoil&&!correct){
+      const pair=[selected,key];
+      if(document.body.dataset.marking!=='margin')pair.sort();
+      announcement=visible?'Incorrect. The correct answer is '+key+'.':'Answer selected. Options '+pair.join(' and ')+' are marked.';
+    }
     $('.answer-announcement',q).textContent=announcement;
     saveAnswers();progress(now);
   });
@@ -900,6 +1119,7 @@
     const edge=readerEdge(),node=bookmark.position>0&&readingNode(edge);
     bookmark.anchor=node?{id:node.id,offset:node.getBoundingClientRect().top-edge}:null;
     paperRecord.save({...saved,...bookmark},sessionEpoch);
+    status();
   }
   window.addEventListener('scroll',()=>{
     if(restoring||rubiAnchor||lastScrollY===window.scrollY)return;
@@ -947,10 +1167,11 @@
     });
   }
   confirmBrowserAction($('#reset-preferences'),'This will restore your settings for this site to their defaults on this browser. This action cannot be undone.',()=>{
-    preferences=normalizePreferences({timerDisabledTotal:preferences.timerDisabledTotal});
+    const current=preferences,baseline=previousPreferences;
+    preferences=normalizePreferences({timerDisabledTotal:current.timerDisabledTotal});
     previousPreferences=null;
-    apply();
-    persist();
+    if(persist())apply();
+    else{preferences=current;previousPreferences=baseline;}
   });
   confirmBrowserAction($('#forget'),'This will turn off saving and delete all saved data for this site on this browser, including your settings, answers, practice counts, timers, and reading positions. This action cannot be undone.',()=>{
     forget();
@@ -962,17 +1183,19 @@
     const now=Date.now();
     const next={};
     if(action==='spoil'){
-      for(const q of gradableQuestions)next[q.id]=AstraPractice.answer(answers[q.id],q.key,q.key,practiceUI.feedbackVisible);
+      for(const q of questions)next[q.id]=AstraPractice.answer(answers[q.id],q.key,q.key,practiceUI.feedbackVisible);
     }
     replaceSelections(next);
     saveAnswers();
     progress(now);
   }
-  practiceUI=AstraPracticeUI({$,$$,data,storage,prefix,prefs:()=>preferences,persist,progress,saveAnswers,syncPaper,applyAutoSpoil,applyPaperAction,answers:()=>answers,remember:()=>remember,epoch:()=>sessionEpoch});
+  const practiceContext={$,$$,data,storage,prefix,prefs:()=>preferences,persist,answers:()=>answers,remember:()=>remember,epoch:()=>sessionEpoch,syncPaper};
+  exportUI=AstraLlmExport({...practiceContext,syncPreferences,toast,reportAnswers:()=>practiceUI.reportAnswers});
+  practiceUI=AstraPracticeUI({...practiceContext,exportUI,progress,saveAnswers,applyAutoSpoil,applyPaperAction});
   apply();progress();persist();
   if(paper){
     document.fonts.ready.then(()=>{fontGeneration++;sizing();});
-    new ResizeObserver(sizePaperFrame).observe(paper);
+    new ResizeObserver(()=>{sizePaperFrame();alignMarginAnswers();}).observe(paper);
     let frame;window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(sizing);});
   }
 })();

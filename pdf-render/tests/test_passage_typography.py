@@ -13,6 +13,77 @@ from tex_html import render_heading
 
 
 class PassageTypography(unittest.TestCase):
+    def test_scene_and_continuation_have_different_line_starts(self):
+        for unit, question in [('N1_07_2025','vocab-q039'), ('N3_12_2022','reading-q001')]:
+            with self.subTest(unit=unit):
+                page=BeautifulSoup((ROOT/f'astraJLPT/papers/{unit}.html').read_text('utf-8'),'html.parser')
+                markers=page.select(f'#{question} .question-content > br + .stem-paragraph-indent')
+                self.assertEqual(len(markers),1)
+                self.assertEqual(markers[0]['aria-hidden'],'true')
+        page=BeautifulSoup((ROOT/'astraJLPT/papers/N2_12_2020.html').read_text('utf-8'),'html.parser')
+        for question in ('vocab-q035','vocab-q039'):
+            self.assertIsNotNone(page.select_one(f'#{question} .question-content > br + [data-answer-blank]'))
+
+    def test_original_notice_and_letter_geometry(self):
+        notice=BeautifulSoup((ROOT/'astraJLPT/papers/N3_12_2020.html').read_text('utf-8'),'html.parser')
+        panel=notice.select_one('#reading-b004 .notice-frame')
+        self.assertIsNotNone(panel)
+        self.assertEqual([n.get_text()[:3] for n in panel.select('.printed-instruction-line')],['ゴミ袋'])
+        self.assertEqual(len(panel.select('.document-metadata-row')),5)
+        letter=BeautifulSoup((ROOT/'astraJLPT/papers/N3_12_2021.html').read_text('utf-8'),'html.parser')
+        block=letter.select_one('#reading-b004')
+        self.assertIsNotNone(block.select_one(':scope > .passage-label'))
+        self.assertEqual(len(block.select('.notice-frame [data-document-group="body"]')),1)
+
+    def test_vertical_soft_wraps_stay_inside_their_paragraph(self):
+        from model import digest
+        from semantic_html import prepare_semantic_value
+        from vertical_flow import prepare
+
+        source = {'html': '（4）<br><br>記憶を含<br>んだ。<br><br>次の段落。'}
+        marked = prepare(source, {'content_sha256': digest(source), 'join_br_indices': [2]})
+        value = prepare_semantic_value(marked, {}, {}, 'passage')
+        paragraphs = BeautifulSoup(value['html'], 'html.parser').find_all('p')
+        self.assertEqual([p.get_text() for p in paragraphs], ['（4）', '記憶を含んだ。', '次の段落。'])
+        self.assertIsNotNone(paragraphs[1].select_one('br[data-vertical-soft-break="true"]'))
+
+    def test_july_2022_n1_reader_passage_endings(self):
+        reader = ROOT / 'astraJLPT/papers/N1_07_2022.html'
+        soup = BeautifulSoup(reader.read_text(encoding='utf-8'), 'html.parser')
+        vertical = soup.select('#reading-b004 .vertical-frame > p')
+        self.assertEqual(len(vertical), 1)
+        self.assertIn('含んだ「私の記憶」', vertical[0].get_text())
+        self.assertEqual(len(vertical[0].select('br.source-joined-break')), 8)
+        horizontal = soup.select('#reading-b010 > p')
+        self.assertIn('それに対して人間はきちんと責任を取らなければならない。', horizontal[-1].get_text())
+        self.assertTrue(horizontal[-2].get_text().endswith('共生関係とも呼べる。'))
+        self.assertIsNotNone(soup.select_one('#reading-b010 > .reading-notes'))
+
+    def test_n4_cloze_matches_printed_height_and_depth_in_both_editions(self):
+        import fitz
+        from public_paths import site_pdf
+
+        # In the 2018 N4 grammar reference, the five inline frames on physical
+        # page 8 are 19.05 PDF points high and descend 4.67 points below text.
+        for variant in ('regular', 'norubi'):
+            with self.subTest(variant=variant), fitz.open(ROOT/'astraJLPT'/site_pdf('N4_workbook_2018',variant)) as doc:
+                page=next(p for p in doc if p.search_for('水泳'))
+                glyphs=page.get_text('rawdict')['blocks']
+                baselines=[c['origin'] for b in glyphs for line in b.get('lines',[]) for span in line['spans']
+                           if 10<span['size']<17 for c in span['chars'] if 'ぁ'<=c['c']<='ヿ' or '一'<=c['c']<='龯']
+                rules=[d for d in page.get_drawings() if 35<d['rect'].width<38 and d['rect'].height<.02 and d['rect'].y0>155]
+                self.assertEqual(len(rules),10)
+                depths=[]
+                for top,bottom in zip(rules[::2],rules[1::2]):
+                    box=top['rect']
+                    edge=bottom['rect'].y0+bottom['width']/2
+                    self.assertAlmostEqual(edge-(box.y0-top['width']/2),19.05,delta=.03)
+                    nearby=[(min(abs(x-box.x0),abs(x-box.x1)),y) for x,y in baselines
+                            if not box.x0<x<box.x1 and edge-8<y<edge]
+                    if nearby:depths.append(edge-min(nearby)[1])
+                self.assertGreaterEqual(len(depths),3)
+                for depth in depths:self.assertAlmostEqual(depth,4.67,delta=.04)
+
     def test_measured_gaps_and_natural_corner_brackets_reach_both_formats(self):
         from inline_layout import prepare_inline
         from model import compose, digest

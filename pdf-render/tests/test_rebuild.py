@@ -8,13 +8,59 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/'pdf-render/web-tools'),str(ROOT/'pdf-render/tools')]
 import rebuild
 from font_profiles import installed_profile
-from question_data import PAGE_DATA
+from question_data import PAGE_DATA, read_page_data
+from llm_paper import export_sections
 
 UNITS=('N3_07_2025','N3_12_2023','N3_12_2024','N3_12_2025',
        'N4_sample_2009','N5_sample_2009','N4_07_2025','N4_12_2024',
        'N4_12_2025','N5_07_2025','N5_12_2025')
 
 class ScopedRebuild(unittest.TestCase):
+    def test_review_evidence_keeps_its_own_labels_and_links(self):
+        from review_ui import registers
+        row={'case_id':'test','status':'unresolved','rationale':'Conflicting witnesses','field':'stem',
+             'evidence':[{'source_label':'Print','witness_id':'print','physical_pages':[3]},
+                         {'source_label':'Index','availability':'reference_only','physical_pages':[2,4]},
+                         {'source_label':'Archive','url':'https://example.org/archive'}]}
+        markup,_=registers({'unit':'N1_07_2014','document':{'sections':[]}},
+                           {'unresolved_cases':[row]},'principal.pdf',str,{'print':'print.pdf'})
+        record=BeautifulSoup(markup,'html.parser').select_one('.review-record')
+        self.assertEqual(record.select_one('.review-label').get_text(),'Unresolved · stem · ')
+        evidence=record.select('.evidence-list li')
+        self.assertEqual([(a.text,a['href']) for a in record.select('.evidence-list a')],
+                         [('Print','print.pdf#page=3'),('Archive','https://example.org/archive')])
+        self.assertIn('Index · physical pages 2, 4',evidence[1].get_text())
+
+    def test_build_reports_paper_and_question_for_invalid_editorial_key(self):
+        unit = 'N5_sample_2009'
+        question = {'id': 'vocab-q001', 'stem': '問', 'options': ['a', 'b', 'c', 'd']}
+        for change in ({}, {'key': None}, {'key': 0}, {'key': 5}, {'key': True},
+                       {'key': 1.0}, {'key': '1'}, {'key': 4, 'options': ['a', 'b', 'c']}):
+            with self.subTest(change=change), patch('current_editorial.editorial_path') as source:
+                source.return_value.read_bytes.return_value = json.dumps({'sections': [{'items': [question | change]}]}).encode()
+                with self.assertRaisesRegex(ValueError, unit + '/vocab-q001: invalid answer key'):
+                    rebuild.prepare([unit])
+
+    def test_reader_and_clipboard_validate_playable_keys_and_keep_worked_examples(self):
+        unit = 'N5_sample_2009'
+        examples = [{'id': 'e1', 'type': 'example', 'content': '例'},
+                    {'id': 'e2', 'type': 'example', 'content': '例', 'options': ['a', 'b'], 'key': 2}]
+        question = {'id': 'q1', 'stem': '問', 'options': ['a', 'b', 'c', 'd'], 'key': 4}
+        document = {'sections': [{'id': 's1', 'heading': '', 'items': [*examples, question]}],
+                    'layout': {'sections': {'s1': {'task': 'vocabulary'}},
+                               'items': {'e1': {}, 'e2': {}, 'q1': {'printed_label': {'value': 1}}}}}
+        with patch('current_editorial.editorial_path') as source:
+            source.return_value.read_bytes.return_value = json.dumps(document).encode()
+            group = export_sections(unit, [{'id': 'q1', 'key': 4}])[0]['groups'][0]
+            self.assertEqual(group['context'], examples)
+            self.assertEqual([(row['id'], row['key']) for row in group['questions']], [('q1', 4)])
+            bad = [{'id': 'q1', 'key': True}]
+            with self.assertRaisesRegex(ValueError, unit + '/q1: invalid answer key'):
+                export_sections(unit, bad)
+            data = json.dumps({'paper': {'unit': unit}, 'questions': bad})
+            with self.assertRaisesRegex(ValueError, unit + '/q1: invalid answer key'):
+                read_page_data(f'<script id="page-data">{data}</script>')
+
     def test_visual_furniture_is_counted_once_but_authored_changes_fail(self):
         old=BeautifulSoup('<p>[19]から[22]</p>','html.parser')
         new=BeautifulSoup('<p><span class="source-literal sr-only">[19]</span><span class="visual-only">19</span>から<span class="source-literal sr-only">[22]</span><span class="visual-only">22</span></p>','html.parser')

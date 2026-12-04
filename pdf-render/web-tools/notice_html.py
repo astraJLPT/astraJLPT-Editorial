@@ -36,6 +36,7 @@ def line_style(soup,node,s):
     for token in s.get('line_breaks_before',[]):
         raw='<br/>'.join(bound_lines(node.decode_contents(),token));node.clear();node.append(BeautifulSoup(raw,'html.parser'))
     if s.get('inline_list'):
+        add_class(node,'notice-inline-list')
         raw=node.decode_contents();text=Projection({'html':raw}).text;markers=s['inline_list']['markers']
         positions=[text.index(t) if text.count(t)==1 else -1 for t in markers]
         if not positions or positions!=sorted(set(positions)) or text[:positions[0]].strip():raise ValueError('Inline list lost its ordered markers')
@@ -70,11 +71,13 @@ def line_style(soup,node,s):
                 text_node.replace_with(*parts)
         node.clear();node.append(label);node.append(body)
     if s.get('time_columns'):
+        add_class(node,'notice-time-grid')
         text=Projection({'html':node.decode_contents()}).text
         pairs=re.findall(r'([①②③④⑤⑥])\s*([0-9]{1,2}:[0-9]{2}～[0-9]{1,2}:[0-9]{2})',text)
         if [a for a,b in pairs]!=['①','④','②','⑤','③','⑥'] or re.sub(r'\s','',text)!=''.join(a+b for a,b in pairs):raise ValueError('Time columns require six unchanged pairs')
         node.clear();add_style(node,display='grid',grid_template_columns='repeat(2,minmax(0,1fr))',column_gap=pt(2*s.get('time_column_sep_pt',5)),row_gap=pt(2),text_indent='0')
-        for label,value in pairs:
+        # Keep spoken and copied slots in numerical order. CSS fills the printed columns.
+        for label,value in sorted(pairs):
             cell=soup.new_tag('span');a=soup.new_tag('span');a.string=label;v=soup.new_tag('span');v.string=value
             add_style(a,margin_right=f'calc(var(--nominal-em) * {s.get("time_label_gap_em",.3)})');add_style(v,letter_spacing=f'{s.get("time_letterspace",0)/100}em')
             cell.extend([a,v]);add_style(cell,white_space='nowrap',text_align=s.get('time_columns_align','left'));node.append(cell)
@@ -237,9 +240,20 @@ def present(soup,source,style,m):
         if not first:raise ValueError('Missing notice introduction')
         add_style(first,text_align=style['intro_align'])
     if style.get('indent_hierarchy'):
+        # The native hierarchy distinguishes an inline NoticeLine from a
+        # paragraph boundary. Only the latter adds the notice paragraph gap.
+        raw=source['html'] if isinstance(source,dict) else ''
+        boundaries={}
+        pieces=re.split(r'((?:<br\s*/?>\s*)+)',raw,flags=re.I)
+        for text,brs in zip(pieces[::2],pieces[1::2]):
+            key=re.sub(r'\s+','',Projection({'html':text}).text)
+            boundaries.setdefault(key,set()).add(len(re.findall(r'<br\s*/?>',brs,re.I)))
         for node in body.find_all(['p','div'],recursive=False):
             text=Projection({'html':str(node)}).text.strip();inset=0 if re.match(r'^[A-Z][.．]',text) else .8 if text.startswith(('【','<','〈','①','②','③','④')) else 1.8
-            add_style(node,padding_left=f'calc(var(--nominal-em) * {inset})')
+            hang=.6 if text.startswith(('・','※')) else 0
+            add_style(node,padding_left=f'calc(var(--nominal-em) * {inset+hang:g})')
+            if hang:add_style(node,text_indent=f'calc(var(--nominal-em) * {-hang:g})')
+            if boundaries.get(re.sub(r'\s+','',text))=={1}:add_style(node,margin_bottom='0')
     for binding in style.get('line_styles',[]):
         # Native notice line bindings select whole top-level nodes. A repeated
         # panel title is a different scope and must not make this ambiguous.

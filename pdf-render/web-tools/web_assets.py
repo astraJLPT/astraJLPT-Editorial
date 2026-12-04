@@ -47,9 +47,13 @@ def native_reader_options():
         source=source.replace(f'body[data-rubi={mode}]',f'#rubi-{mode}:checked ~ *')
     source=re.sub(r"""body\[data-(marking|spacing)\s*=\s*(["\x27]?)([\w-]+)\2\s*\]""",
                   r'body:has(input[name=\1][value=\3]:checked)',source)
-    for control in ('show-star-order','visible-paper'):
+    for control in ('show-star-order','visible-paper','circle-correct','cross-wrong'):
         source=source.replace(f'body[data-{control}]',f'body:has(#{control}:checked)')
     return source+'''
+body:has(input[name=auto-grade][value=hide]:checked) .paper :is(.margin-answer,.question-no,.inline-question-no) {
+  --margin-state: var(--neutral);
+  --question-mark: none;
+}
 body>input[name=rubi]{position:fixed;top:0;left:0}
 #rubi-show:checked ~ .reader-subbar label[for=rubi-show],
 #rubi-hide:checked ~ .reader-subbar label[for=rubi-hide]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}

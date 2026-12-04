@@ -39,7 +39,13 @@ def present(soup, spec, style, *, native_glyph_scale=1):
             for edge in ('top','bottom','left','right'):
                 if edge not in rule['edges']: add_style(section, **{'border_'+edge+'_width':'0'})
         if frame=='cloze':add_class(section,'cloze-frame')
-        if 'width_fraction' in spec:add_style(section, width=f'{spec["width_fraction"]*100}%', margin_left='auto', margin_right='auto')
+        if 'width_fraction' in spec:
+            fraction = spec['width_fraction']
+            if fraction > 1:
+                add_class(section, 'section-wide')
+                add_style(section, **{'--section-overhang': f'{(fraction - 1) * 50:g}%'})
+            else:
+                add_style(section, width=f'{fraction*100}%', margin_left='auto', margin_right='auto')
         if 'body_pt' in spec:
             add_style(section,font_size=f'calc(var(--glyph-point) * {spec["body_pt"]})',line_height=f'max(1.5em,calc(var(--point) * {spec["baseline_pt"]} * var(--line-preset) * var(--line-adjust)))')
             section['style']+='--nominal-em:'+pt(spec['body_pt'])+';'
@@ -64,6 +70,10 @@ def present(soup, spec, style, *, native_glyph_scale=1):
             if line.get('inset_frame'):
                 panel=line['inset_frame'];add_style(node,border=f'{pt(.45)} solid currentColor',border_radius=pt(panel['radius_pt']),padding=pt(panel['padding_pt']))
             add_style(node,text_align=line.get('align','left'),text_indent=pt(0),margin_top=gap(line.get('before_pt',0)),margin_bottom=gap(line.get('after_pt',0)))
+            if node.name in ('h1','h2','h3','h4'):
+                # A source-bound DocumentLine selects the surrounding size
+                # and weight unless its binding explicitly selects another.
+                add_style(node,font_size='inherit',font_weight='inherit')
             if 'font_pt'in line:add_style(node,font_size=f'calc(var(--glyph-point) * {line["font_pt"]})')
             if 'baseline_pt'in line:add_style(node,line_height=f'max(1.5em,calc(var(--point) * {line["baseline_pt"]} * var(--line-preset) * var(--line-adjust)))')
             if 'font_family'in line:

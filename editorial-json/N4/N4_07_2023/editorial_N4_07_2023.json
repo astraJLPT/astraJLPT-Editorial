@@ -860,7 +860,7 @@
           "id": "reading-b002",
           "type": "passage",
           "content": {
-            "html": "下の文章は、留学生の作文である。 <br><center><b>国から持ってきた物 </b></center><div>ダワドルジ ホラン</div><br> 私は、日本に来るとき、国からカメラを持ってきました。日本で写真をたくさんとりたいと 【18】。<br><br>最近よくとっているのは、町のけしきの写真です。日本の町と私の国の町は景色が全然違います。だから、とても面白いです。【19】、よく写真をとっています。 私は、日本の町のけしきがすきです。<br><br>海 【20】 ときどき写真を撮りに行きます。私の国には海がないので、日本で初めて海を見ました。国にいる時、ずっと海が見てみたいと思っていました。今は、いつでも海を見に行くことができて、うれしいです。 もうすぐ夏休みです。国に帰って、日本で撮った写真を家族に 【21】 。家族が何と言うか楽しみです。"
+            "html": "下の文章は、留学生の作文である。 <br><center><b>国から持ってきた物 </b></center><div>ダワドルジ ホラン</div><br> 私は、日本に来るとき、国からカメラを持ってきました。日本で写真をたくさんとりたいと 【18】。<br><br>最近よくとっているのは、町のけしきの写真です。日本の町と私の国の町は景色が全然違います。だから、とても面白いです。【19】、よく写真をとっています。 私は、日本の町のけしきがすきです。<br><br>海 【20】 ときどき写真を撮りに行きます。私の国には海がないので、日本で初めて海を見ました。国にいる時、ずっと海が見てみたいと思っていました。今は、いつでも海を見に行くことができて、うれしいです。<br><br>もうすぐ夏休みです。国に帰って、日本で撮った写真を家族に 【21】 。家族が何と言うか楽しみです。"
           }
         },
         {
@@ -1254,7 +1254,7 @@
       },
       "reading-b002": {
         "field": "content",
-        "content_sha256": "fc6b08680715e4dcf5af7a1d3f495313f1d242a161f7496c6bc68a51fb1a95aa",
+        "content_sha256": "d760e50f1e1f4835d520b7f99a1d32154d22515228ea15544209247adaaf8c38",
         "markers": [
           {
             "token": "【18】",
@@ -1750,7 +1750,7 @@
           }
         },
         "introduction": {
-          "projection_sha256": "4c952bfa61736e30e376df8f4c1ba710994ac5da149dc937ff05235fd7ba46d1",
+          "projection_sha256": "c679a9a1f5e94ecdfb7fbee85e85bd5114f1f4d233d0f41d8b88e63fc2eb2574",
           "text": "下の文章は、留学生の作文である。",
           "role": "document",
           "state": "inferred",
@@ -1758,7 +1758,7 @@
         },
         "document_role": {
           "role": "student_composition",
-          "content_sha256": "fc6b08680715e4dcf5af7a1d3f495313f1d242a161f7496c6bc68a51fb1a95aa",
+          "content_sha256": "d760e50f1e1f4835d520b7f99a1d32154d22515228ea15544209247adaaf8c38",
           "basis": "Primary reviewed student composition semantics; shared .6pt native frame, separate lead/title/byline where present."
         }
       },
@@ -7673,9 +7673,9 @@
         "slot": "content",
         "task": "cloze",
         "role": "passage_or_notice",
-        "canonical_sha256": "fc6b08680715e4dcf5af7a1d3f495313f1d242a161f7496c6bc68a51fb1a95aa",
-        "rendered_sha256": "fc6b08680715e4dcf5af7a1d3f495313f1d242a161f7496c6bc68a51fb1a95aa",
-        "projection_sha256": "4c952bfa61736e30e376df8f4c1ba710994ac5da149dc937ff05235fd7ba46d1",
+        "canonical_sha256": "d760e50f1e1f4835d520b7f99a1d32154d22515228ea15544209247adaaf8c38",
+        "rendered_sha256": "d760e50f1e1f4835d520b7f99a1d32154d22515228ea15544209247adaaf8c38",
+        "projection_sha256": "c679a9a1f5e94ecdfb7fbee85e85bd5114f1f4d233d0f41d8b88e63fc2eb2574",
         "basis": "declared_llm_restoration",
         "rationale": "Primary read this exact field and authored the listed pedagogical phrase boundaries. Existing separators, lexical content, ruby, intentional mistakes, blanks and STAR slots remain unchanged.",
         "boundaries": [
@@ -8030,24 +8030,24 @@
           {
             "offset": 269,
             "left": "つでも海を見に行くことが",
-            "right": "できて、うれしいです。 ",
+            "right": "できて、うれしいです。\n",
             "id": "ced5061aa618b75309a8"
           },
           {
             "offset": 273,
             "left": "を見に行くことができて、",
-            "right": "うれしいです。 もうすぐ",
+            "right": "うれしいです。\nもうすぐ",
             "id": "d229be4b5fb3c9d02357"
           },
           {
             "offset": 285,
-            "left": "うれしいです。 もうすぐ",
+            "left": "うれしいです。\nもうすぐ",
             "right": "夏休みです。国に帰って、",
             "id": "256e9a7ccea8633d7618"
           },
           {
             "offset": 291,
-            "left": "。 もうすぐ夏休みです。",
+            "left": "。\nもうすぐ夏休みです。",
             "right": "国に帰って、日本で撮った",
             "id": "e8f9afdeb898fb822e5e"
           },

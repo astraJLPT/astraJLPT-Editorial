@@ -1,17 +1,11 @@
 """Public source links, using the already installed principal bindings."""
 import html
+from catalog_coverage import OFFICIAL_OMISSIONS
 from public_paths import RENAMED, stem
 
 OFFICIAL_DOWNLOAD = 'https://www.jlpt.jp/samples/sampleindex.html'
 OFFICIAL_SAMPLE_DOWNLOAD = 'https://www.jlpt.jp/samples/sample09.html'
 PUBLIC_CLASSES = {'workbook', 'base', 'sample'}
-
-# Printed labels absent from the 2012 contained-set publication mappings in
-# preprocess/{level}/{unit}/publication_mapping_{unit}.json.
-OFFICIAL_OMISSIONS = {
-    'N1_set_2011_2012': 'Q48, 69, 70',
-    'N3_set_2011_2012': 'Vocabulary Q19, 23',
-}
 
 
 def official_url(unit):
@@ -20,12 +14,6 @@ def official_url(unit):
     if unit in {f'N{n}_sample_2009' for n in range(1, 6)}:
         return OFFICIAL_SAMPLE_DOWNLOAD
     return None
-
-
-def official_warning(unit):
-    missing = OFFICIAL_OMISSIONS.get(unit)
-    return ('. WARNING: Official Download does not have ' + missing
-            + '. You can find the principal source in Github additional-assets/') if missing else ''
 
 
 def official_link(unit, css_class=''):

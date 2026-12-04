@@ -112,6 +112,17 @@
 \newcommand\Slot{\leavevmode\allowbreak\hbox{\hspace{.4em}\rule[-.25ex]{\SlotWidth}{.45pt}\hspace{.4em}}}
 \newcommand\StarSlot{\leavevmode\allowbreak\hbox{\hspace{.4em}\rlap{\raisebox{\StarRaise}{\makebox[\SlotWidth][c]{★}}}\rule[-.25ex]{\SlotWidth}{.45pt}\hspace{.4em}}}
 \newcommand\Cloze[1]{\leavevmode\hbox{\hspace{\ClozeClearance}{\setlength\fboxsep{1.7pt}\fbox{\small\BoxNumerals\makebox[2.2em]{#1}}}\hspace{\ClozeClearance}}}
+% #1 label, #2 width, #3 printed height, #4 printed depth, #5/#6 line
+% height/depth, #7 type size, #8 rule. Keep the original paragraph strut
+% while centering the ink of the whole label (including letter suffixes).
+\newcommand\CalibratedCloze[8]{\leavevmode\hbox{\hspace{\ClozeClearance}%
+  \begingroup\setlength\fboxsep{0pt}\setlength\fboxrule{#8}%
+  \raisebox{0pt}[\dimexpr#5-#6\relax][#6]{%
+    \fbox{\makebox[\dimexpr#2-2\fboxrule\relax]{%
+      \raisebox{\dimexpr#3/2-#4-(\height-\depth)/2\relax}%
+        [\dimexpr#3-#4-\fboxrule\relax][\dimexpr#4-\fboxrule\relax]{%
+        \BoxNumerals\fontsize{#7}{#7}\selectfont #1}}}}%
+  \endgroup\hspace{\ClozeClearance}}}
 % Keep the real term baseline and reserve annotation depth. Short terms stay
 % atomic. A phrase wider than one quarter of its current line may wrap normally;
 % its label remains beneath the first character with measured reserved depth.
@@ -329,15 +340,16 @@
 % centered single-row box. Centering a two-row box crowds its first line
 % against the worked stem even when the two option rows have correct pitch.
 \newdimen\ExampleChoiceAvailable
+\newcommand\ExampleFourColumnLimit[1]{\dimexpr.25#1-.8em\relax}
 \newcommand\ExampleChoices[4]{\par\begingroup\ExampleChoiceAvailable=\dimexpr\linewidth-\ExampleChoiceIndent\relax%
  \MaxOption=0pt%
  \sbox\MeasureOption{#1}\ifdim\wd\MeasureOption>\MaxOption\MaxOption=\wd\MeasureOption\relax\fi%
  \sbox\MeasureOption{#2}\ifdim\wd\MeasureOption>\MaxOption\MaxOption=\wd\MeasureOption\relax\fi%
  \sbox\MeasureOption{#3}\ifdim\wd\MeasureOption>\MaxOption\MaxOption=\wd\MeasureOption\relax\fi%
  \sbox\MeasureOption{#4}\ifdim\wd\MeasureOption>\MaxOption\MaxOption=\wd\MeasureOption\relax\fi%
- \ifdim\MaxOption<\dimexpr.25\ExampleChoiceAvailable-.8em\relax\def\ExampleChoicePosition{c}\else\def\ExampleChoicePosition{t}\fi%
+ \ifdim\MaxOption<\ExampleFourColumnLimit{\ExampleChoiceAvailable}\def\ExampleChoicePosition{c}\else\def\ExampleChoicePosition{t}\fi%
  \noindent\hspace*{\ExampleChoiceIndent}\begin{minipage}[\ExampleChoicePosition]{\ExampleChoiceAvailable}%
- \ifdim\MaxOption<\dimexpr.25\linewidth-.8em\relax%
+ \ifdim\MaxOption<\ExampleFourColumnLimit{\linewidth}%
   \noindent\makebox[.25\linewidth][l]{#1}\makebox[.25\linewidth][l]{#2}\makebox[.25\linewidth][l]{#3}\makebox[.25\linewidth][l]{#4}%
  \else\ifdim\MaxOption<\dimexpr.5\linewidth-.8em\relax%
   \noindent\makebox[.5\linewidth][l]{#1}\makebox[.5\linewidth][l]{#2}\par\noindent\makebox[.5\linewidth][l]{#3}\makebox[.5\linewidth][l]{#4}%

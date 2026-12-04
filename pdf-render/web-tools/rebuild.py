@@ -4,6 +4,7 @@ The installed HTML pages are the maintained presentation shells. This command
 reprojects their question bodies; it does not recreate old release histories.
 """
 from pathlib import Path
+from urllib.parse import quote
 import argparse,copy,hashlib,json,re,sys
 ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(Path(__file__).resolve().parent),str(ROOT/'pdf-render/tools')]
@@ -15,17 +16,25 @@ from public_paths import html_path,site_pdf
 
 def install_runtime_assets():
     # Reader shells load one bundle; these helpers must precede app.js.
-    scripts=('theme-colors.js','reader-sizing.js','browser-memory.js','practice-model.js','practice-ui.js','app.js')
+    scripts=('theme-colors.js','reader-sizing.js','browser-memory.js','practice-model.js','llm-export.js','practice-ui.js','question-version.js','app.js')
     (web.SITE/'assets/app.js').write_bytes(b'\n'.join(
         (web.WEB/'web-src'/name).read_bytes() for name in scripts))
+    (web.SITE/'assets/question-version.js').write_bytes((web.WEB/'web-src/question-version.js').read_bytes())
     (web.SITE/'assets/pdf-typography.css').write_bytes(
         (web.WEB/'web-src/pdf-typography.css').read_bytes())
-    (web.SITE/'assets/answer-marking.css').write_text(
-        (web.WEB/'web-src/answer-marking.css').read_text('utf-8'),encoding='utf-8',newline='\n')
+    # Embed the two rows of marks once in the versioned stylesheet, including offline readers.
+    marks=(web.WEB/'web-src/number-marks.svg').read_text('utf-8')
+    marks=re.sub(r'>\s+<','><',marks.strip()).replace('"',"'")
+    marking_css=(web.WEB/'web-src/answer-marking.css').read_text('utf-8')
+    marking_css=marking_css.replace('url("number-marks.svg")',
+        'url("data:image/svg+xml,'+quote(marks,safe=" /:='.,-")+'")')
+    (web.SITE/'assets/answer-marking.css').write_text(marking_css,encoding='utf-8',newline='\n')
     (web.SITE/'assets/site.css').write_bytes(b'\n'.join(
         (web.WEB/'web-src'/name).read_bytes() for name in ('site.css','reader-options.css','practice.css')))
     from interface_assets import refresh
     refresh(web.SITE)
+    from llm_figures import install_corrected_figures
+    install_corrected_figures(web.compose)
     from theme_colors import install_theme_assets
     install_theme_assets(web.SITE)
 
@@ -57,8 +66,8 @@ def content(node):
     clone=copy.copy(node)
     for element in list(clone.select('a.developer-note, .star-solution, .star-unavailable, .visual-only')):
         if element.parent is not None:element.decompose()
-    for word in clone.select('.wakachi'):
-        word.unwrap()
+    for wrapper in clone.select('.wakachi,.cloze-punctuation'):
+        wrapper.unwrap()
     clone.smooth()
     return ''.join(clone.stripped_strings)
 
@@ -82,6 +91,7 @@ def prepare(units,refresh_reviews=False):
     from review_refresh import prepare as prepare_review, reader as refresh_reader, page as refresh_review
     from renditions import select
     from image_html import artwork,inventory
+    from question_data import asset_path,question_script,read_page_data,bind_question_script
     outputs={};results=[]
     for unit in units:
         m=select(web.compose(unit),'regular');orders=web.star_data([m])
@@ -103,7 +113,11 @@ def prepare(units,refresh_reviews=False):
             if not target.is_file() or target.read_bytes()!=row['data']:
                 raise ValueError('Installed illustration differs: '+str(target))
         name=html_path(unit);page=web.SITE/name
-        soup=parse_html(page.read_text('utf-8'));old=soup.select_one('.paper.editorial')
+        installed=page.read_text('utf-8')
+        # Rebuild the clipboard material together with its reader, retaining the validated answer bindings.
+        saved_questions=read_page_data(installed)['questions']
+        outputs[asset_path(unit)]=question_script(unit,saved_questions).encode('utf-8')
+        soup=parse_html(installed);old=soup.select_one('.paper.editorial')
         if old is None:raise ValueError('Missing installed reader body: '+name)
         for note in old.select('a.developer-note'):
             parent=note.parent
@@ -125,7 +139,7 @@ def prepare(units,refresh_reviews=False):
         data['paper']['norubi_pdf_sha256']=web.sha(web.SITE/site_pdf(unit,'norubi'))
         node.string=web.safe_json(data)
         result=reuse_site_styles(web.SITE,name,str(soup))
-        outputs[name]=version_selected(result,outputs).encode('utf-8')
+        outputs[name]=version_selected(bind_question_script(result,unit,saved_questions),outputs).encode('utf-8')
         results.append({'unit':unit,'questions':len(questions),'status':'pass'})
         if review:
             name='reviews/'+unit+'.html';page=web.SITE/name

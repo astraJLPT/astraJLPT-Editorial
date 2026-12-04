@@ -7,6 +7,12 @@ from model import Projection, digest
 TOKEN = re.compile(r'【\s*([0-9０-９]+)\s*】|\[\s*([0-9０-９]+)\s*\]|（\s*([0-9０-９]+)\s*）|\(\s*([0-9０-９]+)\s*\)|\s*([0-9０-９]+)\s*')
 
 
+def cloze_line_depth(box):
+    """The established inline strut uses 75/25 inside padding and the two rules."""
+    rule = box.get('rule_pt', .4)
+    return (box['height_pt'] - 3.4 - 2 * rule) * .25 + 1.7 + rule
+
+
 def exact_inline_atoms(soup,text):
     """Find one exact sibling run, treating every complete ruby as one atom."""
     matches=[]

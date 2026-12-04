@@ -1,6 +1,8 @@
 /* Shared practice controls. Reader bodies retain their baseline layout. */
 [hidden]{display:none!important}
-.settings-panel:has([name=settings-view][value=timer]:checked) section:not([data-settings=timer]){display:none}
+.settings-panel:has([name=settings-view][value=behavior]:checked) section:not([data-settings=behavior]),
+.settings-panel:has([name=settings-view][value=timer]:checked) section:not([data-settings=timer]),
+.settings-panel:has([name=settings-view][value=llm]:checked) section:not([data-settings=llm]){display:none}
 .js .settings-panel section[data-settings=timer]{display:block}
 .timer-adjust-controls{container-type:inline-size}
 .timer-field{display:grid;grid-template-columns:12ch minmax(0,1fr) 14ch;gap:12px;align-items:center;width:100%;margin:0 0 16px;font:12px/1.5 var(--settings-font)}
@@ -10,57 +12,62 @@
 .timer-adjust .button-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
 .timer-adjust .button-row button{display:flex;align-items:center;justify-content:center;gap:.4em;min-width:0}
 @container(max-width:340px){.timer-field{grid-template-columns:minmax(0,1fr) 14ch;gap:8px 12px}.timer-field label{grid-column:1/-1}}
-.settings-panel :is([data-settings=reading],[data-settings=marking],[data-settings=timer]){
+.settings-panel :is([data-settings=reading],[data-settings=behavior],[data-settings=marking],[data-settings=timer],[data-settings=llm]){
   container:practice-settings / inline-size;
   --choice-pair-width:400px;
 }
-:is([data-settings=marking],[data-settings=timer]) .setting-row,.rubi-setting{
+:is([data-settings=behavior],[data-settings=marking],[data-settings=timer],[data-settings=llm]) .setting-row,.rubi-setting{
   grid-template-columns:minmax(0,1fr);
   row-gap:14px;
   padding-block:20px;
 }
-:is([data-settings=marking],[data-settings=timer])>.setting-row:first-child,.setting-row.rubi-setting{padding-top:0}
-:is([data-settings=marking],[data-settings=timer],.rubi-setting) :is(.segmented,.timer-adjust-controls){
+:is([data-settings=behavior],[data-settings=marking],[data-settings=timer],[data-settings=llm])>.setting-row:first-child,.setting-row.rubi-setting{padding-top:0}
+:is([data-settings=behavior],[data-settings=marking],[data-settings=timer],[data-settings=llm],.rubi-setting) :is(.segmented,.timer-adjust-controls){
   align-self:center;
   justify-self:start;
   inline-size:100%;
   max-inline-size:var(--choice-pair-width);
 }
 @container practice-settings (width > 750px){
-  :is([data-settings=marking],[data-settings=timer]) .setting-row,.rubi-setting{
+  :is([data-settings=behavior],[data-settings=marking],[data-settings=timer],[data-settings=llm]) .setting-row,.rubi-setting{
     grid-template-columns:minmax(0,1fr) var(--choice-pair-width);
   }
 }
-:is([data-settings=marking],[data-settings=timer],.spacing-setting,.rubi-setting) .segmented label{
+:is([data-settings=behavior],[data-settings=marking],[data-settings=timer],[data-settings=llm],.spacing-setting,.rubi-setting) .segmented label{
   min-height:var(--choice-height,56px);
   line-height:16px;
 }
-:is([data-settings=marking],[data-settings=timer],.spacing-setting) .segmented label>span{padding:var(--choice-padding,8px) 5px}
-:is([data-settings=marking],[data-settings=timer]) .segmented small{font:12px/16px var(--settings-font);margin-top:var(--choice-caption-gap,4px)}
-:is([data-settings=marking],[data-settings=timer],.spacing-setting,.rubi-setting) .segmented label:has(>input:checked){
+:is([data-settings=behavior],[data-settings=marking],[data-settings=timer],[data-settings=llm],.spacing-setting) .segmented label>span{padding:var(--choice-padding,8px) 5px}
+:is([data-settings=behavior],[data-settings=marking],[data-settings=timer],[data-settings=llm]) .segmented small{font:12px/16px var(--settings-font);margin-top:var(--choice-caption-gap,4px)}
+:is([data-settings=behavior],[data-settings=marking],[data-settings=timer],[data-settings=llm],.spacing-setting,.rubi-setting) .segmented label:has(>input:checked){
   box-shadow:inset 0 -2px var(--accent),inset 0 -3px var(--accent-edge);
 }
 /* Reserve the same caption line in both cells, including the reading over 見. */
 .rubi-setting .segmented label>span{
-  display:grid;grid-template-rows:18px 28px;row-gap:1px;
-  align-items:end;justify-items:center;padding:8px 5px 9px;
+  display:grid;grid-template-rows:18px 28px;row-gap:5px;
+  align-items:end;justify-items:center;padding:6px 5px 7px;
 }
 .rubi-setting .segmented small{font:400 16px/24px Body,serif;margin:0;white-space:nowrap}
 .rubi-setting ruby{ruby-position:over}
-.rubi-setting rt{font:400 9px/1 Body,serif;padding:0;margin-bottom:-5px}
-.segmented:has([name=auto-grade],[name=auto-spoil]){
+.rubi-setting rt{font:400 9px/1 Body,serif;padding:0}
+.segmented:has([name=auto-grade],[name=auto-spoil],.question-mark-sample){
   --choice-height:68px;
   --choice-padding:3px;
   --choice-caption-gap:5px;
 }
 [name=auto-grade]+span{--choice-caption-gap:6px;margin-bottom:1px}
+.segmented .question-mark-sample{display:grid;place-items:center;height:27px}
+.settings-panel .question-no{
+  --point:1.5px;--question-box-width-pt:17;--question-box-height-pt:12;
+  --question-box-rule-pt:.67;--question-label-pt:10;
+  position:relative;inset:auto;color:var(--text);
+}
 /* Give all timer pairs the second height when the reset-warning caption wraps. */
 @container practice-settings (width < 328px){
   [data-settings=timer] .segmented{--choice-height:68px}
 }
 .settings-panel .clock-preview{color:var(--text);font-weight:400;font-variant-numeric:tabular-nums}
 [data-settings=marking] .marking-heading{padding-top:22px}
-[data-settings=marking] .marking-grid+.setting-row{margin-top:9px}
 .spacing-setting .segmented{container:spacing-presets / inline-size;align-self:center}
 .spacing-setting .segmented small{line-height:16px;margin-top:4px}
 /* Wrap all three percentage comparisons together so the preset labels line up. */
@@ -76,6 +83,7 @@
 .timer-controls-preview i{font:inherit}
 .grade-behavior :is(.unclick-click,.unclick-clear){font:inherit}
 .unclick-click,.score-correct,.time-used-value{color:var(--correct)}
+.score-unanswered{color:var(--text)}
 .unclick-clear,.score-wrong,.time-used-value[data-overtime=true],#score-warning{color:var(--wrong)}
 .score-correct,.score-wrong{white-space:nowrap}
 :is([name=auto-grade],[name=auto-spoil])+span b{display:inline-block;vertical-align:top;padding:1px 5px;border:1px solid var(--correct);background:var(--correct-cell-fill);color:var(--correct);font:14px/14px system-ui}
@@ -126,7 +134,8 @@
 .paper-end #clear-answers{margin-inline-start:auto}
 .grade-button,.practice-dialog [data-dialog-close]{border:1px solid var(--accent);border-radius:3px;padding:10px 18px;background:var(--accent);color:var(--bg);font:12px "Roboto Mono",ui-monospace,monospace;cursor:pointer}
 .grade-button:hover,.practice-dialog [data-dialog-close]:hover{filter:brightness(1.12)}
-.practice-dialog{max-width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;border:1px solid var(--edge-strong);border-radius:3px;padding:24px;background:var(--bg);color:var(--text);font:13px/1.65 "Roboto Mono",ui-monospace,monospace}
+:root{--practice-dialog-width:min(760px,calc(100vw - 32px));--practice-dialog-padding:24px}
+.practice-dialog{max-width:var(--practice-dialog-width);max-height:calc(100dvh - 40px);overflow:auto;border:1px solid var(--edge-strong);border-radius:3px;padding:var(--practice-dialog-padding);background:var(--bg);color:var(--text);font:13px/1.65 "Roboto Mono",ui-monospace,monospace}
 .practice-dialog::backdrop{background:#0009}
 .practice-dialog h2{font-size:22px;margin:0 0 18px;color:var(--accent);text-align:center}
 #score-title{font-size:clamp(18px,4vw,22px);line-height:1.4;text-wrap:balance;overflow-wrap:anywhere}
@@ -150,7 +159,25 @@
 @media(hover:hover){.practice-confirm:has(#cancel-paper-action:hover){--flipped:none;--restored:inline}}
 .practice-dialog p{margin:14px 0}.practice-dialog table{border-collapse:collapse;width:100%;font-size:12px}.practice-dialog th,.practice-dialog td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--edge-soft)}
 .practice-dialog p:empty{display:none}
-#score-total{margin-bottom:0}
+#score-total{margin-bottom:0;white-space:pre-wrap}
+.settings-tabs{flex-wrap:wrap;row-gap:8px}
+.grade-button.llm-export-button{background:var(--raised);border-color:var(--edge-strong);color:var(--text)}
+.llm-settings-editor{padding-top:18px}
+.llm-prompt{display:block;width:100%;min-width:0;resize:vertical;padding:12px;border:1px solid var(--edge-strong);border-radius:3px;background:var(--bg);color:var(--text);font:16px/1.5 "Roboto Mono",ui-monospace,monospace}
+.llm-prompt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.llm-settings-editor .button-row{margin-top:10px}
+.llm-paper-editor{width:100%;margin:12px auto 24px;font:13px/1.5 "Roboto Mono",ui-monospace,monospace}
+/* Use the score dialog's inner width for the editor at the bottom of the paper. */
+[data-practice=bottom]+.llm-paper-editor{max-width:calc(var(--practice-dialog-width) - 2 * var(--practice-dialog-padding) - 2px)}
+.llm-paper-editor label{display:block;margin-bottom:6px}
+.llm-paper-editor .control-help{margin:8px 0}
+.llm-paper-editor button{font-size:12px}
+#llm-disclosure{margin:14px 0}
+#llm-disclosure summary{cursor:pointer;color:var(--text)}
+#llm-disclosure .llm-paper-editor{margin-bottom:0}
+.llm-report-buttons{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:20px}
+.practice-dialog .llm-report-buttons [data-dialog-close]{margin:0}
+.llm-copy-buffer{position:fixed;inset:0 auto auto 0;opacity:0;pointer-events:none}
 #score-timing{margin-top:0}
 #score-warning:not([hidden]){display:block;margin-top:.4em}
 .practice-dialog th{font-weight:500;white-space:nowrap}.score-table-wrap{overflow:auto}.practice-dialog .score-note{color:var(--muted)}
@@ -158,18 +185,21 @@ body[data-grades-hidden=true] .paper :is(.option-feedback,.result-text),
 body[data-grades-hidden=true]:not([data-auto-spoil=true]) .paper :is(.star-solution,.star-unavailable){display:none!important}
 body[data-auto-spoil=true][data-show-star-order] .question:has(.answer-radio:checked) :is(.star-solution,.star-unavailable){display:block;visibility:visible}
 body[data-grades-hidden=true] .paper :is(.star-solution,.star-unavailable){color:var(--neutral)}
-body[data-grades-hidden=true][data-marking=number] .paper .answer-radio:is(:checked,[data-spoiled])+.option .option-number::before{content:"";inset:-.22em -.28em;border:1px solid var(--neutral);border-radius:50%;transform:none;width:auto;height:auto;background:transparent}
-body[data-grades-hidden=true][data-marking=number] .paper .answer-radio:is(:checked,[data-spoiled])+.option .option-number::after{display:none}
+body[data-grades-hidden=true][data-marking=number] .paper :is(.option-number,.printed-choice)::before{
+  --number-size:1.65em;mask:none;transform:none;border:1px solid var(--neutral);border-radius:50%;background:transparent
+}
+body[data-grades-hidden=true][data-marking=number] .paper .printed-choice::before{width:calc(var(--printed-mark) * .72)}
 .catalog-navigation{position:relative;line-height:inherit}
 .catalog-navigation .back-link{margin:0}
 .catalog-sort{position:absolute;right:0;top:50%;transform:translateY(-50%);align-items:center;gap:10px;font-size:12px;color:var(--muted)}
 .js .catalog-sort{display:flex}
 .catalog-sort select{max-width:100%;padding:8px;border:1px solid var(--edge-strong);border-radius:3px;background:var(--bg);color:var(--text);font:inherit}
 @media(max-width:650px){
+ .reader-page .settings-tabs{column-gap:min(16px,2.75vw)}
  .js .grade-toolbar[data-practice=top]:has(button:not([hidden])){padding-inline:10px}
  html:not(.js) .reader-subbar{--banner-extra-gap:0px}
  html:not(.js) .reader-subbar :is(.return-top-label,.settings-label-text){display:none}
- .practice-dialog{padding:18px}.practice-dialog td,.practice-dialog th{padding:8px 5px}
+ :root{--practice-dialog-padding:18px}.practice-dialog td,.practice-dialog th{padding:8px 5px}
  .catalog-sort{gap:5px;font-size:11px}.catalog-sort select{padding:5px;max-width:160px}
 }
 @media(max-width:360px){

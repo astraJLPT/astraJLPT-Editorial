@@ -67,14 +67,29 @@
 .blank-open,.blank-close{display:inline-block;width:.5em}
 .blank-open{text-indent:-.5em}
 .blank-inner{display:inline-block;width:calc(var(--blank-inner) * 1em / var(--glyph-scale))}
+.cloze-punctuation{white-space:nowrap}
 .cloze-slot{display:inline-block;position:relative;box-sizing:border-box;width:calc(var(--point) * var(--cloze-box-width-pt,33.3));height:calc(var(--point) * var(--cloze-box-height-pt,17.3));min-width:0;border:calc(var(--point) * var(--cloze-box-rule-pt,.45)) solid currentColor;margin:0 calc(var(--nominal-em) * var(--cloze-clearance-em,.28));padding:0;text-indent:0;vertical-align:calc(-1 * var(--point) * var(--cloze-box-depth-pt));text-align:center;font:calc(var(--point) * var(--cloze-box-font-pt,10.2)) / 1 Label, sans-serif}
 /* The frame baseline uses TeX's reserved depth. Center its label independently
    of the surrounding paragraph's line box, indentation and justification. */
 .cloze-slot>.visual-only{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+/* The inline slot keeps the paragraph strut. The printed frame and its
+   numeral share one painted box, positioned from the surrounding baseline. */
+.cloze-slot[data-cloze-label]{
+  border:0;
+  height:calc(var(--point) * var(--cloze-box-height-pt) + var(--cloze-above,0px) + var(--cloze-below,0px));
+  vertical-align:calc(-1 * var(--point) * var(--cloze-box-depth-pt) - var(--cloze-below,0px))
+}
+.cloze-slot[data-cloze-label]>.visual-only{
+  top:auto;
+  bottom:calc(var(--point) * (var(--cloze-box-depth-pt) - var(--cloze-box-frame-depth-pt,var(--cloze-box-depth-pt))) + var(--cloze-below,0px));
+  height:calc(var(--point) * var(--cloze-box-frame-height-pt,var(--cloze-box-height-pt)));
+  box-sizing:border-box;border:calc(var(--point) * var(--cloze-box-rule-pt,.45)) solid currentColor
+}
 .q-stem{display:block;position:relative}
 .question-no{position:absolute;left:0;top:max(0px,calc((max(1.5em,var(--point) * var(--baseline-pt) * var(--line-preset) * var(--line-adjust)) - var(--point) * var(--question-box-height-pt)) / 2));font-family:Label,sans-serif;width:calc(var(--point) * var(--question-box-width-pt));height:calc(var(--point) * var(--question-box-height-pt));line-height:1}
 .question-content{padding-left:calc(var(--nominal-em) * var(--question-continuation-indent-em,1.5));text-indent:calc(var(--nominal-em) * (var(--question-indent-em) - var(--question-continuation-indent-em,1.5)))}
 .question-content>p{text-indent:inherit}
+.stem-paragraph-indent{display:inline-block;width:var(--stem-first-indent,calc(var(--nominal-em) * (var(--question-indent-em) - var(--question-continuation-indent-em,1.5))));height:0;line-height:0}
 .question-content.label-only{min-height:max(1.5em,calc(var(--point) * var(--baseline-pt) * var(--line-preset) * var(--line-adjust)))}
 .options-grid{margin-left:calc(var(--nominal-em) * var(--option-indent-em));width:calc((100% - var(--nominal-em) * var(--option-indent-em)) * var(--option-grid-width-fraction,1));column-gap:0;grid-template-columns:repeat(var(--option-columns),minmax(0,1fr));row-gap:calc(var(--point) * var(--option-row-gap-pt,0) * var(--block-preset) * var(--block-adjust))}
 .question[data-native-cols="1"] .options-grid{width:calc(100% - var(--nominal-em) * var(--option-indent-em))}
@@ -83,6 +98,23 @@
 .option{--cell-inset:calc(var(--nominal-em) * .2);grid-template-columns:calc(var(--nominal-em) * .8) minmax(0,1fr) 1em;column-gap:0;margin-inline:calc(-1 * var(--cell-inset)) var(--cell-inset);padding:0 0 0 var(--cell-inset);align-items:baseline}
 .option-number{font-size:var(--nominal-em);transform:scaleX(var(--choice-scale,.8));font-feature-settings:var(--choice-features,'fwid');font-family:Choice,Body,serif}
 .option-text{margin-left:calc(var(--nominal-em) * var(--option-label-gap-em));overflow-wrap:normal;line-break:strict}
+.chronology-question{container:chronology / inline-size}
+.chronology-scroll{overflow-x:auto;margin-right:calc(2px - var(--reader-right,0px))}
+.chronology-scroll .option{grid-template-columns:calc(var(--nominal-em) * .8) minmax(min-content,1fr) 1em}
+/* Keep all four sequences aligned and scroll them together when even the compact spacing is too wide. */
+.chronology-scroll .visual-only{display:grid;text-align:center;grid-template-columns:repeat(3,minmax(.75em,2em) minmax(1em,2em)) minmax(.75em,2em)}
+@container chronology (max-width:11em){
+  .chronology-scroll .options-grid{--option-indent-em:.22;--option-label-gap-em:.12}
+}
+.question:not(.old-question):not([data-image-panels]) .options-grid:not(.wide-word-column) .option-text{
+  --option-pullback:calc(var(--nominal-em) * var(--option-continuation-pullback-em,1));
+  margin-left:calc(var(--nominal-em) * var(--option-label-gap-em) - var(--option-pullback));
+  text-indent:var(--option-pullback)
+}
+.old-question:not([data-image-panels]) .hanging-options:not(.wide-word-column) .option-text{
+  --historical-option-wrap-margin:calc(-1 * var(--nominal-em) * var(--option-continuation-pullback-em,1));
+  text-indent:calc(-1 * var(--historical-option-wrap-margin))
+}
 .option-feedback{width:1em;min-width:0}
 .star-solution{position:absolute;bottom:0;right:0;min-height:0;margin:0;line-height:1;transform:translateY(100%);padding-top:.2em}
 .question{position:relative}
@@ -108,6 +140,8 @@
 .star-behavior .star-sample{color:var(--correct);font:14px/1.4 ui-monospace,Consolas,monospace}
 /* Keep historical source-sized labels and their matching hanging indents together. */
 .paper[data-narrow=true] :where(.question:not(.old-question)) .question-content{padding-left:1.5em;text-indent:1em}
+.paper[data-narrow=true] .stem-paragraph-indent{--stem-first-indent:1em}
+.question-content:has(.wide-word-column) .stem-paragraph-indent{display:none}
 /* ClozeFrameBox extends into the paper margins by one nominal TeX em.
    Keep the rule inside the reading surface when responsive margins are small. */
 .cloze-frame{margin-left:calc(-1 * min(var(--nominal-em),max(0px,var(--reader-left,var(--margin-left)) - 2px)));margin-right:calc(-1 * min(var(--nominal-em),max(0px,var(--reader-right,var(--margin-right)) - 2px)))}
@@ -131,19 +165,20 @@
 .section-heading.wide-word-column>:is(.wakachi,.heading-no-break,[data-bounded-word]:not(:has(*))){display:inline-block}
 .section-heading.wide-word-column .context-blank{max-width:100%}
 .section-heading.wide-word-column .context-blank .visual-only{max-width:calc(100% - .5em)}
-.section-heading.wide-word-column .context-blank :is(.blank-open,.blank-close){flex-shrink:0}
+:is(.section-heading,.dialogue,.question-content).wide-word-column .context-blank :is(.blank-open,.blank-close){flex-shrink:0}
 /* The printed choice sequence may itself be wider than a full mobile line. */
 .section-heading.wide-word-column :is(.heading-selector,.selector-source-calibrated){white-space:normal!important}
 .dialogue.wide-word-column{display:block}
 .dialogue.wide-word-column .dialogue-speaker{text-align:start}
 .dialogue.wide-word-column .dialogue-utterance{margin-left:0;text-indent:0}
+:is(.dialogue,.question-content).wide-word-column :is(.cloze-punctuation,.context-blank){display:inline-flex;align-items:baseline;max-width:100%;text-indent:0}
+:is(.dialogue,.question-content).wide-word-column .context-blank{margin-left:0}
+:is(.dialogue,.question-content).wide-word-column .context-blank .visual-only{min-width:0}
 .paper .q-stem:has(.wide-word-column)>.question-content{padding-left:0;text-indent:0}
-.q-stem:has(.wide-word-column){padding-top:var(--word-label-height,1.8em);padding-top:max(var(--word-label-height,1.8em),1lh)}
-.question:has(.options-grid.wide-word-column)>.q-stem{min-height:var(--word-label-height,0px)}
-body[data-marking=margin] .question{--word-column-gutter:2.15em;--word-label-height:2.1em}
-body[data-marking=margin][data-auto-spoil=true] .question{--word-label-height:4.1em}
-.q-stem:has(.wide-word-column)>.question-content,.question .options-grid.wide-word-column{margin-left:calc(-1 * var(--word-column-gutter,0px))}
-.question .options-grid.wide-word-column{width:calc(100% + var(--word-column-gutter,0px))}
+.q-stem:has(.wide-word-column){padding-top:1.8em;padding-top:max(1.8em,1lh)}
+.question:has(.options-grid.wide-word-column)>.q-stem{min-height:0}
+.q-stem:has(.wide-word-column)>.question-content{margin-left:calc(-1 * var(--margin-gutter,0px))}
+.question .options-grid.wide-word-column{margin-left:0;width:100%}
 .options-grid.wide-word-column .option-text{grid-column:1/-1;grid-row:2;margin-left:0}
 .options-grid.wide-word-column .option-feedback{grid-column:3;grid-row:1}
 /* Override printed frame padding set inline only when a whole ruby needs the room. */
@@ -162,8 +197,27 @@ body[data-marking=margin][data-auto-spoil=true] .question{--word-label-height:4.
 .notice-title-lines strong{font:inherit}
 .notice-contact p{margin:0;text-align:inherit}
 .source-table,.question-content .table-scroll{text-indent:0}
-.paper .star-worked-table{width:auto;line-height:inherit}
-.paper .star-worked-table td{border:0!important;padding:0 calc(var(--point) * 3)!important;text-align:center!important;white-space:nowrap}
+.paper .star-worked-table{width:100%;table-layout:fixed;line-height:inherit}
+/* Reflowed or enlarged examples can use the scroll frame when a choice needs
+   more than its printed column. Reference-size A4 keeps the printed widths. */
+.paper:is([data-layout=responsive],[data-enlarged-text]) .star-worked-table,
+.paper .star-worked-table[data-star-unbroken-edges=true]{table-layout:auto}
+.paper .star-worked-table td{--row-pad:calc(var(--point) * var(--example-star-row-sep-pt,.8));box-sizing:content-box;height:calc(var(--point) * var(--example-baseline-pt,var(--baseline-pt)) * var(--line-preset) * var(--line-adjust) + min(0px,var(--row-bottom,0px)));border:0!important;padding:var(--row-top,var(--row-pad)) calc(var(--point) * 3) max(0px,var(--row-bottom,var(--row-pad)))!important;text-align:center!important}
+.paper .star-worked-table tr:first-child{--row-top:calc(var(--point) * var(--example-star-box-padding-pt,15));--row-bottom:calc(var(--point) * var(--example-star-slot-below-pt,var(--example-star-row-sep-pt,.8)))}
+.paper .star-worked-table tr:last-child{--row-bottom:calc(var(--point) * var(--example-star-bottom-padding-pt,var(--example-star-box-padding-pt,15)))}
+.paper .star-worked-table tr:nth-child(3){--row-top:calc(var(--point) * var(--example-star-dialogue-before-pt,var(--example-star-row-sep-pt,.8)))}
+.paper .star-worked-table td:not([colspan]){white-space:nowrap}
+.paper .star-worked-table tr:nth-child(2) td>:is(.tex-word-space,.mixed-word-space,.authored-word-gap):nth-child(2){display:inline-block;width:calc(var(--nominal-em) * .3);height:0;overflow:hidden;font-size:0}
+.paper[data-narrow=true] .star-worked-table{min-width:25em}
+.paper .star-worked-frame{min-width:min(100%,var(--printed-star-width,0px))}
+body[data-spacing=original]:has(#source-text[aria-pressed=true]) .paper[data-layout=fixed] [data-print-punctuation]{font-feature-settings:"halt"}
+body[data-spacing=original]:has(#source-text[aria-pressed=true]) .paper[data-layout=fixed] [data-print-punctuation=tight]{letter-spacing:-.025em}
+.print-choice-break{display:none}
+body[data-spacing=original]:has(#source-text[aria-pressed=true]) .paper[data-layout=fixed] .print-choice-break{display:revert}
+.paper .star-worked-table[data-star-keep-choices=true] td:first-child:not([colspan]){padding-left:calc(var(--point) * 21)!important}
+.paper .star-worked-table[data-star-keep-choices=true] td:last-child:not([colspan]){padding-right:calc(var(--point) * 21)!important}
+.paper .star-worked-table td[colspan]{white-space:normal;text-align:left!important}
+.paper .star-frame-container{border:0;padding:0;margin:0}
 .paper .star-worked-table td:first-child{text-align:right!important}
 .paper .star-worked-table td:last-child{text-align:left!important}
 .worked-example:has(.star-worked-table) .table-scroll{max-width:100%}
@@ -177,8 +231,9 @@ body[data-marking=margin][data-auto-spoil=true] .question{--word-label-height:4.
 .annotated-term,.annotation-base,.annotation-label{text-indent:0}
 .paper .annotated-term,.paper .annotation-initial{display:inline-grid;grid-template-columns:max-content;grid-template-rows:auto auto;position:relative;padding:0;white-space:nowrap;vertical-align:baseline;line-height:1.2;text-indent:0}
 .paper .annotation-base,.paper .annotation-initial-base{display:block;grid-row:1;text-indent:0}
-.paper .annotation-label{position:static;grid-row:2;margin:0;padding-top:calc(var(--point) * 1);font-size:calc(var(--point) * 6.5);line-height:calc(var(--point) * 7);text-align:left;text-indent:0;white-space:nowrap}
+.paper .annotation-label{position:static;translate:var(--note-shift,none);grid-row:2;margin:0;padding-top:calc(var(--point) * 1);font-size:calc(var(--point) * 6.5);line-height:calc(var(--point) * 7);text-align:left;text-indent:0;white-space:nowrap}
 .paper .annotation-breakable,.paper .annotation-breakable>.annotation-base{display:inline;white-space:normal;line-height:inherit}
+.paper .annotation-initial>.annotation-label{width:0;min-width:0;overflow:visible;justify-self:start}
 .worked-example p{margin-bottom:calc(var(--point) * 2 * var(--block-preset) * var(--block-adjust))}
 .worked-example :is(.example-options,.example-native-options){display:grid;gap:0;margin-block:calc(var(--point) * 2);font-size:inherit;line-height:inherit;grid-template-columns:repeat(var(--example-columns,4),minmax(0,1fr))}
 .worked-example .example-answer-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:safe center;gap:.4em calc(var(--nominal-em) * 1.4);max-width:100%;overflow:auto}
@@ -191,6 +246,11 @@ body[data-marking=margin][data-auto-spoil=true] .question{--word-label-height:4.
 .worked-example .example-inline-answer-line>span:last-child{margin-left:calc(var(--nominal-em) * -.3)}
 .answer-example-label{--printed-label-width:calc(var(--nominal-em) * var(--example-answer-label-width-em,2.8));display:inline-block;width:var(--printed-label-width);text-align:center;text-indent:0;white-space:nowrap}
 .answer-example-label:has(>.wakachi){width:max-content;min-width:var(--printed-label-width)}
+/* Center the kana ink inside the printed cell. In older rows the two half-cell
+   parentheses are direct children and the whole label can overhang its measure. */
+.answer-example-label[data-label-script=kana]{position:relative;top:-.11em}
+.answer-example-label[data-label-script=kana]:has(>.answer-label-parenthesis){display:inline-flex;justify-content:center}
+.answer-example-label[data-label-script=kana]>.answer-label-parenthesis{flex:none;text-align:left}
 .example-answer-line .answer-label-parenthesis{display:inline-block;width:.5em;text-indent:0}
 .example-answer-line .answer-label-parenthesis.open{text-indent:-.5em}
 .answer-bubble{position:relative;display:inline-flex;align-items:center;justify-content:center;width:calc(var(--nominal-em) * var(--example-bubble-width-em,.62));height:calc(var(--nominal-em) * var(--example-bubble-height-em,.92));border:0;border-radius:50%;margin:0 calc(var(--point) * var(--example-answer-colsep-pt,5));font-family:AnswerBubble,Choice,serif;font-size:var(--nominal-em);line-height:1;vertical-align:calc(var(--nominal-em) * -.12)}
@@ -207,8 +267,14 @@ body[data-marking=margin][data-auto-spoil=true] .question{--word-label-height:4.
 .bubble-ink{display:block;overflow:visible;fill:currentColor}
 .answer-bubble.filled{background:currentColor}
 .star-worked-frame{border:calc(var(--point) * .4) solid currentColor;box-sizing:border-box;overflow:auto}
-.star-worked-table .answer-slot,.star-worked-table .star-slot{margin:0;max-width:100%}
+.star-worked-table .answer-slot,.star-worked-table .star-slot{margin:0;width:90%;max-width:100%}
 .document-section{position:relative;box-sizing:border-box;border-color:currentColor;text-align:justify}
+/* Native wide sections extend equally into both paper margins. */
+.document-section.section-wide{
+  --section-outset:max(0px,min(var(--section-overhang),var(--reader-left,var(--paper-side-padding,var(--margin-left))) - 2px,var(--reader-right,var(--paper-side-padding,var(--margin-right))) - 2px));
+  width:calc(100% + 2 * var(--section-outset));
+  margin-inline:calc(-1 * var(--section-outset))
+}
 .document-section p{text-indent:inherit}
 .document-section rt{font-size:var(--ruby-size,.48em)}
 .frame-pin{position:absolute;width:var(--pin-size);height:var(--pin-size);border-radius:50%;background:color-mix(in srgb,currentColor 18%,var(--paper));border:calc(var(--point) * .4) solid currentColor}
@@ -229,12 +295,30 @@ body[data-marking=margin][data-auto-spoil=true] .question{--word-label-height:4.
 .document-metadata-row,.notice-label-row{display:grid;align-items:baseline;text-indent:0;text-align:left}
 .document-metadata-row>span,.notice-label-row>span{min-width:0}
 .document-instruction{display:grid;grid-template-columns:1.2em minmax(0,1fr);text-indent:0}
+body[data-spacing=original] .paper:not([data-narrow=true]) .printed-instruction-line{
+  letter-spacing:var(--native-line-tracking);font-feature-settings:"halt"
+}
 .document-group [data-email-paragraph-padding]{display:inline-block;width:0;overflow:hidden}
 .email-inner-rule{height:0}
 .notice-art-row{display:flex;justify-content:space-between;align-items:flex-end;gap:1em}
 .notice-art{display:block;flex-shrink:0;max-width:100%}
 .notice-label-row{align-items:start}
+.notice-label-row.wide-word-column{grid-template-columns:minmax(0,1fr)!important}
+.notice-label-row.wide-word-column>:first-child{justify-self:start}
+:is(.old-target-row,.old-example-target,.notice-time-grid).wide-word-column{grid-template-columns:minmax(0,1fr)!important;margin-inline:0!important}
+:is(.old-note-definition,.document-metadata-row).wide-word-column{display:block!important}
+.old-note-definition.wide-word-column>:last-child{display:block}
+.document-metadata-row.wide-word-column>:nth-child(3n)::after{content:"";display:block}
+.document-metadata-row.wide-word-column .literal-identifier{white-space:normal;overflow-wrap:anywhere}
+.notice-inline-list>span{width:max-content;max-width:100%;white-space:normal!important;text-indent:0}
+.notice-time-grid:not(.wide-word-column){grid-auto-flow:column;grid-template-rows:repeat(3,auto)}
+.notice-time-grid.wide-word-column{width:100%!important}
+.notice-time-grid.wide-word-column>span{white-space:normal!important;overflow-wrap:anywhere}
 .notice-body>p{margin-bottom:calc(var(--point) * var(--block-paragraph-skip-pt,0) * var(--block-preset) * var(--block-adjust))}
+.notice-frame .notice-body>:is(h1,h2,h3,h4):not([class]):not([style]){font:inherit;font-family:BodyBold,Body,serif;margin:0 0 calc(var(--point) * var(--block-paragraph-skip-pt,0) * var(--block-preset) * var(--block-adjust))}
+.paper table.parallel-grids{margin-inline:auto;table-layout:fixed!important}
+.source-table :is(th,td){--block-paragraph-skip-pt:0;--paragraph-skip-pt:0}
+body[data-spacing=original]:has(#source-text[aria-pressed=true]) .paper[data-layout=fixed] .option .source-native-frame br:not([class]){display:none}
 .notice-inset-flow{display:flex;flex-direction:column}
 .notice-inset-flow>*,.notice-inset-flow .table-scroll{min-width:0}
 .notice-wave{height:.35em;margin-block:.3em;background:radial-gradient(ellipse at 50% 0,transparent 57%,currentColor 60%,currentColor 67%,transparent 70%) repeat-x;background-size:1em .5em}
@@ -249,7 +333,9 @@ body[data-marking=margin][data-auto-spoil=true] .question{--word-label-height:4.
 .vertical-frame .annotation-label{text-orientation:upright;transform:none;inset:auto auto auto 100%}
 .vertical-frame u{text-underline-position:right}
 .frame-pin{background:color-mix(in srgb,currentColor var(--pin-gray,18%),var(--paper))}
-.money-value,.money-option{white-space:nowrap}.money-value>span+span{margin-left:.12em}
+.sequence-arrow{display:inline-block;white-space:nowrap;margin-left:clamp(0px,calc(100% - 2em),var(--sequence-arrow-indent))}
+.money-option{text-indent:0}
+.money-value{white-space:nowrap}.money-value>span+span{margin-left:.12em}
 .anchored-date{display:grid;grid-template-columns:1.2em 1em .5em 1em .5em;gap:.04em;white-space:nowrap;justify-content:center;align-items:baseline}
 .anchored-date>span:first-child{text-align:right}
 .vertical-cell-label{display:inline-block;writing-mode:vertical-rl;text-orientation:upright;line-height:1}
@@ -278,15 +364,17 @@ rt{padding-bottom:var(--ruby-intergap,0)}
 .anchored-date{grid-template-columns:1.2em 1em 1em 1em 1em;gap:.04em}
 .anchored-date .tex-latin{margin-inline:0}
 .notice-wave{height:calc(var(--point) * 1.807);margin-block:calc(var(--point) * 4 * var(--block-preset) * var(--block-adjust));background:currentColor;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='1.8' viewBox='0 -.9 12 1.8'%3E%3Cpath d='M0 0C2 1.2 4 1.2 6 0S10 -1.2 12 0' fill='none' stroke='black' stroke-width='.5'/%3E%3C/svg%3E");mask-repeat:repeat-x;mask-size:calc(var(--point) * 12.045) 100%}
+.notice-wave{margin-block-start:calc(1lh - var(--point) * 1.807 + var(--point) * 4 * var(--block-preset) * var(--block-adjust))}
 .notice-panel{border-style:dashed}
 .notice-panel .tex-word-space{width:calc(var(--nominal-em) * var(--word-space-em,0))!important}
-.source-native-frame{border:calc(var(--point) * .45) solid currentColor;padding:calc(var(--point) * 12);margin-block:calc(var(--point) * 8 * var(--block-preset) * var(--block-adjust));box-sizing:border-box}
+.source-native-frame{border:calc(var(--point) * .45) solid currentColor;padding:calc(var(--point) * 7) calc(var(--point) * 8);margin-block:calc(var(--point) * 5 * var(--block-preset) * var(--block-adjust)) calc(var(--point) * 7 * var(--block-preset) * var(--block-adjust));box-sizing:border-box}
 .source-native-frame[data-native-frame=rules]{border-inline:0}
 .decision-connector:after{content:'';position:absolute;bottom:0;left:calc(var(--point) * -2);width:calc(var(--point) * 3);height:calc(var(--point) * 3);border-right:calc(var(--point) * .5) solid currentColor;border-bottom:calc(var(--point) * .5) solid currentColor;transform:rotate(45deg)}
 .native-decision-diagram p{margin:0;text-indent:0}
 .transit-routes>tbody{display:block}
 .question-context-table{display:flow-root;margin-left:calc(var(--nominal-em) * var(--question-continuation-indent-em,1.5))}
 .grouped-source-anchor,.transferred-table-anchor{margin:0!important;padding:0!important}
+.old-reference-start{white-space:nowrap}
 .old-reference-label{text-decoration:none;font-family:Body}
 .old-pie-title,.old-pie{text-align:center;font-weight:bold}
 .old-pies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%;row-gap:calc(var(--point) * 7)}

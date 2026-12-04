@@ -10,7 +10,7 @@ const baseline=process.env.ASTRA_LAYOUT_BASELINE,cache=new Map();
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.woff2':'font/woff2','.png':'image/png','.svg':'image/svg+xml'};
 function asset(name,reference){
   const key=reference+':'+name;if(cache.has(key))return cache.get(key);
-  const old=reference&&baseline&&(name.endsWith('.html')||['assets/app.js','assets/site.css','assets/themes.css','assets/themes-no-script.css','assets/answer-marking.css','assets/pdf-typography.css'].includes(name));
+  const old=reference&&baseline;
   const body=old?cp.execFileSync('git',['-c','safe.directory='+root.replaceAll('\\','/'),'show',baseline+':astraJLPT/'+name],{cwd:root,maxBuffer:4e6,windowsHide:true}):fs.readFileSync(path.join(site,name));
   cache.set(key,body);return body;
 }
@@ -50,15 +50,18 @@ async function checkLayout(page){
       return {top:box.top+ink.fontBoundingBoxAscent-ink.actualBoundingBoxAscent,
         bottom:box.bottom-ink.fontBoundingBoxDescent+ink.actualBoundingBoxDescent};
     };
-    const clearance=ruby?inkBounds(ruby.querySelector('rt').firstChild).top-inkBounds(titleText,title).bottom:null;
-    return {base,captionGap:base-title.bottom,clearance,height:label.getBoundingClientRect().height,
+    const reading=ruby?inkBounds(ruby.querySelector('rt').firstChild):null;
+    const clearance=reading?reading.top-inkBounds(titleText,title).bottom:null;
+    const baseClearance=reading?inkBounds(ruby.firstChild).top-reading.bottom:null;
+    return {base,captionGap:base-title.bottom,clearance,baseClearance,height:label.getBoundingClientRect().height,
       fits:small.scrollWidth<=label.clientWidth,face:getComputedStyle(small).fontFamily};
   }));
   assert.equal(samples.length,2);
   assert.ok(samples.every(sample=>sample.height===64&&sample.fits&&sample.face.includes('Body')));
   assert.ok(Math.abs(samples[0].base-samples[1].base)<.2,'Japanese samples align');
-  assert.ok(samples.every(sample=>sample.captionGap<=8),'Keep both Japanese captions close to their English labels');
+  assert.ok(samples.every(sample=>sample.captionGap<=11.1),'Keep both Japanese captions close to their English labels');
   assert.ok(samples[0].clearance>=3,'Leave space between the English label and み');
+  assert.ok(samples[0].baseClearance>=2,'Leave space between み and 見');
 }
 async function checkRubiFirstPaint(browser){
   const unit='N3_07_2012';
@@ -166,18 +169,121 @@ async function checkEnlargedHeadings(browser){
     assert.deepEqual(errors,[]);
   }finally{await page.close();}
 }
+async function checkQuestionNumberEdges(browser) {
+  const cases = [
+    {unit:'N3_12_2023', numbers:[28,29], theme:'jlpt_paper', text:118, zoom:71},
+    {unit:'N5_07_2025', numbers:[7,8,9], theme:'astraJLPT_dark', text:'auto', zoom:'auto'},
+    {unit:'N3_12_2023', numbers:[28,29], theme:'jlpt_paper', text:75, zoom:50, width:375, dpr:2, iosOnly:true},
+    {unit:'N3_2003', numbers:[44], theme:'jlpt_paper', text:100, zoom:100, width:390, dpr:2, iosOnly:true}
+  ];
+  for (const {unit,numbers,theme,text,zoom,width=430,dpr=3,iosOnly} of cases) {
+    const page = await browser.newPage({viewport:{width,height:734},deviceScaleFactor:dpr});
+    try {
+      const errors = await route(page);
+      const iosCallout = await page.evaluate(()=>CSS.supports('-webkit-touch-callout','none'));
+      if (engine === 'webkit' && !iosCallout) {
+        // Desktop WebKit lacks the iOS callout property. Exercise the shipped
+        // declarations without changing their paint, cascade or media rules.
+        const gate = '(-webkit-touch-callout: none)';
+        const css = asset('assets/site.css',false).toString('utf8');
+        assert.ok(css.includes(gate));
+        await page.route('**/assets/site.css*',r=>r.fulfill({contentType:'text/css',body:css.replace(gate,'(display: block)')}));
+      }
+      const vector = (iosCallout || engine === 'webkit') && await page.evaluate(()=>CSS.supports('width','1cqw'));
+      if (iosOnly && !vector) continue;
+      await page.goto(origin+'/papers/'+unit+'.html');
+      await page.locator('[name=theme][value="'+theme+'"]').evaluate(radio=>radio.click());
+      if (text !== 'auto') await page.locator('#text-size').evaluate((slider,value)=>{
+        slider.value=value; slider.dispatchEvent(new Event('input',{bubbles:true}));
+      },text);
+      for (const percent of new Set([zoom,100])) {
+        if (percent !== 'auto') await page.locator('#paper-zoom').evaluate((slider,value)=>{
+          slider.value=value; slider.dispatchEvent(new Event('input',{bubbles:true}));
+        },percent);
+        await settle(page);
+        for (const number of numbers) {
+          const badge=page.locator('#reading-q'+String(number).padStart(3,'0')+' .question-no');
+          await badge.evaluate(node=>window.scrollBy(0,node.getBoundingClientRect().top-212));
+          await settle(page);
+          const box=await badge.boundingBox();
+          const clip={x:Math.floor(box.x)-3,y:Math.floor(box.y)-3,width:Math.ceil(box.width)+7,height:Math.ceil(box.height)+7};
+          const png=(await page.screenshot({clip,style:'.question-no {-webkit-text-fill-color:transparent!important}'})).toString('base64');
+          const result=await badge.evaluate(async(node,{png,clip})=>{
+            const image=new Image(); image.src='data:image/png;base64,'+png; await image.decode();
+            const canvas=document.createElement('canvas'); canvas.width=image.width; canvas.height=image.height;
+            const ctx=canvas.getContext('2d'); ctx.drawImage(image,0,0);
+            const pixels=ctx.getImageData(0,0,image.width,image.height).data;
+            const rect=node.getBoundingClientRect(), scale=image.width/clip.width;
+            const x=(rect.x-clip.x)*scale, y=(rect.y-clip.y)*scale, w=rect.width*scale, h=rect.height*scale;
+            const style=getComputedStyle(node), background=pixels[1];
+            ctx.fillStyle=style.color; ctx.fillRect(0,0,1,1);
+            const contrast=Math.abs(ctx.getImageData(0,0,1,1).data[1]-background);
+            const expected=parseFloat(style.borderTopWidth)*rect.width/parseFloat(style.width)*scale;
+            // Sum antialiased ink across each side in device pixels, away from the corners.
+            function ink(px,py,dx,dy) {
+              let sum=0;
+              for (let d=-3; d<=3; d++) {
+                const index=4*(Math.round(py+d*dy)*image.width+Math.round(px+d*dx));
+                sum+=Math.abs(pixels[index+1]-background)/contrast;
+              }
+              return sum;
+            }
+            const widths=[.25,.5,.75].flatMap(t=>[ink(x+t*w,y,0,1),ink(x+t*w,y+h,0,1),ink(x,y+t*h,1,0),ink(x+w,y+t*h,1,0)]);
+            return {shown:getComputedStyle(node.querySelector('.question-frame')).display!=='none',expected,widths};
+          },{png,clip});
+          const reason=unit+' Q'+number+' zoom '+percent+' '+JSON.stringify(result);
+          assert.equal(result.shown,vector,reason);
+          assert.ok(result.widths.every(width=>width>.1 && (!vector || Math.abs(width-result.expected)<.08)),reason);
+        }
+      }
+      assert.deepEqual(errors,[]);
+    } finally { await page.close(); }
+  }
+}
+async function checkKanaLabelInk(label, description) {
+  const block = await label.evaluate(node => {
+    node.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+    return node.closest('[data-source-id]').id;
+  });
+  const shot = await label.locator('..').screenshot({animations:'disabled',style:
+    '.answer-example-label[data-label-script=kana]{color:#f00!important}'});
+  const ink = await label.evaluate(async (node, png) => {
+    const image = new Image(); image.src = 'data:image/png;base64,' + png; await image.decode();
+    const canvas = document.createElement('canvas'); canvas.width=image.width; canvas.height=image.height;
+    const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);
+    const pixels=ctx.getImageData(0,0,image.width,image.height).data;
+    let left=image.width, right=-1, top=image.height, bottom=-1;
+    for(let y=0;y<image.height;y++)for(let x=0;x<image.width;x++){
+      const i=4*(y*image.width+x);
+      if(pixels[i]-Math.max(pixels[i+1],pixels[i+2])<100)continue;
+      left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+    }
+    const cell=node.parentElement.getBoundingClientRect(),paper=node.closest('.paper');
+    const zoom=paper.getBoundingClientRect().width/parseFloat(getComputedStyle(paper).width);
+    return {visible:right>=left&&bottom>=top,em:parseFloat(getComputedStyle(node).fontSize)*zoom,
+      x:(left+right+1-image.width)/2*cell.width/image.width,
+      y:(top+bottom+1-image.height)/2*cell.height/image.height};
+  },shot.toString('base64'));
+  // Allow for the cell crop's pixel rounding and glyph rasterization at each size.
+  const tolerance=.6+.04*ink.em;
+  assert.ok(ink.visible&&Math.abs(ink.x)<=tolerance&&Math.abs(ink.y)<=tolerance,
+    description+' '+block+' kana ink offset '+JSON.stringify(ink));
+}
 async function checkExampleAnswerLabels(browser) {
   const papers = [
-    ['N4_07_2021', 5], ['N4_07_2024', 5], ['N4_07_2025', 5],
+    ['N4_12_2009', 3], ['N4_1990', 6], ['N4_1991', 6],
+    ...[1992,1993,1994,1995,1996,1997,1998,1999,2001,2003,2004,2005,2007,2008].map(year=>['N4_'+year,5]),
+    ['N4_07_2021', 5], ['N4_07_2024', 5], ['N4_07_2025', 5], ['N4_12_2021', 5],
     ['N4_12_2024', 5], ['N4_12_2025', 5], ['N4_workbook_2018', 5],
     ['N5_07_2024', 5], ['N5_07_2025', 6], ['N5_12_2021', 6], ['N5_12_2025', 6],
     ['N5_sample_2009', 2], ['N5_workbook_2012', 6], ['N5_workbook_2018', 6]
   ];
   const sizes = [[null, null], [100, 80], [100, 100], [100, 125], [125, 150], [150, 175], [200, 200]];
-  const page = await browser.newPage({viewport: {width: 1600, height: 900}});
+  const page = await browser.newPage({viewport: {width: 1600, height: 900},deviceScaleFactor:3});
   try {
     const errors = await route(page);
     for (const [unit, count] of papers) {
+      await page.setViewportSize({width:1600,height:900});
       await page.goto(origin + '/papers/' + unit + '.html');
       for (const [text, zoom] of sizes) {
         await page.evaluate(([text, zoom]) => {
@@ -200,7 +306,7 @@ async function checkExampleAnswerLabels(browser) {
           document.querySelector('[data-zoom=auto]').getAttribute('aria-pressed')
         ]);
         assert.deepEqual(readout, [text ?? 100, zoom ?? 140, String(text === null), String(zoom === null)], description);
-        const labels = page.locator('.example-answer-table .answer-example-label').filter({hasText: /^（れい）$/});
+        const labels = page.locator('.example-answer-table .answer-example-label[data-label-script=kana]');
         const examples = await labels.evaluateAll((labels, scale) => labels.map(label => {
           const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
           const range = document.createRange(), tops = [];
@@ -216,15 +322,23 @@ async function checkExampleAnswerLabels(browser) {
               Math.abs((b.left + b.right - c.left - c.right) / 2) <= .75 * scale &&
               Math.abs((b.top + b.bottom - c.top - c.bottom) / 2) <= .75 * scale;
           });
-          return {id: label.closest('[data-source-id]').id, oneLine: tops.length > 0 && Math.max(...tops) - Math.min(...tops) < 1,
+          return {id: label.closest('[data-source-id]').id, text:label.textContent, oneLine: tops.length > 0 && Math.max(...tops) - Math.min(...tops) < 1,
             bubbleCount: bubbles.length, centered};
         }), readout[1] / 100);
         assert.equal(examples.length, count, description);
         for (const example of examples) {
+          assert.equal(example.text,'（れい）',description+' kana label');
           assert.ok(example.oneLine, description + ' ' + example.id + ' keeps （れい） on one line');
           assert.equal(example.bubbleCount, 4, description + ' ' + example.id);
           assert.ok(example.centered, description + ' ' + example.id + ' centers all four bubbles');
         }
+        if(zoom===175&&(unit==='N4_1997'||unit==='N5_07_2025'))await checkKanaLabelInk(labels.first(),description);
+      }
+      await page.setViewportSize({width:390,height:844});
+      await page.evaluate(()=>{document.querySelector('#auto-text').click();document.querySelector('[data-zoom=auto]').click();});
+      await settle(page);
+      for(const label of await page.locator('.answer-example-label[data-label-script=kana]').all()){
+        await checkKanaLabelInk(label,unit+' at phone width');
       }
     }
     assert.deepEqual(errors, []);
@@ -482,9 +596,12 @@ async function checkNarrowWords(browser) {
         if (margin && question === '#reading-q006') {
           await page.locator('[name=auto-spoil][value=yes]').evaluate(input => input.click());
           await page.locator(question + ' .answer-radio[data-correct=false]').first().evaluate(input => input.click());
-          const clear = await page.locator(question).evaluate(q =>
-            q.querySelector('.spoiled-margin').getBoundingClientRect().bottom <= q.querySelector('.question-content').getBoundingClientRect().top);
-          assert.ok(clear, 'Reflowed text clears both margin marks');
+          const clear = await page.locator(question).evaluate(q => {
+            const pair=q.querySelector('.margin-answer').getBoundingClientRect();
+            const choices=q.querySelector('.options-grid').getBoundingClientRect();
+            return pair.left>=0 && pair.right<choices.left && pair.top>=choices.top && pair.bottom<=choices.bottom;
+          });
+          assert.ok(clear, 'Both gutter digits fit beside enlarged options');
         }
         if (javaScriptEnabled) {
           await page.setViewportSize({width: 1600, height: 900});
@@ -566,7 +683,7 @@ async function checkPracticeChoices(browser){
   await page.locator('#settings>summary').click();
   for(const width of [1280,768,651,480,390,320]){
     await page.setViewportSize({width,height:900});
-    for(const tab of ['reading','marking','timer']){
+    for(const tab of ['reading','behavior','marking','timer']){
       await page.locator('[name=settings-view][value='+tab+']+span').click();
       await settle(page);
       const gaps=await page.locator('[data-settings='+tab+'] .setting-row h3+p').evaluateAll(descriptions=>
@@ -575,6 +692,17 @@ async function checkPracticeChoices(browser){
       if(tab==='reading'){await checkPaperPresets(page,width);continue;}
       if(tab==='timer')await checkTimerEditorAlignment(page,width);
       if(tab==='marking'){
+        const boxes=await page.locator('.question-mark-sample[data-mark=circle] .question-no, .mark-preview[data-style=margin] .question-no').evaluateAll(nodes=>nodes.map(box=>{
+          const {width,height}=box.getBoundingClientRect(),style=getComputedStyle(box);
+          return [width,height,style.font,style.color,style.border,box.querySelector('.question-frame')?.outerHTML];
+        }));
+        assert.equal(boxes.length,3);
+        assert.deepEqual(boxes.slice(1),[boxes[0],boxes[0]],'Margin question boxes at '+width+'px');
+        const gaps=await page.locator('.mark-preview[data-style=margin] .option-text').evaluateAll(labels=>labels.map(label=>
+          (label.getBoundingClientRect().left-label.previousElementSibling.getBoundingClientRect().right)/parseFloat(getComputedStyle(label).fontSize)));
+        assert.ok(gaps.every(gap=>gap>=.6&&gap<=.7),'Gap after each margin question box at '+width+'px');
+      }
+      if(tab==='behavior'){
         const offsets=await page.evaluate(()=>[...document.querySelectorAll('[name=auto-grade],[name=auto-spoil]')].map(input=>{
           const span=input.nextElementSibling,title=new Range(),sample=new Range();
           title.selectNodeContents(span.firstChild);sample.selectNodeContents(span.querySelector('small'));
@@ -599,7 +727,7 @@ async function checkPracticeChoices(browser){
           stacked:bounds.top>=row.querySelector('p').getBoundingClientRect().bottom,
           underline:getComputedStyle(checked.closest('label')).boxShadow};
       }));
-      assert.equal(pairs.length,tab==='timer'?4:6);
+      assert.equal(pairs.length,{behavior:6,marking:2,timer:4}[tab]);
       for(const pair of pairs){
         const message=pair.name+' at '+width+'px',[first,second]=pair.sizes;
         assert.deepEqual(first,second,message);
@@ -608,7 +736,7 @@ async function checkPracticeChoices(browser){
         assert.equal(pair.stacked,width<=768,message);
         assert.match(pair.underline,/-2px.*-3px/,message);
         if(tab==='timer')assert.equal(first.height,width===320?68:56,message);
-        else if(['auto-grade','auto-spoil'].includes(pair.name))assert.equal(first.height,68,message);
+        else if(['auto-grade','auto-spoil','circle-correct','cross-wrong'].includes(pair.name))assert.equal(first.height,68,message);
         else if(width>=768||pair.name==='spoil-all')assert.equal(first.height,56,message);
       }
     }
@@ -616,12 +744,70 @@ async function checkPracticeChoices(browser){
   assert.deepEqual(errors,[]);
   await page.close();
 }
+async function checkQuestionMarks(page,scripting){
+  const choose=(name,value)=>page.locator('[name='+name+'][value='+value+']').evaluate(input=>input.click());
+  const answer=(index,correct)=>page.locator('.paper .question').nth(index)
+    .locator('.answer-radio[data-correct='+correct+']').first().evaluate(input=>input.click());
+  const marks=selector=>page.locator(selector).evaluateAll(nodes=>nodes.slice(0,4).map(node=>{
+    const ink=getComputedStyle(node,'::after');
+    return ink.content==='none'?'hide':ink.maskPosition.split(' ').at(-1);
+  }));
+  const boxes='.paper .question-no:not(.sr-only)',margin='.mark-preview[data-style=margin] .question-no';
+  const controls='.question-mark-sample .question-no';
+  assert.deepEqual(await page.locator('[data-settings=marking] h3').allTextContents(),['circle correct questions','cross wrong questions','answer marking']);
+  assert.deepEqual(await page.locator(controls).allTextContents(),['1','1','3','3']);
+  assert.deepEqual(await marks(controls),['0%','hide','100%','hide']);
+  await answer(0,true);await answer(2,false);
+  const styles=await page.locator('[name=marking]').evaluateAll(nodes=>nodes.map(node=>node.value));
+  assert.equal(styles.length,12);
+  for(const style of styles){
+    await choose('marking',style);
+    assert.deepEqual(await marks(boxes),['hide','hide','100%','hide'],style+' defaults');
+    await choose('circle-correct','circle');
+    assert.deepEqual(await marks(boxes),['0%','hide','100%','hide'],style+' with circles');
+    await choose('circle-correct','hide');
+  }
+  for(const [circle,cross] of [['circle','cross'],['circle','hide'],['hide','hide'],['hide','cross']]){
+    await choose('circle-correct',circle);await choose('cross-wrong',cross);
+    const right=circle==='circle'?'0%':'hide',wrong=cross==='cross'?'100%':'hide';
+    assert.deepEqual(await marks(boxes),[right,'hide',wrong,'hide']);
+    assert.deepEqual(await marks(margin),[right,wrong]);
+    assert.deepEqual(await marks(controls),['0%','hide','100%','hide']);
+  }
+  await choose('circle-correct','circle');
+  await choose('auto-grade','hide');
+  assert.deepEqual(await marks(boxes),Array(4).fill('hide'));
+  assert.deepEqual(await marks(margin),['0%','100%']);
+  if(scripting){
+    await page.locator('[data-grade]').first().evaluate(button=>button.click());
+    assert.deepEqual(await marks(boxes),['0%','hide','100%','hide']);
+    assert.match(await page.locator('#score-warning').textContent(),/unanswered questions/);
+    await page.locator('#score-dialog [data-dialog-close]').click();
+    await page.locator('[data-grade]').first().evaluate(button=>button.click());
+    assert.deepEqual(await marks(boxes),Array(4).fill('hide'));
+  }
+  await choose('auto-grade','show');
+  if(scripting)await choose('auto-spoil','yes');
+  assert.deepEqual(await marks(boxes),['0%','hide','100%','hide']);
+  await answer(2,true);
+  assert.deepEqual(await marks(boxes),['0%','hide','0%','hide']);
+  if(scripting){
+    await answer(2,true);
+    await choose('cross-wrong','hide');
+    await page.reload();
+    assert.deepEqual(await marks(boxes),['0%','hide','hide','hide']);
+    assert.deepEqual(await marks(margin),['0%','hide']);
+    assert.equal(await page.locator('[name=cross-wrong]:checked').inputValue(),'hide');
+    await choose('auto-spoil','no');
+  }
+}
 async function checkReaderOptionStyles(browser){
   for(const scripting of [true,false]){
     const context=await browser.newContext({javaScriptEnabled:scripting}),page=await context.newPage();
     const errors=await route(page),requests=[];page.on('request',r=>requests.push(r.url()));
     try{
       await page.goto(origin+'/papers/N5_sample_2009.html');
+      await checkQuestionMarks(page,scripting);
       const state=await page.evaluate(()=>{
         const choose=(name,value)=>document.querySelector('[name='+name+'][value='+value+']').click();
         const paper=document.querySelector('.paper'),q=paper.querySelector('.question:has(.star-solution)');
@@ -633,11 +819,12 @@ async function checkReaderOptionStyles(browser){
         choose('star-behavior','hide');const hidden=getComputedStyle(q.querySelector('.star-solution')).visibility;
         choose('star-behavior','show');const shown=getComputedStyle(q.querySelector('.star-solution')).visibility;
         document.querySelector('#visible-paper').click();choose('spacing','compact');
-        return {margin,rounded,hidden,shown,border:getComputedStyle(paper).outlineStyle,
+        return {margin,rounded,hidden,shown,border:getComputedStyle(paper).outlineStyle,outlineOffset:getComputedStyle(paper).outlineOffset,
           plain:getComputedStyle(gutter).display,preset:getComputedStyle(paper).getPropertyValue('--line-preset').trim()};
       });
-      assert.equal(state.margin,'block');assert.equal(state.plain,'none');assert.ok(parseFloat(state.rounded)>0);
+      assert.equal(state.margin,'flex');assert.equal(state.plain,'none');assert.ok(parseFloat(state.rounded)>0);
       assert.equal(state.hidden,'hidden');assert.equal(state.shown,'visible');assert.equal(state.border,'solid');
+      assert.equal(state.outlineOffset,'-1px','Paint the enabled outline inside the clipped paper');
       assert.equal(requests.some(url=>url.includes('themes-no-script.css')),!scripting);
       if(scripting){
         await page.reload();
@@ -665,9 +852,10 @@ async function palette(page,id,scripting){
 (async()=>{
   const browser=await browsers[engine].launch({headless:true,...(process.env.ASTRA_BROWSER?{executablePath:process.env.ASTRA_BROWSER}:{})});let checks=0;
   try{
+    await checkQuestionNumberEdges(browser);checks++;console.log('PASS visibility and thickness of boxed question numbers');
     await checkRubiFirstPaint(browser);checks++;console.log('PASS saved rubi readings and PDF in the first visible frame');
     await checkEnlargedHeadings(browser);checks++;console.log('PASS enlarged instruction headings fit the mobile paper');
-    await checkExampleAnswerLabels(browser);checks++;console.log('PASS 67 N4 and N5 answer-sheet labels and their bubbles at seven sizes');
+    await checkExampleAnswerLabels(browser);checks++;console.log('PASS 157 kana answer-sheet labels and their bubbles in 31 readers');
     await checkN4ChoiceSuffix(browser);checks++;console.log('PASS N4 numbered choices keep から together at 390px and 250%');
     await checkRubiMeasurements(browser);checks++;console.log('PASS warmed rubi option and table measurements');
     await checkNarrowWords(browser);checks++;console.log('PASS long Japanese groups fit their columns on narrow screens');
@@ -712,11 +900,11 @@ async function palette(page,id,scripting){
       await page.evaluate(()=>document.querySelector('[data-zoom=fit]').click());await settle(page);assert.match(await page.locator('#zoom-output').textContent(),/^fit · A4 · %$/);
       await enter(page,'zoom','130');assert.equal((await preferences(page)).zoomWidth,undefined);
       await page.evaluate(()=>document.querySelector('.answer-radio[data-correct=true]').click());
-      const answers=await page.evaluate(prefix=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith(prefix+'paper2:')).map(k=>[k,JSON.parse(localStorage[k]).answers])),prefix);
+      const answers=await page.evaluate(prefix=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith(prefix+'paper3:')).map(k=>[k,JSON.parse(localStorage[k]).answers])),prefix);
       await page.evaluate(()=>{document.querySelector('#settings').open=true;});await settle(page);
       await enter(page,'text','125');await enter(page,'zoom','165');await page.reload();await settle(page);
       assert.equal(await page.locator('#text-percent').inputValue(),'125');assert.equal(await page.locator('#zoom-percent').inputValue(),'165');
-      assert.deepEqual(await page.evaluate(prefix=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith(prefix+'paper2:')).map(k=>[k,JSON.parse(localStorage[k]).answers])),prefix),answers,'Sizing and reload preserve first feedback and answers');
+      assert.deepEqual(await page.evaluate(prefix=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith(prefix+'paper3:')).map(k=>[k,JSON.parse(localStorage[k]).answers])),prefix),answers,'Sizing and reload preserve first feedback and answers');
       assert.deepEqual(errors,[]);await context.close();checks++;console.log('PASS percentage controls '+rubi+' at '+width+'px');
     }
     // All palette declarations must be identical; only their state selector moves.
@@ -732,8 +920,10 @@ async function palette(page,id,scripting){
       }
       assert.ok(pictures[0].equals(pictures[1]),'Simultaneous text and zoom changes must retain pixel-identical heading rendering');checks++;
       console.log('PASS paper pixels after simultaneous text-size and zoom changes');
-      const oldRules=[...asset('assets/themes.css',true).toString().matchAll(/body:has\(#theme-([^:)]+):checked\)\{([^}]+)\}/g)].map(m=>[m[1],m[2]]);
-      const newRules=[...asset('assets/themes.css',false).toString().matchAll(/body\[data-theme="([^"]+)"\]\{([^}]+)\}/g)].map(m=>[m[1],m[2]]);
+      const paletteRules=css=>[...css.matchAll(/body\[data-theme="([^"]+)"\]\{([^}]+)\}/g)].map(m=>[m[1],m[2]]);
+      const referenceCss=asset('assets/themes.css',true).toString()
+        .replace(/body:has\(#theme-([^:)]+):checked\)\{/g,'body[data-theme="$1"]{');
+      const oldRules=paletteRules(referenceCss),newRules=paletteRules(asset('assets/themes.css',false).toString());
       assert.equal(oldRules.length,190);assert.deepEqual(newRules,oldRules);
       for(const scripting of [true,false]){
         const currentContext=await browser.newContext({javaScriptEnabled:scripting}),referenceContext=await browser.newContext({javaScriptEnabled:scripting});

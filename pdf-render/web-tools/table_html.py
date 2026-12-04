@@ -68,7 +68,7 @@ def cell_roles(cell,spec):
                 if index==column['start_line']:
                     text=Projection({'html':raw}).text;at=len(text)-len(text.lstrip());end=at+len(column['label'])
                     if text[at:end]!=column['label']:raise ValueError('Cell label column changed')
-                    label=new(raw=slice_inline(raw,0,end));add_style(label,display='inline-block',width=f'calc(var(--nominal-em) * {width})')
+                    label=new(raw=slice_inline(raw,0,end));add_style(label,display='inline-block',text_indent='0',white_space='nowrap',width=f'calc(var(--nominal-em) * {width})')
                     n.clear();n.append(label);n.append(new(raw=slice_inline(raw,end,len(text))))
                 else:
                     spacer=new();add_style(spacer,display='inline-block',width=f'calc(var(--nominal-em) * {width})');spacer['aria-hidden']='true';n.insert(0,spacer)
@@ -76,6 +76,7 @@ def cell_roles(cell,spec):
     if 'document_bullet' in spec:
         from notice_html import line_style
         line_style(BeautifulSoup('','html.parser'),cell,{'document_bullet':spec['document_bullet']})
+        add_style(cell.span,text_indent='0')
 
 
 def rule_css(rule,gap_width=1.2):

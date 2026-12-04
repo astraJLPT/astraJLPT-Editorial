@@ -1159,16 +1159,16 @@
       "start": 20,
       "end": 22,
       "base": "何時",
-      "reading": "なんどき",
+      "reading": "なんじ",
       "origin": "project_rubi_restore",
       "basis": "inferred",
       "decision": "accepted",
-      "acceptance_route": "pass4_ranked_allowance_and_full_context_review",
-      "rule": "frozen_policy_with_exact_bound_contextual_verdicts",
+      "acceptance_route": "occurrence_specific_editorial_review",
+      "rule": "contextual_clock_time",
       "model_score": 0.0186971399,
       "score_is_calibrated_probability": false,
-      "release_id": "rubi-pass4-20261106-v1",
-      "review_record_id": "P4-FINAL:rr4-042bce23b5a2fb8ca182"
+      "release_id": "furigana-context-20261204",
+      "review_record_id": "N4_07_2010-FURIGANA-20261204-R50"
     },
     {
       "annotation_id": "rr4-1677777f103388d3bb17",
@@ -4025,6 +4025,20 @@
       "release_id": "uars-modern-instructions-20261125",
       "accepted": 6,
       "basis": "Same-level UARS instruction review. The compressed fixlog identifies the matched pages."
-    }
+    },
+    "reading_review": [
+      {
+        "annotation_id": "rr4-042bce23b5a2fb8ca182",
+        "previous": {
+          "reading": "なんどき",
+          "release_id": "rubi-pass4-20261106-v1",
+          "acceptance_route": "pass4_ranked_allowance_and_full_context_review",
+          "rule": "frozen_policy_with_exact_bound_contextual_verdicts",
+          "review_record_id": "P4-FINAL:rr4-042bce23b5a2fb8ca182"
+        },
+        "review_record_id": "N4_07_2010-FURIGANA-20261204-R50",
+        "reason": "The learner asks what time the library closes on Sunday. The reply explicitly supplies 5時まで. The ordinary clock-hour question uses なんじまで."
+      }
+    ]
   }
 }

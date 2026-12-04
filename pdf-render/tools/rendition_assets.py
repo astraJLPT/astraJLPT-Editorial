@@ -31,6 +31,23 @@ def retained_exceptions(unit):
     return [{'sha256':key,'review_key':row['review_key'],'exception_id':row['exception_id']}
             for key,row in registry().items() if row['policy']=='reuse_with_retained_furigana' and unit in row['owners']]
 
+@lru_cache(maxsize=1)
+def illustration_readings():
+    """Typeset the reviewed kana inside its original illustration coordinates."""
+    roster=registry()
+    exceptions=json.loads((CONFIG.parent/'norubi-retained-image-exceptions.json').read_bytes())
+    readings={}
+    for key,row in exceptions['assets'].items():
+        label=row.get('regular_reading_label')
+        if label is None:continue
+        w,h=roster[key]['pixels']
+        x0,y0,x1,y1=label['box']
+        if not (0<=x0<x1<=w and 0<=y0<label['baseline']<=y1<=h
+                and 0<label['font_size']<=y1-y0 and re.fullmatch('[ぁ-ゖー]+',row['retained_reading'])):
+            raise ValueError('Invalid illustration reading or label bounds: '+key)
+        readings[key]={**label,'canvas':(w,h),'text':row['retained_reading']}
+    return readings
+
 def reviewed(data,*,allow_shadow=False):
     key=sha(data);row=registry().get(key)
     if row is None:

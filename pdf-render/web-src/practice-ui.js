@@ -4,6 +4,7 @@ globalThis.AstraPracticeUI = function(context) {
   const {$,$$,data,storage,prefix,prefs,persist,progress,remember,epoch}=context;
   const model=AstraPractice, paper=data.paper;
   let revealed=false,lastAuto=prefs().autoGrade;
+  let reportAnswers={};
   const feedbackVisible=()=>prefs().autoGrade||revealed;
   const banner=$('.reader-subbar');
   let fitBanner;
@@ -44,13 +45,13 @@ globalThis.AstraPracticeUI = function(context) {
   }
   function showDialog(id){
     const dialog=$(id);if(!dialog||dialog.open)return;
-    $('#settings').open=false;
+    if(!context.exportUI?.dirty())$('#settings').open=false;
     dialog.showModal();
   }
   // These controls require scripting. Share their markup across both editions
   // and initialize it against the same anchors in previously cached readers.
-  function timeUsed(id){
-    return 'Time used: <span class="time-used-value" id="'+id+'"></span>';
+  function timeValue(label,id){
+    return label+': <span class="time-used-value" id="'+id+'"></span>';
   }
   // The level chooser has a generic example. A cached level with no metadata can still describe the paper limit.
   const seconds=paper?.timer.seconds??data.catalog_timer_seconds??($('main.catalog')?null:110*60);
@@ -76,7 +77,7 @@ globalThis.AstraPracticeUI = function(context) {
       <div class="segmented grade-behavior" role="group" aria-label="unclick answer">
       <label><input type="radio" name="unclick-answer" value="allow" checked><span>allow<small><b class="unclick-click">click</b> again to <b class="unclick-clear">unclick</b></small></span></label>
       <label><input type="radio" name="unclick-answer" value="disable"><span>disable<small>don't allow unclick</small></span></label></div></div>`);
-    $('[data-settings=marking]').insertAdjacentHTML('beforeend',
+    $('[name=star-behavior]').closest('section').insertAdjacentHTML('beforeend',
       `<div class="setting-row"><div><h3>auto-spoil</h3><p>(Not recommended) shows the correct answer even when you choose the wrong answer. you shouldn't use this; just try again if you get a question wrong.</p></div>
       <div class="segmented grade-behavior" role="group" aria-label="auto-spoil">
       <label><input type="radio" name="auto-spoil" value="no" checked><span>don't<small aria-hidden="true"><b class="wrong-badge">✕</b> ⟶ try again</small></span></label>
@@ -94,9 +95,9 @@ globalThis.AstraPracticeUI = function(context) {
     $('[data-practice=top]').insertAdjacentHTML('beforeend','<button type="button" data-paper-action="clear" hidden>Clear answers</button>');
     $('#clear-answers').insertAdjacentHTML('beforebegin',spoilButton);
     $('#score-total').insertAdjacentHTML('afterend',
-      '<p id="score-timing">'+timeUsed('score-time')+'<span id="score-warning" hidden></span></p>');
+      '<p id="score-timing">'+timeValue('Time used','score-time')+'<br>'+timeValue('Real time','score-real-time')+'<span id="score-warning" hidden></span></p>');
     scoreDialog.insertAdjacentHTML('afterend',
-      `<dialog id="timer-frozen-dialog" class="practice-dialog" aria-labelledby="timer-frozen-title" aria-describedby="timer-frozen-timing timer-frozen-description"><h2 id="timer-frozen-title">Timer frozen</h2><p id="timer-frozen-timing">${timeUsed('timer-frozen-time')}</p><p id="timer-frozen-description">You have attempted every question in the paper, your timer has been frozen.</p><button type="button" data-dialog-close autofocus>Close</button></dialog>
+      `<dialog id="timer-frozen-dialog" class="practice-dialog" aria-labelledby="timer-frozen-title" aria-describedby="timer-frozen-timing timer-frozen-description"><h2 id="timer-frozen-title">Timer frozen</h2><p id="timer-frozen-timing">${timeValue('Time used','timer-frozen-time')}</p><p id="timer-frozen-description"></p><button type="button" data-dialog-close autofocus>Close</button></dialog>
       <dialog id="timer-reset-dialog" class="practice-dialog practice-confirm" aria-labelledby="timer-reset-title" aria-describedby="timer-reset-description"><h2 id="timer-reset-title">are you sure?</h2><p id="timer-reset-description"></p>
       <label class="reset-warning-choice"><input id="timer-reset-skip" type="checkbox"> Don't show warning again</label>
       <div class="button-row"><button type="button" class="warning-cancel" data-dialog-close autofocus>cancel</button><button type="button" class="warning-confirm" id="confirm-timer-reset">reset timer</button></div></dialog>
@@ -149,15 +150,16 @@ globalThis.AstraPracticeUI = function(context) {
     context.applyPaperAction(actionDialog.dataset.action);
     actionDialog.close();
   });
-  function renderTimeUsed(node){
-    const elapsed=Math.floor(timer.state.elapsed/1000),limit=timer.state.limit/1000;
+  function renderElapsed(node,milliseconds=timer.state.elapsed){
+    if(milliseconds===null){node.textContent='Not recorded';delete node.dataset.overtime;return false;}
+    const elapsed=Math.floor(milliseconds/1000),limit=timer.state.limit/1000;
     const value=model.format(elapsed)+' / '+model.format(limit),overtime=elapsed>limit;
     if(node.textContent!==value)node.textContent=value;
     if(node.dataset.overtime!==String(overtime))node.dataset.overtime=String(overtime);
     return overtime;
   }
   function renderScoreTime(){
-    const overtime=renderTimeUsed(scoreTime);
+    const overtime=renderElapsed(scoreTime);
     if(scoreWarning.hidden!==(unanswered===0))scoreWarning.hidden=unanswered===0;
     if(!unanswered)return;
     let status='The timer is still running down.';
@@ -170,7 +172,7 @@ globalThis.AstraPracticeUI = function(context) {
   }
   function refreshScore(){
     if(!paper)return;
-    const score=model.score(data.questions,context.answers(),paper);
+    const score=model.score(data.questions,reportAnswers,paper);
     const target=$('#score-sections');target.replaceChildren();
     for(const section of score.sections){
       const row=document.createElement('tr');
@@ -183,26 +185,30 @@ globalThis.AstraPracticeUI = function(context) {
         correct.className='score-correct';correct.textContent=section.correct+' correct';
         wrong.className='score-wrong';wrong.textContent=(section.answered-section.correct)+' wrong';
         answers.append(correct,' · ',wrong,' · '+(section.total-section.answered)+' unanswered');
-        method.textContent=section.exact?'Verified historical weights':section.weighted?'Adjusted practice estimate':score.old?'Historical-scale estimate':'Practice estimate';
+        method.textContent=section.exact?'Verified historical weights':section.weighted?'Adjusted practice estimate':'Simple linear';
       }
       row.append(label,points,answers,method);target.append(row);
     }
-    $('#score-total').textContent=score.questions?'Written subtotal: '+score.total+' / '+score.maximum:'Written subtotal: Unavailable';
+    const subtotal=score.questions?score.total+' / '+score.maximum:'Unavailable';
+    $('#score-total').textContent='Subtotal: '+subtotal+(score.letters.length?'  ( '+score.letters.join(' • ')+' )':'');
     unanswered=score.questions-score.answered;
     timer.tick(Date.now(),prefs().timerDirection);renderScoreTime();
-    $('#score-explanation').textContent=score.old?
-      'Historical scores use vocabulary /100 and reading + grammar /200. Verified sections use the original question weights, normalized to the section maximum and rounded to the nearest whole number. Other sections estimate correct answers ÷ scored questions × the section maximum.':
-      'Practice estimate: correct answers ÷ scored questions × the section maximum, rounded to the nearest whole number. This is a simple estimate, not the official JLPT scaled score.';
-    $('#score-coverage').textContent=[
-      score.excluded?score.excluded+' question'+(score.excluded===1?' is':'s are')+' excluded because the answer key is unconfirmed.':'',
-      paper.partial?'This paper is partial; available questions are scored as a practice estimate.':''
-    ].filter(Boolean).join(' ');
+    const notes=[];
+    if(score.old)notes.push('Historical scores use vocabulary /100 and reading + grammar /200.');
+    if(score.sections.some(s=>s.score!==null&&s.weighted))notes.push('Weighted sections use the original question weights for the scored questions, normalized to the section maximum and rounded to the nearest whole number.');
+    if(score.sections.some(s=>s.score!==null&&!s.weighted))notes.push('Simple linear: correct answers ÷ scored questions × the section maximum.');
+    notes.push('Time used: stops when you attempted the last question.','Real time: snapshots when you click Grade now.');
+    $('#score-explanation').innerText=notes.join('\n');
+    $('#score-coverage').textContent=paper.partial?'This paper is partial. Only available questions are scored.':'';
     const source=$('#score-source');source.replaceChildren();
     if(paper.scoring?.source_path){const link=document.createElement('a');link.href='../'+paper.scoring.source_path;link.target='_blank';link.rel='noopener';link.textContent='Original point-allocation tables ↗';source.append(link);}
     return score;
   }
   function grading(){
     const auto=prefs().autoGrade;
+    context.exportUI?.apply();
+    if(paper)$('#timer-frozen-description').textContent='You have attempted every question in the paper, your timer has been frozen.'+
+      (auto?'':' Real time is still running until the moment you click Grade now.');
     if(auto!==lastAuto){revealed=false;lastAuto=auto;$('#score-dialog')?.close();}
     if(paper&&feedbackVisible()){
       context.syncPaper();
@@ -216,15 +222,30 @@ globalThis.AstraPracticeUI = function(context) {
   }
   for(const input of $$('[name=auto-grade]'))input.addEventListener('change',()=>{prefs().autoGrade=input.value==='show';grading();persist();});
   for(const input of $$('[name=unclick-answer]'))input.addEventListener('change',()=>{prefs().allowUnclick=input.value==='allow';persist();});
-  for(const button of $$('[data-grade]'))button.addEventListener('click',()=>{revealed=!revealed;grading();if(revealed){refreshScore();showDialog('#score-dialog');renderTimer();}});
+  for(const button of $$('[data-grade]'))button.addEventListener('click',()=>{
+    revealed=!revealed;
+    if(revealed){
+      const now=Date.now();
+      if(remember())adoptTimer(timerRecord.read(),now);
+      timer.tick(now,prefs().timerDirection);
+      // Only this click sets the report's Real time and limit. Live refreshes update Time used.
+      renderElapsed($('#score-real-time'),timer.state.realElapsed);
+      saveTimer();
+    }
+    grading();
+    if(revealed){
+      reportAnswers=Object.fromEntries(Object.entries(context.answers()).map(([id,record])=>[id,{selected:record.selected}]));
+      refreshScore();showDialog('#score-dialog');renderTimer();
+    }
+  });
 
   const timerRecord=storage.openPractice('timer',paper,remember(),epoch);
   function paperComplete(){
     const counts=model.progress(data.questions,context.answers());
     return counts.total>0&&counts.answered===counts.total;
   }
-  function readTimer(record,frozen){
-    return new model.Timer(record,paper.timer.seconds,Date.now(),prefs().timerDirection,frozen,prefs().timerDisabledTotal||0);
+  function readTimer(record,frozen,now=Date.now()){
+    return new model.Timer(record,paper.timer.seconds,now,prefs().timerDirection,frozen,prefs().timerDisabledTotal||0);
   }
   const savedTimer=timerRecord&&remember()?timerRecord.read():null;
   let timer=paper?readTimer(savedTimer,paperComplete()):null;
@@ -240,11 +261,11 @@ globalThis.AstraPracticeUI = function(context) {
     const revision=Number.isFinite(existing?.revision)?existing.revision:0;
     if(existing?.version===2&&revision>timerRevision&&!edited){adoptTimer(existing);return;}
     timer.state.revision=timerRevision=Math.max(Date.now(),timerRevision+1,revision+1);
-    timerRecord.save(timer.state,epoch(),()=>timer.legacyRecord(prefs().timerDisabledTotal||0));
+    timerRecord.save(timer.state,epoch(),version=>timer.legacyRecord(prefs().timerDisabledTotal||0,version));
   }
-  function adoptTimer(record){
+  function adoptTimer(record,now=Date.now()){
     if(record?.version!==2||!Number.isFinite(record.revision)||record.revision<=timerRevision)return;
-    timer=readTimer(record,record.frozen);timerRevision=record.revision;
+    timer=readTimer(record,record.frozen,now);timerRevision=record.revision;
   }
   function restoreTimer(){
     if(!paper)return;
@@ -254,7 +275,7 @@ globalThis.AstraPracticeUI = function(context) {
   }
   function setComplete(frozen,now=Date.now()){
     if(!timer||timer.state.frozen===frozen)return;
-    if(remember())adoptTimer(timerRecord.read());
+    if(remember())adoptTimer(timerRecord.read(),now);
     if(timer.state.frozen!==frozen){
       timer.setFrozen(frozen,now);
       saveTimer();
@@ -294,7 +315,7 @@ globalThis.AstraPracticeUI = function(context) {
     if(prefs().timerEnabled)renderBanner();
     if(scoreDialog.open)renderScoreTime();
     if(frozenDialog.open){
-      if(timer.state.frozen)renderTimeUsed(frozenTime);else frozenDialog.close();
+      if(timer.state.frozen)renderElapsed(frozenTime);else frozenDialog.close();
     }
     if(resetDialog.open)renderResetDescription();
     // Elapsed time comes from timestamps. A hidden timer and a countdown at
@@ -307,7 +328,7 @@ globalThis.AstraPracticeUI = function(context) {
     if(!timer)return;
     context.syncPaper();
     adoptTimer(remember()?timerRecord.read():null);
-    if(action==='pause'&&timer.state.frozen){renderTimeUsed(frozenTime);showDialog('#timer-frozen-dialog');return;}
+    if(action==='pause'&&timer.state.frozen){renderElapsed(frozenTime);showDialog('#timer-frozen-dialog');return;}
     const now=Date.now();
     timer.tick(now,prefs().timerDirection);
     if(action==='pause')timer.state.running?timer.pause(now):timer.resume(now);
@@ -420,7 +441,7 @@ globalThis.AstraPracticeUI = function(context) {
     window.addEventListener('focus',wakeTimer);
     window.addEventListener('pageshow',wakeTimer);
     document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timerWake);timerWake=0;}else wakeTimer();});
-    if(![1,2].includes(savedTimer?.version)||savedTimer.frozen!==timer.state.frozen)saveTimer();
+    if(![1,2].includes(savedTimer?.version)||savedTimer.realElapsed===undefined||savedTimer.frozen!==timer.state.frozen)saveTimer();
   }
-  return {apply,refreshScore,setComplete,restoreTimer,get revealed(){return revealed;},get feedbackVisible(){return feedbackVisible();},save:()=>saveTimer(true)};
+  return {apply,refreshScore,setComplete,restoreTimer,get reportAnswers(){return reportAnswers;},get revealed(){return revealed;},get feedbackVisible(){return feedbackVisible();},save:()=>saveTimer(true)};
 };

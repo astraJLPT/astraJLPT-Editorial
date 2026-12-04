@@ -233,7 +233,10 @@ def flow_lines(nodes):
   out.append(p);inline.clear()
  def emit(nodes):
   for n in list(nodes):
-   if isinstance(n,Tag)and (n.name=='br'or n.has_attr('data-authored-plain-break')):
+   # A bound vertical wrap must reach the frame renderer inside its paragraph.
+   if isinstance(n,Tag) and n.name=='br' and n.has_attr('data-vertical-soft-break'):
+    inline.append(n)
+   elif isinstance(n,Tag)and (n.name=='br'or n.has_attr('data-authored-plain-break')):
     flush()
     # html.parser can nest later content in a mixed <br>/<br/> sequence.
     # A break is only a boundary; its parsed children still belong to the flow.

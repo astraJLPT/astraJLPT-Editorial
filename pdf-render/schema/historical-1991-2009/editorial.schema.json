@@ -59,6 +59,16 @@
               "required": [
                 "id"
               ],
+              "if": {"anyOf": [{"required": ["stem"]}, {"required": ["key"]}]},
+              "then": {
+                "required": ["key", "options"],
+                "oneOf": [
+                  {"properties": {"key": {"const": 1}, "options": {"minItems": 1}}},
+                  {"properties": {"key": {"const": 2}, "options": {"minItems": 2}}},
+                  {"properties": {"key": {"const": 3}, "options": {"minItems": 3}}},
+                  {"properties": {"key": {"const": 4}, "options": {"minItems": 4}}}
+                ]
+              },
               "properties": {
                 "id": {
                   "type": "string"

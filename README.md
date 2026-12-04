@@ -6,9 +6,9 @@ if you're new here, check out the website.
 
 ![astraJLPT level selection and reader settings](additional-assets/readme/site-overview.webp)
 
-this repo gives you JLPT written components cleanly in HTML, PDF and JSON. You can practice in the browser that will save your progress, download efficient and nicely typeset PDF, or give the JSON to your LLM agent and do whatever you want.
+this repo gives you JLPT written components cleanly in HTML, PDF and JSON. You can practice in the browser that can save your progress, download efficient and nicely typeset PDF, or give the JSON to your LLM agent and do whatever you want.
 
-Listening is outside this release. (listening section): [LINK PENDING]
+For listening practice, see the [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook). I could find clean listening source files for only six exams. [Download the PDFs and matching MP3s](additional-assets/astraJLPT-Listening/).
 
 ## I want to print the PDFs
 
@@ -22,6 +22,12 @@ Alternatively, in the website, clicking the **PDF ↗** link opens the matching 
 The PDFs in `pdfs/` and `pdfs-norubi/` are typeset editions generated using `pdf-render/`. Principal PDFs are reference scans from the separately maintained `src/` collection.
 
 </details>
+
+## I want to ask an LLM about the papers
+
+download the JSON for your level and attach it to your LLM. [AI-ready JSON](ai-ready-json/)
+
+if you're building your own reader or auditing a paper, the full question records and evidence are in [editorial-json/](editorial-json/). The PDF generator, schemas, and layout contracts are in [pdf-render/](pdf-render/).
 
 ## summary
 
@@ -73,6 +79,7 @@ Mistakes were fixed by the LLM, GPT-6 Astra, at max reasoning effort. That means
 ```text
 astraJLPT/                    Static website, including both PDF editions
 pdf-render/                   Native generator, full fonts, schemas, and contracts
+ai-ready-json/                One shareable written-paper JSON per level for your LLM
 editorial-json/               Authoritative editorials, final ruby, public review records
 editorial-json/private/       Working audits, source indexes, compressed fixlogs
 additional-assets/principals/ Restored principals outside the deployed website
@@ -83,11 +90,11 @@ rubi-restore/                 Frozen scorer, policy, decisions, and replay input
 
 the entire wealth of the cleaned JLPT is contained within editorial-json/, in the `editorial_<unit>.json` files. All 201 `editorial_<unit>.json` N1-N5 json files totals to only 53.5 MB.
 
-if you are an LLM being tasked to perform some data analysis on editorial-json/, you should just use the editorial json unless if your task is deeper that requirs you to open fixlog, principal differences, unresolved cases. in most data analysis tasks, opening the editorial json is sufficient.
+if you are an LLM being tasked to perform some data analysis on editorial-json/, you should just use the editorial json unless if your task is deeper that requires you to open fixlog, principal differences, unresolved cases. in most data analysis tasks, opening the editorial json is sufficient.
 
 “Private” contains fixlog etc, it's usually useless but may be useful if you want to continue the work or understand why things are the way they are.
 
-Source paths beginning with `src/` refer to MY RAW 43.5GB OF FILES used to create this. The torrent link is pending.
+Source paths beginning with `src/` refer to MY RAW 43.5GB OF FILES used to create this.
 
 Good/Priority principals (official workbooks, UARS, and samples) are in `astraJLPT/assets/principals/`. Restored principals are in `additional-assets/principals/`. Review pages identify repository filenames for material outside the deployed site. Principal filenames describe the source document itself; they can cover several levels or years. Separate workbook PDFs retain their section suffixes.
 
@@ -108,4 +115,4 @@ python verify.py
 
 Open the localhost URL printed by `serve.py`. “Remember this browser” is enabled by default. Preferences carry across pages. Both rubi settings share the same answers, timer and reading position for each paper. Saves from the retired no-rubi HTML readers stay in their original browser storage records. Explicit opt-out is respected. Browser storage stays local to that browser and origin; it is not account/cloud synchronization. Serve the site from one origin, as GitHub Pages does. Direct `file://` browsing cannot reliably share storage between files.
 
-`verify.py` checks packaged hashes, all 402 installed PDFs, local website links, and the website size budget. See [PDF regeneration](pdf-render/README.md), [the editorial data contract](editorial-json/audit-method/record-contract.md), and [ruby replay](rubi-restore/README.md#replaying-the-frozen-release) for the supported maintenance workflows. Generated outputs, environments, caches, and local publishing notes are ignored.
+`verify.py` checks packaged hashes, all 402 installed PDFs, local website links, and the website size budget. It also rebuilds the five AI-ready downloads in memory and compares their bytes. See [PDF regeneration](pdf-render/README.md), [the editorial data contract](editorial-json/audit-method/record-contract.md), and [ruby replay](rubi-restore/README.md#replaying-the-frozen-release) for the supported maintenance workflows. Generated outputs, environments, caches, and local publishing notes are ignored.

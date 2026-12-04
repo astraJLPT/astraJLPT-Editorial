@@ -95,7 +95,7 @@ def render_dialogue(value, m, binding, target, *, scene_lines=(), named_colon=Fa
     return f'<div class="dialogue" data-speaker-align="{align}">{"".join(result)}</div>'
 
 
-def structured_html(value, m, binding, original=None):
+def structured_html(value, m, binding, original=None, *, pinned_notice=False):
     reject_unknown(binding, 'genre content_sha256 evidence groups split_before', 'structured document')
     conv=converter();conv.word_space_em=m['style'].get('word_space_em',0)
     structured_documents.render(conv, value if original is None else original, binding)
@@ -110,14 +110,16 @@ def structured_html(value, m, binding, original=None):
         if role == 'metadata':
             from document_html import metadata_html,rule_style
             region=BeautifulSoup('<div class="document-group document-metadata" data-document-group="metadata"></div>','html.parser').div
-            region.append(BeautifulSoup(metadata_html(fragments,group['rows'],group.get('label_width_em',5)),'html.parser'))
+            region.append(BeautifulSoup(metadata_html(fragments,group['rows'],group.get('label_width_em',5),printed_colon=pinned_notice),'html.parser'))
             add_style(region,margin_top=gap(group.get('before_pt',0)),margin_bottom=gap(group.get('after_pt',0)))
             if 'rule_after' in group:
                 rule_style(region,group['rule_after']);add_style(region,padding_bottom=gap(group.get('after_pt',0)),margin_bottom=gap(group.get('rule_after_gap_pt',8)))
             out.append(str(region));continue
         if role == 'instruction':
             raw=fragments[0];text=Projection({'html':raw}).text;at=text.index(group['marker'])
-            out.append('<div class="document-group document-instruction" data-document-group="instruction" style="'+f'margin-top:{gap(group.get("before_pt",0))};margin-bottom:{gap(group.get("after_pt",0))};margin-left:calc(var(--nominal-em) * {group.get("instruction_inset_em",0)})'+'"><span>'+slice_inline(raw,at,at+1)+'</span><span>'+slice_inline(raw,at+1,len(text))+'</span></div>');continue
+            tracking=m.get('web_metrics',{}).get('pinned_instruction_tracking',{}).get(re.sub(r'\s+','',text)) if pinned_notice else None
+            compact=f' class="printed-instruction-line" style="--native-line-tracking:{tracking}em"' if tracking is not None else ''
+            out.append('<div class="document-group document-instruction" data-document-group="instruction" style="'+f'margin-top:{gap(group.get("before_pt",0))};margin-bottom:{gap(group.get("after_pt",0))};margin-left:calc(var(--nominal-em) * {group.get("instruction_inset_em",0)})'+'"><span>'+slice_inline(raw,at,at+1)+'</span><span'+compact+'>'+slice_inline(raw,at+1,len(text))+'</span></div>');continue
         if binding['genre']=='email' and role in ('body','greeting','closing'):
             from email_family import prepare_padding
             fragments=[source_html(prepare_padding({'html':raw})[0]) for raw in fragments]
@@ -131,7 +133,9 @@ def structured_html(value, m, binding, original=None):
 
 def prepare_semantic_value(value, m, meta, target, original=None):
     if meta.get('structured_document'):
-        value = structured_html(value, m, meta['structured_document'],original)
+        document=meta['structured_document']
+        pinned_notice=document['genre']=='public_notice' and bool(meta.get('horizontal_frame',{}).get('pins'))
+        value = structured_html(value, m, document,original,pinned_notice=pinned_notice)
     if meta.get('example_layout'):
         value = prepare_example(value, meta['example_layout'])
     if meta.get('historical_reading_dialogue'):
@@ -428,12 +432,14 @@ def style_table(table, spec, style, context='body'):
             col = BeautifulSoup('', 'html.parser').new_tag('col')
             add_style(col,width=f'{weight/total*100:.6f}%')
             cg.append(col)
-        if 'column_weights' in spec and not spec.get('column_groups') and spec.get('cell_flow') not in ('contact_list','notice_panels'):
+        weighted_grid = not spec.get('column_groups') and spec.get('cell_flow') not in ('contact_list','notice_panels') and (
+            'column_weights' in spec or (ncols > 1 and not spec.get('cell_flow')))
+        if weighted_grid:
             table['data-column-weights']=','.join(map(str,weights))
         # Intrinsic minimum widths still matter on small screens. The wrapper
         # scrolls if those minima exceed the available width; cells never need
         # a per-paper minimum width or font-size exception.
-        table.insert(0, cg); add_style(table, table_layout='fixed' if 'column_weights' in spec and not spec.get('column_groups') else 'auto')
+        table.insert(0, cg); add_style(table, table_layout='fixed' if weighted_grid else 'auto')
     if 'width_fraction'in spec:add_style(table,width=f'{spec["width_fraction"]*100}%')
     if spec.get('align')=='center':add_style(table,margin_left='auto',margin_right='auto')
     elif spec.get('align')=='right':add_style(table,margin_left='auto')
@@ -453,6 +459,11 @@ def present_tables(soup, style, target, context='body', worked=False):
         wrap = soup.new_tag('div', attrs={'class': 'table-scroll', 'tabindex': '0', 'role': 'region', 'aria-label': 'Table'})
         table.wrap(wrap)
         spec=bindings.get(str(index),{})
+        if context!='example':
+            # The default notice table starts and ends at a paragraph
+            # boundary. Body tables add six points on either side.
+            default_gap=gap(0 if context=='notice' else 6)
+            add_style(wrap,margin_top='0' if 'caption_style' in spec else default_gap,margin_bottom=default_gap)
         if 'before_pt'in spec or 'top_gap_pt'in spec:add_style(wrap,margin_top=gap(spec.get('before_pt',spec.get('top_gap_pt',0))))
         elif table.get('data-question-display-owner') and context=='body' and 'caption_style' not in spec:
             add_style(wrap,margin_top=gap(style['question_table_before_pt']))

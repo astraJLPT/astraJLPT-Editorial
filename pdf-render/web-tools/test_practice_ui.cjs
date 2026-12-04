@@ -10,12 +10,12 @@ class Element {
   click(){this.listeners.click?.({target:this});}
   change(){this.listeners.change?.({target:this});}
   setAttribute(name,value){this[name]=value;}
-  append(child){this.children.push(child);}
+  append(...children){this.children.push(...children);}
   replaceChildren(){this.children=[];}
   close(){this.open=false;}
   showModal(){this.open=true;}
 }
-function reader(autoGrade=false,saved={}){
+function reader(autoGrade=false,saved={},paper={}){
   const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id);};
   const inputs=['show','hide'].map(value=>Object.assign(new Element(),{value})),buttons=[new Element(),new Element()];
   const $=selector=>['.reader-subbar','#catalog-sort'].includes(selector)?null:get(selector);
@@ -25,7 +25,7 @@ function reader(autoGrade=false,saved={}){
   const context={AstraPractice:P,document,window:{addEventListener(){}},setTimeout(){},clearTimeout(){}};
   vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../web-src/practice-ui.js'),'utf8'),context);
   const saveAnswers=()=>snapshots.push(JSON.parse(JSON.stringify(answers)));
-  const ui=context.AstraPracticeUI({$,$$,data:{paper:{unit:'test',level:'N1',timer:{seconds:600}},questions},
+  const ui=context.AstraPracticeUI({$,$$,data:{paper:{unit:'test',level:'N1',timer:{seconds:600},...paper},questions},
     storage:{openPractice(){return {read:()=>null};},savePaper(){}},prefix:'test:',prefs:()=>preferences,persist(){},progress(){},syncPaper(){},applyAutoSpoil(){},saveAnswers,
     answers:()=>answers,remember:()=>false,epoch:()=>0});
   ui.apply();
@@ -35,6 +35,11 @@ function reader(autoGrade=false,saved={}){
 }
 let checks=0;
 function check(name,fn){fn();checks++;console.log('PASS '+name);}
+check('a partial historical section with sourced weights keeps its adjusted method label',()=>{
+  const paper={generation:'historical-1991-2009',partial:true,scoring:{sections:{vocabulary:{raw_maximum:5,weights:{v:2}}}}};
+  const r=reader(false,{},paper);r.buttons[0].click();
+  assert.deepEqual(r.get('#score-sections').children.map(row=>row.children[3].textContent),['Adjusted practice estimate','Simple linear']);
+});
 check('Grade now freezes hidden revisions and saves immediately; Hide grade leaves history intact',()=>{
   const r=reader();r.choose('v',2);r.choose('v',1);
   assert.equal(P.progress(questions,r.answers).firstTotal,0);

@@ -3,6 +3,7 @@ import collections
 import hashlib
 import json
 import re
+from statistics import median
 from functools import lru_cache
 from pathlib import Path
 from fontTools.ttLib import TTFont
@@ -43,7 +44,8 @@ def preserve_answer_bindings(m, questions):
         raise ValueError('Installed answer tokens changed; review answer-binding migration')
     if [(q['id'],q['key'])for q in saved]!=[(q['id'],q['key'])for q in questions]:
         raise ValueError('Installed answer identities, order or keys changed')
-    return [{**q,'binding':old['binding']}for q,old in zip(questions,saved)]
+    return [{**q,**{k:old[k] for k in ('binding','previous') if k in old}}
+            for q,old in zip(questions,saved)]
 
 
 @lru_cache(maxsize=None)
@@ -107,12 +109,31 @@ def physical_items(section, task):
     items=section['items']
     return ([i for i in items if 'stem' in i]+[i for i in items if 'content' in i]) if task=='information_retrieval' else items
 
+def pinned_instruction_tracking(doc):
+    """Measure single-line Japanese instructions whose type was tightened by TeX."""
+    tracks={}
+    for page in doc:
+        for block in page.get_text('rawdict',flags=fitz.TEXTFLAGS_RAWDICT & ~fitz.TEXT_PRESERVE_IMAGES)['blocks']:
+            for line in block.get('lines',[]):
+                glyphs=[(c['c'],c['origin'][0],span['size']) for span in line['spans'] for c in span['chars'] if c['c'].strip()]
+                text=''.join(c for c,_,_ in glyphs)
+                if not re.fullmatch(r'※[ぁ-ヿ一-龯々、。]+。',text):continue
+                advances=[(right-left)/size-1 for (c,left,size),(_,right,_) in zip(glyphs,glyphs[1:])
+                          if c not in '※、。' and size>0]
+                if advances and -.08 < (tracking:=median(advances)) < -.005:
+                    tracks[text]=round(tracking,4)
+    return tracks
+
+
 def resolve_metrics(m, pdf):
     style=m['style']
     # LuaTeX-ja's Japanese scale is visible in the released PDF. Measure that
     # release, rather than borrowing the design lab's sample font size.
     face=font_name(m)
     with fitz.open(pdf) as doc:
+        pinned=any(item.get('horizontal_frame',{}).get('pins') and item.get('structured_document',{}).get('genre')=='public_notice'
+                   for item in m['layout']['items'].values())
+        tracking=pinned_instruction_tracking(doc) if pinned else {}
         sizes=collections.Counter(round(s['size'],6) for page in doc
             for b in page.get_text('dict')['blocks'] if 'lines' in b
             for line in b['lines'] for s in line['spans']
@@ -121,7 +142,8 @@ def resolve_metrics(m, pdf):
     candidates=[size for size in sizes if .9 < size/expected < 1.05]
     if not candidates:raise ValueError('No bound body-font size found in PDF: '+m['unit']+' '+face)
     body_bp=min(candidates,key=lambda x:abs(x-expected*.9622))
-    return {**layout_metrics(m,body_bp/expected),'measured_body_bp':body_bp,'measured_body_font':face}
+    return {**layout_metrics(m,body_bp/expected),'measured_body_bp':body_bp,'measured_body_font':face,
+            'pinned_instruction_tracking':tracking}
 
 
 def layout_metrics(m,scale):

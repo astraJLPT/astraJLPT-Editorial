@@ -49,35 +49,78 @@
       0 0 .6em var(--state-great-glow-68); }
 }
 
+/* Each tile has its own 48-unit square. Circles occupy the top row, crosses the bottom. */
+.reader-page { --number-sheet: url("number-marks.svg"); }
+.answer-radio[data-correct=false] + .option, .sample-option[data-correct=false] { --number-row: 100%; }
+.option-number:not(.sr-only)::before, .printed-choice::before,
+.question-no:not(.sr-only)::after, .inline-question-no::after {
+  content: var(--number-mark-content, none);
+  position: absolute;
+  translate: -50% -50%;
+  box-sizing: border-box;
+  z-index: 1;
+  pointer-events: none;
+  background-color: var(--state);
+  mask: var(--number-sheet) calc(var(--number-column, 0) * 100% / 15) var(--number-row, 0%) / 1600% 200% no-repeat;
+  transform: var(--number-jitter, none);
+}
+/* The drawn circle fills about 35/48 of its square, matching the old ring at 100%. */
+.option-number:not(.sr-only)::before {
+  --number-size: 2.45em;
+  left: 50%; top: 50%;
+  width: var(--number-size); height: var(--number-size);
+}
+.paper .option-number::before { scale: calc(1 / var(--choice-scale, .8)) 1; }
+.option:has(.old-table-values) { --number-anchor-width: auto; } /* digit centered in its table cell */
+.mark-preview[data-style=number] .option-number { align-self: start; }
+.printed-choice { position: relative; }
+.printed-choice::before {
+  left: var(--printed-x); top: var(--printed-y);
+  width: var(--printed-mark); aspect-ratio: 1;
+}
+
 /* Selected and revealed numbers share the gutter without moving the answer rows. */
 .margin-answer { display: none; }
+.answer-radio[value="1"] + .option { --choice-anchor: --choice-1; }
+.answer-radio[value="2"] + .option { --choice-anchor: --choice-2; }
+.answer-radio[value="3"] + .option { --choice-anchor: --choice-3; }
+.answer-radio[value="4"] + .option { --choice-anchor: --choice-4; }
 .question:has(.answer-radio[value="1"]:checked) { --margin-choice: "1"; }
 .question:has(.answer-radio[value="2"]:checked) { --margin-choice: "2"; }
 .question:has(.answer-radio[value="3"]:checked) { --margin-choice: "3"; }
 .question:has(.answer-radio[value="4"]:checked) { --margin-choice: "4"; }
-.question:has(.answer-radio:checked) { --margin-state: var(--wrong); --margin-symbol: "✕"; }
-.question:has(.answer-radio[data-correct="true"]:checked) { --margin-state: var(--correct-ink); --margin-symbol: "✓"; }
-.margin-answer::before { content: var(--margin-choice, ""); }
-.margin-answer::after {
-  content: var(--margin-symbol, "");
-  color: var(--state);
-  position: absolute;
-  inset-inline-end: -.25em;
-  inset-block-start: -.05em;
-  font: 700 .45em/1 var(--font-ui);
-  transform: rotate(8deg);
+.question:has(.answer-radio:checked) { --margin-state: var(--wrong); }
+.question:has(.answer-radio[data-correct="true"]:checked) { --margin-state: var(--correct-ink); }
+.margin-answer::before { content: var(--margin-choice, none); }
+.margin-answer::before, .spoiled-margin {
+  font-size: 1.25em;
+  transform: rotate(-8deg);
 }
-.spoiled-margin {
-  --margin-mark-offset: 1.6em;
-  --margin-state: var(--correct-ink);
-  --margin-symbol: "✓";
-  --state: var(--correct);
+.spoiled-margin { color: var(--correct-ink); }
+body[data-grades-hidden=true] .spoiled-margin { color: var(--neutral); }
+
+/* Some historical question labels are static or floated. Anchor the overlay
+   to the label itself without changing the position of its printed text. */
+.paper .question-no:not(.sr-only) { translate: 0; }
+.inline-question-no { position: relative; }
+.question-no:not(.sr-only)::after, .inline-question-no::after {
+  content: var(--question-mark, none);
+  --number-row: var(--question-mark-row);
+  background-color: var(--question-mark-color);
+  left: 50%; top: 50%;
+  width: clamp(1.65em, 150%, 2.15em);
+  aspect-ratio: 1;
 }
-.spoiled-margin::before { content: attr(data-choice); }
-body[data-grades-hidden=true] .spoiled-margin {
-  --margin-state: var(--neutral);
-  --margin-symbol: "•";
-  --state: var(--neutral);
+.question-no:has(> .question-frame)::after {
+  width: 155%;
+}
+
+@media (forced-colors: active) {
+  :is(body:not([data-grades-hidden=true]), .settings-panel) :is(.option-number, .printed-choice)::before,
+  .reader-page :is(.question-no, .inline-question-no)::after {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
 }
 
 /* Small live text samples in the settings selector. */

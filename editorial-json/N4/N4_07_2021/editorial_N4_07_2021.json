@@ -376,7 +376,7 @@
           },
           "options": [
             "けさから つめたい 雨が ふって います。",
-            "けさから こまかい\n雨が ふって います。",
+            "けさから こまかい 雨が ふって います。",
             "けさから 雨が しずかに ふって います。",
             "けさから 雨が つよく ふって います。"
           ],
@@ -1152,7 +1152,7 @@
         },
         {
           "id": "reading-q029",
-          "stem": "29. リーさんは、朝9時から夕方5時まではたらいています。\n休みは水曜日と日曜日です。いつもすわって仕事をしているので、運動したいと思っています。リーさんは、どの教室に行きますか。",
+          "stem": "29. リーさんは、朝9時から夕方5時まではたらいています。休みは水曜日と日曜日です。いつもすわって仕事をしているので、運動したいと思っています。リーさんは、どの教室に行きますか。",
           "options": [
             "料理",
             "テニス",
@@ -5036,9 +5036,9 @@
         "slot": "options/1",
         "task": "paraphrase",
         "role": "option",
-        "canonical_sha256": "8136098927f22ed260311b963d608434976f275c1a4a162105d40523f9abd04a",
-        "rendered_sha256": "8136098927f22ed260311b963d608434976f275c1a4a162105d40523f9abd04a",
-        "projection_sha256": "3a10b48efcda87b3af2772bae611bb892c092d3df4ff01bc17e90ec179e89b43",
+        "canonical_sha256": "dd7c4b788f13969e581195890390123fdd3ef49e5d1aca1dce3ed290b495fb53",
+        "rendered_sha256": "dd7c4b788f13969e581195890390123fdd3ef49e5d1aca1dce3ed290b495fb53",
+        "projection_sha256": "b51d84013932202addac1722f52a6fd1ca2a496c8812538e15c65e1f86c4c8f8",
         "basis": "retain_audited_groups",
         "rationale": "Primary retained the existing spacing of this field. Short choices, labels, worked answer structures, dates and table/contact cells retain their own spacing roles; no added pedagogical boundary is needed.",
         "boundaries": [],

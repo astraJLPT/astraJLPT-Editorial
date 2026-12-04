@@ -16,7 +16,7 @@ import model
 from ruby_core import KANJI_RE
 from richtex import RichTeX, remove_number
 from example_layout import slice_inline
-from tex_html import source_html
+from tex_html import source_html, bind_ruled_punctuation
 from passage_roles import restore_note_links
 from document_roles import resolve as resolve_document_role
 from bs4 import BeautifulSoup, NavigableString
@@ -25,14 +25,16 @@ from reader_contract import resolve_metrics, PRESETS, physical_items, validate_p
 from tex_html import render_inline, render_heading, render_section_heading, label_only_stem, prepare_bound_inline
 from semantic_html import (render_dialogue, prepare_semantic_value, mark_introduction,
                            wrap_tail, paired_frames, email_frame,
-                           present_tables, prepare_table_values, has_printed_options, audit_layout, add_style, pt, gap)
-from settings_ui import settings as settings_markup, install_rubi_controls, MARKS
+                           present_tables, prepare_table_values, has_printed_options, audit_layout, add_class, add_style, pt, gap)
+from settings_ui import settings as settings_markup, install_rubi_controls, MARKS, QUESTION_FRAME
 from review_ui import registers as review_registers
 from theme_colors import prepare as prepare_themes, theme_css
 from size_report import measure_site
 from collection import UNITS, CONFIG, ENTRIES, PATH as COLLECTION_PATH, release_for, date_info, domains, validate_identity
 from public_paths import RENAMED,html_path,site_pdf,stem as public_stem
 from web_star import star_data
+from practice_rankings import breakdown, safe_json
+from question_data import read_playable_editorial
 
 VENDOR = WEB / 'web-vendor/design-lab'
 INPUTS = {}
@@ -45,7 +47,6 @@ def track(p):
     return p
 def read(p): return json.loads(track(p).read_text(encoding='utf-8-sig'))
 def esc(v): return html.escape(str(v), quote=True)
-def safe_json(v): return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(',', ':')).replace('<', '\\u003c')
 def write(name, data):
     p = (SITE / name).resolve()
     assert p.is_relative_to(SITE.resolve())
@@ -56,6 +57,8 @@ def write(name, data):
     return p
 def copy(source, target): return write(target, track(source).read_bytes())
 def compose(unit):
+    # Identify a bad question before the renderer checks the whole editorial's hash.
+    read_playable_editorial(unit)
     m=model.compose(unit,mode='auto',component='written')
     validate_identity(unit,m)
     return m
@@ -111,10 +114,10 @@ def review_markup(value,m):
     # Review context can include canonical picture choices. Use the same
     # validated shared-asset projection as the paper, not data-URL copies.
     if isinstance(value,dict) and BeautifulSoup(value['html'],'html.parser').find('img'):
-        return render_inline(value,m)
-    return decorate(value)
+        return bind_ruled_punctuation(render_inline(value,m))
+    return bind_ruled_punctuation(decorate(value))
 
-def ptvars(style):
+def ptvars(style, *, cloze_frames=False):
     keys=['body_pt','baseline_pt','passage_body_pt','passage_baseline_pt','question_gap_pt','heading_pt','heading_baseline_pt','option_baseline_pt','note_pt','note_baseline_pt','note_before_pt','note_after_pt','notice_body_pt','notice_baseline_pt','paragraph_skip_pt','heading_after_pt','passage_after_pt','section_before_pt','block_before_pt','intro_after_pt','example_padding_pt','option_row_gap_pt','option_indent_em','option_label_gap_em','question_indent_em','question_label_pt']
     keys+=['heading_label_pt','heading_label_gap_em','heading_choice_gap_em','heading_slot_side_em','heading_continuation_pullback_em','question_continuation_indent_em','option_grid_width_fraction','option_reserve_em','option_continuation_pullback_em','slot_width_em','cloze_clearance_em','mixed_script_gap_em','paragraph_indent_em']
     keys+=['dialogue_quote_gap_em','dialogue_continuation_pullback_em','star_raise_em','word_space_em','heading_word_space_em','heading_horizontal_scale']
@@ -122,12 +125,14 @@ def ptvars(style):
     for side in ['left','right','top','bottom']:
         if 'margins_mm'in style:values.append('--margin-'+side+':'+str(style['margins_mm'][side]*96/25.4)+'px')
     for key,value in style.get('question_box',{}).items():values.append('--question-box-'+key.replace('_','-')+':'+str(value))
-    for key,value in style.get('cloze_box',{}).items():values.append('--cloze-box-'+key.replace('_','-')+':'+str(value))
+    for key,value in style.get('cloze_box',{}).items():
+        if key in ('frame_height_pt','frame_depth_pt') and not cloze_frames:continue
+        values.append('--cloze-box-'+key.replace('_','-')+':'+str(value))
     if 'cloze_box' in style:
         box=style['cloze_box'];rule=box.get('rule_pt',.4)
         if 'rule_pt' not in box:values.append('--cloze-box-rule-pt:'+str(rule))
-        # TeX reserves 75% ascent / 25% depth inside 1.7pt padding and the rule.
-        depth=(box['height_pt']-3.4-2*rule)*.25+1.7+rule
+        from inline_layout import cloze_line_depth
+        depth=cloze_line_depth(box)
         values.append('--cloze-box-depth-pt:'+str(depth))
     choice=style.get('font_roles',{}).get('choice_numeral')
     if choice:
@@ -155,7 +160,7 @@ def prepare_block(m, item, task):
                 if row['target']in members:row['target']=lead
             view['style']['block_styles'][lead]={**group['style'],'content_sha256':model.digest(group['value'])}
             view['style'].setdefault('table_styles',{})[lead]=group['table_styles']
-            return prepare_block(view,{**item,'content':group['value']},task)
+            return prepare_block(view,{**item,'content':group['value'],'reference_source':item['content']},task)
     bid=item['id'];meta=m['layout']['items'][bid];value=item['content'];style=m['style']
     from historical_html import block_value
     value=block_value(m,item)
@@ -254,10 +259,14 @@ def prepare_block(m, item, task):
     if meta.get('decision_tree'):
         from diagram_html import present_decision
         present_decision(soup,m,meta['decision_tree'])
-    present_tables(soup,style,bid,'example' if item.get('type')=='example' else 'notice' if isnotice else 'body',bool(meta.get('example_layout')))
+    table_context='example' if item.get('type')=='example' else 'notice' if bs or task=='information_retrieval' else 'body'
+    present_tables(soup,style,bid,table_context,bool(meta.get('example_layout')))
     if 'table_word_space_em' in bs:
         for table in soup.find_all('table'):table['style']+='--word-space-em:'+str(bs['table_word_space_em'])+';'
     frame_style=style.get('content_frames',{}).get(bid,'box')
+    from document_html import apply_reference_spacing, reference_bindings
+    reference=reference_bindings().get(m['unit'],{}).get(bid)
+    document_frame=bool(reference and reference.get('document_frame'))
     mode=meta.get('writing_mode',{})
     mode=mode.get('value',mode.get('mode','horizontal')) if isinstance(mode,dict) else mode
     if mode in ('vertical','vertical-rl'):
@@ -296,7 +305,8 @@ def prepare_block(m, item, task):
             # The native panel changes NoticeFrame to ClozeFrame while keeping
             # its zero-indented correspondence paragraphs.
             for paragraph in frame.find_all('p',recursive=False):add_style(paragraph,text_indent='0')
-    elif task=='cloze' or isnotice or meta.get('horizontal_frame'):
+    elif (task=='cloze' or isnotice or document_frame or meta.get('horizontal_frame') or
+          (meta.get('structured_document',{}).get('genre')=='formal_letter' and style.get('content_frames',{}).get(bid)=='box')):
         if meta.get('horizontal_frame'):
             frames=soup.select('[data-native-frame]')
             if len(frames)>1:raise ValueError('Horizontal geometry needs one source rectangle')
@@ -309,6 +319,29 @@ def prepare_block(m, item, task):
             else:frame=wrap_tail(soup,'notice-frame')
             if role=='email':add_style(frame,font_size='inherit',line_height='inherit')
         else:frame=wrap_tail(soup,'cloze-frame' if task=='cloze' else 'notice-frame')
+        if document_frame:
+            add_style(frame,padding=f'{pt(7)} {pt(8)}',margin_top=gap(5),margin_bottom=gap(7))
+            if task=='reading':
+                from document_html import document_frame_lines
+                document_frame_lines(frame)
+            else:
+                frame['style']+='--block-paragraph-skip-pt:2;'
+        if task=='reading' and not bs:
+            # A captured rectangle inside a reading passage uses NoticeFrame,
+            # without the font switch of an information-retrieval notice.
+            add_class(frame,'passage-notice-frame')
+            add_style(frame,font_size='calc(var(--glyph-point) * var(--passage-body-pt))',
+                      line_height='calc(var(--point) * var(--passage-baseline-pt) * var(--line-preset) * var(--line-adjust))',
+                      padding=f'{pt(7)} {pt(8)}')
+            frame['style']+='--nominal-em:calc(var(--point) * var(--passage-body-pt));'
+            if 'passage_word_space_em' in style:
+                frame['style']+='--word-space-em:'+str(style['passage_word_space_em'])+';'
+        if meta.get('structured_document',{}).get('genre')=='formal_letter':
+            add_style(frame,font_size='inherit',line_height='inherit',padding=f'{pt(7)} {pt(8)}',margin_top=gap(5),margin_bottom=gap(7))
+        if meta.get('horizontal_frame',{}).get('pins') and meta.get('structured_document',{}).get('genre')=='public_notice':
+            # PinnedNotice keeps the enclosing passage's type size and baseline.
+            add_style(frame,font_size='inherit',line_height='inherit')
+            frame['style']+='--nominal-em:calc(var(--point) * var(--passage-body-pt));'
         default_rule=style.get('cloze_frame_rule_pt',.6) if task=='cloze' else .45
         if document_role:default_rule=document_role['parameters'].get('frame_rule_pt',default_rule)
         rule=bs.get('frame_rule',{'style':'single','width_pt':default_rule})
@@ -364,10 +397,16 @@ def prepare_block(m, item, task):
         n.append(base);note=soup.new_tag('span',attrs={'class':'annotation-label'});note.string=label;n.append(note)
     from historical_html import present_block,state as old_state,block_geometry
     present_block(soup,m,item)
+    from document_html import normalize_document_breaks, captured_frame_paragraphs
+    if task=='reading' and not section_style and not meta.get('horizontal_frame') and not old_state(m):
+        captured_frame_paragraphs(soup)
+    normalize_document_breaks(soup)
     custom+=block_geometry(m,item,task)
     old=old_state(m)
     if old and old['numbering'] and bid in old['numbering']['contexts'] and plain(value)!=plain(item['content']):
         soup=BeautifulSoup('<div class="source-literal sr-only">'+source_html(item['content'])+'</div><div class="visual-only" aria-hidden="true">'+str(soup)+'</div>','html.parser')
+    if reference:
+        apply_reference_spacing(soup,reference,item.get('reference_source',item['content']))
     return f'<div id="{bid}" class="{" ".join(classes)}" style="{custom}" data-source-id="{bid}">{soup}{opts}{notes}</div>'
 
 def question(m,q,task,orders):
@@ -404,12 +443,31 @@ def question(m,q,task,orders):
         value=prepare_question_displays(value,qid)
     if m['style'].get('table_styles',{}).get(qid):value=prepare_table_values(value,m['style'],qid)
     stem=render_dialogue(value,m,binding,None) if binding else render_inline(value,m,'question',font_target=qid)
+    if not binding and '<br' in stem:
+        from historical_html import enabled as historical
+        if not historical(m):
+            fragment=BeautifulSoup(stem,'html.parser')
+            for br in fragment.find_all('br',recursive=False):
+                following=next((n for n in br.next_siblings if str(n).strip()),None)
+                if following is None or getattr(following,'name',None)=='br':continue
+                if getattr(following,'attrs',{}).get('data-answer-blank'):continue
+                br.insert_after(fragment.new_tag('span',attrs={'class':'stem-paragraph-indent','aria-hidden':'true'}))
+            stem=str(fragment)
     stem=prefix+stem
     if '<table' in stem:
         stem=BeautifulSoup(stem,'html.parser');present_tables(stem,m['style'],qid);stem=str(stem)
     if qid in m['style'].get('embedded_documents',{}):
         from memo_html import present as present_embedded_document
         soup=BeautifulSoup(stem,'html.parser');present_embedded_document(soup,m,q);stem=str(soup)
+    if '<br' in stem and any(marker in stem for marker in ('<table', 'source-native-frame', 'embedded-document-frame')):
+        from document_html import normalize_document_breaks
+        framed_stem=BeautifulSoup(stem,'html.parser')
+        normalize_document_breaks(framed_stem)
+        stem=str(framed_stem)
+    from document_html import apply_reference_spacing, reference_bindings
+    references=reference_bindings().get(m['unit'],{}).get(qid)
+    if references:
+        framed_stem=BeautifulSoup(stem,'html.parser');apply_reference_spacing(framed_stem,references,q['stem']);stem=str(framed_stem)
     stem_class='question-content'
     if binding:stem_class+=' dialogue-content'
     label_attrs=' aria-hidden="true"' if prefix else ''
@@ -422,21 +480,19 @@ def question(m,q,task,orders):
         label_attrs=' aria-hidden="true"'
     columns=1 if task in {'reading','paired_reading','information_retrieval','usage'} else 4
     opts=[]
-    gradable=q.get('key') in (1,2,3,4)
-    availability='' if gradable else ' disabled aria-describedby="ungraded-'+qid+'"'
     for n,o in enumerate(q['options'],1):
         rid=qid+'-'+str(n);correct=str(n==q['key']).lower()
         option=render_inline(o,m,"option",qid+"/options/"+str(n-1))
         if m['layout']['items'][qid].get('option_money_columns'):
             from table_html import option_money
             option=option_money(option,q['options'],m['layout']['items'][qid]['option_money_columns'],n-1)
-        opts.append(f'<div class="option-item"><input class="answer-radio" type="radio" name="{qid}" id="{rid}" value="{n}" data-correct="{correct}"{availability}><label class="option" for="{rid}"><span class="option-number">{n}</span><span class="option-text">{option}</span><span class="option-feedback" aria-hidden="true"></span><span class="sr-only result-text result-correct">Correct</span><span class="sr-only result-text result-wrong">Incorrect; try again</span></label></div>')
+        opts.append(f'<div class="option-item"><input class="answer-radio" type="radio" name="{qid}" id="{rid}" value="{n}" data-correct="{correct}"><label class="option" for="{rid}"><span class="option-number">{n}</span><span class="option-text">{option}</span><span class="option-feedback" aria-hidden="true"></span><span class="sr-only result-text result-correct">Correct</span><span class="sr-only result-text result-wrong">Incorrect; try again</span></label></div>')
     order=orders.get(m['unit']+':'+qid);reveal='<aside class="star-solution" aria-label="STAR answer order">'+' → '.join(map(str,order['order']))+'</aside>'if order and order['order'] else '<span class="star-unavailable control-help">Full STAR order under review.</span>' if order else ''
-    ungraded='' if gradable else f'<p id="ungraded-{qid}" class="control-help ungraded-note">Answer key unavailable; this question is not graded.</p>'
     from context_html import question_table
     table=question_table(m,qid)
     label,kind=old_question_label(m,q,label)
-    markup=f'<article id="{qid}" class="question" style="{ptvars(m["web_metrics"]["items"][qid])}" data-question-id="{qid}" data-key="{q["key"]}" data-gradable="{str(gradable).lower()}" data-native-cols="{columns}"><span class="margin-answer" aria-hidden="true"></span><div class="q-stem"><span class="question-no"{label_attrs}>{esc(label)}</span><div class="{stem_class}" id="stem-{qid}">{stem}</div></div>{table}<div class="options-grid" role="radiogroup" aria-labelledby="stem-{qid}" style="--option-columns:{columns}">{"".join(opts)}</div>{ungraded}{reveal}<span class="answer-announcement sr-only" role="status"></span></article>'
+    frame=QUESTION_FRAME if kind=='boxed' else ''
+    markup=f'<article id="{qid}" class="question" style="{ptvars(m["web_metrics"]["items"][qid])}" data-question-id="{qid}" data-key="{q["key"]}" data-native-cols="{columns}"><div class="q-stem"><span class="question-no"{label_attrs}>{esc(label)}{frame}</span><div class="{stem_class}" id="stem-{qid}">{stem}</div></div>{table}<div class="options-grid" role="radiogroup" aria-labelledby="stem-{qid}" style="--option-columns:{columns}">{"".join(opts)}<span class="margin-answer" aria-hidden="true"></span></div>{reveal}<span class="answer-announcement sr-only" role="status"></span></article>'
     from historical_html import present_question,figure
     return present_question(markup,m,q,task,kind)+figure(m,qid)
 
@@ -452,18 +508,19 @@ def paper(m,orders):
         if domain!=current:nav.append((s['id'],{'vocab':'語彙','grammar':'文法','reading':'読解'}[domain]));current=domain
         style=model.merge_defaults(m['style'],m['style']['task_overrides'].get(task,{}))
         style.update(m['web_metrics']['sections'][s['id']])
-        section=[f'<section id="{s["id"]}" class="exam-section" data-task="{task}" style="{ptvars(style)}">{render_section_heading(s["heading"],m,s["id"])}']
+        section=[render_section_heading(s['heading'],m,s['id'])]
         field_model=spaced_model if spaced_task(m,task) else m
         for it in physical_items(s,task):
             if 'stem'in it:section.append(question(field_model,it,task,orders));questions.append({'id':it['id'],'key':it['key'],'binding':model.digest(it)})
             else:section.append(prepare_block(field_model,it,task))
-        section.append('</section>')
+        body=''.join(section)
+        css=ptvars(style,cloze_frames='data-cloze-label=' in body)
         from historical_flow_html import group_figures
-        parts.append(group_figures(''.join(section),m))
+        parts.append(group_figures(f'<section id="{s["id"]}" class="exam-section" data-task="{task}" style="{css}">{body}</section>',m))
     from reader_contract import preserve_answer_bindings
     questions=preserve_answer_bindings(m,questions)
     from label_separators import emit_html as emit_label_separators
-    markup=emit_label_separators(''.join(parts))
+    markup=bind_ruled_punctuation(emit_label_separators(''.join(parts)))
     from renditions import variant,html_without_ruby
     if variant(m)=='norubi':
         markup,count=html_without_ruby(markup)
@@ -566,9 +623,9 @@ def reviews(m,entry,themes,font_stylesheet,assessment):
     statuses=collections.Counter(r['status'] for r in rows['unresolved_cases'])
     source_list='<ul>'+''.join(f'<li><a href="{esc(link)}">{esc(key.replace("_"," "))} source</a></li>' for key,link in source_links.items() if key!='default' and '/' not in key)+'</ul>'
     score=assessment['index'] if assessment['index'] is not None else 'Unassessed'
-    breakdown=(f'<p>Evidence base {assessment["evidence_base"]} + source concerns {assessment["concern_points"]} = {score}. Concerns are uncapped; browsing order uses evidence tier before concern points.</p>' if assessment['index'] is not None else '<p>No matching completed assessment for the selected source.</p>')
+    breakdown_html=breakdown(assessment)
     history='<details><summary>Assessment evidence and original source scores</summary><pre>'+esc(json.dumps(assessment,ensure_ascii=False,indent=2))+'</pre></details>'
-    body=f'<main id="content" class="review-page"><div class="review-content"><a href="../levels/{date['catalog_level']}.html">← {date['level']} papers</a><h1>{date['level']} · {date['sitting']}</h1><p>Uncertainty index: <strong>{score}</strong> · {counts["principal_differences"]} differences · {statuses["unresolved"]} unresolved · {statuses["provisional_fix"]} provisional fixes</p>{breakdown}<p>This is an editorial evidence assessment, not a probability, an error rate or a practice score.</p>{history}<a href="../{target}" target="_blank" rel="noopener">Open principal source ↗</a>{source_list}{content}</div></main>'
+    body=f'<main id="content" class="review-page"><div class="review-content"><a href="../levels/{date['catalog_level']}.html">← {date['level']} papers</a><h1>{date['level']} · {date['sitting']}</h1><p>Uncertainty index: <strong>{score}</strong> · {counts["principal_differences"]} differences · {statuses["unresolved"]} unresolved · {statuses["provisional_fix"]} provisional fixes</p>{breakdown_html}<p>This is an editorial evidence assessment, not a probability, an error rate or a practice score.</p>{history}<a href="../{target}" target="_blank" rel="noopener">Open principal source ↗</a>{source_list}{content}</div></main>'
     write(f'reviews/{unit}.html',shell('Developer review · '+unit,body,themes,'../',data={'review':True},font_stylesheet=font_stylesheet));return counts
 
 def paper_navigation(unit,date):

@@ -750,7 +750,7 @@
         {
           "id": "vocab-q044",
           "stem": {
-            "html": "11. 子ども「いただきます。」<br>　　<ruby>母<rt>はは</rt></ruby>「あ、<ruby>食<rt>た</rt></ruby>べる（　）<ruby>手<rt>て</rt></ruby>を　あらいましょう。」"
+            "html": "11. <ruby>子<rt>こ</rt></ruby>ども「いただきます。」<br>　　<ruby>母<rt>はは</rt></ruby>「あ、<ruby>食<rt>た</rt></ruby>べる（　）<ruby>手<rt>て</rt></ruby>を　あらいましょう。」"
           },
           "options": [
             "まえに",
@@ -1236,7 +1236,7 @@
               "html": "<ruby>行<rt>い</rt></ruby>ってから"
             },
             {
-              "html": "<ruby>来<rt>き</rt></ruby>るから"
+              "html": "<ruby>来<rt>く</rt></ruby>るから"
             },
             {
               "html": "<ruby>来<rt>き</rt></ruby>てから"
@@ -1404,7 +1404,7 @@
           "id": "reading-b007",
           "type": "passage",
           "content": {
-            "html": "<p>　きのうの　<ruby>夜<rt>よる</rt></ruby>は　おそくまで　しごとを　しました。とても　つかれました。しごとの　あと、<ruby>電車<rt>でんしゃ</rt></ruby>で　<ruby>帰<rt>かえ</rt></ruby>りました。</p><p>　<ruby>家<rt>いえ</rt></ruby>の　<ruby>近<rt>ちか</rt></ruby>くの　<ruby>駅<rt>えき</rt></ruby>で　<ruby>電車<rt>でんしゃ</rt></ruby>を　おりました。<ruby>外<rt>そと</rt></ruby>は　<ruby>雨<rt>あめ</rt></ruby>でしたが、わたしは　かさが　ありませんでした。とても　<u>こまりました</u>。</p><p>　<ruby>駅<rt>えき</rt></ruby>の　<ruby>人<rt>ひと</rt></ruby>が　わたしを　<ruby>見<rt>み</rt></ruby>て、「あの　はこの　<ruby>中<rt>なか</rt></ruby>の　かさを　<ruby>使<rt>つか</rt></ruby>って　ください。」と　<ruby>言<rt>い</rt></ruby>いました。はこの　<ruby>中<rt>なか</rt></ruby>には　かさが　3<ruby>本<rt>ほん</rt></ruby>　ありました。わたしは　「えっ、いいんですか。」と　<ruby>聞<rt>き</rt></ruby>きました。</p><p>　<ruby>駅<rt>えき</rt></ruby>の　<ruby>人<rt>ひと</rt></ruby>は　「あれは　『みんなの　かさ』です。お<ruby>金<rt>かね</rt></ruby>は　いりません。あした、あの　はこに　かえして　ください。」と　<ruby>言<rt>い</rt></ruby>いました。</p><p>　わたしは　「わかりました。ありがとうございます。」と　<ruby>言<rt>い</rt></ruby>って、かさを　かりて　<ruby>帰<rt>かえ</rt></ruby>りました。</p>"
+            "html": "<p>　きのうの　<ruby>夜<rt>よる</rt></ruby>は　おそくまで　しごとを　しました。とても　つかれました。しごとの　あと、<ruby>電車<rt>でんしゃ</rt></ruby>で　<ruby>帰<rt>かえ</rt></ruby>りました。</p><p>　<ruby>家<rt>いえ</rt></ruby>の　<ruby>近<rt>ちか</rt></ruby>くの　<ruby>駅<rt>えき</rt></ruby>で　<ruby>電車<rt>でんしゃ</rt></ruby>を　おりました。<ruby>外<rt>そと</rt></ruby>は　<ruby>雨<rt>あめ</rt></ruby>でしたが、わたしは　かさが　ありませんでした。とても　<u>こまりました</u>。</p><p>　<ruby>駅<rt>えき</rt></ruby>の　<ruby>人<rt>ひと</rt></ruby>が　わたしを　<ruby>見<rt>み</rt></ruby>て、「あの　はこの　<ruby>中<rt>なか</rt></ruby>の　かさを　<ruby>使<rt>つか</rt></ruby>って　ください。」と　<ruby>言<rt>い</rt></ruby>いました。はこの　<ruby>中<rt>なか</rt></ruby>には　かさが　3<ruby>本<rt>ぼん</rt></ruby>　ありました。わたしは　「えっ、いいんですか。」と　<ruby>聞<rt>き</rt></ruby>きました。</p><p>　<ruby>駅<rt>えき</rt></ruby>の　<ruby>人<rt>ひと</rt></ruby>は　「あれは　『みんなの　かさ』です。お<ruby>金<rt>かね</rt></ruby>は　いりません。あした、あの　はこに　かえして　ください。」と　<ruby>言<rt>い</rt></ruby>いました。</p><p>　わたしは　「わかりました。ありがとうございます。」と　<ruby>言<rt>い</rt></ruby>って、かさを　かりて　<ruby>帰<rt>かえ</rt></ruby>りました。</p>"
           }
         },
         {
@@ -6881,8 +6881,8 @@
         "slot": "stem",
         "task": "grammar",
         "role": "question",
-        "canonical_sha256": "0cd406c0379c6cfa924d93243c2d6e2de2a53863ff9e0e66618b44a91675ca35",
-        "rendered_sha256": "0cd406c0379c6cfa924d93243c2d6e2de2a53863ff9e0e66618b44a91675ca35",
+        "canonical_sha256": "7bb854b1af39ce69dc3f8325132a9adf5a33c5cb2bd2a5b754c3e8f465453c45",
+        "rendered_sha256": "7bb854b1af39ce69dc3f8325132a9adf5a33c5cb2bd2a5b754c3e8f465453c45",
         "projection_sha256": "fb79ad522502ab5f9cb4a27fc18175c13b93ed93f4448823c11d58b856c064b2",
         "basis": "retain_audited_groups",
         "rationale": "Retain existing audited groups and separate structural spacing. No missing boundary authored for this field; labels, blanks, choice fragments, titles, numeric/contact/Latin and table geometry retain their existing roles.",
@@ -7964,8 +7964,8 @@
         "slot": "options/2",
         "task": "cloze",
         "role": "option",
-        "canonical_sha256": "71f2c6f9592659718c5bf9e7f2d2e1773c2dbe74d00e2d4f0a2b59847569db98",
-        "rendered_sha256": "71f2c6f9592659718c5bf9e7f2d2e1773c2dbe74d00e2d4f0a2b59847569db98",
+        "canonical_sha256": "5ce22e9f46ef5b06e97119c28cd8e082d65d8807d9b819c2922488130ae0b19a",
+        "rendered_sha256": "5ce22e9f46ef5b06e97119c28cd8e082d65d8807d9b819c2922488130ae0b19a",
         "projection_sha256": "5dded70c14ada8108c0b0233199c6e99c467cd4a615972c321408bb4a07cfaf8",
         "basis": "atomic_or_structural",
         "rationale": "Retain this atomic choice, short phrase, label or structural content without internal pedagogical division.",
@@ -8817,8 +8817,8 @@
         "slot": "content",
         "task": "reading",
         "role": "passage_or_notice",
-        "canonical_sha256": "285760a3604e353183a58faf3d82ace2a319f3467fce8e39c868a30a607d3b09",
-        "rendered_sha256": "285760a3604e353183a58faf3d82ace2a319f3467fce8e39c868a30a607d3b09",
+        "canonical_sha256": "f36010abd9637d5a56bee5d61f532b7f62976cd4dcddbd7a78b2904442d8acbe",
+        "rendered_sha256": "f36010abd9637d5a56bee5d61f532b7f62976cd4dcddbd7a78b2904442d8acbe",
         "projection_sha256": "b471561be4ef5248e09f8a316dcea3a957d3279438e9e668660bf9f8e7ceb008",
         "basis": "retain_audited_groups",
         "rationale": "Retain existing audited groups and separate structural spacing. No missing boundary authored for this field; labels, blanks, choice fragments, titles, numeric/contact/Latin and table geometry retain their existing roles.",

@@ -103,6 +103,9 @@ def project_rendition(markup,m):
 
 
 def present(soup, m):
+    from rendition_assets import illustration_readings
+    from renditions import variant
+    readings=illustration_readings() if variant(m)=='regular' else {}
     for image in soup.find_all('img'):
         digest, path, _ = asset(image.get('src', ''))
         style = m['style'].get('embedded_image_styles', {}).get(digest)
@@ -122,6 +125,20 @@ def present(soup, m):
             image['style'] = ('display:block;height:auto;max-width:none;'
                               f'width:{style["width_fraction"] * 100:g}%;'
                               'margin:calc(8 * var(--point)) 0;')
+        if digest in readings:
+            label=readings[digest];w,h=label['canvas'];x0,y0,x1,y1=label['box']
+            visual=soup.new_tag('svg',attrs={
+                'xmlns':'http://www.w3.org/2000/svg','viewBox':f'0 0 {w} {h}',
+                'class':image['class'],'style':image['style'],'data-source-sha256':digest,
+                'role':'img','aria-label':image['alt']})
+            visual.append(soup.new_tag('image',attrs={'href':image['src'],'width':w,'height':h}))
+            overlay=soup.new_tag('g',attrs={'class':'rubi-reading visual-only','aria-hidden':'true'})
+            overlay.append(soup.new_tag('rect',attrs={'x':x0,'y':y0,'width':x1-x0,'height':y1-y0,'fill':'white'}))
+            reading=soup.new_tag('text',attrs={'x':(x0+x1)/2,'y':label['baseline'],'text-anchor':'middle',
+                                 'font-family':'Body, serif','font-size':label['font_size'],'fill':'black'})
+            reading.string=label['text'];overlay.append(reading);visual.append(overlay)
+            image.replace_with(visual)
+            continue
         replacement=source_pixels(m).get(digest)
         if replacement:
             art=replacement['art'];image['src']='../assets/illustrations/'+art['image']['sha256'][:20]+'.png'

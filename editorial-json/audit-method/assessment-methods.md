@@ -2,7 +2,7 @@
 
 ## Current Uncertainty Index
 
-The release’s [uncertainty_index.json](../uncertainty_index.json) has method version 2. Its formula is:
+The release’s [uncertainty_index.json](../uncertainty_index.json) uses method version 3 to rank papers for practice. It uses the following formula.
 
 ```text
 evidence_base
@@ -21,7 +21,9 @@ Concern points are **uncapped**. Use only the highest applicable content categor
 | `predominantly_issuer_corroborated` | 100 |
 | `user_approved_reference_scan` | 500 |
 | `unverified` | 1000 |
-| `known_reconstruction` | 2000 |
+| `known_reconstruction` | 1000 |
+
+Both Restored categories share sorting tier 3. In `principal_history.provenance_status`, `unverified` records that the selected source’s provenance could not be established. `known_reconstruction` records specific evidence that the source was reconstructed from secondary material or recollection. Within this tier, documented source concerns determine practice order, including concerns subsequently repaired in the editorial.
 
 The issuer-corroboration threshold recorded in this method is 0.9. Sorting uses samples-last, evidence tier, uncapped concern points, descending date, and stable unit ID. It is not simply a numeric sort of the displayed sum. Lower indicates stronger evidence/fewer weighted concerns under the heuristic, not a calibrated probability or a measured count of all mistakes.
 

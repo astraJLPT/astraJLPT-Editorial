@@ -27,6 +27,8 @@ The public [reference-scan registry](user_approved_reference_scans.md) preserves
 
 ## For developers and agents
 
+After editing `editorial-json/`, run `python build_ai_ready_json.py` from the repository root. Commit any regenerated level files with the source changes. Both `python build_ai_ready_json.py --check` and `python verify.py` compare the installed exports with a fresh build. See the [AI-ready JSON guide](../ai-ready-json/README.md#regenerating-the-files).
+
 The release editorials use schema **4.1.0**. Their historical audits used earlier schemas, and the historical fixlog entries are not a patch stream to apply blindly to v4. The active [modern schema](../pdf-render/schema/editorial.schema.json) and [historical schema](../pdf-render/schema/historical-1991-2009/editorial.schema.json), along with the [record contract](audit-method/record-contract.md), describe the current representation. Scored sentence-composition questions also carry [structured STAR solutions and review evidence](STAR.md). Retain stable item IDs, answer-option order, typed values, explanations, and meaningful ruby/underline/table markup. A string and `{ "html": "…" }` are different representations; do not discard the distinction.
 
 Defaults and rendering paths are relative to the repository root; the ruby sidecar path is relative to its editorial. Source ruby stays in the editorial. Apply the selected sidecar through the compositor, which checks field hashes, spans, overlaps, protected tasks, and release bindings. [PDF regeneration](../pdf-render/README.md) documents that entry point. Scraping the rendered HTML discards some editorial structure.

@@ -62,7 +62,7 @@ check('pause stops elapsed time; disabling hides the clock without scheduling wo
 });
 check('completion freezes at the answer, permits edits, and preserves the manual pause choice',()=>{
   const r=reader();r.advance(7000);r.ui.setComplete(true);r.advance(25000);
-  assert.equal(r.time(),'0:09:53');assert.equal(r.tasks.size,0);assert.equal(r.records.get('timer2:test').frozen,true);
+  assert.equal(r.time(),'0:09:53');assert.equal(r.tasks.size,0);assert.equal(r.records.get('timer3:test').frozen,true);
   r.action('pause');assert.equal(r.node('#timer-frozen-dialog').opens,1);
   assert.equal(r.node('#timer-frozen-time').textContent,'0:00:07 / 0:10:00');
   r.node('#timer-frozen-dialog').close();
@@ -73,11 +73,11 @@ check('completion freezes at the answer, permits edits, and preserves the manual
 });
 check('another current reader can reopen a completed paper without changing its manual pause choice',()=>{
   const r=reader({fresh:true});r.ui.setComplete(true);
-  const frozen=r.records.get('timer2:test');
+  const frozen=r.records.get('timer3:test');
   assert.equal(frozen.version,2);assert.equal(frozen.frozen,true);assert.equal(frozen.running,true);
   const reopened=new r.model.Timer(frozen,600,r.now(),'down',true);
-  r.records.set('timer2:test',{...reopened.state,revision:frozen.revision+1});
-  r.events.storage({key:'test:timer2:test'});r.ui.setComplete(false);r.advance(1000);
+  r.records.set('timer3:test',{...reopened.state,revision:frozen.revision+1});
+  r.events.storage({key:'test:timer3:test'});r.ui.setComplete(false);r.advance(1000);
   assert.equal(r.time(),'0:09:59');
 });
 check('hidden pages do no recurring work and catch up on return',()=>{
@@ -94,17 +94,17 @@ check('expiry while hidden is announced once on return',()=>{
 check('cross-tab pause revisions are adopted and an old pagehide cannot overwrite them',()=>{
   const r=reader();r.advance(1000);
   const next={...r.records.get('timer:test'),version:2,frozen:false,running:false,elapsed:8000,startedAt:r.now(),revision:999999};
-  r.records.set('timer2:test',next);r.events.storage({key:'test:timer2:test'});
+  r.records.set('timer3:test',next);r.events.storage({key:'test:timer3:test'});
   assert.equal(r.time(),'0:09:52');assert.equal(r.tasks.size,0);
-  r.advance(10000);r.events.pagehide();assert.equal(r.records.get('timer2:test').elapsed,8000);
+  r.advance(10000);r.events.pagehide();assert.equal(r.records.get('timer3:test').elapsed,8000);
 });
 check('a stale legacy pause cannot reset a current frozen result',()=>{
   const r=reader();r.advance(9000);r.ui.setComplete(true);
-  const frozen=r.records.get('timer2:test');assert.equal(frozen.version,2);
+  const frozen=r.records.get('timer3:test');assert.equal(frozen.version,2);
   assert.equal(frozen.frozen,true);assert.equal(frozen.elapsed,9000);
   r.records.set('timer:test',{...r.records.get('timer:test'),running:false,elapsed:0,revision:frozen.revision+1});
   r.events.storage({key:'test:timer:test'});r.events.focus();r.advance(4000);r.events.pagehide();
-  assert.equal(r.records.get('timer2:test').elapsed,9000);r.ui.restoreTimer();
+  assert.equal(r.records.get('timer3:test').elapsed,9000);r.ui.restoreTimer();
   assert.equal(r.time(),'0:09:51');
 });
 check('dirty editor fields survive ticks; submitting edits and reset still work',()=>{

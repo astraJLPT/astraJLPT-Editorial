@@ -47,6 +47,18 @@ check('current readers import the active old unit and ignore stale writes and fo
   b.savePaper('paper:N1_07_2011',paper,epoch);assert.deepEqual(open('rubi').read(),{answers:{}});
   epoch++;assert.equal(plain.read(),null);
 });
+check('timers import the latest existing clock and keep review time when a previous reader closes',()=>{
+  const store=new Store(),m=new Memory(()=>store,prefix),unit={unit:'test'};
+  const previous={version:2,elapsed:35000,frozen:true,running:true};
+  m.savePaper('timer:test',{version:1,elapsed:1000},0);
+  m.savePaper('timer2:test',previous,0);
+  const current=m.openPractice('timer',unit,true,()=>0);
+  assert.deepEqual(current.read(),previous);
+  const graded={...previous,realElapsed:39000};
+  assert.ok(current.save(graded,0));
+  m.savePaper('timer2:test',{...previous,revision:999999},0);
+  assert.deepEqual(m.openPractice('timer',unit,true,()=>0).read(),graded);
+});
 check('a failed in-place save or stale import preserves the last good paper',()=>{
   const store=new Store(),m=new Memory(()=>store,prefix),unit={unit:'test'},key=prefix+'paper:test';
   m.savePaper('paper:test',paper,0);
@@ -62,24 +74,84 @@ check('a failed in-place save or stale import preserves the last good paper',()=
   assert.equal(imported.save({...paper,position:10},0),false);
   assert.deepEqual(JSON.parse(store.getItem(key)),other);
 });
-check('a quota retry that still fails restores the superseded copy and retains the current save',()=>{
+check('paper2 is retired only after an isolated paper3 save succeeds',()=>{
   const store=new Store(),memory=new Memory(()=>store,prefix);
-  const older=prefix+'paper:test',current=prefix+'paper2:test',original=JSON.stringify(paper,null,2);
-  const migrated=JSON.stringify({...paper,position:600});
-  store.setItem(older,original);store.setItem(current,migrated);
-  const removed=[];
-  store.removeItem=key=>{removed.push(key);store.rows.delete(key);};
-  store.setItem=(key,value)=>{
-    if(key===current)throw new DOMException('Storage full','QuotaExceededError');
-    store.rows.set(key,value);
-  };
+  const older=prefix+'paper2:test',current=prefix+'paper3:test',original=JSON.stringify(paper,null,2);
+  store.setItem(older,original);
+  const setItem=store.setItem.bind(store);
+  store.setItem=()=>{throw new DOMException('Storage full','QuotaExceededError');};
   const record=memory.openPractice('paper',{unit:'test'},true,()=>0);
-  assert.equal(record.save({...paper,position:700},0),false);
-  assert.deepEqual(removed,[older]);assert.equal(store.getItem(older),original);assert.equal(store.getItem(current),migrated);
-  // A corrupt current copy must never authorize removing the only readable save.
-  store.rows.set(current,'{invalid');removed.length=0;
-  assert.equal(memory.openPractice('paper',{unit:'test'},true,()=>0).save(paper,0),false);
-  assert.deepEqual(removed,[]);assert.equal(store.getItem(older),original);
+  assert.deepEqual(record.read(),paper);assert.equal(store.getItem(older),original);
+  const edited={...paper,position:700};
+  assert.equal(record.save(edited,0),false);assert.deepEqual(record.read(),edited);
+  assert.equal(record.unsaved,true);assert.equal(store.getItem(current),null);assert.equal(store.getItem(older),original);
+  store.setItem=setItem;
+  assert.equal(record.save(edited,0),true);assert.equal(record.unsaved,false);
+  assert.equal(store.getItem(older),null);assert.deepEqual(JSON.parse(store.getItem(current)),edited);
+  setItem(older,original);
+  assert.deepEqual(memory.openPractice('paper',{unit:'test'},true,()=>0).read(),edited);
+  assert.equal(store.getItem(older),null);
+  store.setItem=()=>{throw new DOMException('Storage full','QuotaExceededError');};
+  const more={...edited,position:850};
+  assert.equal(record.save(more,0),false);assert.deepEqual(record.read(),more);
+  setItem(current,JSON.stringify(paper));
+  assert.deepEqual(record.read(),paper,'A newer durable save wins over an unsaved local edit');
+});
+check('a paper3 save can reclaim a paper2 copy left after the reader opened',()=>{
+  const store=new Store(),memory=new Memory(()=>store,prefix);
+  const current='paper3:test',older=prefix+'paper2:test',original=JSON.stringify(paper,null,2);
+  const saved={...paper,position:60},edited={...saved,answers:{...saved.answers,q2:{selected:3}}};
+  memory.savePaper(current,saved,0);
+  const record=memory.openPractice('paper',{unit:'test'},true,()=>0);
+  store.setItem(older,original);
+  const write=store.setItem.bind(store);
+  let stillFull=true;
+  store.setItem=(key,value)=>{
+    if(key===prefix+current&&(stillFull||store.getItem(older)!==null))throw new DOMException('Full','QuotaExceededError');
+    write(key,value);
+  };
+  assert.deepEqual(record.read(),saved);
+  assert.equal(record.save(edited,0),false);
+  assert.equal(store.getItem(older),original);assert.deepEqual(memory.read(current),saved);
+  stillFull=false;
+  assert.ok(record.save(record.read(),0));assert.equal(record.unsaved,false);
+  assert.deepEqual(memory.read(current),edited);assert.equal(store.getItem(older),null);
+});
+check('pending answer edits survive peer bookmarks, peer answers and repeated failed writes',()=>{
+  const store=new Store(),memory=new Memory(()=>store,prefix),id='paper3:test';
+  const initial={answers:{a:{selected:1},b:{selected:2}},bindings:{a:'A',b:'B'},position:0};
+  memory.savePaper(id,initial,0);
+  const record=memory.openPractice('paper',{unit:'test'},true,()=>0),set=store.setItem.bind(store);
+  store.setItem=()=>{throw new DOMException('Full','QuotaExceededError');};
+  const local={...initial,answers:{a:{selected:4,firstSelected:1,firstCorrect:false}},bindings:{a:'A'}};
+  assert.equal(record.save(local,0),false);
+  const peer={...initial,position:60,positionUpdatedAt:20,anchor:{id:'c',offset:4},
+    answers:{...initial.answers,c:{selected:3}},bindings:{...initial.bindings,c:'C'}};
+  set(prefix+id,JSON.stringify(peer));
+  const expected={...peer,answers:{...local.answers,c:peer.answers.c},bindings:{a:'A',c:'C'}};
+  assert.deepEqual(record.read(),expected);
+  assert.equal(record.save(record.read(),0),false);
+  assert.equal(record.unsaved,true);
+  assert.deepEqual(memory.read(id),peer);
+  store.setItem=set;
+  assert.ok(record.save({...record.read(),position:80,positionUpdatedAt:30},0));
+  assert.equal(record.unsaved,false);
+  assert.deepEqual(memory.read(id),{...expected,position:80,positionUpdatedAt:30});
+});
+check('a reopened timer3 reclaims its redundant timer2 copy only on a successful quota retry',()=>{
+  const store=new Store(),memory=new Memory(()=>store,prefix),unit={unit:'test'};
+  const older={version:2,elapsed:1000},current={...older,elapsed:30000},paused={...current,running:false};
+  memory.savePaper('timer2:test',older,0);memory.savePaper('timer3:test',current,0);
+  const timer=memory.openPractice('timer',unit,true,()=>0),set=store.setItem.bind(store);
+  assert.deepEqual(timer.read(),current);
+  let deny=true;
+  store.setItem=(key,value)=>{
+    if(key===prefix+timer.key&&(deny||store.getItem(prefix+'timer2:test')!==null))throw new DOMException('Full','QuotaExceededError');
+    set(key,value);
+  };
+  assert.equal(timer.save(paused,0),false);assert.deepEqual(memory.read('timer2:test'),older);
+  assert.deepEqual(timer.read(),current);deny=false;
+  assert.ok(timer.save(paused,0));assert.deepEqual(timer.read(),paused);assert.equal(memory.read('timer2:test'),null);
 });
 check('forget keeps unrelated storage and prevents stale writes',()=>{
   store.setItem('unrelated','keep');a.forget();

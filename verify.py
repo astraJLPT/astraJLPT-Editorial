@@ -1,13 +1,45 @@
-"""Verify the packaged file inventory, installed PDFs and local website links."""
+"""Verify practice rankings, AI-ready exports, packaged inventory, installed PDFs and website."""
 from pathlib import Path
+from collections import Counter
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
 import hashlib,json,re,sys
+from build_ai_ready_json import check_exports
 ROOT=Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'pdf-render/web-tools'))
+from practice_rankings import ranking_changes
 SITE=ROOT/'astraJLPT'
 MANIFEST=ROOT/'pdf-render/contracts/package-files.json'
 def digest(p):
     with p.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
+
+def check_size_records(files, website_bytes):
+    contracts = MANIFEST.parent
+    size_path = contracts/'package-size.json'
+    validation_path = contracts/'package-validation.json'
+    size = json.loads(size_path.read_text('utf-8'))
+    final = json.loads(validation_path.read_text('utf-8'))['final_package_verification']
+    groups = Counter()
+    for name, record in files.items():
+        groups[name.partition('/')[0]] += record['bytes']
+    # The four release records count toward the payload but are outside the hash inventory.
+    records = (MANIFEST, size_path, validation_path, contracts/'package-state.json')
+    groups['pdf-render'] += sum(path.stat().st_size for path in records)
+    total = sum(groups.values())
+    saved = size['baseline_payload_bytes'] - total
+    expected = {
+        'files': len(files) + len(records), 'groups': dict(groups), 'payload_bytes': total,
+        'website_bytes': website_bytes, 'payload_bytes_saved': saved,
+        'folder_bytes_saved_excluding_git': saved + size['preexisting_ignored_output_bytes_archived'],
+        'maintenance_payload_bytes_saved': size['maintenance_baseline_payload_bytes'] - total,
+    }
+    failures = ['Stale package-size.json field: '+key for key, value in expected.items() if size.get(key) != value]
+    if groups['astraJLPT'] != website_bytes:
+        failures.append('Website byte count differs from the package inventory')
+    if final.get('website_bytes') != website_bytes:
+        failures.append('Stale package-validation.json final_package_verification.website_bytes')
+    return failures
+
 class Links(HTMLParser):
     def __init__(self):super().__init__(convert_charrefs=True);self.targets=[]
     def handle_starttag(self,tag,attrs):
@@ -16,11 +48,17 @@ class Links(HTMLParser):
             if attrs.get(key):self.targets.append(attrs[key])
 def main():
     manifest=json.loads(MANIFEST.read_text('utf-8'))
-    failures=[]
+    export_failures = check_exports(ROOT)
+    try:
+        ranking_failures = ['Stale practice ranking: '+p.relative_to(ROOT).as_posix() for p in ranking_changes(ROOT)]
+    except (OSError, KeyError, ValueError, TypeError) as error:
+        ranking_failures = [f'Invalid practice rankings: {error}']
+    failures = ranking_failures + export_failures
     if (SITE/'papers-norubi').exists():failures.append('Retired papers-norubi HTML directory is present')
     for name,record in manifest['files'].items():
         target=ROOT/name
-        if not target.is_file() or digest(target)!=record['sha256']:failures.append('Changed/missing package file: '+name)
+        if not target.is_file() or target.stat().st_size!=record['bytes'] or digest(target)!=record['sha256']:
+            failures.append('Changed/missing package file: '+name)
     installed=json.loads((ROOT/'pdf-render/contracts/installed-pdfs.json').read_text('utf-8'))
     if len(installed)!=402:failures.append('Expected 402 installed PDFs')
     for name,record in installed.items():
@@ -41,7 +79,17 @@ def main():
             if not (path.parent/unquote(u.path)).resolve().is_file():failures.append('Broken CSS asset: '+href)
     size=sum(p.stat().st_size for p in SITE.rglob('*') if p.is_file())
     if size>1_000_000_000:failures.append('Website exceeds the conservative 1 GB budget')
-    result={'result':'fail' if failures else 'pass','packaged_files':len(manifest['files']),'paired_pdf_files':len(installed),'local_html_links':links,'website_bytes':size,'failures':failures[:30]}
+    failures.extend(check_size_records(manifest['files'], size))
+    result = {
+        'result': 'fail' if failures else 'pass',
+        'practice_rankings': 'fail' if ranking_failures else 'pass',
+        'ai_ready_json': 'fail' if export_failures else 'pass',
+        'packaged_files': len(manifest['files']),
+        'paired_pdf_files': len(installed),
+        'local_html_links': links,
+        'website_bytes': size,
+        'failures': failures[:30],
+    }
     print(json.dumps(result,indent=2))
     return bool(failures)
 if __name__=='__main__':raise SystemExit(main())

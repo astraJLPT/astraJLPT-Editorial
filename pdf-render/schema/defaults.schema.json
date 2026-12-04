@@ -74,6 +74,10 @@
         "cloze_box": {
           "type": "object",
           "additionalProperties": false,
+          "dependentRequired": {
+            "frame_height_pt": ["frame_depth_pt"],
+            "frame_depth_pt": ["frame_height_pt"]
+          },
           "required": [
             "width_pt",
             "height_pt",
@@ -86,9 +90,22 @@
               "maximum": 60
             },
             "height_pt": {
+              "description": "Nominal inline strut height in TeX points. This controls the paragraph line metrics.",
               "type": "number",
               "minimum": 12,
               "maximum": 30
+            },
+            "frame_height_pt": {
+              "description": "Printed outer frame height in TeX points, including both rules.",
+              "type": "number",
+              "minimum": 12,
+              "maximum": 30
+            },
+            "frame_depth_pt": {
+              "description": "Distance in TeX points from the surrounding text baseline to the bottom outer edge.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10
             },
             "font_pt": {
               "type": "number",

@@ -76,6 +76,22 @@ def same_except_word_spacing(previous, current):
             == [unspace(v) for v in current['options']])
 
 
+def reviewed_stem_without_wraps(stem, offsets):
+    """Remove only the declared, single literal line feeds from a reviewed stem."""
+    projection = Projection(stem)
+    text, raw = projection.text, projection.raw
+    for offset in sorted(offsets, reverse=True):
+        if (type(offset) is not int or not 0 < offset < len(text) - 1 or text[offset] != '\n'
+                or text[offset - 1].isspace() or text[offset + 1].isspace()
+                or projection.overlaps_ruby(offset, offset + 1)):
+            raise ValueError('Invalid STAR historical stem wrap')
+        start, end = projection.raw_span(offset, offset + 1)
+        if raw[start:end] != '\n':
+            raise ValueError('Invalid STAR historical stem wrap')
+        raw = raw[:start] + raw[end:]
+    return {'html': raw} if projection.is_html else raw
+
+
 def slot_sequence(stem):
     """Return exactly four source slots, supporting stars at any position."""
     text = Projection(stem).text
@@ -117,10 +133,17 @@ def validate(question, *, require=True):
         if evidence['method'] != 'independent_linguistic_review':
             continue
         snapshot = evidence.get('reviewed_question')
-        spacing_only = snapshot is not None and same_except_word_spacing(snapshot, question)
+        spacing_only = False
         if snapshot is not None:
-            if (question_binding(snapshot) != evidence['reviewed_question_sha256'] or
-                    (not spacing_only and review_content(snapshot) != review_content(question))):
+            if question_binding(snapshot) != evidence['reviewed_question_sha256']:
+                raise ValueError('Stale STAR historical review snapshot: ' + question['id'])
+            if 'reviewed_stem_wrap_offsets' in evidence:
+                stem = reviewed_stem_without_wraps(snapshot['stem'], evidence['reviewed_stem_wrap_offsets'])
+                if stem != question['stem']:
+                    raise ValueError('Stale STAR historical stem wraps: ' + question['id'])
+                snapshot = {**snapshot, 'stem': stem}
+            spacing_only = same_except_word_spacing(snapshot, question)
+            if not spacing_only and review_content(snapshot) != review_content(question):
                 raise ValueError('Stale STAR historical review snapshot: ' + question['id'])
         if evidence['reviewed_question_sha256'] != question_sha256:
             # Preserve the independently hashed original for a typesetting change

@@ -321,56 +321,74 @@ body:has(input[name=marking][value=bold]:checked) .option-text .jp {
   font-weight: inherit;
 }
 
-/* Number marks live on the numeral alone. No answer-cell fill or border. */
-body:has(input[name=marking][value=number]:checked) .answer-radio:is(:checked,[data-spoiled]) + .option .option-number,
+/* Native radios and enhanced grading activate the same number artwork. */
+body:has(input[name=marking][value=number]:checked) .answer-radio:is(:checked,[data-spoiled]) + .option,
+.mark-preview[data-style=number] .sample-option {
+  --number-mark-content: "";
+}
+body:has(input[name=marking][value=number]:checked) .answer-radio:is(:checked,[data-spoiled]) + .option .option-number:not(.sr-only),
 .mark-preview[data-style="number"] .sample-option .option-number {
+  inline-size: var(--number-anchor-width, max-content);
   color: var(--state-ink, var(--state));
-}
-body:has(input[name=marking][value=number]:checked) .answer-radio[data-correct="true"]:is(:checked,[data-spoiled]) + .option .option-number::before,
-.mark-preview[data-style="number"] .sample-option[data-correct="true"] .option-number::before {
-  content: "";
-  position: absolute;
-  left: 50%; top: 50%;
-  width: 1.65em; height: 1.65em;
-  border: 1.8px solid var(--state);
-  border-radius: 46% 54% 50% 48%;
-  transform: translate(-50%, -50%) rotate(-11deg);
-  pointer-events: none;
-}
-body:has(input[name=marking][value=number]:checked) .answer-radio[data-correct="false"]:is(:checked,[data-spoiled]) + .option .option-number::before,
-.mark-preview[data-style="number"] .sample-option[data-correct="false"] .option-number::before,
-body:has(input[name=marking][value=number]:checked) .answer-radio[data-correct="false"]:is(:checked,[data-spoiled]) + .option .option-number::after,
-.mark-preview[data-style="number"] .sample-option[data-correct="false"] .option-number::after {
-  content: "";
-  position: absolute;
-  left: 50%; top: 50%;
-  width: 1.7em;
-  border-top: 1.8px solid var(--state);
-  transform: translate(-50%, -50%) rotate(48deg);
-  pointer-events: none;
-}
-body:has(input[name=marking][value=number]:checked) .answer-radio[data-correct="false"]:is(:checked,[data-spoiled]) + .option .option-number::after,
-.mark-preview[data-style="number"] .sample-option[data-correct="false"] .option-number::after {
-  transform: translate(-50%, -50%) rotate(-48deg);
 }
 
 body:has(input[name=marking][value=margin]:checked) .question {
-  padding-inline-start: 2.15em;
+  --margin-gutter: 1.3em;
+  padding-inline-start: var(--margin-gutter);
+  anchor-scope: --choice-1, --choice-2, --choice-3, --choice-4;
+}
+/* Spend spare paper margin on the second digit before narrowing the text. */
+body:has(input[name=marking][value=margin]:checked)[data-auto-spoil=true] .question {
+  --margin-gutter: max(1.3em, calc(2.1em - max(0px, var(--reader-left, 0px) - 3px)));
 }
 body:has(input[name=marking][value=margin]:checked) .margin-answer {
-  display: block;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  gap: .22em;
   position: absolute;
-  inset-inline-start: 0;
-  inset-block-start: var(--margin-mark-offset, .05em);
-  inline-size: 1.4em;
-  block-size: 1.5em;
-  font: italic 700 1.25em/1.5 Georgia, serif;
+  inset-inline-start: calc(var(--margin-gutter) - .3em);
+  /* Its static position is centered on the choices even without anchor support. */
+  inset-block-start: auto;
+  align-self: center;
+  inline-size: max-content;
+  font: italic 700 1em/1 Georgia, serif;
   font-variant-numeric: tabular-nums;
   color: var(--margin-state, transparent);
-  transform: rotate(-8deg);
-  transform-origin: center;
+  translate: -100% var(--margin-adjust-y, 0px);
   pointer-events: none;
+}
+@supports (anchor-scope: all) and (top: anchor(--choice-1 center)) {
+  body:has(input[name=marking][value=margin]:checked) .option-number:not(.sr-only),
+  body:has(input[name=marking][value=margin]:checked) .printed-choice::after {
+    anchor-name: var(--choice-anchor);
+  }
+  body:has(input[name=marking][value=margin]:checked) .printed-choice::after {
+    content: "";
+    position: absolute;
+    top: var(--printed-y);
+    left: var(--printed-x);
+    pointer-events: none;
+  }
+  body:has(input[name=marking][value=margin]:checked) .margin-answer {
+    inset-block-start: calc((anchor(--choice-1 center) + anchor(--choice-2 center) +
+                             anchor(--choice-3 center) + anchor(--choice-4 center)) / 4);
+    translate: -100% -50%;
+  }
+}
+
+body:has(#circle-correct:checked):not([data-grades-hidden=true]) .question:has(.answer-radio[data-correct=true]:checked),
+body:has(#circle-correct:checked) .mark-preview[data-style=margin] .sample-question[data-correct=true],
+.question-mark-sample[data-mark=circle] {
+  --question-mark: "";
+  --question-mark-row: 0%;
+  --question-mark-color: var(--correct);
+}
+body:has(#cross-wrong:checked):not([data-grades-hidden=true]) .question:has(.answer-radio[data-correct=false]:checked),
+body:has(#cross-wrong:checked) .mark-preview[data-style=margin] .sample-question[data-correct=false],
+.question-mark-sample[data-mark=cross] {
+  --question-mark: "";
+  --question-mark-row: 100%;
+  --question-mark-color: var(--wrong);
 }
 
 /* These styles supply their own non-color cue. Keep its original space so
@@ -383,7 +401,7 @@ body:has(input[name=marking][value=margin]:checked) .option-feedback {
 body:has(input[name=spacing][value=original]:checked){--line-preset:1;--block-preset:1}
 body:has(input[name=spacing][value=standard]:checked){--line-preset:.9;--block-preset:.75}
 body:has(input[name=spacing][value=compact]:checked){--line-preset:.8;--block-preset:.5}
-body:has(#visible-paper:checked) .paper{outline:1px solid var(--edge)}
+body:has(#visible-paper:checked) .paper{outline:1px solid var(--edge);outline-offset:-1px}
 body:has(input[name=marking][value=cell]:checked) .answer-radio:is(:checked,[data-spoiled]) + .option,
 body:has(input[name=marking][value=rounded-cell]:checked) .answer-radio:is(:checked,[data-spoiled]) + .option,
 body:has(input[name=marking][value=hollow-cell]:checked) .answer-radio:is(:checked,[data-spoiled]) + .option,
@@ -394,6 +412,10 @@ body:has(#show-star-order:checked) .question:has(.answer-radio[data-correct=true
 
 body:has(#show-star-order:checked) .question:has(.answer-radio[data-correct="true"]:checked) .star-unavailable{display:block}
 
+body:has(input[name=auto-grade][value=hide]:checked) .paper :is(.margin-answer,.question-no,.inline-question-no) {
+  --margin-state: var(--neutral);
+  --question-mark: none;
+}
 body>input[name=rubi]{position:fixed;top:0;left:0}
 #rubi-show:checked ~ .reader-subbar label[for=rubi-show],
 #rubi-hide:checked ~ .reader-subbar label[for=rubi-hide]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}

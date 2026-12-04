@@ -53,11 +53,22 @@ def visual_atom(soup,node,cls,display):
     node.append(src);node.append(span(soup,'visual-only',display,**{'aria-hidden':'true'}))
 
 
-def keep_blank_punctuation(blank):
+def keep_blank_punctuation(soup, blank, *, wrap=False):
     """Keep closing punctuation on the blank's line and in its reading order."""
-    tail = blank.next_sibling
+    end = blank
+    if wrap:
+        last_slot = None
+        while end.next_sibling is None and end.parent.name in ('b', 'strong', 'u', 'em', 'i', 'span'):
+            if end.parent.has_attr('data-kept-star-cluster'):
+                last_slot = end
+            elif len(end.parent.contents) > 1:
+                break
+            end = end.parent
+        blank = last_slot or end
+    tail = end.next_sibling
     padding = []
-    while isinstance(tail, Tag) and tail.get('data-blank-padding') == 'ascii':
+    while isinstance(tail, Tag) and (tail.get('data-blank-padding') == 'ascii' or
+            wrap and 'sr-only' in tail.get('class', []) and not tail.get_text().strip()):
         padding.append(tail)
         tail = tail.next_sibling
     if not isinstance(tail, NavigableString):
@@ -65,6 +76,9 @@ def keep_blank_punctuation(blank):
     marks = re.match(r'[、。，．,.！？!?：:；;）)\]］｝」』｣】〉》〕〗〙〛]+', tail)
     if not marks:
         return
+    if wrap:
+        # Keep the punctuation outside the fixed-width box or ruled blank.
+        blank = blank.wrap(soup.new_tag('span', attrs={'class': 'cloze-punctuation'}))
     for space in padding:
         blank.append(space.extract())
     blank.append(marks[0])
@@ -72,6 +86,15 @@ def keep_blank_punctuation(blank):
         tail.replace_with(tail[marks.end():])
     else:
         tail.extract()
+
+
+def bind_ruled_punctuation(markup):
+    if '-slot' not in markup and 'old-bound-answer-line' not in markup:
+        return markup
+    soup = BeautifulSoup(markup, 'html.parser')
+    for blank in soup.select('.answer-slot,.star-slot,.old-bound-answer-line,.cloze-slot:not([data-cloze-label])'):
+        keep_blank_punctuation(soup, blank, wrap=True)
+    return str(soup)
 
 
 def native_ascii_space(m,context,target,node):
@@ -267,11 +290,12 @@ def render_inline(value,m,context='body',target=None,*,font_target=None):
     for node in soup.select('[data-cloze-label]'):
         display=node.get('data-cloze-display',node['data-cloze-label'])
         visual_atom(soup,node,'cloze-slot',display)
+        keep_blank_punctuation(soup, node, wrap=True)
     for node in soup.select('[data-answer-blank]'):
         node['style']=';'.join('--blank-'+key+':'+node['data-blank-'+key] for key in ['inner','left','right'])
         visual_atom(soup,node,'context-blank','')
         visual=node.select_one('.visual-only');visual.append(span(soup,'blank-open','（'));visual.append(span(soup,'blank-inner'));visual.append(span(soup,'blank-close','）'))
-        keep_blank_punctuation(node)
+        keep_blank_punctuation(soup, node)
     for node in soup.select('[data-blank-padding]'):node['class']='source-literal sr-only'
     for node in soup.select('[data-instruction-boundary]'):node['class']='instruction-boundary'
     for node in soup.select('[data-authored-word-gap]'):node['class']='authored-word-gap'

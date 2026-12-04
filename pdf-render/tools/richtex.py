@@ -479,7 +479,7 @@ class RichTeX:
    if selected:
     from embedded_images import render
     self.features.append({'kind':'embedded_image','sha256':hashlib.sha256(b).hexdigest(),'alt':n.get('alt'),'path':str(p),'presentation':selected})
-    return render(p,selected)
+    return render(p,selected,getattr(self,'illustration_readings',{}).get(hashlib.sha256(b).hexdigest()))
    self.features.append({'kind':'glyph_asset','sha256':hashlib.sha256(b).hexdigest(),'alt':n.get('alt'),'path':str(p),'height_em':1.05,'basis':'unselected legacy glyph fallback'})
    return r'\raisebox{-.12em}{\includegraphics[height=1.05em]{'+p.as_posix()+'}}'
   if tag not in ['u','s','del','b','strong','em','i','p','div','span','center','h1','h2','h3','h4','ul','ol','li','sup','sub','a','small','font','section','blockquote']:
@@ -1601,7 +1601,10 @@ class RichTeX:
         text=Projection({'html':chunk}).text;label=column['label'];width=column['width_em'];start=len(text)-len(text.lstrip())
         if line_index==column['start_line']:
          if not text[start:].startswith(label):raise ValueError('Cell label column changed')
-         labeltex=self.value({'html':slice_inline(chunk,start,start+len(label))},'cell')
+         from label_separators import prepare as label_separators
+         # Recognize the separator while the label still has its value.
+         prepared,_=label_separators({'html':chunk},presentation=False)
+         labeltex=self.value({'html':slice_inline(prepared['html'],start,start+len(label))},'cell')
          content=r'\makebox['+str(width)+r'em][l]{'+labeltex+'}'+self.value({'html':slice_inline(chunk,start+len(label),len(text))},'cell')
         else:content=r'\hspace*{'+str(width)+'em}'+self.value({'html':chunk},'cell')
         indent=0;hang=width

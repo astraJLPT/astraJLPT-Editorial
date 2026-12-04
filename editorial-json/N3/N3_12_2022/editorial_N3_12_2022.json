@@ -517,7 +517,7 @@
       "items": [
         {
           "id": "reading-q001",
-          "stem": "1) （教室で）\nアン「先生、スピーチ大会の申込書を書いてきました。書き方がよくわからないところがあった\nんですが、 ここの書き方はこれ（ ）大丈夫でしょうか。」",
+          "stem": "1) （教室で）\nアン「先生、スピーチ大会の申込書を書いてきました。書き方がよくわからないところがあったんですが、 ここの書き方はこれ（ ）大丈夫でしょうか。」",
           "options": [
             "に",
             "で",
@@ -1550,25 +1550,6 @@
       }
     },
     "soft_question_breaks": {
-      "reading-q001": {
-        "stem_sha256": "13dde75ccba77bd78778456799a03ced9b083882559a80e5285f8ca148263a65",
-        "break_offsets": [
-          52
-        ],
-        "evidence": {
-          "kind": "current_semantic_role_v2",
-          "state": "inferred",
-          "historical_claim": false,
-          "role": "question_soft_wrap",
-          "canonical": {
-            "path": "editorial-json/N3/N3_12_2022/editorial_N3_12_2022.json"
-          },
-          "item_id": "reading-q001",
-          "field": "/stem",
-          "value_sha256": "13dde75ccba77bd78778456799a03ced9b083882559a80e5285f8ca148263a65",
-          "reason": "H14-C31: reviewed continuation inside a sentence/word, distinct from scene/speaker or paragraph boundaries. Canonical content and frozen ruby remain unchanged. No target scan typography is asserted."
-        }
-      },
       "reading-q037": {
         "stem_sha256": "66493cb36386cd50b5ef69a0861b9486796dfed19cbf42c0fed766dd5515ae33",
         "break_offsets": [
