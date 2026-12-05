@@ -1,28 +1,28 @@
 {
   "format": "editorial-package-size-v4",
-  "files": 5040,
-  "payload_bytes": 2278484763,
+  "files": 5028,
+  "payload_bytes": 1988478645,
   "baseline_payload_bytes": 2049421946,
-  "payload_bytes_saved": -229062817,
+  "payload_bytes_saved": 60943301,
   "editorial_json_bytes_saved": 5688018,
   "groups": {
     ".gitattributes": 218,
     ".github": 2379,
     ".gitignore": 429,
-    "README.md": 11947,
-    "additional-assets": 976637346,
+    "README.md": 11806,
+    "additional-assets": 686633542,
     "ai-ready-json": 25109510,
     "astraJLPT": 889972738,
     "build_ai_ready_json.py": 18122,
     "editorial-json": 117075085,
     "generated_files.py": 2874,
-    "pdf-render": 215626181,
+    "pdf-render": 215624008,
     "rubi-restore": 54022226,
     "serve.py": 632,
     "verify.py": 5076
   },
   "preexisting_ignored_output_bytes_archived": 6548118,
-  "folder_bytes_saved_excluding_git": -222514699,
+  "folder_bytes_saved_excluding_git": 67491419,
   "website_bytes": 889972738,
   "conservative_website_limit": 1000000000,
   "full_fonts": 39,
@@ -34,28 +34,8 @@
       "path": "additional-assets/principals/N1_07_2015.pdf"
     },
     {
-      "bytes": 68328853,
-      "path": "additional-assets/astraJLPT-Listening/N1_12_2025.MP3"
-    },
-    {
-      "bytes": 49054196,
-      "path": "additional-assets/astraJLPT-Listening/N2_12_2023.mp3"
-    },
-    {
-      "bytes": 48822736,
-      "path": "additional-assets/astraJLPT-Listening/N1_12_2023.mp3"
-    },
-    {
       "bytes": 46633007,
       "path": "astraJLPT/assets/principals/N_3-4_2004.pdf"
-    },
-    {
-      "bytes": 44425909,
-      "path": "additional-assets/astraJLPT-Listening/N1_07_2025.mp3"
-    },
-    {
-      "bytes": 42409481,
-      "path": "additional-assets/astraJLPT-Listening/N3_12_2023.mp3"
     },
     {
       "bytes": 35648516,
@@ -76,13 +56,33 @@
     {
       "bytes": 23567086,
       "path": "additional-assets/principals/N2_12_2013.pdf"
+    },
+    {
+      "bytes": 22176068,
+      "path": "astraJLPT/assets/principals/N3_12_2023.pdf"
+    },
+    {
+      "bytes": 22078227,
+      "path": "astraJLPT/assets/principals/N3_12_2024.pdf"
+    },
+    {
+      "bytes": 21197574,
+      "path": "astraJLPT/assets/principals/N4_12_2024.pdf"
+    },
+    {
+      "bytes": 20995387,
+      "path": "additional-assets/principals/N2_12_2012.pdf"
+    },
+    {
+      "bytes": 19736320,
+      "path": "astraJLPT/assets/principals/N2_07_2018.pdf"
     }
   ],
   "excluded": "Git history, gitignored_docs, ignored regeneration outputs, environments and caches.",
   "total_budget_decision": "Retained full fonts, source material, ruby research and private audit records; added documentation and a compressed README screenshot.",
   "maintenance_baseline": "2ad81c5cdec0a52ae52ed7dbd3f42bcc01592146",
   "maintenance_baseline_payload_bytes": 2043805380,
-  "maintenance_payload_bytes_saved": -234679383,
+  "maintenance_payload_bytes_saved": 55326735,
   "unit_identity_documentation_baseline": "55fbf34",
   "unit_identity_documentation_baseline_payload_bytes": 2043795198,
   "unit_identity_documentation_payload_bytes_added": -16050708,

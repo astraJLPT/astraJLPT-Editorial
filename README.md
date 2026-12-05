@@ -8,7 +8,7 @@ if you're new here, check out the website.
 
 this repo gives you JLPT written components cleanly in HTML, PDF and JSON. You can practice in the browser that can save your progress, download efficient and nicely typeset PDF, or give the JSON to your LLM agent and do whatever you want.
 
-For listening practice, see the [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook). I could find clean listening source files for only six exams. [Download the PDFs and matching MP3s](additional-assets/astraJLPT-Listening/).
+For listening practice, see the [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook).
 
 ## I want to print the PDFs
 
