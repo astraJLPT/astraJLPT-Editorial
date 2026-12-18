@@ -2,6 +2,7 @@
 globalThis.AstraPracticeUI = function(context) {
   'use strict';
   const {$,$$,data,storage,prefix,prefs,persist,progress,remember,epoch}=context;
+  const {t}=AstraLocale;
   const model=AstraPractice, paper=data.paper;
   let revealed=false,lastAuto=prefs().autoGrade;
   let reportAnswers={};
@@ -10,6 +11,8 @@ globalThis.AstraPracticeUI = function(context) {
   let fitBanner;
   if(banner){
     const start=$('.reader-start',banner),nav=$('.section-nav',banner),actions=$('.reader-actions',banner);
+    const score=$('#progress',banner),count=$('#progress-count',banner),correct=$('.progress-correct',banner);
+    const short=$('#progress-short',banner);
     let frame=0;
     const usedWidth=()=>{
       const style=getComputedStyle(banner);
@@ -23,6 +26,8 @@ globalThis.AstraPracticeUI = function(context) {
         const width=banner.clientWidth;
         banner.dataset.layout='full';
         banner.removeAttribute('data-hide-correct');
+        banner.removeAttribute('data-short-detail');
+        banner.removeAttribute('data-wrap-actions');
         banner.style.removeProperty('--banner-extra-gap');
         const roomy=usedWidth();
         if(roomy<=width)return;
@@ -43,25 +48,43 @@ globalThis.AstraPracticeUI = function(context) {
             banner.setAttribute('data-hide-correct','');
             const shorter=usedWidth();
             if(shorter<=width)return;
-            if(shorter===needed)banner.removeAttribute('data-hide-correct');
+            // The next layout frees more room by collapsing settings to its icon.
+            banner.removeAttribute('data-hide-correct');
           }
         }
+        // With the timer controls stacked, both score lines share this much room.
+        // A long first-try line alone must never hide the grade on the first line.
+        const room=width-usedWidth()+score.getBoundingClientRect().width;
+        if(count.getBoundingClientRect().width+correct.getBoundingClientRect().width>room)
+          banner.setAttribute('data-hide-correct','');
+        const full=usedWidth();
+        if(full<=width)return;
+        if(short.textContent){
+          banner.setAttribute('data-short-detail','');
+          const abbreviated=usedWidth();
+          if(abbreviated<=width)return;
+          if(abbreviated>=full)banner.removeAttribute('data-short-detail');
+        }
         banner.dataset.layout='overflow';
+        if(banner.scrollWidth>width){
+          // At extreme zoom the score and gear need a row of their own.
+          banner.setAttribute('data-wrap-actions','');
+          banner.removeAttribute('data-hide-correct');
+          banner.removeAttribute('data-short-detail');
+        }
       });
     };
     const observer=new ResizeObserver(fitBanner);
     for(const node of [banner,start,nav,actions])observer.observe(node);
-    // The second line can mask a shorter count from ResizeObserver.
-    const count=$('#progress-count',banner);
-    if(count)new MutationObserver(()=>{
-      if(banner.hasAttribute('data-hide-correct'))fitBanner();
-    }).observe(count,{childList:true,characterData:true,subtree:true});
+    // A wider line can mask changes in the other line from ResizeObserver.
+    new MutationObserver(fitBanner).observe(score,{childList:true,characterData:true,subtree:true,attributeFilter:['hidden']});
     document.fonts.ready.then(fitBanner);
   }
   function showDialog(id){
     const dialog=$(id);if(!dialog||dialog.open)return;
     if(!context.exportUI?.dirty())$('#settings').open=false;
     dialog.showModal();
+    if(id==='#score-dialog')dialog.scrollTop=0;
   }
   // These controls require scripting. Share their markup across both editions
   // and initialize it against the same anchors in previously cached readers.
@@ -134,6 +157,11 @@ globalThis.AstraPracticeUI = function(context) {
   const optionalActions=paper?$$('[data-paper-action]'):[];
   const limitPreview=$('#timer-limit-preview'),countdownFrom=$('#countdown-from');
   let cancelDelay;
+  function describeAction(spoil){
+    $('#paper-action-description').textContent=t(spoil?'practice.spoilConfirm':'practice.clearConfirm');
+    $('#cancel-paper-action').textContent=t(spoil?'practice.cancelLower':'practice.cancel');
+    $('#confirm-paper-action').textContent=t(spoil?'practice.spoilAll':'practice.clear');
+  }
   for(const button of [...optionalActions,...$$('#clear-answers')])button.addEventListener('click',()=>{
     const action=button.dataset.paperAction||'clear';
     context.syncPaper();
@@ -144,9 +172,7 @@ globalThis.AstraPracticeUI = function(context) {
     actionDialog.dataset.action=action;
     delete actionDialog.dataset.restored;
     $('#paper-action-skip').checked=false;
-    $('#paper-action-description').textContent=spoil?'this will automatically fill all the correct answers for you!':"Clear this paper's answers and practice counts?";
-    $('#cancel-paper-action').textContent=spoil?'cancel':'Cancel';
-    $('#confirm-paper-action').textContent=spoil?'spoil all':'Clear';
+    describeAction(spoil);
     button.focus({preventScroll:true});
     actionDialog.showModal();
   });
@@ -168,7 +194,7 @@ globalThis.AstraPracticeUI = function(context) {
     actionDialog.close();
   });
   function renderElapsed(node,milliseconds=timer.state.elapsed){
-    if(milliseconds===null){node.textContent='Not recorded';delete node.dataset.overtime;return false;}
+    if(milliseconds===null){node.textContent=t('practice.notRecorded');delete node.dataset.overtime;return false;}
     const elapsed=Math.floor(milliseconds/1000),limit=timer.state.limit/1000;
     const value=model.format(elapsed)+' / '+model.format(limit),overtime=elapsed>limit;
     if(node.textContent!==value)node.textContent=value;
@@ -179,12 +205,8 @@ globalThis.AstraPracticeUI = function(context) {
     const overtime=renderElapsed(scoreTime);
     if(scoreWarning.hidden!==(unanswered===0))scoreWarning.hidden=unanswered===0;
     if(!unanswered)return;
-    let status='The timer is still running down.';
-    if(!timer.advancing)status='The timer is paused.';
-    else if(overtime)status='Time used is still being recorded in overtime.';
-    else if(timer.state.direction==='up')status='The timer is still counting up.';
-    else if(timer.expired)status='The countdown has reached zero.';
-    const warning='Warning: '+unanswered+' unanswered question'+(unanswered===1?'':'s')+'. '+status;
+    const status=t(!timer.advancing?'practice.paused':overtime?'practice.overtime':timer.state.direction==='up'?'practice.countUp':timer.expired?'practice.zero':'practice.countdown');
+    const warning=t(unanswered===1?'practice.warnUnansweredOne':'practice.warnUnansweredOther',{count:unanswered,status});
     if(scoreWarning.textContent!==warning)scoreWarning.textContent=warning;
   }
   function refreshScore(){
@@ -194,38 +216,43 @@ globalThis.AstraPracticeUI = function(context) {
     for(const section of score.sections){
       const row=document.createElement('tr');
       const label=document.createElement('th'),points=document.createElement('td'),answers=document.createElement('td'),method=document.createElement('td');
-      label.scope='row';label.textContent=section.label;
-      if(section.score===null){points.textContent='Unavailable';answers.textContent='—';}
+      label.scope='row';label.lang='ja';label.textContent=section.label;
+      if(section.score===null){points.textContent=t('practice.unavailable');answers.textContent='—';}
       else{
         points.textContent=section.score+' / '+section.maximum;
         const correct=document.createElement('span'),wrong=document.createElement('span');
-        correct.className='score-correct';correct.textContent=section.correct+' correct';
-        wrong.className='score-wrong';wrong.textContent=(section.answered-section.correct)+' wrong';
-        answers.append(correct,' · ',wrong,' · '+(section.total-section.answered)+' unanswered');
-        method.textContent=section.exact?'Verified historical weights':section.weighted?'Adjusted practice estimate':'Simple linear';
+        correct.className='score-correct';correct.textContent=t('practice.correct',{count:section.correct});
+        wrong.className='score-wrong';wrong.textContent=t('practice.wrong',{count:section.answered-section.correct});
+        answers.append(correct,' · ',wrong,' · '+t('practice.unanswered',{count:section.total-section.answered}));
+        method.textContent=t(section.exact?'practice.verified':section.weighted?'practice.adjusted':'practice.linear');
       }
       row.append(label,points,answers,method);target.append(row);
     }
-    const subtotal=score.questions?score.total+' / '+score.maximum:'Unavailable';
-    $('#score-total').textContent='Subtotal: '+subtotal+(score.letters.length?'  ( '+score.letters.join(' • ')+' )':'');
+    const subtotal=score.questions?score.total+' / '+score.maximum:t('practice.unavailable');
+    const total=$('#score-total');
+    if(score.letters.length){
+      const grades=document.createElement('span');
+      grades.lang='ja';grades.dir='ltr';grades.textContent=score.letters.join(' • ');
+      const [before,after]=t('practice.subtotalWithGrades',{subtotal}).split('{grades}');
+      total.replaceChildren(before,grades,after);
+    }else total.textContent=t('practice.subtotal',{subtotal});
     unanswered=score.questions-score.answered;
     timer.tick(Date.now(),prefs().timerDirection);renderScoreTime();
     const notes=[];
-    if(score.old)notes.push('Historical scores use vocabulary /100 and reading + grammar /200.');
-    if(score.sections.some(s=>s.score!==null&&s.weighted))notes.push('Weighted sections use the original question weights for the scored questions, normalized to the section maximum and rounded to the nearest whole number.');
-    if(score.sections.some(s=>s.score!==null&&!s.weighted))notes.push('Simple linear: correct answers ÷ scored questions × the section maximum.');
-    notes.push('Time used: stops when you attempted the last question.','Real time: snapshots when you click Grade now.');
+    if(score.old)notes.push(t('practice.historical'));
+    if(score.sections.some(s=>s.score!==null&&s.weighted))notes.push(t('practice.weightedHelp'));
+    if(score.sections.some(s=>s.score!==null&&!s.weighted))notes.push(t('practice.linearHelp'));
+    notes.push(t('practice.timeUsedHelp'),t('practice.realTimeHelp'));
     $('#score-explanation').innerText=notes.join('\n');
-    $('#score-coverage').textContent=paper.partial?'This paper is partial. Only available questions are scored.':'';
+    $('#score-coverage').textContent=paper.partial?t('practice.partial'):'';
     const source=$('#score-source');source.replaceChildren();
-    if(paper.scoring?.source_path){const link=document.createElement('a');link.href='../'+paper.scoring.source_path;link.target='_blank';link.rel='noopener';link.textContent='Original point-allocation tables ↗';source.append(link);}
+    if(paper.scoring?.source_path){const link=document.createElement('a');link.href='../'+paper.scoring.source_path;link.target='_blank';link.rel='noopener';link.textContent=t('practice.tables');source.append(link);}
     return score;
   }
   function grading(){
     const auto=prefs().autoGrade;
     context.exportUI?.apply();
-    if(paper)$('#timer-frozen-description').textContent='You have attempted every question in the paper, your timer has been frozen.'+
-      (auto?'':' Real time is still running until the moment you click Grade now.');
+    if(paper)$('#timer-frozen-description').textContent=t('practice.frozenDescription')+(auto?'':' '+t('practice.frozenExam'));
     if(auto!==lastAuto){revealed=false;lastAuto=auto;$('#score-dialog')?.close();}
     if(paper&&feedbackVisible()){
       context.syncPaper();
@@ -233,7 +260,7 @@ globalThis.AstraPracticeUI = function(context) {
     }
     document.body.dataset.gradesHidden=String(!feedbackVisible());
     for(const row of $$('[data-color-row=neutral]'))row.hidden=auto;
-    for(const button of $$('[data-grade]')){button.hidden=auto;button.textContent=revealed?'Hide grade':'Grade now';button.setAttribute('aria-pressed',String(revealed));}
+    for(const button of $$('[data-grade]')){button.hidden=auto;button.textContent=t(revealed?'practice.hideGrade':'grade.gradeNow');button.setAttribute('aria-pressed',String(revealed));}
     for(const live of $$('.answer-announcement'))live.textContent='';
     progress();
   }
@@ -278,7 +305,8 @@ globalThis.AstraPracticeUI = function(context) {
     const revision=Number.isFinite(existing?.revision)?existing.revision:0;
     if(existing?.version===2&&revision>timerRevision&&!edited){adoptTimer(existing);return;}
     timer.state.revision=timerRevision=Math.max(Date.now(),timerRevision+1,revision+1);
-    timerRecord.save(timer.state,epoch(),version=>timer.legacyRecord(prefs().timerDisabledTotal||0,version));
+    const saved=timerRecord.save(timer.state,epoch(),version=>timer.legacyRecord(prefs().timerDisabledTotal||0,version));
+    if(saved===false&&!storage.available)queueMicrotask(()=>context.toast(t('browser.timerError'),$('dialog[open]')));
   }
   function adoptTimer(record,now=Date.now()){
     if(record?.version!==2||!Number.isFinite(record.revision)||record.revision<=timerRevision)return;
@@ -302,13 +330,15 @@ globalThis.AstraPracticeUI = function(context) {
   function renderBanner(){
     const value=model.format(timer.seconds());
     if(value!==displayedTime){timerDisplay.textContent=value;displayedTime=value;}
-    const description=(prefs().timerDirection==='up'?'Elapsed time: ':'Time remaining: ')+value+(timer.state.frozen?' (frozen)':timer.advancing?'':' (paused)');
+    const timeDescription=t(prefs().timerDirection==='up'?'practice.elapsed':'practice.remaining',{time:value});
+    const description=timer.advancing?timeDescription:t(timer.state.frozen?'practice.frozenLabel':'practice.pausedLabel',{timeDescription});
     if(description!==displayedLabel){timerDisplay.setAttribute('aria-label',description);displayedLabel=description;}
     if(timer.advancing!==displayedRunning){
       displayedRunning=timer.advancing;timerBanner.dataset.paused=String(!displayedRunning);
       for(const {button,text,icon} of pauseControls){
-        const label=displayedRunning?'pause':'resume';
-        button.setAttribute('aria-label',label+' timer');button.title=label+' timer';
+        const label=t(displayedRunning?'settings.timer.pause':'practice.resume');
+        const hint=t(displayedRunning?'practice.pauseLabel':'practice.resumeLabel');
+        button.setAttribute('aria-label',hint);button.title=hint;
         if(text){text.textContent=label;icon.textContent=displayedRunning?'Ⅱ':'▶';}else button.textContent=label;
       }
       fitBanner?.();
@@ -356,11 +386,10 @@ globalThis.AstraPracticeUI = function(context) {
       field.setCustomValidity('');
     }
     saveTimer(true);renderTimer();
-    $('#timer-edit-status').textContent=action==='exam'?'Exam time limit restored.':action==='reset'?'Timer reset.':'';
+    $('#timer-edit-status').textContent=action==='exam'?t('practice.limitRestored'):action==='reset'?t('practice.timerReset'):'';
   }
   function renderResetDescription(){
-    const description=$('#timer-reset-description'),text=prefs().timerDirection==='up'?
-      'this will reset your elapsed time to 0.':'this will reset the timer back to the time limit for this paper. your elapsed time will reset to 0.';
+    const description=$('#timer-reset-description'),text=t(prefs().timerDirection==='up'?'practice.resetCountUp':'practice.resetCountDown');
     if(description.textContent!==text)description.textContent=text;
   }
   for(const button of $$('[data-timer-action]'))button.addEventListener('click',()=>{
@@ -384,14 +413,19 @@ globalThis.AstraPracticeUI = function(context) {
     timerAction('reset');resetDialog.close();
   });
   for(const name of ['limit','current']){
-    $('#timer-'+name)?.addEventListener('input',e=>{e.target.dataset.dirty='true';e.target.setCustomValidity('');});
-    $('#timer-'+name+'-form')?.addEventListener('submit',e=>{
-      e.preventDefault();const field=$('#timer-'+name),seconds=model.parse(field.value);
-      if(seconds===null||name==='limit'&&seconds===0){field.setCustomValidity('Enter hours:minutes:seconds'+(name==='limit'?' with a time limit greater than zero.':'.'));field.reportValidity();return;}
+    const form=$('#timer-'+name+'-form'),field=$('#timer-'+name);
+    if(!form||!field)continue;
+    // The shell's ASCII pattern runs before submit. Normalize first, then validate the time.
+    form.noValidate=true;
+    field.addEventListener('input',()=>{field.dataset.dirty='true';field.setCustomValidity('');});
+    form.addEventListener('submit',e=>{
+      e.preventDefault();const seconds=model.parse(AstraLocale.normalizeNumber(field.value));
+      if(seconds===null||name==='limit'&&seconds===0){field.setCustomValidity(t(name==='limit'?'practice.invalidLimit':'practice.invalidTime'));field.reportValidity();return;}
+      field.value=model.format(seconds);
       context.syncPaper();
       adoptTimer(remember()?timerRecord.read():null);
       timer[name==='limit'?'setLimit':'setCurrent'](seconds,Date.now());
-      delete field.dataset.dirty;saveTimer(true);renderTimer();$('#timer-edit-status').textContent=(name==='limit'?'Time limit':'Current time')+' updated.';
+      delete field.dataset.dirty;saveTimer(true);renderTimer();$('#timer-edit-status').textContent=t(name==='limit'?'practice.limitUpdated':'practice.timeUpdated');
     });
   }
   for(const input of $$('[name=timer-enabled]'))input.addEventListener('change',()=>{
@@ -415,7 +449,7 @@ globalThis.AstraPracticeUI = function(context) {
     select.value=prefs().catalogSort;
     const cards=$$('.paper-grid>.paper-card');cards.sort((a,b)=>model.compare(a.dataset,b.dataset,select.value));
     for(const card of cards)card.parentElement.append(card);
-    const note=$('#catalog-order-note');note.textContent=select.value==='recommended'?'Ordered with higher quality papers presented first.':select.value==='newest'?'Ordered from newest to oldest.':'Ordered from oldest to newest.';
+    const note=$('#catalog-order-note');note.textContent=t('catalog.'+select.value+'Note');
   }
   $('#catalog-sort')?.addEventListener('change',e=>{prefs().catalogSort=e.target.value;sortCatalog();persist();});
   function apply(){
@@ -460,5 +494,17 @@ globalThis.AstraPracticeUI = function(context) {
     document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timerWake);timerWake=0;}else wakeTimer();});
     if(![1,2].includes(savedTimer?.version)||savedTimer.realElapsed===undefined||savedTimer.frozen!==timer.state.frozen)saveTimer();
   }
-  return {apply,refreshScore,setComplete,restoreTimer,get reportAnswers(){return reportAnswers;},get revealed(){return revealed;},get feedbackVisible(){return feedbackVisible();},save:()=>saveTimer(true)};
+  function localize(){
+    const order=$('#catalog-sort');
+    if(order)$('#catalog-order-note').textContent=t('catalog.'+order.value+'Note');
+    if(!paper)return;
+    displayedRunning=undefined;
+    $('#timer-edit-status').textContent='';
+    for(const [,field] of timerFields)if(field.validity.customError)field.setCustomValidity(t(field.id==='timer-limit'?'practice.invalidLimit':'practice.invalidTime'));
+    if(actionDialog.open)describeAction(actionDialog.dataset.action==='spoil');
+    $('#timer-frozen-description').textContent=t('practice.frozenDescription')+(prefs().autoGrade?'':' '+t('practice.frozenExam'));
+    for(const button of $$('[data-grade]'))button.textContent=t(revealed?'practice.hideGrade':'grade.gradeNow');
+    renderTimer();fitBanner?.();
+  }
+  return {apply,localize,refreshScore,setComplete,restoreTimer,get reportAnswers(){return reportAnswers;},get revealed(){return revealed;},get feedbackVisible(){return feedbackVisible();},save:()=>saveTimer(true)};
 };

@@ -3,9 +3,21 @@
 # The root README and these reader sources retain CRLF, including inside the installed bundle.
 # Treat CR as the line terminator while checking for spaces and tabs as usual.
 /README.md whitespace=trailing-space,space-before-tab,cr-at-eol
+# Preserve the ranking generator's CRLF and the exact sealed review inputs.
+/pdf-render/schema/editorial.schema.json whitespace=trailing-space,space-before-tab,cr-at-eol
+/editorial-json/README.md whitespace=trailing-space,space-before-tab,cr-at-eol
+/editorial-json/N?/*/unresolved_cases_*.jsonl whitespace=trailing-space,space-before-tab,cr-at-eol
+/editorial-json/N?/*/principal_differences_*.jsonl whitespace=trailing-space,space-before-tab,cr-at-eol
+/editorial-json/N?/*/editorial_*.json whitespace=trailing-space,space-before-tab,cr-at-eol
+/editorial-json/uncertainty_index.json whitespace=trailing-space,space-before-tab,cr-at-eol
+/editorial-json/private/N2/N2_12_2026/index_N2_12_2026.json whitespace=trailing-space,space-before-tab,cr-at-eol
+/editorial-json/private/N3/N3_12_2026/audit_work/neutral.json whitespace=trailing-space,space-before-tab,cr-at-eol
 pdf-render/web-src/app.js whitespace=trailing-space,space-before-tab,cr-at-eol
+pdf-render/web-src/site.css whitespace=trailing-space,space-before-tab,cr-at-eol
+pdf-render/web-src/answer-marking.css whitespace=trailing-space,space-before-tab,cr-at-eol
 pdf-render/web-src/pdf-typography.css whitespace=trailing-space,space-before-tab,cr-at-eol
 astraJLPT/assets/app.js whitespace=trailing-space,space-before-tab,cr-at-eol
+astraJLPT/assets/site.css whitespace=trailing-space,space-before-tab,cr-at-eol
 astraJLPT/assets/pdf-typography.css whitespace=trailing-space,space-before-tab,cr-at-eol
 *.pdf binary
 *.png binary

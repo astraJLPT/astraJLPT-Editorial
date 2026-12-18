@@ -1,0 +1,67 @@
+# December 2026 N3 written audit
+
+Completed locally on 17 December 2026. The release contains five vocabulary items and five grammar items. Reading, cloze and an introductory worked example remain unavailable. All ten scored items are reconstructions. No authenticated original booklet was available.
+
+## What can be recovered
+
+The strongest evidence is the conjunction of an item context, a numbered answer and a full set of Japanese alternatives in one account. [Hujiang vocabulary](https://jp.hujiang.com/new/p1444101/) supplies five such sets with Chinese translations. [Hujiang grammar](https://jp.hujiang.com/new/p1444102/) supplies five complete Japanese composition sentences, each with four numbered segments. The [source manifest](principal_source_set_N3_12_2026.json) binds all ten vocabulary JPEGs and all fifteen grammar JPEGs in their own article order. The folio resets inside grammar are preserved. The three separate answer grids support the position inventory only. The series is a secondary reconstruction even where every character of a worked solution is legible.
+
+| Booklet | Available positions | Gaps |
+| --- | --- | --- |
+| N3V, full allowance 30 minutes | 問題3, 16, 18, 20, 22, 24 | 1–15, 17, 19, 21, 23, 25–35 |
+| N3G, full allowance 70 minutes | 問題2, 14–18 | Grammar 1–13 and 19–22, reading 23–38 |
+
+The grids and dated accounts jointly support 35 + 22 + 16 positions. Grammar restarts at 1, reading continues after 22. Question numbers within a booklet take precedence over flat database numbers. The two task IDs and booklet assignments are explicit. The reading prefix on grammar IDs follows the July N3 convention. There are no playable passages, listening tasks, invented filler items, dates, names of contacts or notices in the reader.
+
+The [source index](index_N3_12_2026.json) lists 174 files in the [written archive](<../../../../../src/CodexDownloads/N3_12_2026/December-2026-N3.html>) and seven in the [poll supplement](<../../../../../src/CodexDownloads/N3_12_2026-Poll/guide.html>). The 25 packaged images match the Hujiang originals. The [repository index](../../../../additional-assets/principals/N3_12_2026/README.md) lists them in article order. The Restored principal is stored outside the deployed site. Resolve local paths against the parent of this checkout. The separate [migration record](<../../../../../src_slop_trash/migration.json>) binds 51 excluded N3 files, the two transcriptions, their differences and the unfiltered comparison. Only the active evidence is needed for normal replay.
+
+## Identification and exclusions
+
+Digital Era supplied 19 images. Sakura supplied ten body sheets and a separate answer sheet. The two sequences restart at 1 and all 30 file hashes differ. I checked margins, wraps, emphasis, readings and page seams visually, including the cropped circle at the first Digital Era seam. The Hujiang transcriptions follow the images where Japanese OCR displaced labels or corrupted the Chinese.
+
+The Sakura answer sheet says 完全模擬試験問題集. Both versions have the same sequence, 283 of 284 choices in common and eight shared passages. Six marked answers disagree. The combined 140-minute front and the missing information retrieval section also conflict with the sitting evidence. I excluded both versions. Their authorship is unknown.
+
+The [Gokakuya guest edition](https://gokakuya.com/en/exams/n3-2026-12) shares all 284 choices with Sakura. Its worked answers differ in places. The [dated Japanese table](https://gokakuya.com/ja/jlpt-n3-december-2026-answers) supplies separate recollections and remains in the active archive.
+
+The [nine-sheet gallery](https://gall.dcinside.com/mgallery/board/view/?id=jlpt&no=184236&page=1) reproduces the mock with two questions missing. Its appended notice assigns different weekdays to September 12, omits the reported deadline and has no matching questions. It cannot support the final two items.
+
+[Uno Japano](https://unojapano.com/answers-jlpt-n3-12-2026/) contributes a reference grid and 12 detailed recollection images. Wording parallels the mock in places but also follows the other family. Its reading cards refer to the Japan order. Adjacency and color grouping do not prove option boundaries. The [Siwon lecture](https://www.youtube.com/watch?v=gKzhh2ofb_k) and [Nakagawa recap](https://www.youtube.com/watch?v=7aTLCsTv0TE) yielded public slide previews, with no accessible full video or usable caption text. They support the right-turn series, the stamp topic, potato flowers and some ordered phrases. They give no matching unsolved four-slot layouts. Dependence among early posts and lectures is unknown.
+
+NihongoAZ, JapaneseAZ, TiengNhatVui and LearnJP share graphic bytes. Their 34-place vocabulary grid skips a contextual answer. Gogaku’s corrected grid identifies the missing 穴. A list beginning with 科目 and repeating 大部分 cannot be aligned merely by shifting positions. Other Chinese keys, JCode, PassJapanese, the Dcard recollections and alternate orders are recorded item by item. The [Korean poll](https://docs.google.com/forms/d/e/1FAIpQLScLklgNAvL5qbWSem0dtH8cOh4t81GDbsZUui31OOuRVHF7sQ/viewanalytics) has 17–26 responses per written row. There are 65 outright agreements, one tie including Hujiang at V2, and seven differing winners. At all 73 positions [Trilu](https://www.trilu.edu.vn/mua-thi/dap-an-jlpt-12-2026?nguon=seo-de-jlpt) lists exactly the union of the Hujiang choice and the poll winners. Treat these as potentially dependent. A popularity count carries neither the option text nor a release decision.
+
+The final acquisition rechecks still found no December Uno question series, complete N3 Telegram album, downloadable AZ paper, populated Haru result, Hujiang reading explanation or new Gokakuya edition. Linked previews and inaccessible endpoints are distinguished in the archive. Searches in Japanese, Chinese, Korean, Vietnamese and English included the welcome-party reservation, the lost pen, the temple visit, the stamp request, the photography memory comparison, weak zoo animals and learning, the circle as OFF, 置き薬 and trust, and 木と花を観察しよう with the reported deadline. No independently dated source established an author, exact excerpt, ordered distractors or the full notice. No source approved for style contains these December items. Mixed documents were preserved whole without a separate listening inquiry.
+
+## Decisions and replay
+
+The [baseline](audit_work/principal_baseline_N3_12_2026.json) was sealed before changing any sentence. Its [digest](audit_work/principal_baseline_N3_12_2026.sha256) covers the two playable task projections and a separate 73-position inventory of available translations, headwords, fragments, marked sequences and key-only gaps. Source teaching commentary is separate from question material. The [crosswalk](audit_work/crosswalk_N3_12_2026.json) records the dated accounts, competing keys, position-specific assessment and ten retained reconstructions. Its sequence numbers join the 73 entries in the frozen source inventory.
+
+The ledger records two task commands and ten reconstructed stems. The public differences cover those same twelve departures. Numbered vocabulary headwords and numbered composition fragments retain their option identities. Moving worked constituents into slots, removing the worked underline and restoring the composition command's underline are explicit. There is no alteration to a source reading, answer digit or numbered bank in the selected projection. Neither solution furniture, marginal folios, watermarks nor inline teaching glosses are printed prompts. Incomplete explanations and grids are retained as evidence only. No further layout correction or override was applied.
+
+Page 3 in each of the approved July and December 2025 N3 scans supports the vocabulary instruction. Physical pages 8 and 9 respectively support the composition instruction, the underline and えらびなさい. Both scans were matched to their SHA-256s. The comparable question frames, partial front design and horizontal proportions are editorial scaffolding. Neither a cover code nor an original page count is inferred. The matching desk examples in those scans cannot establish this December example. July 2026 even contains a different worked example. Its 21 option-bearing rows include one example and 20 scored items.
+
+| Question | Key | Grounds for the edition |
+| --- | --- | --- |
+| V16 | 1 | Expecting a reply implies knocking. The Chinese address cannot distinguish さん from a title. Uno’s たたかいた conflicts with both the headword and the door collocation. |
+| V18 | 1 | An extra errand on a bookshop trip calls for ついでに. The mock’s bank puts に outside the blank. |
+| V20 | 2 | 穴があく accounts for losing money. Image 7 carries the context, 8 the choices. The sock version replaces the last option. |
+| V22 | 4 | Lack of information motivates a more detailed explanation. Images 8–9 give mixed kana and kanji forms. Print spelling remains uncertain. |
+| V24 | 2 | 工夫 changes the method of preparation. 活用 presupposes a method to use. The poll favors 3 by 13 to 4, but the matching text supports 2. |
+| G14 | 1 | Rule continues from 4 to 場合 and stops before は. The mark is on の. |
+| G15 | 3 | The rule continues from 2 to のために. Siwon groups 娘の／ために differently. The numbered image places 娘 alone at the mark. |
+| G16 | 2 | Hypothesis then venue, followed by capacity. 30人 continues to ぐらい, excluding 入れる. |
+| G17 | 4 | Rain explains the wait. The marked fragment wraps at 駅 and the final one ends at のが. |
+| G18 | 1 | The first segment せっかく is marked before the wrap. The last ends at と思ったが. Preserve the kana in きた. |
+
+The five even-numbered items from V16 to V24 use back-translations with the four Japanese choices from the explanations. Alternate Japanese forms remain possible. The [public cases](../../../N3/N3_12_2026/unresolved_cases_N3_12_2026.jsonl) retain ten provisional reconstructions, two further disputes and eleven gaps, including the missing example. No case is closed by a vote. The passage gaps matter independently of answer positions. The stamp essay, four short texts, two longer selections, extended text and activity notice lack complete support for their passage boundaries, questions and options.
+
+The [two blind reviewers](audit_work/star_blind_reviews_N3_12_2026.json) saw the same unmarked input in separate contexts. Both gave 2314, 1432, 4123, 3142 and 1432. For worked positions 3, 3, 3, 3 and 1 these give 13241. The rejected sets have damaged rules or different fragment boundaries in every row and cannot authenticate these placements. The worked marks establish only the practice reconstruction. The five orders remain held with null published order. [Fresh blind review](audit_work/blind_key_review_N3_12_2026.json) independently matched 10/10 keys and 5/5 worked orders. The separate count of matches to published orders is zero because all five order fields are null. No post-review content changes were made.
+
+Method 3 uses known_reconstruction. Count each of the 73 missing intact questions once, including the ten usable rows that lack a Japanese prompt or unfilled question. Count the cloze, four short pieces, two medium pieces, long piece and notice separately. These 82 missing units yield 820 concern points and index 1820. No extra charge for an uncertain feature of those rows, a possible example, or the missing rubrics. The grids establish both sequences without a contradictory claimed full extent in the principal. The 201-owner historical assessment and the two earlier December decisions remain unchanged.
+
+## Rubi and installation
+
+No attached source reading was visible in the selected rows. That observation cannot establish a count for the original exam. The [source check](audit_work/source_ruby_inspection_N3_12_2026.json), candidate queue, scope windows, per-occurrence review and [coverage calculations](rubi_coverage_N3_12_2026.json) retain the evidence. July 2026 and July 2024 N3 were parity controls for the 58-feature model. Of 94 scored candidates, 20 groups cover 37 of 141 kanji occurrences. Vocabulary uses 5 of 26 allowed kanji within 郵便局に and 作り方を. Grammar uses 32 of 32. The remaining 21 were left unused. All vocabulary choices, unidentified context, replacement slots and the context-dependent reading of 入れる remain protected. The late poll update changed no candidate, review or selected span.
+
+Both four-page variants were visually checked in full. The two covers name the reconstruction method and show standard timing only for reference. Each booklet has one body page numbered 1. V22 wraps before ほしいです. G16 shows one rule followed by three on the next line. G18 puts the star first. Question frames, the unboxed heading numbers, all 40 options, underlines, readings, footer and margins were checked. No missing character, clipping, answer displacement or ruby collision was observed.
+
+See [verification](verification_N3_12_2026.json) for the exact installed hashes, browser checks and regressions. The [replay guide](../../../README.md#december-2026-replay-files) and [renderer instructions](../../../../pdf-render/README.md#december-2026-written-editions) use the maintained inputs. No scratch script is required to reproduce the release. The locale update changes cache tokens on earlier pages. No prior question, progress binding, PDF, font, review text or assessment changed. December enters the N3 catalog immediately before July 2026, moving that row and the final sample down one place. No external release was made.

@@ -317,7 +317,7 @@
       "status": "included",
       "edition": "base",
       "release_pdf": "output/N2_12_2024.base.pdf",
-      "release_sha256": "254fad48a8efd30fda918b3f024d9aaff7e93fda14162511cca26f2585b895a9",
+      "release_sha256": "0228c43e4e7df5eb431b630f1aa16e90bdee25eb349fb3b42d83ff61ff58cbab",
       "generation": "modern-2010",
       "public_level": "N2",
       "sitting": {
@@ -810,7 +810,7 @@
       "status": "included",
       "edition": "base",
       "release_pdf": "output/N1_set_2011_2012.workbook.pdf",
-      "release_sha256": "709b0c6ecf52538f5a2755d28af8a65218817eb18159b0bd2391d327cfbf3b95",
+      "release_sha256": "a0ef1c8c49b5436d5133f924ee51821013d8433007111f7df517ecd9dd338720",
       "content_kind": "practice_set",
       "legacy_unit": "N1_07_2011",
       "legacy_sitting": {
@@ -1042,7 +1042,7 @@
       "status": "included",
       "edition": "base",
       "release_pdf": "output/N1_2018.workbook.pdf",
-      "release_sha256": "b1d866bb8b0ec913736ee83b290b019e2b1ad387d6c7e63ca3471135ab88c5e6",
+      "release_sha256": "ca42d81750b52442da15e4c4c8ee346d58520925c34036816a19599ee1a42d19",
       "content_kind": "workbook",
       "legacy_sitting": {
         "year": 2016,
@@ -1120,7 +1120,7 @@
       "status": "included",
       "edition": "base",
       "release_pdf": "output/N2_2012.workbook.pdf",
-      "release_sha256": "f5d1e5166c022f75e2a5004535d0b59fdfb09a90247a954c92a519e7966b06b3",
+      "release_sha256": "f73e8372e00d0295ef4bb2ad3c1de9c7a85b5ecc68c9b67173dbf9f94e97b3ec",
       "content_kind": "workbook",
       "legacy_sitting": {
         "year": 2011,
@@ -1338,7 +1338,7 @@
       "status": "included",
       "edition": "base",
       "release_pdf": "output/N2_2018.workbook.pdf",
-      "release_sha256": "b505bf5d3eacabbf95d15bde7dd02cc0710149329819e5a21cf3e083f75345b2",
+      "release_sha256": "f1dd3c56de70c446d83b31a5d34e7247ee154139e978c24ef279d28906640577",
       "content_kind": "workbook",
       "legacy_sitting": {
         "year": 2016,
@@ -1416,7 +1416,7 @@
       "status": "included",
       "edition": "base",
       "release_pdf": "output/N3_set_2011_2012.workbook.pdf",
-      "release_sha256": "267f6a505347c876ecb8f65f9df1b41ead0dab3682442c008550f53084d148c0",
+      "release_sha256": "5c825b0d78c0e456af5ec15fe8a01c4be26dbdb6cfcde5d04ff596da3bf8dc9d",
       "content_kind": "practice_set",
       "legacy_unit": "N3_07_2011",
       "legacy_sitting": {
@@ -1646,7 +1646,7 @@
       "status": "included",
       "edition": "base",
       "release_pdf": "output/N3_2018.workbook.pdf",
-      "release_sha256": "aa18be055a5ed5439e5315286a9e880418dd1edb6e9f4ed22315039334cfce0f",
+      "release_sha256": "9cdd7a2840a3d5986ec83dde1b7ffbe7fb63593f0051e73d02dd4936a164a188",
       "content_kind": "workbook",
       "legacy_sitting": {
         "year": 2016,
@@ -1724,7 +1724,7 @@
       "status": "included",
       "edition": "base",
       "release_pdf": "output/N4_2012.workbook.pdf",
-      "release_sha256": "373a72e0244fcafbed1730baac3d685286afa3fc9b678e867b29d89d700bf2f3",
+      "release_sha256": "98b37f5a597dadd8c28c31fc1dcdfb7ddc83aecc54a1ee583b22e977cd93c80a",
       "content_kind": "workbook",
       "legacy_sitting": {
         "year": 2012,
@@ -1786,7 +1786,7 @@
       "status": "included",
       "edition": "base",
       "release_pdf": "output/N4_2018.workbook.pdf",
-      "release_sha256": "a1e93399e80bbeb5f0ba34b90a20a38222603cb6d30d58cd5669af54c145db6e",
+      "release_sha256": "d89de0767fd91296ca546eb87bdcb10f80c4d5c0db213a9ef694481e69aacdc1",
       "content_kind": "workbook",
       "legacy_sitting": {
         "year": 2018,
@@ -1834,7 +1834,7 @@
       "status": "included",
       "edition": "base",
       "release_pdf": "output/N5_2012.workbook.pdf",
-      "release_sha256": "4903addd31db518bca49afe63f421b47d804a9fcf0fd00b9a2ed46455eb10d17",
+      "release_sha256": "123082f80bf779021c225817b80c6347d590ffae74e097c8e92f9cfe37eda8a1",
       "content_kind": "workbook",
       "legacy_sitting": {
         "year": 2010,
@@ -1870,7 +1870,7 @@
       "status": "included",
       "edition": "base",
       "release_pdf": "output/N5_2018.workbook.pdf",
-      "release_sha256": "085af9f225d94e5cc1091a93227023be44bb42020b1cabdd34ed4a63c3f01b58",
+      "release_sha256": "026df2e0afbb9a846513ed5576f6a454e606c426a5eee35b2d60388a3c125d28",
       "content_kind": "workbook",
       "legacy_sitting": {
         "year": 2018,
@@ -3452,9 +3452,23 @@
       "status": "included",
       "edition": "restored",
       "release_pdf": "output/N2_12_2026.restored.pdf",
-      "release_sha256": "5939fc20655c5c5d5d549aa24d615d5f8f8fffb819e1d36827ed8386cc2c3c06",
+      "release_sha256": "dc3abe6eac2151492d08cdf3c2979ede818c37072611c7b844d5f608027a0e7a",
       "generation": "modern-2010",
       "public_level": "N2",
+      "sitting": {
+        "year": 2026,
+        "month": 12
+      },
+      "content_kind": "calendar"
+    },
+    {
+      "unit": "N3_12_2026",
+      "status": "included",
+      "edition": "restored",
+      "release_pdf": "output/N3_12_2026.restored.pdf",
+      "release_sha256": "e439622d93003a31ca29916fe6d30fdc04b3e049174e3768643eed62e3ee9111",
+      "generation": "modern-2010",
+      "public_level": "N3",
       "sitting": {
         "year": 2026,
         "month": 12

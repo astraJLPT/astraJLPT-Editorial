@@ -689,5 +689,116 @@
     "baseline_git": "b7eda990ce74a7b3711e962131c5a07b71f9d11e",
     "sample_timers": "The 2009 N1 and N2 samples default to 63 and 56 minutes. Each sample records the revision used for its character counts.",
     "browser_storage": "Existing timers keep their saved limits. Choosing “use exam limit” applies the current default and preserves elapsed time."
+  },
+  "december_n3_written_20261217": {
+    "baseline_git": "c393a698cf2abbc5f1cae5671278bf1ec7d753e6",
+    "unit": "N3_12_2026",
+    "owners": 204,
+    "paired_pdf_files": 408,
+    "canonical_questions": 16935,
+    "modern": {
+      "owners": 125,
+      "questions": 8366,
+      "complete": 118,
+      "partial": 2,
+      "samples": 5
+    },
+    "release": "rubi-december-20261217-v1",
+    "annotation_release": "rubi-december-20261217-v1",
+    "coverage": "Partial practice reconstruction of five vocabulary and five grammar questions. No continuous text, reading tasks or worked example available.",
+    "principal": "25 original Hujiang JPEGs in additional-assets/principals/N3_12_2026/. The folder README lists the files in article order. Review citations link to the GitHub images.",
+    "assessment_method": 3,
+    "uncertainty_index": 1820,
+    "reviewed_ledger_edits": 12,
+    "principal_differences": 12,
+    "cases": {
+      "provisional": 10,
+      "unresolved": 13
+    },
+    "star_orders_held": 5,
+    "publication": "local_only",
+    "audit": "editorial-json/private/N3/N3_12_2026/editorial_audit.md",
+    "verification": "editorial-json/private/N3/N3_12_2026/verification_N3_12_2026.json",
+    "active_source_files": 181,
+    "excluded_source_files": 51
+  },
+  "december_n2_practice_review_20261217": {
+    "baseline_git": "14220b50af13b771e3f67f8b4aecb11f98ac31e0",
+    "unit": "N2_12_2026",
+    "authority": "The owner approved three proposed underline repairs and a correction to the D022 register description. The three implemented spans remain open for review.",
+    "questions": 71,
+    "grades_changed": 0,
+    "star_orders_changed": 0,
+    "uncertainty_index": 1035,
+    "reviewed_ledger_edits": 21,
+    "principal_differences": 26,
+    "cases": {
+      "provisional": 7,
+      "unresolved": 3
+    },
+    "publication": "local_only",
+    "audit": "editorial-json/private/N2/N2_12_2026/editorial_audit.md",
+    "verification": "editorial-json/private/N2/N2_12_2026/release_verification_N2_12_2026.json"
+  },
+  "shared_paper_fonts_20261218": {
+    "baseline_git": "e44dc77ff2fffbc9d4d8b0da7b0ec95e9fc1ec29",
+    "release_sha256": "ab42408cca2891fa98a84eb0a4ed9f2c1f11abf450eb417e52f9ea4ab66699a5",
+    "owners": 204,
+    "profiles": {
+      "linked_pages": 423,
+      "reader_stylesheets": 23,
+      "all_stylesheets": 25
+    },
+    "paper_woff2": {
+      "sources": 26,
+      "files": 25,
+      "bytes": 9545128,
+      "supplements": 0,
+      "reserved_face_codepoints": 325
+    },
+    "all_woff2": {
+      "before": 17653808,
+      "after": 9698824,
+      "unchanged_interface_bytes": 153696
+    },
+    "website_bytes": {
+      "before": 890091859,
+      "after": 882116045
+    },
+    "benchmark": {
+      "path": "pdf-render/contracts/paper-font-benchmark.json",
+      "sha256": "6b61406d0aa2f326e8c34cdc29249a180ea627faf1da00712a5ac839cde626a0"
+    },
+    "choice": "Single shared Ryumin for Japanese, Latin and numerals. Preserve Kyokasho body and choice roles on 63 readers. Keep intentional Ryumin for the narrow roles on 24 of them.",
+    "workflow": "See pdf-render/README.md for admission, native regeneration and browser comparisons. Earlier December and role-trimming entries describe their respective checkpoints.",
+    "scope": "Only versioned paper profile references changed in site HTML. No change to reader scripts, grades, saved progress, editorial sources, N3 partial coverage, principal images, PDFs or interface fonts.",
+    "publication": "local_only"
+  },
+  "workbook_covers_20261218": {
+    "baseline_git": "659060cf725cf42f91f319d428ec994fbc46a5e7",
+    "release_sha256": "d439975d79a4d89a5841f90eac1a8b63080b57a0be4978beaf8cac385b265926",
+    "units": [
+      "N1_set_2011_2012",
+      "N1_workbook_2018",
+      "N2_workbook_2012",
+      "N2_workbook_2018",
+      "N3_set_2011_2012",
+      "N3_workbook_2018",
+      "N4_workbook_2012",
+      "N4_workbook_2018",
+      "N5_workbook_2012",
+      "N5_workbook_2018"
+    ],
+    "booklets_per_variant": 16,
+    "pdfs": 20,
+    "thumbnails": 10,
+    "readers": 10,
+    "website_bytes": {
+      "before": 882116045,
+      "after": 879201913
+    },
+    "rendering": "The eight standalone editions use the printed workbook times. The two expanded sets retain untimed practice labels. All ten use the native modern booklet geometry and count the compiled body pages.",
+    "scope": "Each regular PDF supplies the level card PNG. Only the two PDF hashes changed in each reader. The catalogs, samples, partial editions, principal files and official downloads are unchanged.",
+    "publication": "local_only"
   }
 }

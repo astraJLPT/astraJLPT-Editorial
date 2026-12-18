@@ -12,6 +12,7 @@ import argparse,hashlib,html,json,re
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import RecordingPen
+from fontTools.cffLib.transforms import desubroutinizeCharString
 ROOT=Path(__file__).resolve().parents[2]
 SITE=ROOT/'astraJLPT'
 # The shared faces use corpus-wide trimming. reader_font_extensions reproduces
@@ -74,18 +75,33 @@ def corpora(site,names=TARGETS):
     return result
 
 
-def verify_subset(original,candidate,characters):
+def cff_program(font,name):
+    """Compare Type 2 operators (including stems and masks) independently of subr numbers."""
+    glyph=font['CFF '].cff.topDictIndex[0].CharStrings[name]
+    desubroutinizeCharString(glyph)
+    # CFF writers omit explicit defaults, e.g. BlueShift=7 and BlueFuzz=1.
+    values={**glyph.private.defaults,**glyph.private.rawDict}
+    values.pop('Subrs',None)
+    return glyph.program,values
+
+
+def verify_subset(original,candidate,characters,*,index=0):
     """Check retained glyph outlines, advances, hint programs and line metrics."""
-    with TTFont(BytesIO(original)) as old,TTFont(BytesIO(candidate)) as new:
+    with TTFont(BytesIO(original),fontNumber=index) as old,TTFont(BytesIO(candidate)) as new:
         a=old.getBestCmap();b=new.getBestCmap();required=set(a)&set(characters)
         if not required<=set(b):raise ValueError('Required glyph coverage lost')
         if any(a[cp]!=glyph for cp,glyph in b.items()):raise ValueError('Character mapping changed')
         glyphs=new.getGlyphOrder()
         if not set(glyphs)<=set(old.getGlyphOrder()):raise ValueError('Unexpected replacement glyph')
+        for tag in ('fpgm','prep','cvt '):
+            if tag in old and old.getTableData(tag)!=new.getTableData(tag):
+                raise ValueError('Changed global hint programs: '+tag)
         left=old.getGlyphSet();right=new.getGlyphSet()
         for name in glyphs:
             p=RecordingPen();q=RecordingPen();left[name].draw(p);right[name].draw(q)
             if p.value!=q.value:raise ValueError('Glyph outline changed: '+name)
+            if 'CFF ' in old and cff_program(old,name)!=cff_program(new,name):
+                raise ValueError('CFF program or hints changed: '+name)
             for table in ('hmtx','vmtx'):
                 if table in old and old[table][name]!=new[table][name]:raise ValueError('Glyph advance changed: '+name)
             if 'glyf' in old:
@@ -98,15 +114,18 @@ def verify_subset(original,candidate,characters):
         return {'required_characters':len(required),'retained_characters':len(b),'glyphs_before':len(old.getGlyphOrder()),'glyphs_after':len(glyphs),'outlines_advances_and_line_metrics_equal':True}
 
 
-def subset_payload(payload,characters):
-    font=TTFont(BytesIO(payload),recalcTimestamp=False)
-    options=subset.Options();options.flavor='woff2';options.layout_features=['*'];options.recalc_timestamp=False;options.glyph_names=True
+def subset_payload(payload,characters,*,options=None,index=0):
+    font=TTFont(BytesIO(payload),fontNumber=index,recalcTimestamp=False)
+    if options is None:
+        options=subset.Options()
+        options.notdef_outline=True
+    options.flavor='woff2';options.layout_features=['*'];options.recalc_timestamp=False;options.glyph_names=True
     # Retain stable names for unencoded layout glyphs when GIDs are compacted.
     if 'glyf' in font and font['post'].formatType==3.0:
         font['post'].formatType=2.0;font['post'].extraNames=[];font['post'].mapping={}
     worker=subset.Subsetter(options=options);worker.populate(unicodes=characters);worker.subset(font)
     font.flavor='woff2';out=BytesIO();font.save(out);font.close()
-    candidate=out.getvalue();proof=verify_subset(payload,candidate,characters)
+    candidate=out.getvalue();proof=verify_subset(payload,candidate,characters,index=index)
     if len(candidate)>len(payload):return payload,proof
     return candidate,proof
 
@@ -114,9 +133,16 @@ def subset_payload(payload,characters):
 def prepare(site=SITE,names=TARGETS):
     """Prepare fonts and exact URL-hash updates without writing any file."""
     site=Path(site);bindings=corpora(site,names);outputs={};fonts=[]
+    pinned=json.loads((ROOT/'pdf-render/contracts/reader-font-roles.json').read_bytes()).get('faces',{})
     for name in sorted(bindings):
         target='assets/fonts/'+name;original=(site/target).read_bytes();binding=bindings[name]
+        if name in pinned:
+            if digest(original)!=pinned[name]['sha256']:
+                raise ValueError('Changed shared font. Rebuild from native sources: '+name)
+            binding['characters'].update(map(ord,pinned[name]['characters']))
         candidate,proof=subset_payload(original,binding['characters'])
+        if name in pinned and candidate!=original:
+            raise ValueError('Native rebuild required for shared font: '+name)
         if candidate!=original:outputs[target]=candidate
         fonts.append({'path':target,'pages':binding['pages'],'before_bytes':len(original),'after_bytes':len(candidate),'input_sha256':digest(original),'output_sha256':digest(candidate),'corpus_sha256':digest(json.dumps(sorted(binding['characters'])).encode()),**proof})
     for css in (site/'assets').glob('fonts*.css'):

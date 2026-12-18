@@ -1,0 +1,4360 @@
+{
+  "unit": "N3_12_2026",
+  "method": "Join positions 1–73 to source_inventory in the frozen principal baseline by sequence. V1–35 precede G1–38. Reading starts at G23. All digits belong to the indicated source order. Only ten rows have a local_id and a release. The others lack sufficient wording, context or choices.",
+  "archive_comparison_sha256": "1052dabde82cf0c99d9b7b793618f935035f5868be72dca3433e5874d3a824a7",
+  "poll_sha256": "878755daf30b88f9a17a21d6f92eca18187053506c25e6f903ff03f7e8d1b4ae",
+  "limits": [
+    "Hujiang contexts are English summaries of Chinese explanations. option_heads follow the first spelling in its numbered glosses. Solved STAR images are reconstructions with numbered underlines. No print custody.",
+    "Uno detailed cards switch to the domestic Japan sequence for reading. Visual group boundaries and ≒ signs are normalized. Pink blocks separated by ｜ in rows 49–53 are visual groups and do not by themselves show four slot boundaries.",
+    "PassJapanese '?' means disagreement, trailing '?' provisional. JCode '*' and Gogaku '※' or '*' mark provisional or disputed entries. Gogaku order is original Dec 6, updated Dec 6, Dec 7. Initial V20 is missing by the provider’s later correction.",
+    "Yingri and Luyện thi publish only 314412 for the first eight. No missing positions assigned. Dcard items are unnumbered keyword associations."
+  ],
+  "rows": [
+    {
+      "sequence": 1,
+      "booklet": "V",
+      "number": 1,
+      "task": 1,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "右折 → うせつ",
+        "key": null,
+        "explanation": "解説 : 右に曲がること。「右折」は「うせつ」と読む。2026年7月には漢字表記の問題にも出題された。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 1,
+        "colour": "red",
+        "target": "右折 うせつ",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": null,
+      "Dcard": {
+        "image": 2,
+        "possible_target": "右折"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/01.jpg"
+        ],
+        "context_summary": "Turn right at an intersection."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 1,
+        "field_id": 1585633399,
+        "label": "1번",
+        "votes": [
+          3,
+          4,
+          10,
+          5
+        ],
+        "answers": 22,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "右折 uses the on readings う and せつ. させつ means 左折. The other proposed readings are unknown.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 2,
+      "booklet": "V",
+      "number": 2,
+      "task": 1,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "列 → れつ",
+        "key": null,
+        "explanation": "解説 : 「列」は「れつ」と読み、並んだ人や物のまとまりを表す。「列に並ぶ」という形でも使う。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 1,
+        "colour": "red",
+        "target": "列 れつ",
+        "key": 1
+      },
+      "PassJapanese": "1?",
+      "JCode": "1*",
+      "Gogaku": [
+        "1",
+        "1",
+        "1※"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": null,
+      "Dcard": {
+        "image": 2,
+        "possible_target": "列"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/01.jpg"
+        ],
+        "context_summary": "Queue with friends."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 2,
+        "field_id": 1985966265,
+        "label": "2번",
+        "votes": [
+          8,
+          8,
+          2,
+          0
+        ],
+        "answers": 18,
+        "plurality": [
+          1,
+          2
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "列 reads れつ for a queue.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 3,
+      "booklet": "V",
+      "number": 3,
+      "task": 1,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "預けて → あずけて",
+        "key": null,
+        "explanation": "解説 : 「預けて」は「あずける」のて形で「あずけて」と読む。荷物などを人に保管してもらうときに使う。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 1,
+        "colour": "red",
+        "target": "預けて あずけて",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": null,
+      "Dcard": {
+        "image": 2,
+        "possible_target": "預ける"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/01.jpg",
+          "Hujiang/1444101/02.jpg"
+        ],
+        "context_summary": "Deposit luggage before going out."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 3,
+        "field_id": 912036412,
+        "label": "3번",
+        "votes": [
+          2,
+          1,
+          1,
+          14
+        ],
+        "answers": 18,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "預ける gives あずけて.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 4,
+      "booklet": "V",
+      "number": 4,
+      "task": 1,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "経営 → けいえい",
+        "key": null,
+        "explanation": "解説 : 会社や店などを運営すること。「経営」は「けいえい」と読み、「けい」「えい」の長音に注意する。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 1,
+        "colour": "red",
+        "target": "経営 けいえい",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": null,
+      "Dcard": {
+        "image": 2,
+        "possible_target": "経営"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/02.jpg"
+        ],
+        "context_summary": "Father runs a small company."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 4,
+        "field_id": 124070286,
+        "label": "4번",
+        "votes": [
+          0,
+          2,
+          1,
+          16
+        ],
+        "answers": 19,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "経営 is けいえい.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 5,
+      "booklet": "V",
+      "number": 5,
+      "task": 1,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "必要 → ひつよう",
+        "key": null,
+        "explanation": "解説 : なくてはならないことを表す。「必要」は「ひつよう」と読み、「よう」の長音を落とさない。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 1,
+        "colour": "red",
+        "target": "必要 ひつよう",
+        "key": 1
+      },
+      "PassJapanese": "1",
+      "JCode": "1",
+      "Gogaku": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": null,
+      "Dcard": {
+        "image": 2,
+        "possible_target": "必要"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/02.jpg"
+        ],
+        "context_summary": "Which is needed?"
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 5,
+        "field_id": 626403368,
+        "label": "5번",
+        "votes": [
+          15,
+          3,
+          0,
+          0
+        ],
+        "answers": 18,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "必要 is ひつよう. The mora つ is pronounced in full.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 6,
+      "booklet": "V",
+      "number": 6,
+      "task": 1,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "妻 → つま",
+        "key": null,
+        "explanation": "解説 : 「妻」は「つま」と読み、配偶者である女性を表す。一字の訓読みを確認する問題。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 1,
+        "colour": "red",
+        "target": "妻 つま",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        "2",
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": null,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/02.jpg"
+        ],
+        "context_summary": "Wife has gone out."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 6,
+        "field_id": 930813697,
+        "label": "6번",
+        "votes": [
+          2,
+          16,
+          0,
+          0
+        ],
+        "answers": 18,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "妻 is つま.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 7,
+      "booklet": "V",
+      "number": 7,
+      "task": 1,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "厚い → あつい",
+        "key": null,
+        "explanation": "解説 : 「厚い」は「あつい」と読み、厚みがあること。天気が暑いときの「暑い」、物の温度が高いときの「熱い」と区別する。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 1,
+        "colour": "red",
+        "target": "厚い あつい",
+        "key": 3
+      },
+      "PassJapanese": "3?",
+      "JCode": "3*",
+      "Gogaku": [
+        "3",
+        "3",
+        "3※"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": null,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/02.jpg",
+          "Hujiang/1444101/03.jpg"
+        ],
+        "context_summary": "Thick meat."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 7,
+        "field_id": 1216440081,
+        "label": "7번",
+        "votes": [
+          5,
+          1,
+          11,
+          1
+        ],
+        "answers": 18,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "厚い is あつい for thickness.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 8,
+      "booklet": "V",
+      "number": 8,
+      "task": 1,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "後半 → こうはん",
+        "key": null,
+        "explanation": "解説 : 全体を二つに分けた後の部分。「後半」は「こうはん」と読み、「こう」の長音に注意する。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 1,
+        "colour": "red",
+        "target": "後半 こうはん",
+        "key": 1
+      },
+      "PassJapanese": "1?",
+      "JCode": "1*",
+      "Gogaku": [
+        "1",
+        "1",
+        "1※"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": null,
+      "Dcard": {
+        "image": 2,
+        "possible_target": "後半"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/03.jpg"
+        ],
+        "context_summary": "Interesting second half of a film."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 8,
+        "field_id": 1465672528,
+        "label": "8번",
+        "votes": [
+          3,
+          6,
+          5,
+          5
+        ],
+        "answers": 19,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "後半 is こうはん.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 9,
+      "booklet": "V",
+      "number": 9,
+      "task": 2,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "せいかく → 性格",
+        "key": 3,
+        "explanation": "解説 : 性質や人柄を表す「せいかく」は「性格」。木へんのある「格」を選び、「各」と取り違えない。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 2,
+        "colour": "red",
+        "target": "性格",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "Dcard": {
+        "image": 3,
+        "possible_target": "性格"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/04.jpg"
+        ],
+        "context_summary": "Itō’s cheerful personality."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 9,
+        "field_id": 1644279034,
+        "label": "9번",
+        "votes": [
+          0,
+          3,
+          15,
+          0
+        ],
+        "answers": 18,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "性格 is personality.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 10,
+      "booklet": "V",
+      "number": 10,
+      "task": 2,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "かんけい → 関係",
+        "key": 4,
+        "explanation": "解説 : 物事や人のつながりを表す「かんけい」は「関係」。「関」と「間」の字形を見分ける。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 2,
+        "colour": "red",
+        "target": "関係",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/04.jpg"
+        ],
+        "context_summary": "Relations between two countries improve."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 10,
+        "field_id": 272158538,
+        "label": "10번",
+        "votes": [
+          1,
+          2,
+          1,
+          14
+        ],
+        "answers": 18,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "関係 describes relations between countries.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 11,
+      "booklet": "V",
+      "number": 11,
+      "task": 2,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "てきとう → 適当",
+        "key": 2,
+        "explanation": "解説 : 「てきとう」は「適当」。「適当な運動」では、程度がちょうどよく、ふさわしいという意味で使われている。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 2,
+        "colour": "red",
+        "target": "適当",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        "2",
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/04.jpg"
+        ],
+        "context_summary": "Appropriate exercise for health."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 11,
+        "field_id": 1657474081,
+        "label": "11번",
+        "votes": [
+          2,
+          15,
+          0,
+          1
+        ],
+        "answers": 18,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "適当 suits an appropriate amount of exercise. 適度 is close in sense but reads てきど.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 12,
+      "booklet": "V",
+      "number": 12,
+      "task": 2,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "まもって → 守って",
+        "key": 3,
+        "explanation": "解説 : 「まもって」は「守って」で、動詞「守る」のて形。大切に保つことや、規則などに従うことを表す。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 2,
+        "colour": "red",
+        "target": "守って",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "Dcard": {
+        "image": 4,
+        "possible_target": "守る"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/04.jpg",
+          "Hujiang/1444101/05.jpg"
+        ],
+        "context_summary": "Suzuki protected me."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 12,
+        "field_id": 382096840,
+        "label": "12번",
+        "votes": [
+          0,
+          0,
+          17,
+          1
+        ],
+        "answers": 18,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "守って comes from 守る. Suzuki protects the speaker.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 13,
+      "booklet": "V",
+      "number": 13,
+      "task": 2,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "かねつ → 加熱",
+        "key": 4,
+        "explanation": "解説 : 「かねつ」は「加熱」。熱を加えるので「加」を使い、変化の「化」と区別する。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 2,
+        "colour": "red",
+        "target": "加熱",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "Dcard": {
+        "image": 3,
+        "possible_target": "加熱"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/05.jpg"
+        ],
+        "context_summary": "Heat food before eating."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 13,
+        "field_id": 690033338,
+        "label": "13번",
+        "votes": [
+          1,
+          1,
+          2,
+          14
+        ],
+        "answers": 18,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "加熱 means applying heat. 過熱 is overheating.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 14,
+      "booklet": "V",
+      "number": 14,
+      "task": 2,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "おもに → 主に",
+        "key": 1,
+        "explanation": "解説 : 「おもに」は「主に」。「主」を使い、中心となるものや割合の多いものを示す副詞。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 2,
+        "colour": "red",
+        "target": "主に",
+        "key": 1
+      },
+      "PassJapanese": "1?",
+      "JCode": "1*",
+      "Gogaku": [
+        "1",
+        "1",
+        "1※"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "Dcard": {
+        "image": 3,
+        "possible_target": "主に"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/05.jpg"
+        ],
+        "context_summary": "Factory mainly makes machines for export."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 14,
+        "field_id": 1647322810,
+        "label": "14번",
+        "votes": [
+          7,
+          3,
+          3,
+          5
+        ],
+        "answers": 18,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "主に means principally.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 15,
+      "booklet": "V",
+      "number": 15,
+      "task": 3,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "土地",
+        "key": 3,
+        "explanation": "解説 : 「土地」は「とち」。建物を建てるために買うものという文脈から選ぶ。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 3,
+        "colour": "red",
+        "target": "土地",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "Dcard": {
+        "image": 3,
+        "possible_target": "土地"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/06.jpg"
+        ],
+        "context_summary": "Bought land by a station and built a house on it."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 15,
+        "field_id": 1717468761,
+        "label": "15번",
+        "votes": [
+          1,
+          1,
+          16,
+          0
+        ],
+        "answers": 18,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "土地 denotes a plot that can be bought and built on.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 16,
+      "booklet": "V",
+      "number": 16,
+      "task": 3,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "ドアをたたいた",
+        "key": 1,
+        "explanation": "解説 : 「たたいた」は「たたく」のた形。「ドアをたたく」で、ドアをノックすることを表す。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 3,
+        "colour": "red",
+        "target": "たたかいた",
+        "key": 1
+      },
+      "PassJapanese": "1",
+      "JCode": "1",
+      "Gogaku": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "Dcard": {
+        "image": 3,
+        "possible_target": "叩く"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/06.jpg"
+        ],
+        "context_summary": "Knocked repeatedly on Takahashi-sensei’s door without a response.",
+        "option_heads": [
+          "たたいた",
+          "ふいた",
+          "なでた",
+          "つつんだ"
+        ],
+        "option_positions_different_from_practice": [
+          2,
+          3,
+          4
+        ]
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 16,
+        "field_id": 181606173,
+        "label": "16번",
+        "votes": [
+          14,
+          0,
+          1,
+          3
+        ],
+        "answers": 18,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "Door knocking prompts a reply.",
+      "local_id": "vocab-q016",
+      "release": {
+        "stem": "高橋さんの部屋のドアを何度も（　）が、返事がなかった。",
+        "options": [
+          "たたいた",
+          "ふいた",
+          "なでた",
+          "つつんだ"
+        ],
+        "key": 1,
+        "rationale": "Back-translate the Chinese context and keep the four numbered Japanese headwords. Repeated knocks explain the expected reply. ふいた could mean wiping the door, which would give no reason to expect an answer. なでた and つつんだ fail on the same cue. The dated ドアをたたいた supports たたいた over Uno’s anomalous たたかいた."
+      }
+    },
+    {
+      "sequence": 17,
+      "booklet": "V",
+      "number": 17,
+      "task": 3,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "もう一度確認",
+        "key": 4,
+        "explanation": "解説 : 「確認」は「かくにん」。間違いがないか確かめること。「もう一度確認する」は再び確かめるという意味。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 3,
+        "colour": "red",
+        "target": "確認",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/06.jpg",
+          "Hujiang/1444101/07.jpg"
+        ],
+        "context_summary": "Check again that the passport is in the bag before leaving."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 17,
+        "field_id": 1871404805,
+        "label": "17번",
+        "votes": [
+          1,
+          1,
+          0,
+          16
+        ],
+        "answers": 18,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "確認 is checking for a passport before leaving.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 18,
+      "booklet": "V",
+      "number": 18,
+      "task": 3,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "ついでに郵便局に",
+        "key": 1,
+        "explanation": "解説 : 「ついでに」は、あることをする機会に別のこともするという意味。副詞として単独でも使え、ここでは郵便局にも寄る文脈。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 3,
+        "colour": "red",
+        "target": "ついでに",
+        "key": 1
+      },
+      "PassJapanese": "1?",
+      "JCode": "1",
+      "Gogaku": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "Dcard": {
+        "image": 4,
+        "possible_target": "ついでに"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/07.jpg"
+        ],
+        "context_summary": "While going to a bookshop, could you also mail a letter at the post office?",
+        "option_heads": [
+          "ついでに",
+          "どうせ",
+          "いまにも",
+          "もしも"
+        ],
+        "option_positions_different_from_practice": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 18,
+        "field_id": 1036965808,
+        "label": "18번",
+        "votes": [
+          11,
+          0,
+          1,
+          7
+        ],
+        "answers": 19,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "ついでに introduces a secondary errand.",
+      "local_id": "vocab-q018",
+      "release": {
+        "stem": "本屋に行くとき、（　）郵便局に寄って、手紙を出してくれない？",
+        "options": [
+          "ついでに",
+          "どうせ",
+          "いまにも",
+          "もしも"
+        ],
+        "key": 1,
+        "rationale": "Back-translate the Chinese context and keep the four numbered Japanese headwords. The bookshop trip provides an occasion for a second errand. ついでに fits as a complete adverb before 郵便局に. どうせ would need a different focus, such as どうせ行くなら. There is no imminent event or hypothetical clause for いまにも or もしも."
+      }
+    },
+    {
+      "sequence": 19,
+      "booklet": "V",
+      "number": 19,
+      "task": 3,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "技術を応用して",
+        "key": 2,
+        "explanation": "解説 : 「応用」は「おうよう」。知識や技術を別の場面に生かすこと。「技術を応用して」という形で使う。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 3,
+        "colour": "red",
+        "target": "応用",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        "2",
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Dcard": {
+        "image": 3,
+        "possible_target": "応用"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/07.jpg"
+        ],
+        "context_summary": "Phone built using computer manufacturing technology."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 19,
+        "field_id": 946442451,
+        "label": "19번",
+        "votes": [
+          1,
+          14,
+          2,
+          0
+        ],
+        "answers": 17,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "応用 means applying existing technology to a phone.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 20,
+      "booklet": "V",
+      "number": 20,
+      "task": 3,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "穴",
+        "key": 2,
+        "explanation": "解説 : 「穴」は「あな」。後ろの「あく」が手掛かりで、「穴があく」という組み合わせになる。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 3,
+        "colour": "red",
+        "target": "穴",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        null,
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/07.jpg",
+          "Hujiang/1444101/08.jpg"
+        ],
+        "context_summary": "Money fell out through a hole in a pocket.",
+        "option_heads": [
+          "傷",
+          "穴",
+          "跡",
+          "陰"
+        ],
+        "option_positions_different_from_practice": [
+          4
+        ]
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 20,
+        "field_id": 1687881153,
+        "label": "20번",
+        "votes": [
+          1,
+          14,
+          0,
+          2
+        ],
+        "answers": 17,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "A hole allows money through.",
+      "local_id": "vocab-q020",
+      "release": {
+        "stem": "ポケットに（　）があいていたので、中に入れていたお金が落ちてしまった。",
+        "options": [
+          "傷",
+          "穴",
+          "跡",
+          "陰"
+        ],
+        "key": 2,
+        "rationale": "Back-translate the Chinese context and keep the four numbered Japanese headwords. 穴があく accounts for the money falling out. 傷 would take つく, 跡 takes つく or 残る, and 陰 describes shade. The dated explanation specifically names あく."
+      }
+    },
+    {
+      "sequence": 21,
+      "booklet": "V",
+      "number": 21,
+      "task": 3,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "サンプル",
+        "key": 4,
+        "explanation": "解説 : 「サンプル」は英語の sample に由来し、見本や試供品を表す。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 3,
+        "colour": "red",
+        "target": "サンプル",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/08.jpg"
+        ],
+        "context_summary": "Request a product sample before buying."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 21,
+        "field_id": 1790728043,
+        "label": "21번",
+        "votes": [
+          0,
+          1,
+          0,
+          16
+        ],
+        "answers": 17,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "サンプル is a product sample. The speaker wants to try the product before purchase.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 22,
+      "booklet": "V",
+      "number": 22,
+      "task": 3,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "詳しく",
+        "key": 4,
+        "explanation": "解説 : 「詳しく」は「くわしく」。い形容詞「詳しい」を「詳しく」にして、細かく説明する様子などを表す。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 3,
+        "colour": "red",
+        "target": "詳しく",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "Dcard": {
+        "image": 3,
+        "possible_target": "詳しい"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/08.jpg",
+          "Hujiang/1444101/09.jpg"
+        ],
+        "context_summary": "Written information unclear, request a more detailed explanation.",
+        "option_heads": [
+          "したしく",
+          "きびしく",
+          "珍しく",
+          "詳しく"
+        ],
+        "option_positions_different_from_practice": [
+          1,
+          2,
+          3
+        ]
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 22,
+        "field_id": 1731508945,
+        "label": "22번",
+        "votes": [
+          0,
+          1,
+          1,
+          15
+        ],
+        "answers": 17,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "詳しく supplies detail where written information is inadequate.",
+      "local_id": "vocab-q022",
+      "release": {
+        "stem": "ここに書いてあることだけではよくわからないので、もう少し（　）説明してほしいです。",
+        "options": [
+          "したしく",
+          "きびしく",
+          "珍しく",
+          "詳しく"
+        ],
+        "key": 4,
+        "rationale": "Back-translate the Chinese context and keep the four numbered Japanese headwords. The reader wants detail. 詳しく説明する directly addresses what the writing failed to explain. きびしく concerns strictness, したしく familiarity, 珍しく rarity. None supplies detail."
+      }
+    },
+    {
+      "sequence": 23,
+      "booklet": "V",
+      "number": 23,
+      "task": 3,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "スタートの合図",
+        "key": 1,
+        "explanation": "解説 : 「合図」は「あいず」。動作を始めることなどを知らせるしるし。走者が待つ「スタートの合図」という文脈。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 3,
+        "colour": "red",
+        "target": "合図",
+        "key": 1
+      },
+      "PassJapanese": "1",
+      "JCode": "1",
+      "Gogaku": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "Dcard": {
+        "image": 3,
+        "possible_target": "合図"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/09.jpg"
+        ],
+        "context_summary": "Runners line up and await the signal to start."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 23,
+        "field_id": 1190684566,
+        "label": "23번",
+        "votes": [
+          16,
+          1,
+          0,
+          0
+        ],
+        "answers": 17,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "合図 signals the runners to start.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 24,
+      "booklet": "V",
+      "number": 24,
+      "task": 3,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "作り方を工夫",
+        "key": 2,
+        "explanation": "解説 : 「工夫」は「くふう」。よりよい方法を考えること。安い材料でもおいしくなるように作り方を工夫する文脈。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 3,
+        "colour": "red",
+        "target": "工夫",
+        "key": 2
+      },
+      "PassJapanese": "?",
+      "JCode": "2*",
+      "Gogaku": [
+        "2",
+        "2",
+        "2※"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Dcard": {
+        "image": 4,
+        "possible_target": "工夫"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/09.jpg"
+        ],
+        "context_summary": "Even cheap ingredients can make good food with ingenuity in preparation.",
+        "option_heads": [
+          "世話",
+          "工夫",
+          "活用",
+          "歓迎"
+        ],
+        "option_positions_different_from_practice": [
+          1,
+          3,
+          4
+        ]
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 24,
+        "field_id": 587156998,
+        "label": "24번",
+        "votes": [
+          0,
+          4,
+          13,
+          0
+        ],
+        "answers": 17,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "工夫する takes 作り方 in the dated answer. The poll favors 3. No corresponding text establishes a different four-choice bank.",
+      "local_id": "vocab-q024",
+      "release": {
+        "stem": "安い材料を使っても、作り方を（　）すれば、おいしい料理が作れる。",
+        "options": [
+          "世話",
+          "工夫",
+          "活用",
+          "歓迎"
+        ],
+        "key": 2,
+        "rationale": "Back-translate the Chinese context and keep the four numbered Japanese headwords. 作り方を工夫する means finding a better way to cook despite a low ingredient cost. 活用 requires a usable method or resource already identified. 世話 and 歓迎 cannot take 作り方 here. The dated answer explicitly says 作り方を工夫."
+      }
+    },
+    {
+      "sequence": 25,
+      "booklet": "V",
+      "number": 25,
+      "task": 3,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "もったいない",
+        "key": 3,
+        "explanation": "解説 : 「もったいない」は、まだ価値のあるものを無駄にするのを惜しむ気持ち。捨てるのは惜しいという文脈で選ぶ。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 3,
+        "colour": "red",
+        "target": "もったいない",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "Dcard": {
+        "image": 3,
+        "possible_target": "もったいない"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444101/10.jpg"
+        ],
+        "context_summary": "Wash and reuse rather than throw away."
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 25,
+        "field_id": 527842294,
+        "label": "25번",
+        "votes": [
+          1,
+          2,
+          14,
+          0
+        ],
+        "answers": 17,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "もったいない expresses an objection to waste. Washing and using the item again addresses it.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 26,
+      "booklet": "V",
+      "number": 26,
+      "task": 4,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "注文して → 頼んで",
+        "key": 1,
+        "explanation": "解説 : 「頼む」は人にお願いする意味だけでなく、料理などを注文する意味でも使う。この文脈では「注文して」と言い換えられる。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 4,
+        "colour": "red",
+        "target": "注文して ≒ 頼んで",
+        "key": 1
+      },
+      "PassJapanese": "1",
+      "JCode": "1",
+      "Gogaku": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "Dcard": {
+        "image": 4,
+        "possible_target": "注文"
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 26,
+        "field_id": 179061614,
+        "label": "26번",
+        "votes": [
+          14,
+          3,
+          0,
+          0
+        ],
+        "answers": 17,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "注文して and 頼んで both mean requesting something.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 27,
+      "booklet": "V",
+      "number": 27,
+      "task": 4,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "空の瓶 → 何も入っていない瓶",
+        "key": 3,
+        "explanation": "解説 : 「空の瓶」の「空」は「から」と読む。「何も入っていない瓶」と同じ意味。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 4,
+        "colour": "red",
+        "target": "空の瓶 ≒ 何も入っていない",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "Dcard": {
+        "image": 4,
+        "possible_target": "空き瓶"
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 27,
+        "field_id": 1738280931,
+        "label": "27번",
+        "votes": [
+          0,
+          0,
+          17,
+          0
+        ],
+        "answers": 17,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "空の瓶 means a bottle with no contents. 空き瓶 is also recalled and can emphasize a used bottle.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 28,
+      "booklet": "V",
+      "number": 28,
+      "task": 4,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "団体 → グループ",
+        "key": 3,
+        "explanation": "解説 : 「団体」は「だんたい」。複数の人がまとまった集まりを表し、ここでは「グループ」と言い換える。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 4,
+        "colour": "red",
+        "target": "団体 ≒ グループ",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 28,
+        "field_id": 309046526,
+        "label": "28번",
+        "votes": [
+          2,
+          0,
+          15,
+          0
+        ],
+        "answers": 17,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "団体 and グループ denote a group.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 29,
+      "booklet": "V",
+      "number": 29,
+      "task": 4,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "修理して → 直して",
+        "key": 4,
+        "explanation": "解説 : 壊れたものを元の状態に戻す意味では、「修理する」と「直す」は言い換えられる。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 4,
+        "colour": "red",
+        "target": "修理して ≒ 直して",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 29,
+        "field_id": 1443716679,
+        "label": "29번",
+        "votes": [
+          0,
+          2,
+          0,
+          15
+        ],
+        "answers": 17,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "修理して means 直して, restoring function.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 30,
+      "booklet": "V",
+      "number": 30,
+      "task": 4,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "そっと → 静かに",
+        "key": 2,
+        "explanation": "解説 : ここでの「そっと」は音を立てない様子を表すので、「静かに」と言い換える。2025年7月にも出題された表現。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 4,
+        "colour": "red",
+        "target": "そっと ≒ 静かに",
+        "key": 2
+      },
+      "PassJapanese": "2?",
+      "JCode": "2*",
+      "Gogaku": [
+        "2",
+        "2",
+        "2※"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Dcard": {
+        "image": 4,
+        "possible_target": "そっと"
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 30,
+        "field_id": 829664745,
+        "label": "30번",
+        "votes": [
+          1,
+          5,
+          3,
+          9
+        ],
+        "answers": 18,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "そっと means quietly here.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 31,
+      "booklet": "V",
+      "number": 31,
+      "task": 5,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "ついに橋が完成した",
+        "key": 2,
+        "explanation": "解説 : 「完成」は、作っていたものが出来上がること。「ついに橋が完成した」は、橋がとうとう出来上がったという自然な用法。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 5,
+        "colour": "red",
+        "target": "完成 橋が完成した",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        "2",
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Dcard": {
+        "image": 4,
+        "possible_target": "完成"
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 31,
+        "field_id": 22153420,
+        "label": "31번",
+        "votes": [
+          0,
+          15,
+          1,
+          2
+        ],
+        "answers": 18,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "完成 fits the finished bridge after years of work.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 32,
+      "booklet": "V",
+      "number": 32,
+      "task": 5,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "父は普段は6時に帰る",
+        "key": 4,
+        "explanation": "解説 : 「普段」はいつもの生活や習慣を表す。父はいつも6時に帰るが、その日は8時だったという文脈に合う。一般的な普通さを表す「普通」と区別する。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 5,
+        "colour": "red",
+        "target": "ふだん 父はふだん6時に帰るのに",
+        "key": 4
+      },
+      "PassJapanese": "4?",
+      "JCode": "4*",
+      "Gogaku": [
+        "4",
+        "4",
+        "4※"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 32,
+        "field_id": 724182069,
+        "label": "32번",
+        "votes": [
+          1,
+          3,
+          8,
+          7
+        ],
+        "answers": 19,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "ふだん describes the habitual six o’clock return in contrast to today.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 33,
+      "booklet": "V",
+      "number": 33,
+      "task": 5,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "書き方を指導している",
+        "key": 3,
+        "explanation": "解説 : 「指導」は、方法などを教えて導くこと。「書き方を指導している」は書く方法を教えているという自然な使い方。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 5,
+        "colour": "red",
+        "target": "指導 レポートの書き方を指導してくれた",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "Dcard": {
+        "image": 4,
+        "possible_target": "指導"
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 33,
+        "field_id": 1969659837,
+        "label": "33번",
+        "votes": [
+          1,
+          2,
+          11,
+          4
+        ],
+        "answers": 18,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "指導 is instruction in writing a report.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 34,
+      "booklet": "V",
+      "number": 34,
+      "task": 5,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "先生に直接会って渡す",
+        "key": 1,
+        "explanation": "解説 : 「直接」は人や手段を間に挟まないこと。先生に会って渡す用法が適切。料理を自分で作る意味なら「自分で」、すぐに作る意味なら「すぐ」を使う。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 5,
+        "colour": "red",
+        "target": "直接 先生に直接会って渡します",
+        "key": 1
+      },
+      "PassJapanese": "1?",
+      "JCode": "1*",
+      "Gogaku": [
+        "1",
+        "1",
+        "1※"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "Dcard": {
+        "image": 4,
+        "possible_target": "直接"
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 34,
+        "field_id": 572945656,
+        "label": "34번",
+        "votes": [
+          8,
+          2,
+          7,
+          2
+        ],
+        "answers": 19,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "直接会って渡す emphasizes personal delivery.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 35,
+      "booklet": "V",
+      "number": 35,
+      "task": 5,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444088/01.webp",
+      "Gokakuya_dated": {
+        "answer": "中の水がこぼれないように",
+        "key": 2,
+        "explanation": "解説 : 「こぼれる」は液体などが容器の外に出ること。「中の水がこぼれないように」は中の水を外に出さないようにするという意味。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 5,
+        "colour": "red",
+        "target": "こぼれる 中の水がこぼれないように",
+        "key": 2
+      },
+      "PassJapanese": "2?",
+      "JCode": "2*",
+      "Gogaku": [
+        "2",
+        "2",
+        "2※"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Dcard": {
+        "image": 4,
+        "possible_target": "こぼれる"
+      },
+      "answer_poll": {
+        "booklet": "V",
+        "matrix_id": 1976690792,
+        "number": 35,
+        "field_id": 860165063,
+        "label": "35번",
+        "votes": [
+          5,
+          6,
+          5,
+          2
+        ],
+        "answers": 18,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "vocabulary",
+      "assessment": "こぼれる describes liquid escaping a container, contrasted with a transitive action.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 36,
+      "booklet": "G",
+      "number": 1,
+      "task": 1,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "1ページも読んでいない",
+        "key": 4,
+        "explanation": "解説 : 最小の数量に「も」を付けて否定すると、全くしていないことを強調する。「1ページも読んでいない」は一ページさえ読んでいないという意味。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "1ページも読んでいない",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "Dcard": {
+        "image": 5,
+        "possible_target": "数量＋も…ない"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/01.jpg"
+        ],
+        "context_summary": "Many unread books on shelf. Not even one page read."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 1,
+        "field_id": 773435300,
+        "label": "1번",
+        "votes": [
+          2,
+          1,
+          1,
+          17
+        ],
+        "answers": 21,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "One page plus も under negation means none. The exact alternatives remain unavailable.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 37,
+      "booklet": "G",
+      "number": 2,
+      "task": 1,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "自分にしか書けない",
+        "key": 1,
+        "explanation": "解説 : 「しか」は否定と組み合わせて限定を表す。「自分にしか書けない」は、自分だけが書けるという意味で、可能表現に「に」を使っている。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "自分にしか書けない",
+        "key": 1
+      },
+      "PassJapanese": "1?",
+      "JCode": "1*",
+      "Gogaku": [
+        "1",
+        "1",
+        "1※"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "Dcard": {
+        "image": 5,
+        "possible_target": "しか～ない"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/01.jpg",
+          "Hujiang/1444102/02.jpg"
+        ],
+        "context_summary": "Writing an essay, something only you can write."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 2,
+        "field_id": 525052996,
+        "label": "2번",
+        "votes": [
+          8,
+          9,
+          2,
+          1
+        ],
+        "answers": 20,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "自分にしか with 書けない expresses exclusivity.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 38,
+      "booklet": "G",
+      "number": 3,
+      "task": 1,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "私にとって",
+        "key": 1,
+        "explanation": "解説 : 「Nにとって」は、その人の立場から判断することを表す。価値や重要さなどを述べる文につながる。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "私にとって一番嬉しいことです",
+        "key": 1
+      },
+      "PassJapanese": "1",
+      "JCode": "1",
+      "Gogaku": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "Dcard": {
+        "image": 5,
+        "possible_target": "にとって"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/02.jpg"
+        ],
+        "context_summary": "Middle-school maths teacher glad to see students grow to like maths."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 3,
+        "field_id": 1786282933,
+        "label": "3번",
+        "votes": [
+          12,
+          6,
+          1,
+          1
+        ],
+        "answers": 20,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "にとって supplies the teacher’s evaluative standpoint.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 39,
+      "booklet": "G",
+      "number": 4,
+      "task": 1,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "社長にまでなった",
+        "key": 3,
+        "explanation": "解説 : 「にまで」は、そこまで達したという意外さや程度の高さを強調する。「社長にまでなった」は社長という地位にまで到達したこと。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "社長にまでなった",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/02.jpg",
+          "Hujiang/1444102/03.jpg"
+        ],
+        "context_summary": "Uncle worked 30 years at company where he had a student job, even becoming president."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 4,
+        "field_id": 749832370,
+        "label": "4번",
+        "votes": [
+          0,
+          1,
+          17,
+          2
+        ],
+        "answers": 20,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "にまで marks the surprising endpoint of the uncle’s career after thirty years.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 40,
+      "booklet": "G",
+      "number": 5,
+      "task": 1,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "どちらかといえば",
+        "key": 2,
+        "explanation": "解説 : 「どちらかといえば」は、二つのうち強いて選ぶならこちらだという控えめな判断を表す。会話で示された二つの選択肢を受ける。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "A案もB案も悪くないと思いますが、どちらかといえば私はB案の方が好きです",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        "2",
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Dcard": {
+        "image": 5,
+        "possible_target": "どちらかといえば"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/03.jpg",
+          "Hujiang/1444102/04.jpg"
+        ],
+        "context_summary": "New product poster A/B, ask Mori for a preference."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 5,
+        "field_id": 947300093,
+        "label": "5번",
+        "votes": [
+          1,
+          17,
+          0,
+          2
+        ],
+        "answers": 20,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "どちらかといえば softens the preference between two acceptable poster designs.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 41,
+      "booklet": "G",
+      "number": 6,
+      "task": 1,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "どこを探しても見つからない",
+        "key": 1,
+        "explanation": "解説 : 疑問詞と「ても」を組み合わせると、どの場合でも結果が変わらないことを表す。「どこを探しても見つからない」は場所を変えて探しても見つからないこと。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "どこを探しても見つからない",
+        "key": 1
+      },
+      "PassJapanese": "1",
+      "JCode": "1",
+      "Gogaku": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "Dcard": {
+        "image": 5,
+        "possible_target": "疑問詞＋ても"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/04.jpg"
+        ],
+        "context_summary": "Lost favourite pen, cannot find it, want another identical one."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 6,
+        "field_id": 1050143572,
+        "label": "6번",
+        "votes": [
+          17,
+          2,
+          0,
+          1
+        ],
+        "answers": 20,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "どこを探しても negates success everywhere.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 42,
+      "booklet": "G",
+      "number": 7,
+      "task": 1,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "冷凍しておけば",
+        "key": 3,
+        "explanation": "解説 : 「ておく」は準備として前もってすること。「ておけば」はその条件形で、「冷凍しておけば」は先に冷凍して保存しておく場合を表す。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "ご飯を冷凍しておけば、電子レンジで温めてすぐに食べられます",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/04.jpg",
+          "Hujiang/1444102/05.jpg"
+        ],
+        "context_summary": "Freeze cooked rice to reheat in microwave."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 7,
+        "field_id": 1931913194,
+        "label": "7번",
+        "votes": [
+          5,
+          0,
+          13,
+          2
+        ],
+        "answers": 20,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "冷凍しておけば states preparation as a condition for later reheating.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 43,
+      "booklet": "G",
+      "number": 8,
+      "task": 1,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "持ってくよ",
+        "key": 2,
+        "explanation": "解説 : 「持ってくよ」は話し言葉で「持っていくよ」を縮めた形。「ておく」を縮めた「とく」と取り違えない。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "テーブルに持ってく",
+        "key": 3
+      },
+      "PassJapanese": "2?",
+      "JCode": "2*",
+      "Gogaku": [
+        "3",
+        "2*",
+        "2※"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/05.jpg"
+        ],
+        "context_summary": "Asks mother if any dishes can be taken to table yet. 運んでもいい and あったら discussed."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 8,
+        "field_id": 1106773528,
+        "label": "8번",
+        "votes": [
+          9,
+          3,
+          2,
+          6
+        ],
+        "answers": 20,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "持ってくよ offers to carry dishes to the table.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 44,
+      "booklet": "G",
+      "number": 9,
+      "task": 1,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "全部食べてしまった",
+        "key": 2,
+        "explanation": "解説 : 「てしまう」は完了を表し、残念な気持ちを伴うこともある。弟や妹の分を残すつもりだったのに、おいしくて全部食べたという文脈。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "美味しくてつい全部食べてしまった",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        "2",
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Dcard": {
+        "image": 5,
+        "possible_target": "Vて＋しまう"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/06.jpg"
+        ],
+        "context_summary": "Three donuts given by a friend, meant to give some to younger sister but ate them all."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 9,
+        "field_id": 1038646813,
+        "label": "9번",
+        "votes": [
+          1,
+          18,
+          0,
+          1
+        ],
+        "answers": 20,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "しまった marks regret at eating all three doughnuts intended partly for a sister.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 45,
+      "booklet": "G",
+      "number": 10,
+      "task": 1,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "私を心配してくれているようで",
+        "key": 4,
+        "explanation": "解説 : 「てくれる」は、他者の行為を自分側への好意として受け取る表現。犬が自分を心配しているように見えるという文脈で、「ようで」は様子からの判断を表す。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "私を心配してくれている",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4*",
+      "Gogaku": [
+        "4",
+        "4",
+        "4※"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "Dcard": {
+        "image": 5,
+        "possible_target": "～ようだ"
+      },
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/06.jpg",
+          "Hujiang/1444102/07.jpg"
+        ],
+        "context_summary": "Dog comes near when I am sick, seems worried, very cute."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 10,
+        "field_id": 1361412953,
+        "label": "10번",
+        "votes": [
+          4,
+          2,
+          3,
+          11
+        ],
+        "answers": 20,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "くれているようで combines benefit and inference from a dog’s behavior.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 46,
+      "booklet": "G",
+      "number": 11,
+      "task": 1,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "汚れにくくなる",
+        "key": 2,
+        "explanation": "解説 : 動詞のます形から「ます」を取り、「にくい」を付けると、その動作や変化が起こりにくいことを表す。「汚れにくくなる」は汚れにくい状態になること。2026年7月にも類似表現が出題された。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "カバンが汚れにくくなる",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2*",
+      "Gogaku": [
+        "2",
+        "2",
+        "2※"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/07.jpg"
+        ],
+        "context_summary": "Apply cream to leather bag so it gets dirty less easily."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 11,
+        "field_id": 1940788541,
+        "label": "11번",
+        "votes": [
+          5,
+          12,
+          1,
+          2
+        ],
+        "answers": 20,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "汚れにくくなる expresses reduced susceptibility, less absolute than 汚れなくなる.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 47,
+      "booklet": "G",
+      "number": 12,
+      "task": 1,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "予約したいんですけど",
+        "key": 3,
+        "explanation": "解説 : 「予約したいんですけど」は、予約をしたいと相手に柔らかく切り出す表現。「たい」は希望を表し、「んですけど／んですが」で会話をつなげる。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "予約したいんですけど",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/08.jpg"
+        ],
+        "context_summary": "Phone reservation at Tamura beauty salon."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 12,
+        "field_id": 1995444648,
+        "label": "12번",
+        "votes": [
+          0,
+          0,
+          18,
+          2
+        ],
+        "answers": 20,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "予約したいんですけど introduces the caller’s request. Hujiang also quotes 予約をしたいんですけど.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 48,
+      "booklet": "G",
+      "number": 13,
+      "task": 1,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "はいてみたほうがいい",
+        "key": 4,
+        "explanation": "解説 : 「たほうがいい」は助言を表す。「履いてみたほうがいい」は「履く」に試す意味の「てみる」を組み合わせ、サイズが合うか試すよう勧めている。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 8,
+        "colour": "red",
+        "target": "必ず履いてみたほうがいいです",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/08.jpg",
+          "Hujiang/1444102/09.jpg"
+        ],
+        "context_summary": "Ill-fitting shoes bad for body. Try on before buying."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 13,
+        "field_id": 1391027630,
+        "label": "13번",
+        "votes": [
+          3,
+          0,
+          0,
+          17
+        ],
+        "answers": 20,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "履いてみたほうがいい advises trying shoes on.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 49,
+      "booklet": "G",
+      "number": 14,
+      "task": 2,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "火曜日が祝日の場合は…",
+        "key": 1,
+        "explanation": "解説 : 「火曜日が祝日の場合は」の順に並ぶ。「が」は火曜日を示し、「の」は祝日と場合をつなぐ。火曜日が祝日なら休まないという文脈。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 9,
+        "colour": "red",
+        "target": "火曜日｜が｜祝日｜の｜場合は営業します",
+        "key": 1
+      },
+      "PassJapanese": "1",
+      "JCode": "1",
+      "Gogaku": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/10.jpg"
+        ],
+        "context_summary": "Regular Tuesday closing day, open on holidays.",
+        "solved_star": {
+          "before": "定休日は毎週火曜日です。火曜日",
+          "options": [
+            "の",
+            "が",
+            "祝日",
+            "場合"
+          ],
+          "after": "は営業します。",
+          "order": [
+            2,
+            3,
+            1,
+            4
+          ],
+          "star_position": 3,
+          "wrap": "Fourth label 4 ends the line, 場合 continues on next."
+        },
+        "option_positions_different_from_practice": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 14,
+        "field_id": 209287248,
+        "label": "14번",
+        "votes": [
+          12,
+          5,
+          1,
+          2
+        ],
+        "answers": 20,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "が marks the subject, の connects the holiday to 場合.",
+      "local_id": "reading-q014",
+      "release": {
+        "stem": "定休日は毎週火曜日です。火曜日 _ _ ★ _ は営業します。",
+        "options": [
+          "の",
+          "が",
+          "祝日",
+          "場合"
+        ],
+        "key": 1,
+        "rationale": "が marks 火曜日, の links 祝日 to 場合, and は is outside the underline. The 4 at the line end belongs to 場合 below. Replace the four numbered constituents by slots and retain the worked marker at position 3. This recovers a practice question only."
+      }
+    },
+    {
+      "sequence": 50,
+      "booklet": "G",
+      "number": 15,
+      "task": 2,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "もうすぐ二十歳になる娘のために…",
+        "key": 3,
+        "explanation": "解説 : 「もうすぐ二十歳になる」が「娘」を修飾し、「娘のために」で誰のためかを示す。もうすぐ20歳になる娘に贈り物を買う文脈。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 9,
+        "colour": "red",
+        "target": "もうすぐ｜20歳になる娘｜のために",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3*",
+      "Gogaku": [
+        "3",
+        "3",
+        "3※"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/10.jpg",
+          "Hujiang/1444102/11.jpg"
+        ],
+        "context_summary": "Watch for daughter nearing age 20.",
+        "solved_star": {
+          "before": "先週の日曜日は私は",
+          "options": [
+            "もうすぐ",
+            "のために",
+            "娘",
+            "二十歳になる"
+          ],
+          "after": "、前から娘が欲しがっていた時計を買いに行った。",
+          "order": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "star_position": 3,
+          "wrap": "Fourth label 2 ends the line, のために continues on next."
+        },
+        "option_positions_different_from_practice": [
+          2,
+          3,
+          4
+        ]
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 15,
+        "field_id": 1991232847,
+        "label": "15번",
+        "votes": [
+          2,
+          5,
+          10,
+          3
+        ],
+        "answers": 20,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "もうすぐ modifies the age and のために follows 娘.",
+      "local_id": "reading-q015",
+      "release": {
+        "stem": "先週の日曜日は私は _ _ ★ _ 、前から娘が欲しがっていた時計を買いに行った。",
+        "options": [
+          "もうすぐ",
+          "のために",
+          "娘",
+          "二十歳になる"
+        ],
+        "key": 3,
+        "rationale": "もうすぐ modifies 二十歳になる, which modifies 娘. The last label 2 wraps before のために. Keep both は in 先週の日曜日は私は and the watch. Replace the four numbered constituents by slots and retain the worked marker at position 3. This recovers a practice question only."
+      }
+    },
+    {
+      "sequence": 51,
+      "booklet": "G",
+      "number": 16,
+      "task": 2,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "全員が参加するとすると、お店は30人ぐらい…",
+        "key": 2,
+        "explanation": "解説 : 「とすると」は仮定を表す。「全員が参加するとすると」は、全員が来ると仮定した場合という意味で、約30人が入れる店を探す話につながる。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 9,
+        "colour": "red",
+        "target": "全員が｜参加する｜とすると｜お店は｜30人ぐらいが入れるところを探さなければならない",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        "2",
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/11.jpg"
+        ],
+        "context_summary": "Book new employee welcome party for around thirty.",
+        "solved_star": {
+          "before": "そろそろ新入社員の歓迎会のお店を予約したほうがいいですね。全員が",
+          "options": [
+            "とすると",
+            "お店は",
+            "30人ぐらい",
+            "参加する"
+          ],
+          "after": "入れるところを探さないといけないですね。",
+          "order": [
+            4,
+            1,
+            2,
+            3
+          ],
+          "star_position": 3,
+          "wrap": "30人 wraps to ぐらい. 入れる is outside the underline."
+        },
+        "option_positions_different_from_practice": [
+          1,
+          3,
+          4
+        ]
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 16,
+        "field_id": 188435939,
+        "label": "16번",
+        "votes": [
+          1,
+          14,
+          3,
+          2
+        ],
+        "answers": 20,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "The second と introduces the hypothesis.",
+      "local_id": "reading-q016",
+      "release": {
+        "stem": "そろそろ新入社員の歓迎会のお店を予約したほうがいいですね。全員が _ _ ★ _ 入れるところを探さないといけないですね。",
+        "options": [
+          "とすると",
+          "お店は",
+          "30人ぐらい",
+          "参加する"
+        ],
+        "key": 2,
+        "rationale": "参加する＋とすると supplies the assumption. お店は starts the venue topic. The underline crosses the wrap in 30人ぐらい and stops before 入れる. Replace the four numbered constituents by slots and retain the worked marker at position 3. This recovers a practice question only."
+      }
+    },
+    {
+      "sequence": 52,
+      "booklet": "G",
+      "number": 17,
+      "task": 2,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "雨が降ってきたので、やむまで駅で待っていたら、家に帰るのが遅くなった",
+        "key": 4,
+        "explanation": "解説 : 「降ってきたので」が理由、「やむまで」が待つ期限を表す。「駅で待っていたら」の結果として「家に帰るのが遅くなった」が続く。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 9,
+        "colour": "red",
+        "target": "突然｜雨が降ってきたので｜やむまで｜駅で待っていたら｜家に帰るのが｜遅くなった",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4*",
+      "Gogaku": [
+        "4",
+        "4",
+        "4※"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/12.jpg"
+        ],
+        "context_summary": "Wait at the station for the rain to stop, arrive home late.",
+        "solved_star": {
+          "before": "昨日の夜、突然雨が",
+          "options": [
+            "やむまで",
+            "家に帰るのが",
+            "降ってきたので",
+            "駅で待っていたら"
+          ],
+          "after": "遅くなってしまった。",
+          "order": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "star_position": 3,
+          "wrap": "Station character 駅 ends the line at the starred slot. で待っていたら continues on next."
+        },
+        "option_positions_different_from_practice": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 17,
+        "field_id": 1076777850,
+        "label": "17번",
+        "votes": [
+          4,
+          4,
+          2,
+          10
+        ],
+        "answers": 20,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "The station wait ends with たら.",
+      "local_id": "reading-q017",
+      "release": {
+        "stem": "昨日の夜、突然雨が _ _ ★ _ 遅くなってしまった。",
+        "options": [
+          "やむまで",
+          "家に帰るのが",
+          "降ってきたので",
+          "駅で待っていたら"
+        ],
+        "key": 4,
+        "rationale": "Rain motivates waiting until it stops. The starred segment starts with 駅 at the line end and continues through で待っていたら. The last underline ends at のが. Replace the four numbered constituents by slots and retain the worked marker at position 3. This recovers a practice question only."
+      }
+    },
+    {
+      "sequence": 53,
+      "booklet": "G",
+      "number": 18,
+      "task": 2,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "せっかく近くまで来たのだから、見て帰りたいと思ったが、時間がなくて…",
+        "key": 1,
+        "explanation": "解説 : 「せっかく」は得られた機会を大切にする気持ち。「近くまで来たのだから」を理由に見て帰りたいと思ったが、時間がなくて実現しなかったという流れ。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 9,
+        "colour": "red",
+        "target": "せっかく｜近くに来たのだから｜見て帰りたい｜と思ったが｜見なくて｜帰った",
+        "key": 1
+      },
+      "PassJapanese": "1?",
+      "JCode": "1*",
+      "Gogaku": [
+        "1",
+        "1",
+        "1※"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/12.jpg",
+          "Hujiang/1444102/13.jpg"
+        ],
+        "context_summary": "Business trip, no time to see a famous temple.",
+        "solved_star": {
+          "before": "先週出張で、有名なお寺のある街に泊まった。",
+          "options": [
+            "せっかく",
+            "と思ったが",
+            "見て帰りたい",
+            "近くまできたのだから"
+          ],
+          "after": "、時間がなくて見に行けなかった。",
+          "order": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "star_position": 1,
+          "wrap": "First slot starts immediately after the period, on the preceding line from slots two to four."
+        },
+        "option_positions_different_from_practice": [
+          1,
+          2,
+          4
+        ]
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 18,
+        "field_id": 1884502389,
+        "label": "18번",
+        "votes": [
+          8,
+          3,
+          2,
+          7
+        ],
+        "answers": 20,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "The opportunity leads to 見て帰りたいと思ったが.",
+      "local_id": "reading-q018",
+      "release": {
+        "stem": "先週出張で、有名なお寺のある街に泊まった。 ★ _ _ _ 、時間がなくて見に行けなかった。",
+        "options": [
+          "せっかく",
+          "と思ったが",
+          "見て帰りたい",
+          "近くまできたのだから"
+        ],
+        "key": 1,
+        "rationale": "せっかく introduces the opportunity and と思ったが closes the intended visit. The first starred segment ends the line, followed by three more. Preserve きた. Replace the four numbered constituents by slots and retain the worked marker at position 1. This recovers a practice question only."
+      }
+    },
+    {
+      "sequence": 54,
+      "booklet": "G",
+      "number": 19,
+      "task": 3,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "はればいいか聞きました",
+        "key": 1,
+        "explanation": "解説 : 日本の切手についての文章。「貼ればいいか聞きました」は、どう貼ればよいかを人に質問したことを表す。「か」で疑問の内容を文中に入れる。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 9,
+        "colour": "red",
+        "target": "聞きました",
+        "key": 1
+      },
+      "PassJapanese": "1",
+      "JCode": "1",
+      "Gogaku": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/14.jpg"
+        ],
+        "context_summary": "Japanese postage stamps, 貼ればいいか聞きました."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 19,
+        "field_id": 1615155615,
+        "label": "19번",
+        "votes": [
+          13,
+          1,
+          3,
+          3
+        ],
+        "answers": 20,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "貼ればいいか embeds an indirect question before 聞きました.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 55,
+      "booklet": "G",
+      "number": 20,
+      "task": 3,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "喜ぶだろうと思います",
+        "key": 3,
+        "explanation": "解説 : 祖母が喜ぶだろうという予想を述べる。「だろう」で推量を表し、「と思います」で書き手の考えとして示している。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 9,
+        "colour": "red",
+        "target": "喜ぶでしょう",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/14.jpg"
+        ],
+        "context_summary": "Grandmother, 喜ぶだろうと思います."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 20,
+        "field_id": 781810300,
+        "label": "20번",
+        "votes": [
+          3,
+          0,
+          12,
+          5
+        ],
+        "answers": 20,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "喜ぶだろうと思います predicts grandmother’s reaction.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 56,
+      "booklet": "G",
+      "number": 21,
+      "task": 3,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "それに",
+        "key": 2,
+        "explanation": "解説 : 「それに」は、前に述べたことへ別の情報を加える接続詞。後ろに追加の説明が続くため適切。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 9,
+        "colour": "red",
+        "target": "それに",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        "2",
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/15.jpg"
+        ],
+        "context_summary": "それに adds information."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 21,
+        "field_id": 928470258,
+        "label": "21번",
+        "votes": [
+          1,
+          14,
+          4,
+          1
+        ],
+        "answers": 20,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "それに adds information.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 57,
+      "booklet": "G",
+      "number": 22,
+      "task": 3,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444089/01.webp",
+      "Gokakuya_dated": {
+        "answer": "あるのかもしれません",
+        "key": 4,
+        "explanation": "解説 : 「かもしれません」は確実ではない可能性を表す。切手に多くの種類があるのかもしれない、という書き手の考えで文章を結んでいる。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 9,
+        "colour": "red",
+        "target": "あるのかもしれません",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "Hujiang_explanation": {
+        "images": [
+          "Hujiang/1444102/15.jpg"
+        ],
+        "context_summary": "Stamp varieties, かもしれません."
+      },
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 22,
+        "field_id": 77132602,
+        "label": "22번",
+        "votes": [
+          2,
+          1,
+          5,
+          12
+        ],
+        "answers": 20,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "grammar",
+      "assessment": "かもしれません allows other stamp varieties.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 58,
+      "booklet": "G",
+      "number": 23,
+      "task": 4,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "ジャガイモは知っていたが、その花は知らなかったことに気づいた。",
+        "key": 4,
+        "explanation": "解説 : その朝に気づいた内容を問う問題。ジャガイモ自体は前から知っていたが、その花がどのようなものかは知らなかったという対比を捉える。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 10,
+        "colour": "blue (Japan)",
+        "target": "サツマイモの形を発見すること",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 23,
+        "field_id": 1969209996,
+        "label": "23번",
+        "votes": [
+          1,
+          3,
+          1,
+          18
+        ],
+        "answers": 23,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "reading",
+      "assessment": "The dated account and the Korean recap contrast recognizing a potato with recognizing its flower. Uno instead describes the shapes of sweet potatoes. No complete passage settles the difference.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 59,
+      "booklet": "G",
+      "number": 24,
+      "task": 4,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "大野様が来たら、封筒に入ったお金を返して謝り、クッキーの小袋も渡す。",
+        "key": 3,
+        "explanation": "解説 : 引き出しの封筒に入った取り過ぎた送料を返すこと、謝ること、クッキーの小袋を渡すことの三つが必要。一つでも欠ける選択肢は合わない。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 10,
+        "colour": "blue (Japan)",
+        "target": "返金と謝罪、クッキー",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 24,
+        "field_id": 679112371,
+        "label": "24번",
+        "votes": [
+          2,
+          0,
+          15,
+          6
+        ],
+        "answers": 23,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "reading",
+      "assessment": "Refund the excess to 大野, apologize and add cookies.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 60,
+      "booklet": "G",
+      "number": 25,
+      "task": 4,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "和田様の講義が1週間延期されたことを知らせ、紹介した友人にも伝えてもらう。",
+        "key": 1,
+        "explanation": "解説 : 和田先生の講義が一週間延期されたという連絡に加えて、講義を紹介した友人にも知らせてほしいという依頼まで含めて読む。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 10,
+        "colour": "blue (Japan)",
+        "target": "講演会を延期し、友人に知らせること",
+        "key": 1
+      },
+      "PassJapanese": "1",
+      "JCode": "1",
+      "Gogaku": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 25,
+        "field_id": 432807305,
+        "label": "25번",
+        "votes": [
+          10,
+          9,
+          2,
+          2
+        ],
+        "answers": 23,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "reading",
+      "assessment": "Relay the one-week delay to a friend.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 61,
+      "booklet": "G",
+      "number": 26,
+      "task": 4,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "○は「正しい」という意味を連想させるため、OFFを表す記号として受け取られにくい。",
+        "key": 2,
+        "explanation": "解説 : 日本で○をOFFの表示として使いにくい理由を問う。○は正解や肯定を連想させやすく、電源を切る意味として直感的に受け取りにくい。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 10,
+        "colour": "blue (Japan)",
+        "target": "日本における丸印（○）の意味",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        "2",
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 26,
+        "field_id": 226847096,
+        "label": "26번",
+        "votes": [
+          2,
+          14,
+          2,
+          5
+        ],
+        "answers": 23,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "reading",
+      "assessment": "Positive associations with ○ obscure OFF.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 62,
+      "booklet": "G",
+      "number": 27,
+      "task": 5,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "その人が写真を撮らない理由。",
+        "key": 3,
+        "explanation": "解説 : 下線部の「理由」が何を指すかを確認する。その人が写真を撮らないことの理由を受けていると捉える。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 10,
+        "colour": "blue (Japan)",
+        "target": "写真を撮らない理由",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 27,
+        "field_id": 2113158098,
+        "label": "27번",
+        "votes": [
+          9,
+          1,
+          11,
+          2
+        ],
+        "answers": 23,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "reading",
+      "assessment": "The reported referent concerns why another person takes no photographs.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 63,
+      "booklet": "G",
+      "number": 28,
+      "task": 5,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "写真を撮った景色より、撮らなかった景色のほうをよく覚えていたから。",
+        "key": 3,
+        "explanation": "解説 : 研究結果に納得したのは、自分も撮影した景色より撮影しなかった景色をよく覚えていたから。比較する二つを逆にしない。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 10,
+        "colour": "blue (Japan)",
+        "target": "写真を撮った景色より、撮らなかった景色をよく覚えていたから",
+        "key": 1
+      },
+      "PassJapanese": "1?",
+      "JCode": "3*",
+      "Gogaku": [
+        "1",
+        "3*",
+        "3※"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 28,
+        "field_id": 1559759192,
+        "label": "28번",
+        "votes": [
+          16,
+          1,
+          5,
+          2
+        ],
+        "answers": 24,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "reading",
+      "assessment": "Unaided memory was stronger for scenes not photographed. Uno gives 1 where the grid has 3.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 64,
+      "booklet": "G",
+      "number": 29,
+      "task": 5,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "やはり",
+        "key": 4,
+        "explanation": "解説 : 空欄には「やはり」が入る。写真を撮らないほうがよく覚えていても、その記憶がいつまで続くかは分からないため、やはり今後は写真を撮ろうと考える流れ。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 10,
+        "colour": "blue (Japan)",
+        "target": "やはり",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 29,
+        "field_id": 833814973,
+        "label": "29번",
+        "votes": [
+          7,
+          2,
+          2,
+          13
+        ],
+        "answers": 24,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "reading",
+      "assessment": "やはり expresses confirmation.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 65,
+      "booklet": "G",
+      "number": 30,
+      "task": 5,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "若くて健康な動物だけを来園者に見せるやり方。",
+        "key": 1,
+        "explanation": "解説 : 「このようなやり方」は、若くて健康な動物だけを見せ、病気の動物は見えない所へ移す従来の方法を指す。後の新しい方法と区別する。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 10,
+        "colour": "blue (Japan)",
+        "target": "伝統的な動物の展示方法",
+        "key": 1
+      },
+      "PassJapanese": "1",
+      "JCode": "1",
+      "Gogaku": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 30,
+        "field_id": 1680196024,
+        "label": "30번",
+        "votes": [
+          12,
+          4,
+          3,
+          5
+        ],
+        "answers": 24,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "reading",
+      "assessment": "The reported discussion concerns showing only young healthy animals. The exact question is missing.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 66,
+      "booklet": "G",
+      "number": 31,
+      "task": 5,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "体が弱くても一生懸命に生きる動物に心を動かされ、何度も見に行くこと。",
+        "key": 4,
+        "explanation": "解説 : 弱くなっても一生懸命に生きる動物に心を動かされ、何度も会いに行くという関係が「新しい関わり方」。単に元気な動物を見ることではない。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 10,
+        "colour": "blue (Japan)",
+        "target": "見学者と動物との関係",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 31,
+        "field_id": 1679836258,
+        "label": "31번",
+        "votes": [
+          1,
+          5,
+          3,
+          14
+        ],
+        "answers": 23,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "reading",
+      "assessment": "Repeated visits to a frail animal suggest an emotional bond.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 67,
+      "booklet": "G",
+      "number": 32,
+      "task": 5,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "人々が動物について学べる環境が整った場所。",
+        "key": 2,
+        "explanation": "解説 : 新しい関わり方によって、人々が動物について学べる環境が整っていることが結論。動物を見せるだけでなく、動物園の学びの役割に注目する。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 10,
+        "colour": "blue (Japan)",
+        "target": "動物園の教育的な役割",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        "2",
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 32,
+        "field_id": 1694195913,
+        "label": "32번",
+        "votes": [
+          2,
+          14,
+          3,
+          4
+        ],
+        "answers": 23,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "reading",
+      "assessment": "The reported purpose of the zoo concerns learning about animals.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 68,
+      "booklet": "G",
+      "number": 33,
+      "task": 6,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "薬を客の家に置き、客が使った分だけ代金を支払う仕組み。",
+        "key": 2,
+        "explanation": "解説 : 置き薬は客の家に薬を置き、使った分だけ代金を払う仕組み。置いてある薬を最初に全て買い取るわけではない。"
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 11,
+        "colour": "blue (Japan)",
+        "target": "使用した薬の代金を支払うこと",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        "2",
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 33,
+        "field_id": 2050192628,
+        "label": "33번",
+        "votes": [
+          0,
+          16,
+          5,
+          1
+        ],
+        "answers": 22,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "reading",
+      "assessment": "Payment covers the amount used later.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 69,
+      "booklet": "G",
+      "number": 34,
+      "task": 6,
+      "Hujiang_key": 3,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "薬のよさを知ってもらうために、まず使ってもらう。",
+        "key": 3,
+        "explanation": "解説 : まず使ってもらうのは、客自身に薬のよさを知ってもらうため。薬を家へ届ける行為そのものではなく、その目的を読む。"
+      },
+      "Uno_reference_key": 3,
+      "Uno_detail": {
+        "image": 11,
+        "colour": "blue (Japan)",
+        "target": "実際に試して、その利点を理解すること",
+        "key": 3
+      },
+      "PassJapanese": "3",
+      "JCode": "3",
+      "Gogaku": [
+        "3",
+        "3",
+        "3"
+      ],
+      "Xgxedu": 3,
+      "Yingri_and_Luyen": 3,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 34,
+        "field_id": 918917455,
+        "label": "34번",
+        "votes": [
+          1,
+          2,
+          17,
+          3
+        ],
+        "answers": 23,
+        "plurality": [
+          3
+        ]
+      },
+      "domain": "reading",
+      "assessment": "Trial lets a customer see benefits. The dated account describes the seller’s purpose.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 70,
+      "booklet": "G",
+      "number": 35,
+      "task": 6,
+      "Hujiang_key": 1,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "信用されることで、結果的に薬を買ってもらう。",
+        "key": 1,
+        "explanation": "解説 : 「信用されること」で客の信頼を得る点が重要。薬のよさを知って信頼することが、結果として購入につながる。"
+      },
+      "Uno_reference_key": 1,
+      "Uno_detail": {
+        "image": 11,
+        "colour": "blue (Japan)",
+        "target": "顧客との信頼関係を築くこと",
+        "key": 1
+      },
+      "PassJapanese": "1",
+      "JCode": "1",
+      "Gogaku": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Xgxedu": 1,
+      "Yingri_and_Luyen": 1,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 35,
+        "field_id": 1303387905,
+        "label": "35번",
+        "votes": [
+          10,
+          1,
+          6,
+          6
+        ],
+        "answers": 23,
+        "plurality": [
+          1
+        ]
+      },
+      "domain": "reading",
+      "assessment": "Trust enables a purchase.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 71,
+      "booklet": "G",
+      "number": 36,
+      "task": 6,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": "置き薬の歴史と、現在も続いている理由。",
+        "key": 4,
+        "explanation": "解説 : 文章全体の主題は、置き薬の歴史と現在も続いている理由。支払いや試用の一つの細部だけでは文章全体をまとめられない。"
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 11,
+        "colour": "blue (Japan)",
+        "target": "この仕組みの歴史と継続",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 36,
+        "field_id": 1899427859,
+        "label": "36번",
+        "votes": [
+          2,
+          3,
+          7,
+          11
+        ],
+        "answers": 23,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "reading",
+      "assessment": "History and persistence link the reported ideas.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 72,
+      "booklet": "G",
+      "number": 37,
+      "task": 7,
+      "Hujiang_key": 4,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": null,
+        "key": 4,
+        "explanation": null
+      },
+      "Uno_reference_key": 4,
+      "Uno_detail": {
+        "image": 11,
+        "colour": "blue (Japan)",
+        "target": "木と花を観察しよう（屋外活動）",
+        "key": 4
+      },
+      "PassJapanese": "4",
+      "JCode": "4",
+      "Gogaku": [
+        "4",
+        "4",
+        "4"
+      ],
+      "Xgxedu": 4,
+      "Yingri_and_Luyen": 4,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 37,
+        "field_id": 554476346,
+        "label": "37번",
+        "votes": [
+          2,
+          2,
+          2,
+          20
+        ],
+        "answers": 26,
+        "plurality": [
+          4
+        ]
+      },
+      "domain": "reading",
+      "assessment": "木と花を観察しよう is an activity cue only. The notice and selection criteria are unavailable.",
+      "local_id": null,
+      "release": null
+    },
+    {
+      "sequence": 73,
+      "booklet": "G",
+      "number": 38,
+      "task": 7,
+      "Hujiang_key": 2,
+      "Hujiang_chart": "Hujiang/1444090/01.webp",
+      "Gokakuya_dated": {
+        "answer": null,
+        "key": 2,
+        "explanation": null
+      },
+      "Uno_reference_key": 2,
+      "Uno_detail": {
+        "image": 11,
+        "colour": "blue (Japan)",
+        "target": "9月5日までで、300円を持って行く",
+        "key": 2
+      },
+      "PassJapanese": "2",
+      "JCode": "2",
+      "Gogaku": [
+        "2",
+        "2",
+        "2"
+      ],
+      "Xgxedu": 2,
+      "Yingri_and_Luyen": 2,
+      "answer_poll": {
+        "booklet": "G",
+        "matrix_id": 326489170,
+        "number": 38,
+        "field_id": 1831344249,
+        "label": "38번",
+        "votes": [
+          3,
+          19,
+          1,
+          2
+        ],
+        "answers": 25,
+        "plurality": [
+          2
+        ]
+      },
+      "domain": "reading",
+      "assessment": "September 5 and 300 yen are reported together. No full table or instructions settle eligibility.",
+      "local_id": null,
+      "release": null
+    }
+  ]
+}

@@ -75,4 +75,16 @@ class WebAssets(unittest.TestCase):
         self.page.write_text('<body class="catalog">not a reader</body>','utf-8')
         with self.assertRaisesRegex(ValueError,'Only generated paper'):web.standalone_html(self.page)
 
+    def test_standalone_readers_keep_local_serifs_without_embedding_ui_fonts(self):
+        css = (ROOT / 'astraJLPT/assets/site.css').read_bytes()
+        (self.site / 'assets/site.css').write_bytes(css)
+        # No interface font files exist in this export fixture.
+        self.page.write_text('<link rel="stylesheet" href="../assets/site.css">'
+                             '<body class="reader-page"></body>', 'utf8')
+        result = web.standalone_html(self.page)
+        self.assertNotIn('@font-face', result)
+        self.assertNotIn('data:font/', result)
+        self.assertIn('Georgia, serif', result)
+        self.assertIn('"Times New Roman", serif', result)
+
 if __name__=='__main__':unittest.main()

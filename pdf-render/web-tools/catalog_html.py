@@ -4,9 +4,11 @@ from catalog_coverage import official_warning, question_summary
 from collection import CONFIG, HISTORICAL
 from practice_rankings import sort_key
 from public_paths import html_path
+from settings_ui import preview_font_stylesheet
 from source_links import launch_links
 
-COLLECTION_NOTE='Written components only, check GitHub README for Listening.'
+COLLECTION_NOTE=('Written components only, check '
+                 '<a href="https://github.com/astraJLPT/astraJLPT-Editorial">GitHub README</a> for Listening.')
 QUALITY_NOTE='Ordered with higher quality papers presented first.'
 OLD_NOTE='The old 級-level system, different from the modern N-levels.'
 
@@ -88,4 +90,5 @@ def level_pages(catalog, themes, shell, write, principal_assets):
         body = (f'<main id="content" class="catalog"><div class="catalog-navigation"><a class="back-link" href="../index.html">← All levels</a>'+SORT+f'</div><div class="catalog-heading"><div><h1>{level}</h1></div><p>{scope}</p></div>'
                 + f'<p class="collection-note"><span id="catalog-order-note">{QUALITY_NOTE}</span>{historical_note}</p>'
                 + f'<div class="paper-grid">{content}</div>' + historical_section(catalog, '../') + '</main>')
-        write(f'levels/{group}.html', shell(level + ' papers', body, themes, '../', initial='behavior', data=catalog_timer_example(rows)))
+        write(f'levels/{group}.html', shell(level + ' papers', body, themes, '../', initial='behavior',
+              data=catalog_timer_example(rows), font_stylesheet=preview_font_stylesheet(group)))

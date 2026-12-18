@@ -101,10 +101,11 @@ globalThis.AstraPractice = (() => {
     const prior=question.previous;
     if(!current&&(!prior||binding!==prior.binding||!option(prior.key)))return null;
     const next=restoreAnswer(saved);
-    // Only the old binding proves which key a boolean-only hit was graded against.
-    if(!current&&!option(next.firstSelected)&&next.firstCorrect===true)next.firstSelected=prior.key;
+    // An unchanged key leaves even a boolean-only first verdict valid.
+    const regrade=prior&&prior.key!==question.key;
+    if(regrade&&!current&&!option(next.firstSelected)&&next.firstCorrect===true)next.firstSelected=prior.key;
     if(option(next.firstSelected))next.firstCorrect=next.firstSelected===question.key;
-    else if(prior&&typeof next.firstCorrect==='boolean'){
+    else if(regrade&&typeof next.firstCorrect==='boolean'){
       // A cached runtime could write its old verdict under the corrected binding.
       delete next.firstCorrect;
       next.firstUnknown=true;
@@ -142,19 +143,19 @@ globalThis.AstraPractice = (() => {
     }
     return counts;
   }
-  function exportAnswer(question, record, firstTry) {
+  function exportAnswer(question, record, firstTry, firstTryNote) {
     let selected=record?.selected ?? null;
     if(firstTry)question={...question,current_answer:selected};
-    if(firstTry&&record?.firstUnknown)return {...question,user_answer:null,result:'unknown',answer_note:'The original first-try choice was not recorded.'};
+    if(firstTry&&record?.firstUnknown)return {...question,user_answer:null,result:'unknown',answer_note:firstTryNote};
     if(firstTry && typeof record?.firstCorrect==='boolean'){
       // An older first-try miss has no recoverable option, even if the current choice is wrong.
       selected=record.firstSelected ?? (record.firstCorrect ? question.key : null);
-      if(selected===null)return {...question,user_answer:null,result:'wrong',answer_note:'The original first-try choice was not recorded.'};
+      if(selected===null)return {...question,user_answer:null,result:'wrong',answer_note:firstTryNote};
     }
     const result=selected===null?'unanswered':selected===question.key?'correct':'wrong';
     return {...question,user_answer:selected,result};
   }
-  function exportPaper(unit,title,sections,answers,firstTry,scope) {
+  function exportPaper(unit,title,sections,answers,firstTry,scope,firstTryNote='The original first-try choice was not recorded.') {
     const exported=[];
     let correctAnswers=0,totalQuestions=0;
     for(const section of sections){
@@ -163,7 +164,7 @@ globalThis.AstraPractice = (() => {
         const questions=[];
         totalQuestions+=group.questions.length;
         for(const question of group.questions){
-          const row=exportAnswer(question,answers[question.id],firstTry);
+          const row=exportAnswer(question,answers[question.id],firstTry,firstTryNote);
           if(row.result==='correct')correctAnswers++;
           if(scope==='full'||row.result==='wrong')questions.push(row);
         }

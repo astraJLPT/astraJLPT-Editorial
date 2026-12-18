@@ -3,7 +3,7 @@ from pathlib import Path
 from collections import Counter
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
-import hashlib,json,re,sys
+import gzip,hashlib,json,re,sys
 from build_ai_ready_json import check_exports
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'pdf-render/web-tools'))
@@ -69,12 +69,45 @@ def check_workbook_downloads(files):
         failures.append('Expected five original written workbook PDFs per edition and level')
     return failures
 
+def check_principal_locations(files):
+    """Check both sides of the deployment boundary, including repository-only sets."""
+    from package_paths import mappings
+    from public_paths import CONTAINED
+    from release_contract import contract
+    from source_links import installed_principals
+    owners, bindings = contract()['owners'], installed_principals()
+    if owners.keys() != bindings.keys():
+        return ['Principal bindings differ from the accepted roster']
+    failures, expected = [], set()
+    paths = mappings()
+    for unit, assets in bindings.items():
+        repository = owners[unit]['public_output']['class'] == 'restored' or unit in CONTAINED
+        folder = 'additional-assets/principals/' if repository else 'astraJLPT/assets/principals/'
+        if not assets:
+            failures.append('Empty principal set: ' + unit)
+        for asset in assets:
+            if not asset['path'].startswith('assets/principals/'):
+                failures.append('Invalid principal path: ' + unit + ' -> ' + asset['path'])
+                continue
+            logical = 'astraJLPT/' + asset['path']
+            name = folder + asset['path'].removeprefix('assets/principals/')
+            expected.add(name)
+            if paths.get(logical) != name or any(files.get(name, {}).get(k) != asset[k] for k in ('bytes', 'sha256')):
+                failures.append('Incorrect principal location or hash: ' + unit + ' -> ' + name)
+    present = {p.relative_to(ROOT).as_posix() for folder in (SITE/'assets', ROOT/'additional-assets')
+               for p in (folder/'principals').rglob('*') if p.is_file() and p.name != 'README.md'}
+    if present != expected:
+        failures.append(f'Principal inventory differs: missing={sorted(expected-present)}, extra={sorted(present-expected)}')
+    return failures
+
+
 def check_reader_metadata(installed):
     """Catch stale reader bindings even when the file inventory has been refreshed."""
     from collection import ENTRIES, RETAINED
     from practice_pages import timer_metadata
     from public_paths import html_path, site_pdf
     from question_data import PAGE_DATA
+    from release_contract import check_binding, owner
     failures = []
     for unit in RETAINED:
         try:
@@ -84,6 +117,12 @@ def check_reader_metadata(installed):
             paper = json.loads(match[2])['paper']
             if paper['unit'] != unit or paper['timer'] != timer_metadata(paper):
                 failures.append('Incorrect reader identity or timer: '+unit)
+            registry = owner(unit)['public_output'].get('approval_registry')
+            if paper['public_identity'].get('approval_registry') != registry:
+                failures.append('Stale reader approval registry: '+unit)
+            # preprocess/ identifies historical evidence outside the live package.
+            if registry and registry['path'].startswith('editorial-json/'):
+                check_binding(registry)
             for mode, field in [('regular', 'release_sha256'), ('norubi', 'norubi_pdf_sha256')]:
                 name = 'astraJLPT/'+site_pdf(unit, mode)
                 if paper[field] != installed[name]['sha256']:
@@ -95,10 +134,31 @@ def check_reader_metadata(installed):
     return failures
 
 
+def check_rubi_sources(files):
+    """Check the packaged case bindings without requiring the scientific replay dependencies."""
+    failures = []
+    for name in files:
+        if not name.startswith('editorial-json/private/') or '/rubi_coverage_' not in name:
+            continue
+        try:
+            coverage = json.loads((ROOT/name).read_bytes())
+            candidates = coverage['candidates']
+            if candidates['path'] not in files:
+                raise ValueError('Missing candidate queue')
+            queue = json.loads(gzip.decompress((ROOT/candidates['path']).read_bytes()))
+            for ref in [candidates, coverage['decisions'], *queue['editorial_case_sources']]:
+                if files.get(ref['path'], {}).get('sha256') != ref['sha256']:
+                    failures.append(f"Stale ruby input for {coverage['unit']}: {ref['path']}")
+        except (OSError, EOFError, KeyError, ValueError, TypeError) as error:
+            failures.append(f'Invalid ruby inputs for {name}: {error}')
+    return failures
+
+
 class Links(HTMLParser):
-    def __init__(self):super().__init__(convert_charrefs=True);self.targets=[]
+    def __init__(self):super().__init__(convert_charrefs=True);self.targets=[];self.ids=set()
     def handle_starttag(self,tag,attrs):
         attrs=dict(attrs)
+        if attrs.get('id'):self.ids.add(attrs['id'])
         for key in ('src','href','data-src'):
             if attrs.get(key):self.targets.append(attrs[key])
 def main():
@@ -110,6 +170,8 @@ def main():
         ranking_failures = [f'Invalid practice rankings: {error}']
     failures = ranking_failures + export_failures
     failures.extend(check_workbook_downloads(manifest['files']))
+    failures.extend(check_principal_locations(manifest['files']))
+    failures.extend(check_rubi_sources(manifest['files']))
     if (SITE/'papers-norubi').exists():failures.append('Retired papers-norubi HTML directory is present')
     for name,record in manifest['files'].items():
         target=ROOT/name
@@ -119,11 +181,13 @@ def main():
     failures.extend(check_reader_metadata(installed))
     from public_paths import site_pdf
     from release_contract import contract
+    from review_contract import check_registers
+    failures.extend(check_registers(ROOT, contract()['owners']))
     expected={'astraJLPT/'+site_pdf(unit,mode) for unit in contract()['owners']
               for mode in ('regular','norubi')}
     present={path.relative_to(ROOT).as_posix() for directory in ('pdfs','pdfs-norubi')
              for path in (SITE/'assets'/directory).glob('*.pdf')}
-    if len(expected)!=406:failures.append('Expected 406 distinct written PDF paths from the accepted roster')
+    if len(expected)!=408:failures.append('Expected 408 distinct written PDF paths from the accepted roster')
     for label,names in [('inventory',set(installed)),('installation',present)]:
         if names!=expected:
             failures.append(f'PDF {label} differs from the roster: missing={sorted(expected-names)}, extra={sorted(names-expected)}')
@@ -132,14 +196,23 @@ def main():
         if not path.is_file() or path.stat().st_size!=record['bytes'] or digest(path)!=record['sha256']:
             failures.append('Installed PDF differs: '+name)
     links=0
+    anchors, fragments = {}, []
     for path in SITE.rglob('*.html'):
         parser=Links();parser.feed(path.read_text('utf-8'))
+        anchors[path] = parser.ids
         for href in parser.targets:
             u=urlsplit(href)
-            if u.scheme or u.netloc or not u.path:continue
+            if u.scheme or u.netloc:continue
+            if u.fragment and (not u.path or u.path.endswith('.html')):
+                target = (path.parent/unquote(u.path)).resolve() if u.path else path
+                fragments.append((path, href, target, unquote(u.fragment)))
+            if not u.path:continue
             target=(path.parent/unquote(u.path)).resolve()
             if not target.is_relative_to(SITE) or not target.is_file():failures.append('Broken site link: '+path.relative_to(SITE).as_posix()+' -> '+href)
             links+=1
+    for path, href, target, fragment in fragments:
+        if fragment not in anchors.get(target, set()):
+            failures.append('Broken site anchor: '+path.relative_to(SITE).as_posix()+' -> '+href)
     for path in SITE.rglob('*.css'):
         for href in re.findall(r'url\([\"\']?([^\)\"\']+)',path.read_text('utf-8')):
             u=urlsplit(href)

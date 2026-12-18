@@ -3,10 +3,12 @@ from collections import Counter
 from pathlib import Path
 import hashlib
 import json
+import re
 import sys
 import unittest
 from unittest.mock import patch
 
+import fitz
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,8 +18,9 @@ import modern_public_output
 import public_output
 import source_links
 from collection import ENTRIES
+from cover_native import workbook_heading
 from package_paths import resource
-from practice_pages import timing_references, timer_metadata, workbook_pages
+from practice_pages import document_navigation, timing_references, timer_metadata, workbook_pages
 from public_paths import publication, renderer_pdf, site_pdf
 from question_data import read_page_data
 from release_contract import checked_owner, contract, registered_workbooks, validate_workbooks
@@ -33,10 +36,58 @@ def reader(unit):
 
 
 class WorkbookRelease(unittest.TestCase):
+    def test_publication_front_rejects_incidental_sitting_and_wrong_volume(self):
+        unit = 'N4_workbook_2018'
+        facts = dict(unit=unit, level='N4', publication=publication(unit), booklet_id='vocabulary',
+                     minutes=None, date_label=None)
+        self.assertEqual(workbook_heading(facts), ('2018 · Official Practice Workbook Vol. 2', 30, 'ぷん'))
+        for change in ({'date_label': '2016-2'}, {'minutes': 25}, {'code': 'A'},
+                       {'publication': publication('N4_workbook_2012')}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                workbook_heading({**facts, **change})
+        unit = 'N3_set_2011_2012'
+        with self.assertRaisesRegex(ValueError, 'count differs'):
+            workbook_heading(dict(unit=unit, level='N3', publication=publication(unit),
+                                  booklet_id='vocabulary', minutes=None, question_count=72))
+
+    def test_installed_booklet_fronts_and_catalog_thumbnails(self):
+        for unit, book in registered_workbooks().items():
+            level = book['level']
+            timer = read_page_data(reader(unit))['paper']['timer']['written_minutes']
+            heading = ('2011/2012 · Expanded Practice Set' if unit in SETS
+                       else f'{book["publication_year"]} · {book["title"]}')
+            for mode in ('regular', 'norubi'):
+                with self.subTest(unit=unit, mode=mode), fitz.open(SITE / site_pdf(unit, mode)) as doc:
+                    if mode == 'regular':
+                        thumbnail = doc[0].get_pixmap(matrix=fitz.Matrix(.6, .6), alpha=False)
+                        self.assertEqual(thumbnail.tobytes('png'), (SITE / 'assets/covers' / (unit+'.png')).read_bytes())
+                    fronts = [p.number for p in doc if 'astraJLPT Editorial' in p.get_text()]
+                    self.assertEqual((fronts[0], len(fronts)), (0, len(timer)))
+                    for start, end, minutes in zip(fronts, fronts[1:]+[len(doc)], timer, strict=True):
+                        page = doc[start]
+                        text = page.get_text()
+                        compact = ''.join(text.split())
+                        self.assertIn(heading, text)
+                        self.assertIn(level, text.splitlines())
+                        self.assertIn('ExamineeRegistrationNumber', compact)
+                        self.assertTrue(page.get_drawings())
+                        self.assertIn(f'Thisquestionbooklethas{end-start-1}pages.', compact)
+                        self.assertIn(f'{end-start-1}ページ', compact)
+                        times = re.findall(r'（(\d+)(?:分|ふん|ぷん)）', compact)
+                        if unit in SETS:
+                            count, extras, _ = SETS[unit]
+                            self.assertEqual(times, [])
+                            self.assertIn(f'({count+len(extras)} questions in the full set)', text)
+                            self.assertIn(f'{len(extras)} additional questions', text)
+                        else:
+                            self.assertEqual(times, [str(minutes)])
+                        if start:
+                            self.assertEqual('ぶんぽう' in compact, mode == 'regular')
+
     def test_roster_and_publication_identities(self):
         owners = contract()['owners']
         self.assertEqual(Counter(o['public_output']['class'] for o in owners.values()),
-                         {'base': 68, 'workbook': 10, 'restored': 120, 'sample': 5})
+                         {'base': 68, 'workbook': 10, 'restored': 121, 'sample': 5})
         exports = {u['unit']: u for file in (ROOT / 'ai-ready-json').glob('*.json')
                    for u in json.loads(file.read_bytes())['units']}
         self.assertEqual(set(exports), set(owners))
@@ -110,6 +161,18 @@ class WorkbookRelease(unittest.TestCase):
             for item in rows:
                 self.assertEqual(canonical_unit(item['destination']['unit']), unit)
                 self.assertEqual(item['key'], keys[item['destination']['item_id']])
+
+    def test_expanded_set_titles_follow_the_catalog(self):
+        for unit in SETS:
+            label = f"{unit[:2]} · {ENTRIES[unit]['catalog_title']}"
+            for folder, tag, suffix in [('papers', 'title', ' · astraJLPT'), ('reviews', 'h1', '')]:
+                with self.subTest(unit=unit, folder=folder):
+                    path = SITE / folder / (unit + '.html')
+                    page = path.read_text('utf8')
+                    expected = f'<{tag}>{label}{suffix}</{tag}>'
+                    self.assertIn(expected, page)
+                    legacy = page.replace(expected, f'<{tag}>{unit[:2]} · July 2011{suffix}</{tag}>')
+                    self.assertEqual(document_navigation(path, legacy), page)
 
     def test_set_paths_aliases_and_reader_bindings(self):
         for unit in SETS:

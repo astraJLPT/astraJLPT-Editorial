@@ -73,7 +73,7 @@ def compile_cover(model, row, work, environment):
     with fitz.open(pdf) as doc:
         if len(doc) != 1:raise ValueError('Cover must be exactly one page')
         if doc[0].get_text().count('astraJLPT Editorial') != 1:raise ValueError('Missing or duplicated cover mark')
-    return pdf, {'booklet_id': booklet['booklet_id'], 'insert_before_section_id': booklet['insert_before_section_id'], 'displayed_body_folios': row['folio_extent'], 'original_count_provenance': facts['original_page_count_provenance'], 'style_id': facts['style_id'], 'minutes': facts['minutes'], 'tex_sha256': file_hash(tex), 'pdf_sha256': file_hash(pdf), 'pdf': pdf.relative_to(BASE).as_posix()}
+    return pdf, {'booklet_id': booklet['booklet_id'], 'insert_before_section_id': booklet['insert_before_section_id'], 'displayed_body_folios': row['folio_extent'], 'original_count_provenance': facts['original_page_count_provenance'], 'style_id': facts['style_id'], 'minutes': facts.get('printed_minutes', facts['minutes']), 'tex_sha256': file_hash(tex), 'pdf_sha256': file_hash(pdf), 'pdf': pdf.relative_to(BASE).as_posix()}
 
 
 def assemble(model, body_path, target, work, environment):
@@ -87,7 +87,12 @@ def assemble(model, body_path, target, work, environment):
     for row in planned:
         bid = row['booklet']['booklet_id']
         cover, record = compile_cover(model, row, work, environment)
-        with fitz.open(cover) as front:output.insert_pdf(front)
+        with fitz.open(cover) as front:
+            # LuaTeX retains large font tables even for a handful of cover glyphs.
+            # Subset just the new workbook fronts, before inserting any body pages.
+            if model['public_output']['class'] == 'workbook':
+                front.subset_fonts()
+            output.insert_pdf(front)
         pages.append({'pdf_page': len(output), 'kind': 'cover', 'booklet_id': bid})
         record['final_pdf_page'] = len(output)
         covers.append(record)

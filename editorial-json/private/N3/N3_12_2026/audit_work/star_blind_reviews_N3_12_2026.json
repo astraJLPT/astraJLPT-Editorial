@@ -1,0 +1,158 @@
+{
+  "unit": "N3_12_2026",
+  "method": "Two separate reviewers in new contexts. Each saw only the neutral sentences and numbered lists (1 through 4) below, without position, keys, solved rows or other judgments. Input hash covers the exact UTF-8 file including line endings.",
+  "input_sha256": "e48d8d2ea66b57338badf8ae8635d22de971d502038e1727c7e4bbd97ec920d8",
+  "initial": {
+    "linguist_amber": [
+      {
+        "order": [
+          2,
+          3,
+          1,
+          4
+        ],
+        "basis": "火曜日が祝日 states the condition. The noun 祝日 takes の before 場合は."
+      },
+      {
+        "order": [
+          1,
+          4,
+          3,
+          2
+        ],
+        "basis": "もうすぐ modifies 二十歳になる, which describes 娘. 娘のために identifies the beneficiary."
+      },
+      {
+        "order": [
+          4,
+          1,
+          2,
+          3
+        ],
+        "basis": "全員が参加するとすると sets the assumption. お店は introduces the topic, and 30人ぐらい specifies how many people can fit."
+      },
+      {
+        "order": [
+          3,
+          1,
+          4,
+          2
+        ],
+        "basis": "降ってきたので gives the reason for waiting. やむまで sets its endpoint, and 駅で待っていたら leads to the result 家に帰るのが遅くなった."
+      },
+      {
+        "order": [
+          1,
+          4,
+          3,
+          2
+        ],
+        "basis": "せっかく naturally emphasizes the opportunity created by 近くまできたのだから. 見て帰りたい is the thought quoted by と思ったが. Placing せっかく directly before 見て帰りたい is less idiomatic."
+      }
+    ],
+    "linguist_indigo": [
+      {
+        "order": [
+          2,
+          3,
+          1,
+          4
+        ],
+        "basis": "火曜日が祝日 forms the condition, and the noun 祝日 takes の before 場合."
+      },
+      {
+        "order": [
+          1,
+          4,
+          3,
+          2
+        ],
+        "basis": "もうすぐ modifies 二十歳になる, which describes 娘. 娘のために identifies the beneficiary."
+      },
+      {
+        "order": [
+          4,
+          1,
+          2,
+          3
+        ],
+        "basis": "全員が参加するとすると sets the assumption. お店は introduces the venue, and 30人ぐらい gives its capacity before 入れる."
+      },
+      {
+        "order": [
+          3,
+          1,
+          4,
+          2
+        ],
+        "basis": "降ってきたので explains the wait. やむまで gives its duration, and 駅で待っていたら leads to the result 家に帰るのが遅くなった."
+      },
+      {
+        "order": [
+          1,
+          4,
+          3,
+          2
+        ],
+        "basis": "せっかく naturally modifies 近くまできたのだから. 見て帰りたい is the thought quoted by と思ったが, which introduces the contrast with having no time."
+      }
+    ]
+  },
+  "post_review": [],
+  "editorial_comparison": "The two initial permutations agree for each item. Both also reproduce the worked rows. Only the latter show a mark. The slot in an unseen blank question cannot be certified from this agreement.",
+  "input_file": "neutral.json",
+  "input": [
+    [
+      "定休日は毎週火曜日です。火曜日＿＿　＿＿　＿＿　＿＿は営業します。",
+      [
+        "の",
+        "が",
+        "祝日",
+        "場合"
+      ]
+    ],
+    [
+      "先週の日曜日は私は＿＿　＿＿　＿＿　＿＿、前から娘が欲しがっていた時計を買いに行った。",
+      [
+        "もうすぐ",
+        "のために",
+        "娘",
+        "二十歳になる"
+      ]
+    ],
+    [
+      "そろそろ新入社員の歓迎会のお店を予約したほうがいいですね。全員が＿＿　＿＿　＿＿　＿＿入れるところを探さないといけないですね。",
+      [
+        "とすると",
+        "お店は",
+        "30人ぐらい",
+        "参加する"
+      ]
+    ],
+    [
+      "昨日の夜、突然雨が＿＿　＿＿　＿＿　＿＿遅くなってしまった。",
+      [
+        "やむまで",
+        "家に帰るのが",
+        "降ってきたので",
+        "駅で待っていたら"
+      ]
+    ],
+    [
+      "先週出張で、有名なお寺のある街に泊まった。＿＿　＿＿　＿＿　＿＿、時間がなくて見に行けなかった。",
+      [
+        "せっかく",
+        "と思ったが",
+        "見て帰りたい",
+        "近くまできたのだから"
+      ]
+    ]
+  ],
+  "item_order": [
+    "reading-q014",
+    "reading-q015",
+    "reading-q016",
+    "reading-q017",
+    "reading-q018"
+  ]
+}

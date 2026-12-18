@@ -351,7 +351,7 @@ body:has(input[name=marking][value=margin]:checked) .margin-answer {
   inset-block-start: auto;
   align-self: center;
   inline-size: max-content;
-  font: italic 700 1em/1 Georgia, serif;
+  font: italic 700 1em/1 var(--ui-margin);
   font-variant-numeric: tabular-nums;
   color: var(--margin-state, transparent);
   translate: -100% var(--margin-adjust-y, 0px);

@@ -1,4 +1,4 @@
-/* Local progressive enhancement. No network, account, or model dependency. */
+/* English and the full reader work without a translation request. */
 (() => {
   'use strict';
   document.documentElement.classList.add('js');
@@ -11,12 +11,17 @@
     if(node.childNodes.length===1&&node.firstChild.nodeType===Node.TEXT_NODE)node.firstChild.data=value;
     else node.textContent=value;
   }
+  const {t}=AstraLocale;
+  let syncLanguage;
   const data = JSON.parse($('#page-data').textContent);
   const themeData = globalThis.AstraThemes;
   const themes = [...themeData.originals, ...themeData.monkeytype];
   if(data.paper&&!data.questions){
     const shared=globalThis.AstraQuestions;
-    if(!matchingReaderQuestions(shared))return;
+    if(!matchingReaderQuestions(shared)){
+      AstraLocale.localizeReload();
+      return;
+    }
     if(shared?.unit!==data.paper.unit||!Array.isArray(shared.questions))throw new Error('Missing question data for '+data.paper.unit);
     data.questions=shared.questions;
   }
@@ -31,6 +36,9 @@
     progressCorrect.className='progress-correct';progressCorrect.textContent='correct';
     progressRoot.replaceChildren(progressCount,progressCorrect,progressDetail);
   }
+  const progressShort=document.createElement('span');
+  progressShort.id='progress-short';
+  progressDetail?.after(progressShort);
   const catalog=$('.theme-catalog');
   const catalogInputs=catalog?$$('input[name=theme]',catalog):[];
   // Keep parser-created radios: inserting 187 of them into a finished reader
@@ -64,6 +72,7 @@
   storage.removeKeys(key=>key.startsWith('llm-prompt:'));
   function normalizePreferences(values={}) {
     const next={...defaults,...values};
+    if(!AstraLocale.known(next.language)||next.language==='en')delete next.language;
     if(next.rubi!=='hide')next.rubi='show';
     for(const key of ['autoGrade','allowUnclick','timerEnabled','llmEnabled','circleCorrect','crossWrong'])if(typeof next[key]!=='boolean')next[key]=defaults[key];
     if(next.llmScope!=='full')next.llmScope='wrong';
@@ -94,7 +103,8 @@
   }
   const saved = storage.preferences();
   let preferences=normalizePreferences(saved.values),remember=saved.remember,answers={},restoring=false;
-  let previousPreferences=null,observedPreferences=JSON.stringify(saved),sessionEpoch=saved.epoch;
+  let previousPreferences=JSON.parse(JSON.stringify(preferences));
+  let observedPreferences=JSON.stringify(saved),sessionEpoch=saved.epoch;
   const rubiControls=$$('[name=rubi]'),readerTitle=document.title;
   // The native reader uses sibling selectors. In the enhanced reader keep
   // the radios in the settings panel's normal tab order and focus trap.
@@ -107,19 +117,22 @@
   function displayRubi(mode){
     document.body.dataset.rubi=mode;
     if(!data.paper)return;
-    const title=mode==='hide'?readerTitle.replace(/ · astraJLPT$/,' · no rubi · astraJLPT'):readerTitle;
+    const title=AstraLocale.language==='en'?(mode==='hide'?readerTitle.replace(/ · astraJLPT$/,' · no rubi · astraJLPT'):readerTitle):AstraLocale.readerTitle(data.paper,mode==='hide');
     if(document.title!==title)document.title=title;
   }
   if(rubiControls.length)displayRubi(preferences.rubi);
   function status() {
-    setText($('#save-status'),remember&&paperRecord?.unsaved?"Current paper progress couldn't be saved. Free up some browser storage and try again.":!storage.available?'Browser storage is unavailable. You can still read and answer though.':remember?'Saved on this browser. Settings are shared across pages. Your answers and position are saved in each paper.':'Saving is off. This visit stays in memory and your progress will reset when you reload the page.');
+    setText($('#save-status'),t(remember&&paperRecord?.unsaved?'browser.progressError':!storage.available?'browser.storageUnavailable':remember?'browser.saved':'browser.saveOff'));
   }
   function persist(enable=false) {
     if(!remember&&!enable)return true;
     const record=storage.savePreferences(preferences,enable?null:previousPreferences,enable);
     if(record){
+      const lastLanguage=preferences.language;
       const next=normalizePreferences(record.values),changed=JSON.stringify(next)!==JSON.stringify(preferences);
       preferences=next;previousPreferences=JSON.parse(JSON.stringify(next));observedPreferences=JSON.stringify(record);
+      // A concurrent preference can arrive through the merge before its storage event.
+      if(lastLanguage!==next.language)syncLanguage?.(next.language);
       if(changed)apply();
     } else if(storage.available){remember=false;$('#remember').checked=false;}
     status();
@@ -132,7 +145,9 @@
     if(serialized===observedPreferences&&!newSession)return;
     observedPreferences=serialized;remember=record.remember;
     if(remember){
+      const lastLanguage=preferences.language;
       preferences=normalizePreferences(record.values);
+      if(lastLanguage!==preferences.language)syncLanguage?.(preferences.language);
       previousPreferences=JSON.parse(JSON.stringify(preferences));
       if(newSession){
         sessionEpoch=record.epoch;
@@ -142,7 +157,7 @@
         practiceUI?.restoreTimer();
       }
       apply();
-    }else{$('#remember').checked=false;status();}
+    }else{syncLanguage?.(AstraLocale.language);$('#remember').checked=false;status();}
   }
   function toast(message,host) {
     const t=$('#toast'),parent=host||document.body;
@@ -168,9 +183,9 @@
     const bg=effectiveColors.bg;
     document.body.dataset.brightness=wcagLuminance(bg.slice(0,3).map(v=>v/255))>.179?'light':'dark';
     document.body.style.colorScheme=document.body.dataset.brightness;
-    if(label)label.textContent='Custom colors override the selected text color source.';
+    if(label)label.textContent=t('reader.colorOverride');
     const count=Object.keys(custom).length+Object.keys(fills).length;
-    $('#color-edit-status').textContent=theme.name+(count?' · '+count+' custom setting'+(count===1?'':'s'):' · Original colors');
+    $('#color-edit-status').textContent=t(count?(count===1?'reader.customColorOne':'reader.customColorOther'):'reader.originalColors',{theme:theme.name,count});
     $('#reset-theme-colors').disabled=!count;
     for(const {role,field,swatch,alpha,reset} of editableColors){
       const color=effectiveColors[role.id];
@@ -275,7 +290,7 @@
     if($('#historical'))$('#historical').hidden=!value;
     $('#boar')?.setAttribute('aria-pressed',String(value));
     try{sessionStorage.setItem(prefix+'developer',String(value));sessionStorage.removeItem(prefix+'historical');}catch(_){}
-    if(announce)toast(value?'Developer mode and older chapters enabled.\nSHIFT+CLICK the top-left astraJLPT logo or\nALT+SHIFT+D to toggle Developer mode.':'Developer mode and older chapters hidden.');
+    if(announce)toast(t(value?'browser.developerEnabled':'browser.developerHidden'));
   }
   setDev(Boolean(data.review)||dev,false);
   $('#disable-dev')?.addEventListener('click',()=>setDev(false));
@@ -300,8 +315,76 @@
     }
   }
   $('#theme-search')?.addEventListener('input',e=>{const term=e.target.value.trim().toLowerCase();for(const card of $$('.theme-catalog .theme-card'))card.hidden=!card.textContent.toLowerCase().includes(term);});
-  function filterReview(){const kind=$('#review-filter')?.value||'all',term=($('#review-search')?.value||'').trim().toLowerCase();const groups=$$('.review-group');let shown=0;for(const group of groups){group.hidden=!(kind==='all'||group.dataset.kinds.split(' ').includes(kind))||!group.textContent.toLowerCase().includes(term);if(!group.hidden)shown++;}if($('#review-count'))$('#review-count').textContent=shown+' / '+groups.length+' item groups';}
-  $('#review-filter')?.addEventListener('change',filterReview);$('#review-search')?.addEventListener('input',filterReview);filterReview();
+  // Preserve searches for readings and also match phrases across ruby boundaries.
+  const reviewText=new Map();
+  function reviewMatches(node,term){
+    if(!reviewText.has(node)){
+      let text=node.textContent;
+      if($('rt,rp',node)){
+        const base=node.cloneNode(true);
+        for(const reading of $$('rt,rp',base))reading.remove();
+        text+='\n'+base.textContent;
+      }
+      reviewText.set(node,text.toLowerCase());
+    }
+    return reviewText.get(node).includes(term);
+  }
+  // A single item can have several independently reviewed fields.
+  function filterReview(){
+    const controls=$('.review-controls');
+    if(!controls)return;
+    const status=$('#review-filter').value, authority=$('#review-authority').value;
+    const owner=$('#review-owner').value, confidence=$('#review-confidence').value;
+    const term=$('#review-search').value.trim().toLowerCase();
+    let shown=0,total=0;
+    for(const group of $$('.review-group')){
+      const sharedMatch=!term||$$('.review-group-heading,.review-context,.coverage-notice',group)
+        .some(node=>reviewMatches(node,term));
+      let visible=false;
+      for(const record of $$('.review-record',group)){
+        const row=record.dataset;
+        const match=(status==='all'||row.status===status||
+            (status==='open'&&['unresolved','provisional_fix'].includes(row.status)))&&
+          (authority==='all'||row.authority===authority)&&
+          (owner==='all'||row.owner===owner||(owner==='batch'&&row.batch==='1'))&&
+          (confidence==='all'||row.confidence===confidence)&&
+          (sharedMatch||reviewMatches(record,term));
+        record.hidden=!match;
+        total++;
+        if(match){visible=true;shown++;}
+      }
+      group.hidden=!visible;
+    }
+    const count=$('#review-count');
+    count.lang=AstraLocale.language;
+    setText(count,t('caseReview.count',{shown,total}));
+  }
+  function clearReview(){
+    for(const select of $$('.review-controls select'))select.value='all';
+    $('#review-search').value='';
+    filterReview();
+  }
+  if(data.review&&$('#review-clear')){
+    $('.review-controls').addEventListener('change',filterReview);
+    $('#review-search').addEventListener('input',filterReview);
+    $('#review-clear').addEventListener('click',clearReview);
+    function revealReview(){
+      const target=document.getElementById(location.hash.slice(1));
+      if(target?.matches('.review-record,.review-group')&&target.hidden){
+        clearReview();
+        target.scrollIntoView();
+      }
+    }
+    window.addEventListener('hashchange',revealReview);
+    // Following the current fragment again does not fire hashchange.
+    $('.review-content').addEventListener('click',event=>{
+      if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      const link=event.target.closest('a[href^="#"]');
+      if(link&&link.hash===location.hash)revealReview();
+    });
+    filterReview();
+    revealReview();
+  }
   const paper=$('.paper'), stage=$('.paper-stage');
   // Cached readers put the gutter before the stem. Its native grid alignment
   // and the printed anchors both use the mark after the four choices.
@@ -415,6 +498,8 @@
   // existed. Each slider keeps its own label; the textbox has a separate name.
   for(const [id,key,outputId,label]of[['text-size','text','text-output','Text size'],['paper-zoom','zoom','zoom-output','Paper zoom']]){
     const slider=$('#'+id);if(!slider)continue;
+    // Older cached non-reader pages may still include these rows.
+    if(!paper){slider.closest('.setting-row')?.remove();continue;}
     const wrapper=document.createElement('div'),caption=document.createElement('label'),readout=document.createElement('span');
     const mode=document.createElement('span'),field=document.createElement('input');
     wrapper.className='range-label sizing-control';caption.htmlFor=id;caption.textContent=label.toLowerCase();
@@ -427,7 +512,8 @@
     field.addEventListener('input',()=>{control.dirty=true;});
     field.addEventListener('blur',()=>{
       if(!control.dirty)return;control.dirty=false;
-      const raw=field.value.trim(),number=Number(raw.replace(/%$/,'').trim());
+      const raw=AstraLocale.normalizeNumber(field.value.trim());
+      const number=Number(raw.replace(/%$/,'').trim());
       if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)\s*%?$/.test(raw)&&Number.isFinite(number)){
         const value=Math.max(Number(slider.min),Math.min(Number(slider.max),Math.round(number)));
         field.value=String(value);changeSizing(key,value);
@@ -438,14 +524,12 @@
       if(event.key==='Escape'){event.preventDefault();event.stopPropagation();control.dirty=false;field.value=control.value;field.blur();}
     });
   }
-  function percentage(key,value,mode){
+  function percentage(key,value){
     const control=percentageControls.get(key);if(!control)return;
     control.value=String(value);if(!control.dirty)control.field.value=control.value;
-    if(!paper)control.field.placeholder=value===''?'—':'';
-    setText(control.mode,mode);
   }
   function sizing(){
-    if(!sizingFrame)sizingFrame=requestAnimationFrame(()=>applySizing());
+    if(paper&&!sizingFrame)sizingFrame=requestAnimationFrame(()=>applySizing());
   }
   let headingMetricsKey='';
   if(paper){
@@ -1699,36 +1783,34 @@
       for(const [slot,name,value] of changes){slot.style.setProperty(name,value+'px');spacedClozes.add(slot);}
     }
   }
-  // Auto and fit resolve against an actual paper. Outside the reader leave
-  // their percentage blank, while keeping manual inputs and presets live.
-  function reflectSizing(available=sizingPolicy.A4,scale,metrics){
+  // A language switch can reuse the layout and must leave in-progress edits alone.
+  function reflectSizingLabels(){
+    if(!currentLayout)return;
+    const {responsive}=currentLayout,zoom=percentageControls.get('zoom');
+    const mode=responsive?t('reader.screen')+' · ':'A4 · ';
+    setText(percentageControls.get('text').mode,preferences.text==='auto'?t('settings.reading.auto')+' · ':'');
+    setText(zoom.mode,(preferences.zoom==='auto'?t('settings.reading.auto')+' · ':preferences.zoom==='fit'?t('reader.fit')+' · ':'')+mode);
+    zoom.slider.setAttribute('aria-valuetext',t(preferences.zoom==='auto'?'reader.zoomValueAuto':preferences.zoom==='fit'?'reader.zoomValueFit':'reader.zoomValue',{percent:zoom.value,layout:responsive?t('reader.screenLayout'):'A4'}));
+  }
+  function reflectSizing(available,scale,{width:layout,zoom,responsive}){
     const zoomControl=$('#paper-zoom');
-    if(!zoomControl)return; // Older cached catalogs have no paper controls.
-    const {width:layout,zoom,responsive}=metrics||{};
     const width=sizingPolicy.A4,auto=preferences.text==='auto';
-    const text=auto?(metrics?Math.round(scale*100):''):preferences.text;
-    percentage('text',text,auto?'auto · ':'');
-    $('#text-size').value=text||100;
-    const percent=metrics?Math.round(zoom*100):preferences.zoom==='reference'?100:Number(preferences.zoom)||'';
+    const text=auto?Math.round(scale*100):preferences.text;
+    percentage('text',text);
+    $('#text-size').value=text;
+    const percent=Math.round(zoom*100);
     // Fit width is a shortcut, not a lower bound on manual magnification.
     zoomControl.min=Math.max(1,Math.min(25,Math.floor(available/width*100),percent||100));
     zoomControl.max=Math.max(500,Math.ceil(available/width*100),percent);
     zoomControl.value=percent||100;
-    const mode=metrics?(responsive?'screen · ':'A4 · '):'';
-    percentage('zoom',percent,(preferences.zoom==='auto'?'auto · ':preferences.zoom==='fit'?'fit · ':'')+mode);
-    if(!metrics){
-      $('#text-size').setAttribute('aria-valuetext',auto?'Auto':text+'%');
-      zoomControl.setAttribute('aria-valuetext',percent?percent+'%':preferences.zoom==='fit'?'Fit width':'Auto');
-    }else zoomControl.setAttribute('aria-valuetext',(preferences.zoom==='auto'?'Auto, ':'')+percent+'% of '+(responsive?'screen layout':'A4')+(preferences.zoom==='fit'?', fit to screen width':''));
-    for(const button of $$('[data-zoom]'))button.setAttribute('aria-pressed',String(button.dataset.zoom===preferences.zoom||(button.dataset.zoom==='reference'&&(!metrics||!responsive&&Math.abs(layout-width)<.01)&&Number(preferences.zoom)===100)));
+    percentage('zoom',percent);
+    reflectSizingLabels();
+    for(const button of $$('[data-zoom]'))button.setAttribute('aria-pressed',String(button.dataset.zoom===preferences.zoom||(button.dataset.zoom==='reference'&&!responsive&&Math.abs(layout-width)<.01&&Number(preferences.zoom)===100)));
     $('#auto-text').setAttribute('aria-pressed',String(preferences.text==='auto'));
     $('#source-text').setAttribute('aria-pressed',String(Number(preferences.text)===100));
-    $('#line-adjust').value=preferences.line;$('#block-adjust').value=preferences.block;
-    setText($('#line-output'),preferences.line+'%');setText($('#block-output'),preferences.block+'%');
   }
   function applySizing(layoutOnly=false){
     cancelAnimationFrame(sizingFrame);sizingFrame=0;
-    if(!paper)return reflectSizing();
     const width=sizingPolicy.A4,available=Math.max(1,stage.clientWidth-parseFloat(getComputedStyle(stage).paddingLeft)-parseFloat(getComputedStyle(stage).paddingRight));
     const mobile=window.innerWidth<=650;
     const marginLayout=preferences.marking==='margin'?(preferences.autoSpoil?'pair':'single'):null;
@@ -1802,6 +1884,11 @@
   }
   function reflectReaderOptions(){
     const body=document.body;
+    for(const key of ['line','block']){
+      const slider=$('#'+key+'-adjust');
+      if(slider)slider.value=preferences[key];
+      setText($('#'+key+'-output'),preferences[key]+'%');
+    }
     for(const [name,key] of questionMarkControls)body.toggleAttribute('data-'+name,preferences[key]);
     if(!paper){
       if(rubiControls.length)displayRubi(preferences.rubi);
@@ -1833,7 +1920,6 @@
     for(const i of $$('[name=spacing]'))i.checked=i.value===preferences.spacing;
     if($('#visible-paper'))$('#visible-paper').checked=preferences.border;
     $('#remember').checked=remember;
-    for(const [id,key] of [['line-adjust','line'],['block-adjust','block']])if($('#'+id))$('#'+id).value=preferences[key];
     reflectReaderOptions();brightness();sizing();status();practiceUI?.apply();
   }
   for(const name of ['theme','spacing','marking','rubi'])for(const input of $$('input[name="'+name+'"]'))input.addEventListener('change',()=>{
@@ -1876,7 +1962,9 @@
   const paperRecord=storage.openPractice('paper',data.paper,remember,()=>sessionEpoch);
   const questions=data.questions||[];
   const questionById=new Map(questions.map(q=>[q.id,q]));
-  const bindings=Object.fromEntries(questions.map(q=>[q.id,q.binding]));
+  // Only explicitly reviewed markup changes share storage with the older reader.
+  const bindings=Object.fromEntries(questions.map(q=>[q.id,
+    q.previous?.retain_for_storage&&q.previous.key===q.key?q.previous.binding:q.binding]));
   let observedAnswers='';
   let autoSpoil=preferences.autoSpoil===true;
   function markSpoiledChoice(question,selected){
@@ -1913,7 +2001,7 @@
     }
     answers=next;
   }
-  function restoreSelections(session){
+  function restoreSelections(session,initial=false){
     const saved=session?.answers||{},signature=JSON.stringify([saved,session?.bindings||{}]);
     if(signature===observedAnswers)return false;
     observedAnswers=signature;
@@ -1926,11 +2014,14 @@
       const input=document.getElementById(id+'-'+record.selected);
       if(!input||input.disabled)continue;
       restored[id]=answer;
-      if(binding!==question.binding||record.firstCorrect!==answer.firstCorrect){
+      // Normalize an interim token on load. Don't trade equivalent tokens back
+      // and forth with a tab that still migrates on every storage event.
+      const migrate=binding!==bindings[id]&&(initial||binding!==question.binding);
+      if(migrate||record.firstCorrect!==answer.firstCorrect){
         // Repair only this answer. Keep other bindings and the saved bookmark.
         repaired??={...session,answers:{...saved},bindings:{...session.bindings}};
         repaired.answers[id]=answer;
-        repaired.bindings[id]=question.binding;
+        repaired.bindings[id]=bindings[id];
       }
     }
     if(repaired&&paperRecord.save(repaired,sessionEpoch))observedAnswers=JSON.stringify([repaired.answers,repaired.bindings]);
@@ -1961,10 +2052,13 @@
     if(!data.paper)return;
     const counts=AstraPractice.progress(questions,answers),visible=practiceUI?.feedbackVisible??preferences.autoGrade;
     const count=(visible?counts.correct:'?')+' / '+counts.total;
-    const detail=preferences.autoGrade?(counts.firstTotal?'First try '+counts.firstCorrect+'/'+counts.firstTotal:''):'Answered '+counts.answered+'/'+counts.total;
+    const first=preferences.autoGrade&&counts.firstTotal?{correct:counts.firstCorrect,total:counts.firstTotal}:null;
+    const detail=first?t('reader.firstTry',first):preferences.autoGrade?'':t('reader.answered',counts);
     setText(progressCount,count);setText(progressDetail,detail);
+    setText(progressShort,first?t('reader.firstTryShort',first):'');
     progressCorrect.toggleAttribute('hidden',!visible);
-    const label=count+(visible?' correct':' grade hidden')+(detail?' · '+detail:'');
+    const score=t(visible?'reader.progressCorrect':'reader.progressHidden',{score:count});
+    const label=detail?t('reader.progressDetail',{progress:score,detail}):score;
     if(progressRoot.getAttribute('aria-label')!==label)progressRoot.setAttribute('aria-label',label);
     if(progressRoot.title!==label)progressRoot.title=label;
     practiceUI?.setComplete(counts.total>0&&counts.answered===counts.total,now);
@@ -1980,7 +2074,7 @@
     delete answers[id];input.checked=false;
     const question=input.closest('.question');
     markSpoiledChoice(question);
-    $('.answer-announcement',question).textContent='Answer cleared.';
+    $('.answer-announcement',question).textContent=t('reader.answerCleared');
     saveAnswers();progress(now);
   }
   paper?.addEventListener('click',event=>clearSelected(event.target));
@@ -2007,17 +2101,17 @@
     input.checked=true;
     answers[id]=AstraPractice.answer(answers[id],selected,key,visible);
     markSpoiledChoice(q,selected);
-    let announcement=visible?(correct?'Correct.':'Incorrect. Try again.'):'Answer selected.';
+    let announcement=t(visible?(correct?'reader.correctAnnouncement':'reader.wrongAnnouncement'):'reader.selected');
     if(autoSpoil&&!correct){
       const pair=[selected,key];
       if(document.body.dataset.marking!=='margin')pair.sort();
-      announcement=visible?'Incorrect. The correct answer is '+key+'.':'Answer selected. Options '+pair.join(' and ')+' are marked.';
+      announcement=visible?t('reader.reveal',{answer:key}):t('reader.marked',{first:pair[0],second:pair[1]});
     }
     $('.answer-announcement',q).textContent=announcement;
     saveAnswers();progress(now);
   });
   if(remember&&paperRecord){
-    const session=paperRecord.read();restoreSelections(session);
+    const session=paperRecord.read();restoreSelections(session,true);
     const savedPosition=Number(session?.position);
     if(Number.isFinite(savedPosition)&&savedPosition>0&&!location.hash){
       restoring=true;
@@ -2058,9 +2152,24 @@
   window.addEventListener('storage',e=>{if(e.key===null||e.key===prefix+'preferences')syncPreferences();else if(paperRecord&&e.key===prefix+paperRecord.key)syncPaper();});
   window.addEventListener('focus',()=>syncPreferences());
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPreferences();});
-  function forget(){remember=false;pendingBookmark=null;storage.forget();observedPreferences=JSON.stringify(storage.preferences());$('#remember').checked=false;status();}
+  function forget(){
+    const removed=storage.forget();
+    const current=storage.preferences(),optedOut=storage.readable&&!current.remember;
+    if(optedOut){
+      remember=false;pendingBookmark=null;observedPreferences=JSON.stringify(current);
+      syncLanguage?.(AstraLocale.language);
+    }
+    $('#remember').checked=remember;
+    status();
+    toast(t(removed&&optedOut?'browser.forgotten':'browser.forgetError'));
+  }
   $('#remember').addEventListener('change',e=>{
-    if(!e.target.checked){forget();return;}
+    if(!e.target.checked){
+      // Opting out erases saved answers. Commit it only through the existing dialog.
+      e.target.checked=remember;
+      if(remember)document.getElementById('forget-dialog').showModal();
+      return;
+    }
     const current=storage.preferences();
     if(current.remember&&storage.available){syncPreferences(current);return;}
     // Re-enabling in this tab explicitly saves the visit that is on screen.
@@ -2079,7 +2188,7 @@
       <div class="button-row"><button type="button" class="warning-cancel" data-dialog-close autofocus>cancel</button>
       <button type="button" class="warning-confirm"></button></div></dialog>`);
     const dialog=document.getElementById(id);
-    $('p',dialog).textContent=description;
+    $('p',dialog).textContent=t(description);
     const confirm=$('.warning-confirm',dialog);
     confirm.textContent=trigger.textContent;
     trigger.addEventListener('click',()=>{
@@ -2092,17 +2201,14 @@
       dialog.close();
     });
   }
-  confirmBrowserAction($('#reset-preferences'),'This will restore your settings for this site to their defaults on this browser. This action cannot be undone.',()=>{
+  confirmBrowserAction($('#reset-preferences'),'browser.resetConfirm',()=>{
     const current=preferences,baseline=previousPreferences;
     preferences=normalizePreferences({timerDisabledTotal:current.timerDisabledTotal});
     previousPreferences=null;
-    if(persist())apply();
+    if(persist()){syncLanguage?.(preferences.language);apply();}
     else{preferences=current;previousPreferences=baseline;}
   });
-  confirmBrowserAction($('#forget'),'This will turn off saving and delete all saved data for this site on this browser, including your settings, answers, practice counts, timers, and reading positions. This action cannot be undone.',()=>{
-    forget();
-    toast('Saved data removed from this browser and turned off "remember this browser".');
-  });
+  confirmBrowserAction($('#forget'),'browser.forgetConfirm',forget);
   function applyPaperAction(action){
     if(action!=='clear'&&!(action==='spoil'&&preferences.spoilAll))return;
     syncPaper();
@@ -2117,8 +2223,30 @@
   }
   const practiceContext={$,$$,data,storage,prefix,prefs:()=>preferences,persist,answers:()=>answers,remember:()=>remember,epoch:()=>sessionEpoch,syncPaper};
   exportUI=AstraLlmExport({...practiceContext,syncPreferences,toast,reportAnswers:()=>practiceUI.reportAnswers});
-  practiceUI=AstraPracticeUI({...practiceContext,exportUI,progress,saveAnswers,applyAutoSpoil,applyPaperAction});
-  apply();progress();persist();
+  practiceUI=AstraPracticeUI({...practiceContext,exportUI,progress,saveAnswers,applyAutoSpoil,applyPaperAction,toast});
+  syncLanguage=AstraLocale.mount(data,()=>preferences.language,code=>{
+    if(code==='en')delete preferences.language;else preferences.language=code;
+    persist();
+  },()=>{
+    if(data.review&&$('#review-clear')){reviewText.clear();filterReview();}
+    if(data.paper){
+      displayRubi(preferences.rubi);
+      reflectSizingLabels();
+      progressCorrect.textContent=t('reader.progressWord');
+      if(t('reader.progressCorrect',{score:'@'}).startsWith('@'))progressCount.after(progressCorrect);
+      else progressCount.before(progressCorrect);
+      for(const live of $$('.answer-announcement'))live.textContent='';
+    }
+    brightness();status();sizing();exportUI.localize();practiceUI.localize();progress();
+  });
+  // Only create defaults or migrate old settings if another tab hasn't changed them during startup.
+  const latest=storage.preferences();
+  if(JSON.stringify(latest)!==observedPreferences)syncPreferences(latest);
+  else if(storage.readable&&remember&&JSON.stringify(latest.values)!==JSON.stringify(preferences)){
+    latest.values=preferences;
+    if(storage.write('preferences',latest))observedPreferences=JSON.stringify(latest);
+  }
+  apply();progress();
   if(paper){
     // A scan sized by height has no reliable width until its image arrives.
     // Only observe the installed choices, never the temporary measuring clones.

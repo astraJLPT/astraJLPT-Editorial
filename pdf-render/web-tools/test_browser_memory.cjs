@@ -153,8 +153,33 @@ check('a reopened timer3 reclaims its redundant timer2 copy only on a successful
   assert.deepEqual(timer.read(),current);deny=false;
   assert.ok(timer.save(paused,0));assert.deepEqual(timer.read(),paused);assert.equal(memory.read('timer2:test'),null);
 });
+check('forget requires a confirmed opt-out before deleting progress',()=>{
+  for(const silent of [false,true]){
+    const store=new Store(),memory=new Memory(()=>store,prefix);
+    memory.savePreferences({llmPrompt:'custom'});
+    memory.savePaper('paper3:test',paper,0);
+    store.setItem=()=>{if(!silent)throw new DOMException('Denied','SecurityError');};
+    assert.equal(memory.forget(),false);
+    assert.equal(memory.preferences().remember,true);
+    assert.equal(memory.preferences().values.llmPrompt,'custom');
+    assert.deepEqual(memory.read('paper3:test'),paper);
+  }
+});
+check('forget reports failed removal and supports retry while opted out',()=>{
+  for(const silent of [false,true]){
+    const store=new Store(),memory=new Memory(()=>store,prefix);
+    memory.savePaper('paper3:test',paper,0);
+    store.removeItem=()=>{if(!silent)throw new DOMException('Denied','SecurityError');};
+    assert.equal(memory.forget(),false);
+    assert.equal(memory.preferences().remember,false);
+    assert.deepEqual(memory.read('paper3:test'),paper);
+    delete store.removeItem;
+    assert.equal(memory.forget(),true);
+    assert.equal(memory.read('paper3:test'),null);
+  }
+});
 check('forget keeps unrelated storage and prevents stale writes',()=>{
-  store.setItem('unrelated','keep');a.forget();
+  store.setItem('unrelated','keep');assert.equal(a.forget(),true);
   assert.equal(store.getItem('unrelated'),'keep');
   assert.equal(b.preferences().remember,false);
   assert.equal(b.read('paper:N1_07_2011'),null);
@@ -185,7 +210,7 @@ check('denied storage does not throw or disable in-memory use',()=>{
   assert.equal(denied.available,false);
   assert.equal(denied.savePreferences(defaults),null);
   assert.equal(denied.savePaper('paper:a',paper,0),false);
-  assert.doesNotThrow(()=>denied.forget());
+  assert.equal(denied.forget(),false);
 });
 check('quota failure and malformed records are handled',()=>{
   const full=new Memory(()=>({getItem(){return null;},setItem(){throw Error('QuotaExceededError');}}),prefix);

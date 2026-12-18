@@ -8173,7 +8173,7 @@
                         ],
                         "properties": {
                           "unit": {
-                            "const": "N3_07_2026"
+                            "enum": ["N3_07_2026", "N3_12_2026"]
                           },
                           "level": {
                             "const": "N3"
@@ -8185,12 +8185,14 @@
                             "type": "string",
                             "minLength": 30
                           },
-                          "recovered_questions": {
-                            "enum": [
-                              6,
-                              14
-                            ]
-                          }
+                          "recovered_questions": {"type": "integer"}
+                        },
+                        "if": {"properties": {"unit": {"const": "N3_12_2026"}}},
+                        "then": {
+                          "properties": {"recovered_questions": {"const": 5}}
+                        },
+                        "else": {
+                          "properties": {"recovered_questions": {"enum": [6, 14]}}
                         }
                       },
                       "else": {

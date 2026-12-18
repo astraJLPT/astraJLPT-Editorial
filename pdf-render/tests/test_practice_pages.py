@@ -100,6 +100,31 @@ class PracticePages(unittest.TestCase):
         self.assertEqual([a['href'] for a in page.select('.level-card')],[f'levels/N{i}.html' for i in range(5,0,-1)])
         self.assertEqual([a['href'] for a in page.select('#historical a')],[f'levels/old-{i}.html' for i in range(1,5)])
         self.assertFalse(page.select('script'))
+
+    def test_settings_previews_share_their_readers_font_files(self):
+        from collection import date_info
+        from settings_ui import preview_font_stylesheet
+        site=ROOT/'astraJLPT'
+        def preview_fonts(page,level=None):
+            head=page.read_text('utf8').partition('</head>')[0]
+            sheet,=re.findall(r'href="(?:\.\./)?(assets/fonts(?:-[a-f0-9]+)?\.css)\?',head)
+            if level is not None:
+                self.assertEqual(sheet,preview_font_stylesheet(level),page.name)
+            css=(site/sheet).read_text('utf8')
+            # Include the cache key and compare the base faces, before any December supplements.
+            return tuple(re.search(r'font-family:"'+role+r'";src:url\("([^"]+)"',css)[1]
+                         for role in ('Body','Choice','Label'))
+        levels={p.stem:preview_fonts(p,p.stem) for p in (site/'levels').glob('*.html')}
+        self.assertEqual(preview_fonts(site/'index.html'),levels['N1'])
+        for page in (site/'sources').glob('*.html'):
+            level=page.name.split('_')[0]
+            self.assertEqual(preview_fonts(page,level),levels[level],page.name)
+        for unit in RELEASE_OWNERS:
+            expected=levels[date_info(unit)['catalog_level']]
+            for folder in ('papers','reviews'):
+                page=site/folder/(unit+'.html')
+                self.assertEqual(preview_fonts(page),expected,page.name)
+
     def test_native_reader_option_selectors_are_absent_from_the_scripted_stylesheets(self):
         from settings_ui import MARKS
         assets=ROOT/'astraJLPT/assets'
@@ -150,7 +175,10 @@ class PracticePages(unittest.TestCase):
                 self.assertNotIn('style=',label,page.name)
                 self.assertRegex(label,r'\bps-[0-9a-z]+\b',page.name)
                 cards+=1
-        self.assertEqual(pages, 1 + 9 + 2 * len(RELEASE_OWNERS) + 5)  # Home, levels, papers, reviews and sources.
+        sources = {page.name for page in (ROOT/'astraJLPT/sources').glob('*.html')}
+        self.assertEqual(sources, {'N1_2018.workbook.html', 'N2_2012.workbook.html', 'N2_2018.workbook.html',
+                                   'N3_2018.workbook.html', 'N4_2018.workbook.html'})
+        self.assertEqual(pages, 1 + 9 + 2 * len(RELEASE_OWNERS) + len(sources))
         self.assertEqual(cards,pages*(3+187))
         themes=json.loads((ROOT/'astraJLPT/assets/theme-data.js').read_text('utf8').removeprefix('globalThis.AstraThemes = ').rstrip().removesuffix(';'))
         self.assertEqual(len(themes['monkeytype']),187)

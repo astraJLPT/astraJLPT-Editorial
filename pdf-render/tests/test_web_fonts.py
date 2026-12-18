@@ -1,6 +1,6 @@
 """Font source identity, WOFF2 generation, and full-program preservation."""
 from pathlib import Path
-import copy,hashlib,json,sys,tempfile,unittest
+import copy,hashlib,json,re,sys,tempfile,unittest
 from unittest.mock import patch
 from fontTools.ttLib import TTFont
 ROOT=Path(__file__).resolve().parents[2]
@@ -27,10 +27,12 @@ class WebFonts(unittest.TestCase):
         self.assertIn(b'font-family:"WorkbookKyokaIcaProMediumReviewed";src:url("fonts/959cec1c93044516-0.woff2?',data)
 
     def test_all_owner_profiles_resolve_without_writing(self):
+        from reader_font_extensions import scanned_plan
         with patch.object(Path,'write_bytes',side_effect=AssertionError('Unexpected write')),patch.object(Path,'write_text',side_effect=AssertionError('Unexpected write')):
             for unit in contract()['owners']:
                 with self.subTest(unit=unit):
                     model=rebuild.web.compose(unit)
+                    self.assertTrue(scanned_plan(model), 'Stale font role scan for '+unit)
                     name,data=fonts.installed_profile(model,SITE)
                     self.assertEqual((SITE/name).read_bytes(),data)
 
@@ -101,6 +103,92 @@ class WebFonts(unittest.TestCase):
 
 
 class FontSubsets(unittest.TestCase):
+    def test_interface_fonts_match_local_names_weights_and_versioned_urls(self):
+        from interface_fonts import FACES
+        from locale_assets import bundles
+        from web_assets import local_resource, native_reader_options
+
+        assets = SITE / 'assets'
+        sheet = assets / 'site.css'
+        self.assertEqual(sheet.read_bytes(), bundles()['site.css'])
+        self.assertEqual((assets / 'answer-marking.css').read_bytes(), rebuild.answer_marking_css())
+        self.assertTrue((assets / 'themes-no-script.css').read_text('utf8').endswith(native_reader_options()))
+        rules = re.findall(r'@font-face\s*\{([^}]+)\}', sheet.read_text('utf8'))
+        installed = set()
+        for rule in rules:
+            fields = dict(re.findall(r'([\w-]+):\s*([^;]+);', rule))
+            if not fields['font-family'].startswith('AstraUI'):
+                continue
+            src = fields['src']
+            url, = re.findall(r'url\("([^"]+)"\)', src)
+            path = local_resource(sheet, url)
+            installed.add(path.name)
+            with self.subTest(family=fields['font-family']), TTFont(path) as font:
+                self.assertEqual(font.flavor, 'woff2')
+                self.assertEqual(url, f'fonts/{path.name}?v={fonts.font_digest(path)[:12]}')
+                self.assertEqual(set(font.getBestCmap()), set(map(ord, FACES[path.name][2])))
+                self.assertEqual(fields['font-weight'], str(font['OS/2'].usWeightClass))
+                self.assertEqual(fields['font-style'], 'italic' if font['OS/2'].fsSelection & 1 else 'normal')
+                self.assertEqual(fields['font-display'], 'swap')
+                for key in (0, 7, 13):
+                    self.assertTrue(font['name'].getDebugName(key))
+                names = dict.fromkeys(font['name'].getDebugName(key) for key in (4, 6))
+                local = ''.join(f'local("{name}"), ' for name in names)
+                if fields['font-family'] == 'AstraUIVietnamese':
+                    self.assertEqual(path.name, 'TimesNewRoman-Regular.woff2')
+                    local = ''  # Missing glyphs have already failed the primary local face.
+                self.assertEqual(src, local + f'url("{url}") format("woff2")')
+        self.assertEqual(installed, set(FACES))
+
+    def test_interface_names_and_translated_heading_templates_are_covered(self):
+        from interface_fonts import FACES
+        from locale_review import registry
+
+        keys = ('catalog.choose', 'catalog.older', 'catalog.empty', 'catalog.oldLevel',
+                'paper.calendarSitting', 'paper.displayTitle', 'paper.monthDecember', 'paper.monthJuly',
+                'paper.officialSample', 'paper.practiceSet', 'paper.publicationSitting',
+                'paper.workbook', 'paper.workbookFirst')
+        english = json.loads((SITE / 'locale/en.json').read_bytes())
+        for code, language in registry().items():
+            with self.subTest(code=code):
+                messages = {**english, **json.loads((SITE / f'locale/{code}.json').read_bytes())}
+                text = language['name'] + ''.join(messages[k] for k in keys) + 'astraJLPT 0123456789/·\u00a0'
+                # Han and CJK punctuation retain the browser's existing serif fallback.
+                text = re.sub(r'[\u3000-\u303f\u3400-\u9fff]', '', text)
+                family = 'TimesNewRoman' if code == 'vi' else 'Georgia'
+                self.assertFalse(set(text) - set(FACES[family + '-Regular.woff2'][2]))
+
+    def test_shared_faces_ignore_ui_literals_but_keep_reader_and_role_demand(self):
+        import shared_font_roles as roles
+        parts={'AstraMessages':'{"name":"繁體中文"}'.encode(),
+               'locale.js':'const label="取消選取";'.encode(),
+               'app.js':r'const marker="橋\u68ee";'.encode()}
+        with tempfile.TemporaryDirectory() as folder, patch.object(roles,'app_sources',return_value=parts):
+            site=Path(folder);assets=site/'assets';assets.mkdir()
+            bundle=assets/'app.js'
+            bundle.write_bytes(b'\n'.join(parts.values()))
+            (assets/'other.js').write_text('const label="空";','utf8')
+            (assets/'shared.css').write_text(r'.mark::before{content:"\5C71"}','utf8')
+            # A translated character can still be needed by a particular paper role.
+            scan={'characters':{roles.FACES[0]:'中'}}
+            demand=roles.demand(site,scan)
+            for name in roles.FACES:
+                with self.subTest(name=name):
+                    needed=demand[name]
+                    self.assertTrue(set(map(ord,'橋森空山問'))<=needed)
+                    self.assertTrue(set(map(ord,'繁體取消選取')).isdisjoint(needed))
+                    self.assertEqual(ord('中') in needed,name==roles.FACES[0])
+            bundle.write_bytes(bundle.read_bytes()+'未知'.encode())
+            with self.assertRaisesRegex(ValueError,'Installed app.js differs'):
+                roles.demand(site,scan)
+
+    def test_installed_shared_literals_respect_font_omissions(self):
+        import shared_font_roles as roles
+        removed=json.loads(roles.CONTRACT.read_bytes())['removed']
+        for name,needed in roles.demand(SITE,{'characters':{}}).items():
+            with self.subTest(name=name):
+                self.assertEqual(set(removed[name])&set(map(chr,needed)),set())
+
     def test_role_omissions_are_limited_to_unchanged_papers(self):
         from reader_font_extensions import unused_han
         from shared_font_roles import FACES,han
@@ -136,11 +224,57 @@ class FontSubsets(unittest.TestCase):
                         self.assertTrue(set(row['codepoints']).isdisjoint(original.getBestCmap()))
                     supplemental.add(extension.name)
 
-        ui = 'RobotoMono-Regular.woff2'
-        self.assertNotIn(ui, shared | supplemental)
+        from interface_fonts import FACES
+        ui = {'RobotoMono-Regular.woff2', *FACES}
+        self.assertTrue(ui.isdisjoint(shared | supplemental))
         self.assertTrue(shared.isdisjoint(supplemental))
         installed = {p.name for p in (SITE/'assets/fonts').glob('*.woff2')}
-        self.assertEqual(shared | supplemental | {ui}, installed)
+        self.assertEqual(shared | supplemental | ui, installed)
+
+    def test_uncovered_character_is_detected_after_consolidation(self):
+        import first_reader
+        from reader_font_extensions import unused_han
+        from paper_fonts import RYUMIN, sources
+        unit='N3_12_2026'
+        model=copy.deepcopy(rebuild.web.compose(unit))
+        self.assertTrue(unused_han(model))
+        row,index=sources()[RYUMIN][0]
+        with TTFont(ROOT/row['path'],fontNumber=index) as native, TTFont(SITE/'assets/fonts'/RYUMIN) as web:
+            cp=next(c for c in native.getBestCmap() if 0x4e00<=c<=0x9fff and c not in web.getBestCmap())
+        section=model['document']['sections'][0]
+        model['document']['sections']=[dict(section,heading=chr(cp),items=[])]
+        self.assertEqual(unused_han(model),{})
+        with patch.object(first_reader.web,'compose',return_value=model):
+            with self.assertRaisesRegex(ValueError,'Web font supplements differ'):
+                first_reader.check_fonts([unit])
+
+    def test_secondary_ryumin_uses_the_shared_cache_url(self):
+        from paper_fonts import RYUMIN, KYOKASHO
+        from paper_font_profiles import FACE
+        large=fonts.installed_profile(rebuild.web.compose('N1_12_2026'),SITE)[1]
+        url=re.search(rb'font-family:"Body";src:url\(("[^"]+")',large)[1]
+        expected={'N4_workbook_2018':{'BodyLatin','OptionNumeral'},
+                  'N5_07_2025':{'OptionNumeral'},'N5_workbook_2018':{'OptionNumeral'},
+                  'N3_1991':set(),'N4_1991':set()}
+        for unit,roles in expected.items():
+            with self.subTest(unit=unit):
+                name,data=fonts.installed_profile(rebuild.web.compose(unit),SITE)
+                faces=dict(FACE.findall(data.decode()))
+                self.assertEqual((faces['Body'],faces['Choice']),(KYOKASHO,KYOKASHO))
+                self.assertEqual({key for key,value in faces.items() if value==RYUMIN},roles)
+                for role in roles:
+                    self.assertIn(b'font-family:"'+role.encode()+b'";src:url('+url,data)
+
+    def test_supplement_codepoints_and_layout_are_kept_in_native_faces(self):
+        from shared_font_roles import CONTRACT
+        plan=json.loads(CONTRACT.read_bytes())
+        self.assertEqual(set(plan['documents']),set(contract()['owners']))
+        self.assertTrue(plan['reserved'])
+        for name,face in plan['faces'].items():
+            with self.subTest(name=name), TTFont(SITE/'assets/fonts'/name) as font:
+                self.assertEqual(font.flavor,'woff2')
+                self.assertEqual(set(font.getBestCmap()),set(map(ord,face['characters'])))
+                self.assertTrue(set(map(ord,plan['reserved'].get(name,'')))<=set(font.getBestCmap()))
 
     def test_corpus_includes_linked_scripts_css_and_all_declaring_pages(self):
         import font_subsets as optimize

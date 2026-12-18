@@ -38,6 +38,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: astraJLPT
+      # GitHub can take time to list a newly uploaded artifact (actions/deploy-pages#451).
+      - name: Wait for GitHub Pages artifact availability
+        run: sleep 60
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

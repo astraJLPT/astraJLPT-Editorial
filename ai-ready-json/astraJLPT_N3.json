@@ -40045,6 +40045,210 @@
         },
         "collection_class": "sample"
       }
+    },
+    {
+      "schema_version": "4.1.0",
+      "unit": "N3_12_2026",
+      "online_source": "https://github.com/astraJLPT/astraJLPT-Editorial/blob/main/editorial-json/N3/N3_12_2026/editorial_N3_12_2026.json",
+      "uncertainty_index": 1820,
+      "evidence_base": 1000,
+      "principal_history": {
+        "provenance_status": "known_reconstruction"
+      },
+      "sections": [
+        {
+          "id": "vocab-s03",
+          "part": "vocab",
+          "heading": "問題3 （　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。",
+          "items": [
+            {
+              "id": "vocab-q016",
+              "stem": "高橋さんの部屋のドアを何度も（　）が、返事がなかった。",
+              "options": [
+                "たたいた",
+                "ふいた",
+                "なでた",
+                "つつんだ"
+              ],
+              "key": 1
+            },
+            {
+              "id": "vocab-q018",
+              "stem": "本屋に行くとき、（　）郵便局に寄って、手紙を出してくれない？",
+              "options": [
+                "ついでに",
+                "どうせ",
+                "いまにも",
+                "もしも"
+              ],
+              "key": 1
+            },
+            {
+              "id": "vocab-q020",
+              "stem": "ポケットに（　）があいていたので、中に入れていたお金が落ちてしまった。",
+              "options": [
+                "傷",
+                "穴",
+                "跡",
+                "陰"
+              ],
+              "key": 2
+            },
+            {
+              "id": "vocab-q022",
+              "stem": "ここに書いてあることだけではよくわからないので、もう少し（　）説明してほしいです。",
+              "options": [
+                "したしく",
+                "きびしく",
+                "珍しく",
+                "詳しく"
+              ],
+              "key": 4
+            },
+            {
+              "id": "vocab-q024",
+              "stem": "安い材料を使っても、作り方を（　）すれば、おいしい料理が作れる。",
+              "options": [
+                "世話",
+                "工夫",
+                "活用",
+                "歓迎"
+              ],
+              "key": 2
+            }
+          ]
+        },
+        {
+          "id": "reading-s02",
+          "part": "reading",
+          "heading": {
+            "html": "問題2 つぎの文の<u> ★ </u>に入る最もよいものを、1・2・3・4から一つえらびなさい。"
+          },
+          "items": [
+            {
+              "id": "reading-q014",
+              "stem": "定休日は毎週火曜日です。火曜日 _ _ ★ _ は営業します。",
+              "options": [
+                "の",
+                "が",
+                "祝日",
+                "場合"
+              ],
+              "key": 1,
+              "star": {
+                "status": "held",
+                "order": null,
+                "star_position": 3
+              }
+            },
+            {
+              "id": "reading-q015",
+              "stem": "先週の日曜日は私は _ _ ★ _ 、前から娘が欲しがっていた時計を買いに行った。",
+              "options": [
+                "もうすぐ",
+                "のために",
+                "娘",
+                "二十歳になる"
+              ],
+              "key": 3,
+              "star": {
+                "status": "held",
+                "order": null,
+                "star_position": 3
+              }
+            },
+            {
+              "id": "reading-q016",
+              "stem": "そろそろ新入社員の歓迎会のお店を予約したほうがいいですね。全員が _ _ ★ _ 入れるところを探さないといけないですね。",
+              "options": [
+                "とすると",
+                "お店は",
+                "30人ぐらい",
+                "参加する"
+              ],
+              "key": 2,
+              "star": {
+                "status": "held",
+                "order": null,
+                "star_position": 3
+              }
+            },
+            {
+              "id": "reading-q017",
+              "stem": "昨日の夜、突然雨が _ _ ★ _ 遅くなってしまった。",
+              "options": [
+                "やむまで",
+                "家に帰るのが",
+                "降ってきたので",
+                "駅で待っていたら"
+              ],
+              "key": 4,
+              "star": {
+                "status": "held",
+                "order": null,
+                "star_position": 3
+              }
+            },
+            {
+              "id": "reading-q018",
+              "stem": "先週出張で、有名なお寺のある街に泊まった。 ★ _ _ _ 、時間がなくて見に行けなかった。",
+              "options": [
+                "せっかく",
+                "と思ったが",
+                "見て帰りたい",
+                "近くまできたのだから"
+              ],
+              "key": 1,
+              "star": {
+                "status": "held",
+                "order": null,
+                "star_position": 1
+              }
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "generation": "modern-2010",
+        "historical_level": "N3",
+        "coverage": "partial_available_written"
+      },
+      "layout": {
+        "sections": {
+          "vocab-s03": {"task":"vocabulary","booklet":"vocabulary"},
+          "reading-s02": {"task":"sentence_composition","booklet":"language_knowledge"}
+        },
+        "items": {
+          "vocab-q016": {"printed_label":{"value":"16"}},
+          "vocab-q018": {"printed_label":{"value":"18"}},
+          "vocab-q020": {"printed_label":{"value":"20"}},
+          "vocab-q022": {"printed_label":{"value":"22"}},
+          "vocab-q024": {"printed_label":{"value":"24"}},
+          "reading-q014": {"printed_label":{"value":"14"}},
+          "reading-q015": {"printed_label":{"value":"15"}},
+          "reading-q016": {"printed_label":{"value":"16"}},
+          "reading-q017": {"printed_label":{"value":"17"}},
+          "reading-q018": {"printed_label":{"value":"18"}}
+        },
+        "booklets": [
+          {"booklet_id":"vocabulary","section_ids":["vocab-s03"],"cover":{"date_label":"2026-2","minutes":null,"minutes_basis":"Partial practice is untimed. The standard full N3 allowance for this booklet is 30 minutes."}},
+          {"booklet_id":"language_knowledge","section_ids":["reading-s02"],"cover":{"date_label":"2026-2","minutes":null,"minutes_basis":"Partial practice is untimed. The standard full N3 allowance for this booklet is 70 minutes."}}
+        ]
+      },
+      "provenance": {
+        "publication_identity": {
+          "id": "N3_12_2026",
+          "title": "JLPT N3 12/2026 written practice paper",
+          "kind": "exam",
+          "level": "N3",
+          "year": 2026,
+          "sitting": {
+            "year": 2026,
+            "month": 12
+          }
+        },
+        "collection_class": "restored"
+      }
     }
   ],
   "restored_ruby": [
@@ -46472,6 +46676,33 @@
       "unit_id": "N3_sample_2009",
       "release_id": "rubi-typography-20261109-v1",
       "annotations": []
+    },
+    {
+      "projection_version": "html-base-codepoints-v1",
+      "unit_id": "N3_12_2026",
+      "release_id": "rubi-december-20261217-v1",
+      "annotations": [
+        {"owner_id":"vocab-q018","pointer":"/sections/0/items/1/stem","start":11,"end":14,"base":"郵便局","reading":"ゆうびんきょく"},
+        {"owner_id":"vocab-q024","pointer":"/sections/0/items/4/stem","start":10,"end":11,"base":"作","reading":"つく"},
+        {"owner_id":"vocab-q024","pointer":"/sections/0/items/4/stem","start":12,"end":13,"base":"方","reading":"かた"},
+        {"owner_id":"reading-q014","pointer":"/sections/1/items/0/stem","start":0,"end":3,"base":"定休日","reading":"ていきゅうび"},
+        {"owner_id":"reading-q014","pointer":"/sections/1/items/0/stem","start":25,"end":27,"base":"営業","reading":"えいぎょう"},
+        {"owner_id":"reading-q014","pointer":"/sections/1/items/0/options/2","start":0,"end":2,"base":"祝日","reading":"しゅくじつ"},
+        {"owner_id":"reading-q014","pointer":"/sections/1/items/0/options/3","start":0,"end":2,"base":"場合","reading":"ばあい"},
+        {"owner_id":"reading-q015","pointer":"/sections/1/items/1/stem","start":22,"end":23,"base":"娘","reading":"むすめ"},
+        {"owner_id":"reading-q015","pointer":"/sections/1/items/1/options/3","start":0,"end":3,"base":"二十歳","reading":"はたち"},
+        {"owner_id":"reading-q016","pointer":"/sections/1/items/2/stem","start":9,"end":12,"base":"歓迎会","reading":"かんげいかい"},
+        {"owner_id":"reading-q016","pointer":"/sections/1/items/2/stem","start":16,"end":18,"base":"予約","reading":"よやく"},
+        {"owner_id":"reading-q016","pointer":"/sections/1/items/2/stem","start":29,"end":31,"base":"全員","reading":"ぜんいん"},
+        {"owner_id":"reading-q016","pointer":"/sections/1/items/2/options/3","start":0,"end":2,"base":"参加","reading":"さんか"},
+        {"owner_id":"reading-q017","pointer":"/sections/1/items/3/stem","start":0,"end":2,"base":"昨日","reading":"きのう"},
+        {"owner_id":"reading-q017","pointer":"/sections/1/items/3/stem","start":5,"end":7,"base":"突然","reading":"とつぜん"},
+        {"owner_id":"reading-q017","pointer":"/sections/1/items/3/stem","start":18,"end":19,"base":"遅","reading":"おそ"},
+        {"owner_id":"reading-q018","pointer":"/sections/1/items/4/stem","start":2,"end":4,"base":"出張","reading":"しゅっちょう"},
+        {"owner_id":"reading-q018","pointer":"/sections/1/items/4/stem","start":10,"end":11,"base":"寺","reading":"てら"},
+        {"owner_id":"reading-q018","pointer":"/sections/1/items/4/stem","start":14,"end":15,"base":"街","reading":"まち"},
+        {"owner_id":"reading-q018","pointer":"/sections/1/items/4/stem","start":16,"end":17,"base":"泊","reading":"と"}
+      ]
     }
   ]
 }

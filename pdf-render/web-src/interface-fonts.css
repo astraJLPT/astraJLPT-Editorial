@@ -1,0 +1,52 @@
+/* Full name, then PostScript name (both are Georgia for the upright face).
+   Keep the original local stacks available to standalone readers. */
+@font-face {
+  font-family: AstraUIGeorgia;
+  src: local("Georgia"), url("fonts/Georgia-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+20-7E,U+A0,U+B7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026;
+}
+@font-face {
+  font-family: AstraUIMargin;
+  src: local("Georgia Bold Italic"), local("Georgia-BoldItalic"), url("fonts/Georgia-BoldItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+20,U+30-39,U+A0;
+}
+@font-face {
+  font-family: AstraUITimes;
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), url("fonts/TimesNewRoman-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+20-024F,U+0300-036F,U+1E00-1EFF,U+2000-206F;
+}
+/* WebKit measures every option using the closed select's own font stack.
+   Restrict its secondary face to the Latin text used by the logo and picker. */
+@font-face {
+  font-family: AstraUILatin;
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), url("fonts/TimesNewRoman-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+20-7E,U+A0;
+}
+/* A successful local match ends src selection, even if it lacks a tone mark.
+   Only missing Vietnamese glyphs can reach this second family. */
+@font-face {
+  font-family: AstraUIVietnamese;
+  src: url("fonts/TimesNewRoman-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+C0-01B0,U+0300-036F,U+1EA0-1EF9;
+}
+:root {
+  --ui-heading: AstraUIGeorgia, Georgia, serif;
+  --ui-brand: AstraUIGeorgia, Georgia, AstraUILatin, "Times New Roman", serif;
+  --ui-vietnamese: AstraUITimes, AstraUIVietnamese, "Times New Roman", serif;
+  --ui-margin: AstraUIMargin, Georgia, serif;
+}

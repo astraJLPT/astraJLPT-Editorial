@@ -37,33 +37,39 @@ Contextual review checks reading, attachment and task safety. The final ledger r
 
 `datasets/manifest.json` lists every included research payload and its checksums. `datasets/features/` contains the compact lossless scoring inputs in the exact ranked-file order. Frozen ranked queues, policy versions, allocations, corrections, final context ledger, decisions and coverage records remain under their research run IDs. Large final records use deterministic gzip; `replay.py` reads them directly. Old path strings inside those records are provenance identifiers, not dependencies on another workstation. Historical acquisition and full training experiments are not the regeneration entry point; the supported offline entry point is `replay.py`.
 
-## December 2026 N1 and N2
+## December 2026
 
-The December release `rubi-december-20261210-v1` generated fresh candidate spans from the two December editorials. The source auditors found zero written-question ruby groups in the surviving principal and gallery pages. Their private receipts record the examined pages and coverage limits. The regular N2 cover also carries its family’s reading of 欄. The counts below cover written questions.
+The releases `rubi-december-20261210-v1` (N1 and N2) and `rubi-december-20261217-v1` (N3) generated fresh candidate spans from the December editorials. Source review found no attached ruby on the retained written content. The private receipts record the examined pages and coverage limits. The regular N2 cover also carries its family’s reading of 欄. The counts below cover written questions.
 
 | Unit | Candidates scored | Occurrences reviewed | Restored groups | Kanji covered | Kanji allowance |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | N1 December 2026 | 2,952 | 41 | 40 | 70 | 73 |
 | N2 December 2026 | 2,287 | 129 | 127 | 212 | 226 |
+| N3 December 2026 (partial) | 94 | 20 | 20 | 37 | 58 |
 
-The scorer uses the historical 58-column model. A print analogy requires an observed occurrence with the same original level, base, proposed reading, task and field role. Section forecasts use approved same-era, same-level donors with lineage weighting. The restricted July 2018 N2 paper remains excluded from full-paper estimation. The remaining allowances were in the two usage sections, where the lexical prompts and alternative example sentences are protected.
+The scorer uses the historical 58-column model. A print analogy requires an observed occurrence with the same original level, base, proposed reading, task and field role. Section forecasts use approved same-era, same-level donors with lineage weighting. The restricted July 2018 N2 paper remains excluded from full-paper estimation. N1 and N2 left allowances in their usage sections, where the lexical prompts and alternative example sentences are protected.
 
-The private unit records preserve all candidate vectors, original print-observation identifiers, exact frequency tie inputs, scoped editorial uncertainties, bound occurrence reviews and section coverage. The same reviewer checked each selected occurrence twice, including repeated words. Candidates disputed during review left their section allowance available to the next whole eligible span. [N1 records](../editorial-json/private/N1/N1_12_2026/) · [N2 records](../editorial-json/private/N2/N2_12_2026/)
+N3 has five vocabulary questions and five sentence-composition questions. The vocabulary stems were reconstructed from Chinese. Two Japanese snippets also survive in dated answers, 郵便局に and 作り方を. The [scope review](../editorial-json/private/N3/N3_12_2026/rubi_scopes_N3_12_2026.json) admits only those parts of the vocabulary stems and protects all vocabulary choices. The three additions cover five kanji there, leaving 21 unused. In grammar the worked sentences preserve the surrounding Japanese. The reconstructed slots remain masked, together with 入れる in question 16 because its pronunciation depends on the capacity expression. Seventeen groups cover all 32 kanji allowed in grammar. The [coverage receipt](../editorial-json/private/N3/N3_12_2026/rubi_coverage_N3_12_2026.json) records both sections.
 
-Run the portable check from the repository root. It recomputes the December scores, allowances and selections from the packaged inputs and checks the two installed overlays.
+The private unit records preserve all candidate vectors, original print-observation identifiers, exact frequency tie inputs, scoped editorial uncertainties, bound occurrence reviews and section coverage. The same reviewer checked each selected occurrence twice, including repeated words. Candidates disputed during review left their section allowance available to the next whole eligible span. [N1 records](../editorial-json/private/N1/N1_12_2026/) · [N2 records](../editorial-json/private/N2/N2_12_2026/) · [N3 records](../editorial-json/private/N3/N3_12_2026/)
+
+Run the portable checks from the repository root. They recompute the December scores, allowances and selections from the packaged inputs, check all three installed overlays and compare the 52 N3 text fields before and after applying the readings.
 
 ```sh
 python rubi-restore/december_2026.py verify
+python -B -m unittest discover -s rubi-restore -p test_december_2026.py -v
 ```
 
 To regenerate candidates from the underlying Japanese dictionary and original observed-print data, supply the original research directory with its tools, datasets, Sudachi vendor directory and sibling archival preprocess evidence. The generator first compares the corresponding July 2026 paper against its archived candidate identities, feature vectors, adjusted scores, exact frequency lookups and allocation. The `packet` command shows selections that still require a bound contextual decision. The `install` command checks the source-inspection receipt and the completed reviews for all selected occurrences before writing the overlays.
 
 ```sh
-python rubi-restore/december_2026.py generate --research "../rubi-restore"
-python rubi-restore/december_2026.py packet
-python rubi-restore/december_2026.py install
+python rubi-restore/december_2026.py generate N3_12_2026 --research "../rubi-restore"
+python rubi-restore/december_2026.py packet N3_12_2026
+python rubi-restore/december_2026.py install N3_12_2026
 python rubi-restore/december_2026.py verify
 ```
+
+These commands regenerate N3 alone and check all three December releases. Omitting the unit runs the chosen action across all December owners. N3 generation also checks July 2024, a complete twelve-section control with observed readings, because July 2026 covers only five sections. Run `python rubi-restore/december_2026.py parity N3_07_2026 N3_07_2024` to repeat just those controls.
 
 If a public case register changes only its unit-level administrative records, `python rubi-restore/december_2026.py rebind-admin` refreshes its file receipt and replays the decisions. The command checks that every written-owner case record, field projection and occurrence scope still matches.
 

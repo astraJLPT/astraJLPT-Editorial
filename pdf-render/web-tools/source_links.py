@@ -5,9 +5,10 @@ from functools import cache
 from pathlib import Path
 from urllib.parse import quote
 from h28_identity import SAMPLES
-from package_paths import ROOT
+from package_paths import ROOT, digest_file, resource
 from public_paths import stem, html_path, site_pdf
 from release_contract import owner, registered_workbooks
+from settings_ui import preview_font_stylesheet
 from unit_identity import canonical_unit
 
 OFFICIAL_DOWNLOAD = 'https://www.jlpt.jp/samples/sampleindex.html'
@@ -15,6 +16,33 @@ OFFICIAL_SAMPLE_DOWNLOAD = 'https://www.jlpt.jp/samples/sample09.html'
 MIRROR_WORKBOOKS = True
 MIRROR_ROOT = 'https://github.com/astraJLPT/astraJLPT-Editorial/tree/main/additional-assets/OfficialDownloads'
 MIRROR_TITLE = "The JLPT website is PWNED lol, when they're back up this will hyperlink them"
+REPOSITORY = 'https://github.com/astraJLPT/astraJLPT-Editorial'
+PRINCIPALS = Path('additional-assets/principals')
+IMAGE_TYPES = {'.jpg', '.jpeg', '.webp', '.png'}
+
+
+def repository_image_links(unit, bindings):
+    """Resolve logical bindings to the Restored set and its individual GitHub files."""
+    if not any(Path(a['path']).suffix.lower() in IMAGE_TYPES for a in bindings):
+        return None
+    for key in ('role', 'path', 'sha256'):
+        if len({a[key] for a in bindings}) != len(bindings):
+            raise ValueError('Duplicate principal image ' + key + ': ' + unit)
+    folder = PRINCIPALS / unit
+    links = {}
+    for asset in bindings:
+        name = Path(asset['path']).name
+        logical = 'astraJLPT/' + asset['path']
+        path = ROOT / folder / name
+        if (not asset['role'] or asset['role'] == 'default' or not asset.get('label', '').strip()
+                or asset['path'] != f'assets/principals/{unit}/{name}' or path.suffix.lower() not in IMAGE_TYPES
+                or resource(logical) != path or (ROOT / logical).exists()
+                or not path.is_file() or path.stat().st_size != asset['bytes']
+                or digest_file(path) != asset['sha256']):
+            raise ValueError('Invalid packaged principal image: ' + asset['path'])
+        links[asset['role']] = REPOSITORY + '/blob/main/' + quote((folder / name).as_posix())
+    links['default'] = repository_principal_url(bindings)
+    return links
 
 
 def official_url(unit):
@@ -39,12 +67,16 @@ def official_link(unit, css_class=''):
 
 
 def principal_target(row, assets):
-    """Principal bindings use logical site paths even for repository-only PDFs."""
+    """Return a deployed path, or None for a repository principal."""
     unit = row['unit']
+    if repository_image_links(unit, assets[unit]):
+        if row['public_class'] != 'restored':
+            raise ValueError('Unexpected class for a repository image set: ' + unit)
+        return None
     pdfs = [a['path'] for a in assets[unit] if a['path'].lower().endswith('.pdf')]
     if pdfs and all((ROOT/'astraJLPT'/path).is_file() for path in pdfs):
         return pdfs[0] if len(pdfs) == 1 else 'sources/' + stem(unit) + '.html'
-    if len(pdfs) == 1 and (ROOT/'additional-assets/principals'/Path(pdfs[0]).name).is_file():
+    if len(pdfs) == 1 and (ROOT/PRINCIPALS/Path(pdfs[0]).name).is_file():
         return None
     raise ValueError('Missing or incomplete principal PDFs: ' + unit)
 
@@ -52,10 +84,14 @@ def principal_target(row, assets):
 def repository_principal_url(assets):
     for asset in assets:
         source = Path(asset['path'])
+        if source.suffix.lower() in IMAGE_TYPES:
+            folder = PRINCIPALS / source.parent.name
+            if (ROOT / folder / source.name).is_file():
+                return REPOSITORY + '/tree/main/' + quote(folder.as_posix())
         if asset['role'] == 'principal' and source.suffix.lower() == '.pdf':
-            path = Path('additional-assets/principals') / source.name
+            path = PRINCIPALS / source.name
             if (ROOT / path).is_file():
-                return 'https://github.com/astraJLPT/astraJLPT-Editorial/blob/main/' + quote(path.as_posix())
+                return REPOSITORY + '/blob/main/' + quote(path.as_posix())
     raise ValueError(f'Missing repository principal: {assets}')
 
 
@@ -66,6 +102,12 @@ def installed_principals():
 
 def source_row(unit):
     return {'unit': unit, 'public_class': owner(unit)['public_output']['class']}
+
+
+def principal_link(url, css_class=''):
+    label = 'Open GitHub principal source' if url.startswith(REPOSITORY + '/') else 'Open principal source'
+    cls = f' class="{css_class}"' if css_class else ''
+    return f'<a{cls} href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{label} ↗</a>'
 
 
 def document_links(row, assets, *, catalog):
@@ -80,9 +122,7 @@ def document_links(row, assets, *, catalog):
     links += official_link(unit, source_class)
     target = principal_target(row, assets)
     url = '../' + target if target else repository_principal_url(assets[unit])
-    label = 'Open principal source' if target else 'Open GitHub principal source'
-    cls = f' class="{source_class}"' if source_class else ''
-    return links + f'<a{cls} href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{label} ↗</a>'
+    return links + principal_link(url, source_class)
 
 
 def launch_links(row, assets):
@@ -107,14 +147,16 @@ def source_pages(catalog, assets, themes, shell, write):
         if not target or not target.startswith('sources/'):
             continue
         title = row['level'] + ' · ' + row['sitting']
+        body = ('<main id="content" class="source-page"><a class="back-link" href="../levels/'
+                + row['catalog_level'] + '.html">← ' + row['level'] + ' papers</a><h1>'
+                + html.escape(title) + '</h1>')
         links = ''.join('<li><a href="../' + html.escape(a['path'], quote=True)
                         + '" target="_blank" rel="noopener">'
                         + html.escape(labels.get(a['role'], a['role'].replace('_', ' ').title()))
                         + ' PDF ↗</a></li>' for a in assets[row['unit']]
                         if a['path'].lower().endswith('.pdf'))
-        body = ('<main id="content" class="source-page"><a class="back-link" href="../levels/'
-                + row['catalog_level'] + '.html">← ' + row['level'] + ' papers</a><h1>'
-                + html.escape(title) + '</h1><h2>Principal source PDFs</h2>'
-                + '<p>This workbook has separate written-section PDFs.</p><ul>' + links
-                + '</ul><p>' + official_link(row['unit']) + '</p></main>')
-        write(target, shell('Principal sources · ' + title, body, themes, '../'))
+        body += ('<h2>Principal source PDFs</h2>'
+                 + '<p>This workbook has separate written-section PDFs.</p><ul>' + links
+                 + '</ul><p>' + official_link(row['unit']) + '</p></main>')
+        write(target, shell('Principal sources · ' + title, body, themes, '../',
+                            font_stylesheet=preview_font_stylesheet(row['catalog_level'])))

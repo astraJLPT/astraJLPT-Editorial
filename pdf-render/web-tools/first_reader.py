@@ -1,4 +1,4 @@
-"""Generate the installed shells, catalog cards and covers for newly admitted written papers.
+"""Generate new readers or refresh only the covers for existing papers.
 
 Uses the current editorial, source assessment, sealed answer bindings, both installed
 PDFs and the shared reader components. Ordinary scoped updates remain in rebuild.py.
@@ -26,7 +26,24 @@ from release_contract import owner
 from renditions import select
 from review_refresh import prepare as prepare_review,reader as reader_notes
 from shared_styles import reuse_site_styles
-from unit_identity import legacy_unit
+from source_links import source_pages
+from unit_identity import canonical_unit, legacy_unit
+
+
+def cover_thumbnail(pdf):
+    """The catalog always previews page one of the regular edition."""
+    with fitz.open(pdf) as document:
+        return document[0].get_pixmap(matrix=fitz.Matrix(.6,.6),alpha=False).tobytes('png')
+
+
+def prepare_covers(units):
+    outputs = {}
+    for unit in units:
+        pdf = web.SITE / site_pdf(unit)
+        if web.ENTRIES[unit]['release_sha256'] != web.sha(pdf):
+            raise ValueError('Installed PDF differs from the selected release: ' + unit)
+        outputs[f'assets/covers/{unit}.png'] = cover_thumbnail(pdf)
+    return outputs
 
 
 def paper_metadata(model,assessment,counts):
@@ -83,6 +100,8 @@ def prepare(units):
     assessments={r['unit']:r for r in uncertainty['entries']}
     themes=web.prepare_themes(json.loads((web.VENDOR/'data/themes.json').read_bytes()),web.VENDOR)
     outputs={};new_cards={}
+    def emit_source(name,page):
+        outputs[name]=rebuild.version_selected(reuse_site_styles(web.SITE,name,page),outputs).encode()
     for unit in units:
         if owner(unit).get('reader_binding_format')!='authored-question-v1':
             raise ValueError('An existing reader with retained progress must use rebuild.py: '+unit)
@@ -109,9 +128,9 @@ def prepare(units):
             outputs[name]=rebuild.version_selected(reuse_site_styles(web.SITE,name,packaged),outputs).encode()
         counts=web.reviews(model,web.ENTRIES[unit],themes,font,assessment,writer=emit_review)
         info=paper_metadata(model,assessment,counts)
+        source_pages([info],assets,themes,web.shell,emit_source)
         outputs[html_path(unit)]=paper_shell(model,markup,nav,questions,info,themes,font,review,outputs)
-        with fitz.open(pdf) as document:
-            outputs['assets/covers/'+unit+'.png']=document[0].get_pixmap(matrix=fitz.Matrix(.6,.6),alpha=False).tobytes('png')
+        outputs['assets/covers/'+unit+'.png']=cover_thumbnail(pdf)
         new_cards[unit]=cards([{**info,'ruby':web.ruby_diagnostics(model)}],info['level'],assets)
     for level in sorted({u[:2] for u in units}):
         name=f'levels/{level}.html';page=(web.SITE/name).read_text('utf-8')
@@ -130,22 +149,33 @@ def check_fonts(units):
     from reader_font_extensions import CONTRACT,prepare as subset
     accepted=json.loads(CONTRACT.read_bytes())
     for unit in units:
-        rows,files=subset(web.compose(unit),web.SITE)
+        model=web.compose(unit)
+        name,css=installed_profile(model,web.SITE)
+        if (web.SITE/name).read_bytes()!=css:
+            raise ValueError('Stale font profile: '+unit)
+        markup=(web.SITE/html_path(unit)).read_bytes()
+        links=re.findall(rb'href="(?:\.\./)*(assets/fonts(?:-[a-f0-9]+)?\.css[^"]*)"',markup)
+        if links!=[(name+'?v='+web.sha(web.SITE/name)[:12]).encode()]:
+            raise ValueError('Reader does not reference its verified font profile: '+unit)
+        rows,files=subset(model,web.SITE)
         if rows!=accepted.get(unit,{}) or rebuild.changed_outputs(files):
             raise ValueError('Web font supplements differ from native source glyphs: '+unit)
-        print(unit,len(files),'verified font supplements')
+        print(unit,'verified native coverage and profile,',len(files),'supplements')
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--unit',action='append',required=True)
     parser.add_argument('--write',action='store_true')
-    parser.add_argument('--check-fonts',action='store_true',help='Reproduce font extensions and compare all outlines and installed bytes')
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--check-fonts',action='store_true',help='Check native coverage, profile and exact supplement bytes')
+    mode.add_argument('--covers-only',action='store_true',help='Refresh only the selected regular PDF thumbnails')
     args=parser.parse_args()
+    units=list(dict.fromkeys(canonical_unit(u) for u in args.unit))
     if args.check_fonts:
-        check_fonts(args.unit)
+        check_fonts(units)
         raise SystemExit(0)
-    changes=rebuild.changed_outputs(prepare(list(dict.fromkeys(args.unit))))
+    changes=rebuild.changed_outputs(prepare_covers(units) if args.covers_only else prepare(units))
     if args.write:rebuild.install(changes)
     print(json.dumps({'changed':sorted(changes),'written':args.write},indent=2))
     raise SystemExit(bool(changes) and not args.write)

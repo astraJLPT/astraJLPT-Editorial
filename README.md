@@ -1,6 +1,6 @@
-# astraJLPT-Editorial
+**English** · [Bahasa Indonesia](README_id.md) · [Tiếng Việt](README_vi.md) · [简体中文](README_zh_Hans.md) · [繁體中文](README_zh_Hant.md) · [العربية](README_ar.md) · [pls help with translation work](astraJLPT/locale/README.md)
 
-**English** · [Bahasa Indonesia](README_id.md) · [Tiếng Việt](README_vi.md) · [简体中文](README_zh_Hans.md) · [繁體中文](README_zh_Hant.md) · [pls help with translation work](astraJLPT/locale/README.md)
+# astraJLPT-Editorial
 
 if you're new here, check out the website.
 
@@ -33,11 +33,11 @@ download **all our practice papers** as 5 JSON files in [AI-ready JSON](ai-ready
 
 <a name="developers-and-auditors"></a>
 
-if you're a developer or auditing the astraJLPT editorial, clone the repo and ask your AI coding agent. the full question records and evidence are in [editorial-json/](editorial-json/). The PDF generator, schemas, and layout contracts are in [pdf-render/](pdf-render/). For answer explanations (usually sourced from Đề Thi Tiếng Nhật, I just didn't want to strip it out), layout work, editorial audits, or understanding why specific corrections were made, consult `editorial-json/`, Principal Differences, Unresolved Cases, and the fixlogs as needed.
+if you're a developer or auditing the astraJLPT editorial, clone the repo and ask your AI coding agent. the full question records and evidence are in [editorial-json/](editorial-json/). The PDF generator, schemas, and layout contracts are in [pdf-render/](pdf-render/). For answer explanations (usually sourced from Đề Thi Tiếng Nhật, I just didn't want to strip it out), layout work, editorial audits, or understanding why specific corrections were made, consult `editorial-json/`, Principal Differences, the case register, and the fixlogs as needed.
 
 ## summary
 
-The present collection has 203 units covering vocabulary, grammar, and reading: modern N1–N5, older Levels 1–4, official workbooks, and samples. Some units are incomplete; their gaps and provisional choices are recorded.
+The present collection has 204 units covering vocabulary, grammar, and reading: modern N1–N5, older Levels 1–4, official workbooks, and samples. Some units are incomplete; their gaps and provisional choices are recorded.
 
 Mistakes were fixed by the LLM, GPT-6 Astra, at max reasoning effort. That means it compared available evidence and made editorial corrections; it does not mean every mistake was found or every reconstruction is certain. The public review records explain provisional fixes, alternatives, and remaining gaps.
 
@@ -49,7 +49,7 @@ pdf-render/                   Native generator, full fonts, schemas, and contrac
 ai-ready-json/                One shareable written-paper JSON per level for your LLM
 editorial-json/               Authoritative editorials, final ruby, public review records
 editorial-json/private/       Working audits, source indexes, JSONL fixlogs
-additional-assets/principals/ Principal PDFs for Restored units and the two expanded workbook sets
+additional-assets/principals/ Principal sources for Restored units and the two expanded workbook sets
 additional-assets/OfficialDownloads/  Temporary mirror of official written workbook downloads
 additional-assets/readme/     README screenshot
 rubi-restore/                 Frozen scorer, policy, decisions, and replay inputs
@@ -58,7 +58,7 @@ rubi-restore/                 Frozen scorer, policy, decisions, and replay input
 
 Source paths beginning with `src/` refer to MY RAW 43.5GB OF FILES (still growing btw) used to create this. The torrent link is currently not available due to low demand. Feel free to open GitHub issues to request it if you want, telling us why you want it.
 
-Principal PDFs for Base units, the eight official workbook editions, and samples are in `astraJLPT/assets/principals/`. Principal PDFs for Restored units and the two expanded workbook sets are in `additional-assets/principals/`. This split is to fit within our 1 GB website size budget. The website links to every unit's principal PDFs for both locations. The PDFs in `additional-assets/principals/` are hosted on GitHub and may load more slowly or require downloading. Review pages identify repository filenames for material outside the deployed site. Principal filenames describe the source document itself; they can cover several levels or years. Separate workbook PDFs retain their section suffixes.
+Principal PDFs for Base units, the eight official workbook editions, and samples are in `astraJLPT/assets/principals/`. Principals for Restored units and the two expanded workbook sets are in `additional-assets/principals/`. This split keeps the website within its 1 GB budget. The website links to both locations. Files hosted on GitHub may load more slowly or require downloading. Review pages identify the repository files. For [December 2026 N3](additional-assets/principals/N3_12_2026/README.md), the principal consists of 25 Hujiang JPEGs. Review citations link directly to the relevant images. Principal filenames describe the source document itself; they can cover several levels or years. Separate workbook PDFs retain their section suffixes.
 
 ### Identities and reproducibility
 
@@ -81,7 +81,7 @@ Open the localhost URL printed by `serve.py`. “Remember this browser” is ena
 
 **Updating a local copy?** If you want the clock to stop during the update, pause your timer first. With "Remember this browser" enabled, close the old reader tabs, update the files, then reopen the same address in the same browser profile. Keep the same hostname and port. For example, `127.0.0.1` and `localhost` have separate saves. Running timers include time away. Your saved answers, bookmarks and custom limits carry over. [Sample timers and upgrade checks](pdf-render/README.md#sample-timing-and-local-upgrades)
 
-`verify.py` checks packaged hashes, all 406 installed PDFs, local website links, and the website size budget. It also rebuilds the five AI-ready downloads in memory and compares their bytes. See [PDF regeneration](pdf-render/README.md), [the editorial data contract](editorial-json/audit-method/record-contract.md), and [ruby replay](rubi-restore/README.md#replaying-the-frozen-release) for the supported maintenance workflows. Generated outputs, environments, caches, and local publishing notes are ignored.
+`verify.py` checks packaged hashes, all 408 installed PDFs, local website links, and the website size budget. It also rebuilds the five AI-ready downloads in memory and compares their bytes. See [PDF regeneration](pdf-render/README.md), [the editorial data contract](editorial-json/audit-method/record-contract.md), and [ruby replay](rubi-restore/README.md#replaying-the-frozen-release) for the supported maintenance workflows. Generated outputs, environments, caches, and local publishing notes are ignored.
 
 ## Project glossary
 
@@ -100,21 +100,32 @@ Open the localhost URL printed by `serve.py`. “Remember this browser” is ena
 
 **Restored**: A unit outside the Base, Workbook, and Sample categories. This label does not guarantee that all missing content has been recovered. Its sources are often retyped materials circulated in China or Vietnam, although the category also includes other reconstructions. Such materials frequently contain mistakes. The LLM fixed mistakes using source comparison and Japanese-language reasoning, with uncertain choices recorded for review.
 
-**Principal PDF**: The main reference selected for comparison. A principal could in principle be another document format; our principal source material is PDF-based, sometimes comprising several PDFs recorded in a source-set manifest. A principal is not necessarily an authenticated original or the uniquely best source and may be supplemented by official workbooks or other evidence.
+**Principal PDF**: The main reference selected for comparison. Most principals are PDFs. A source-set manifest can identify several PDFs or a series of images. A principal is not necessarily an authenticated original or the uniquely best source and may be supplemented by official workbooks or other evidence.
 
 **Principal Differences**: Recorded differences between our Editorial edition and its principal source. These include supported repairs, intentional editorial choices, and uncertain reconstructions. A difference is not automatically a source error. A UARS principal can also have differences, including cases judged to be genuine mistakes in JLPT print.
 
-**Unresolved Cases**: The public review register for higher-risk editorial decisions, unsettled alternatives, and missing content. Each unit has its own `unresolved_cases_<unit>.jsonl` file. Despite its historical name, the register contains both open and closed cases, preserving their evidence and explanations.
+**Case register (historically “Unresolved Cases”)**. Each paper has a public `unresolved_cases_<unit>.jsonl` file. It keeps both open and closed cases, their evidence, alternatives and decisions. One editorial choice can affect several case records.
 
-**Open case**: A case with the status `provisional_fix` or `unresolved`. A provisional fix is a correction we have implemented but remain uncertain about. An unresolved case has competing alternatives that remain unsettled or required content that is missing. An open case can remain after a completed audit, even when the current wording has been accepted or matches the principal source.
+**Open case**. The question remains open to reconsideration. An `unresolved` case has competing alternatives or missing content. A `provisional_fix` is a correction already in use that still warrants review. Both may have a usable practice answer. I can review a choice and ask to keep it open, as I did with [N2 December 2020 Q64](editorial-json/N2/N2_12_2020/unresolved_cases_N2_12_2020.jsonl#L17). We use ③ and welcome discussion of ④.
 
-**Closed case**: A case with the status `resolved`. We have settled the editorial question with high confidence and retained the record for transparency. Closing a case may involve changing the text or confirming the existing decision. Historical authenticity may still be uncertain, and a corresponding Principal Difference may remain.
+**Closed case**. The status `resolved` means we have settled a particular question for this practice edition. We may change the content or confirm the current reading. The record stays public, and new evidence can reopen it.
+
+**Decision authority**. Each closed case says who settled it.
+
+- **Owner-decided** means I supplied the judgment, sometimes after consultation. For [N2 July 2022 Q47](editorial-json/N2/N2_07_2022/unresolved_cases_N2_07_2022.jsonl#L40), I adopted 2–4–1–3 after consulting native speakers. The third slot gives answer ①.
+- **Owner-approved** means I explicitly accepted a specific recommendation from Codex.
+- **Delegated verification** means Codex verified the disputed point under delegated authority. A legible scan, convincing same-item evidence or a demonstrable answer-grid error can settle a question this way. Approving a scan as evidence does not imply I personally reviewed every item on it.
+- **Undocumented** means the available record cannot establish who settled the question.
+
+**Owner review and implementation**. “Owner-reviewed, still open” records my reservations. For example, I asked to keep [N2 December 2026 Q23](editorial-json/N2/N2_12_2026/unresolved_cases_N2_12_2026.jsonl#L8) provisional after extending the underline. Batch approval authorizes implementation. Each closure still needs its own justification.
+
+**Confidence** measures the evidence for the reconstruction. A settled practice choice can have low or medium historical confidence. A Principal Difference has its own comparison confidence. See the [record contract](editorial-json/audit-method/record-contract.md#case-status-and-closure-authority) and the [review of earlier closures](editorial-json/audit-method/housekeeping-review.md).
 
 **Uncertainty Index**: Lower = better under this crude heuristic for sorting paper quality. It combines an evidence/provenance category with weighted concerns, including missing content and uncertain fields. A higher score does not simply mean more errors. Neither the number of open cases nor the number of Principal Differences directly determines the index. The [current formula, weights, and sorting rules](editorial-json/uncertainty_index.json) are machine-readable. This is not a probability, an error count, or a prediction of practice difficulty.
 
-**Differences, cases, and the Uncertainty Index**: A difference records what we changed relative to the principal source. A case records what we were uncertain about and how we eventually settled it, if we did. The index helps order papers for practice. For example, in N1 December 2012 Q54, the principal gives answer 2. Our Editorial edition gives answer 3. We [closed the case](editorial-json/N1/N1_12_2012/unresolved_cases_N1_12_2012.jsonl#L22) after reviewing the passage, but [the difference remains](editorial-json/N1/N1_12_2012/principal_differences_N1_12_2012.jsonl#L19) because our answer still differs from the principal.
+**Differences, cases, and the Uncertainty Index**: A difference records what we changed relative to the principal source. A case records what we were uncertain about and how we eventually settled it, if we did. The index helps order papers for practice. For example, in N1 December 2012 Q54, the principal gives answer 2. Codex proposed answer 3 after reviewing the passage. I [approved 3 for practice](editorial-json/N1/N1_12_2012/unresolved_cases_N1_12_2012.jsonl#L22). The case is closed and [the difference remains](editorial-json/N1/N1_12_2012/principal_differences_N1_12_2012.jsonl#L19) because our answer still differs from the principal.
 
-**Editorial PDF**: A high-effort astraJLPT recreation, built from the ground up with LuaLaTeX to follow JLPT fonts, spacing, and formatting. All 406 PDFs in the present regular/no-rubi release are below **1.4 MB each**; the largest is 1,330,164 bytes. That claim is about these Editorial PDFs, not the principal scans or future additions.
+**Editorial PDF**: A high-effort astraJLPT recreation, built from the ground up with LuaLaTeX to follow JLPT fonts, spacing, and formatting. All 408 PDFs in the present regular/no-rubi release are below **1.4 MB each**; the largest is 1,330,164 bytes. That claim is about these Editorial PDFs, not the principal scans or future additions.
 
 **Editorial JSON**: A more machine-friendly version of the content, so it is easy to convert into whatever you want. It preserves question structure, answers, explanations, and meaningful markup. See the [JSON guide](editorial-json/README.md).
 

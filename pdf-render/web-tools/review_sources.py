@@ -1,7 +1,6 @@
 """Bind review scores and source links to a file or an explicit written set."""
 from pathlib import Path
 import json
-from functools import lru_cache
 
 
 def assessment(m, entry):
@@ -26,7 +25,24 @@ def members(m):
 
 def bundle(m,hub,copy,sha):
     from package_paths import BASE,ROOT
+    from source_links import repository_image_links
     assets=json.loads((BASE/'contracts/principal-assets.json').read_text('utf-8'))[m['unit']]
+    links = repository_image_links(m['unit'], assets)
+    if links:
+        witnesses = m['input']['source_set_members']
+        by_id = {a['role']: a for a in assets}
+        if (len(witnesses) != len(assets) or {w['witness_id'] for w in witnesses} != by_id.keys()
+                or len({w['principal']['path'] for w in witnesses}) != len(assets)):
+            raise ValueError('Principal images do not match the selected source set')
+        for witness in witnesses:
+            asset = by_id[witness['witness_id']]
+            source = witness['principal']
+            if (not witness.get('locator') or witness['written_body_physical_pages'] != []
+                    or not source['path'] or source['sha256'] != asset['sha256']):
+                raise ValueError('Invalid principal image witness: ' + witness['witness_id'])
+            links[source['path']] = links[asset['role']]
+        m['web_principal_assets'] = assets
+        return links
     links={'default':'../'+assets[0]['path']}
     for asset in assets:
         target=ROOT/'astraJLPT'/asset['path']
@@ -37,4 +53,4 @@ def bundle(m,hub,copy,sha):
         match=next(a for a in assets if a['sha256']==member['sha256'])
         links[member['path']]=links[member['witness_id']]='../'+match['path']
     m['web_principal_assets']=assets
-    return assets[0]['path'],links
+    return links

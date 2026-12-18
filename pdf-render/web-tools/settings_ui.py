@@ -2,6 +2,15 @@
 from html import escape
 import re
 
+
+def preview_font_stylesheet(catalog_level):
+    """Reuse the shared reader profiles for the Paper and Marking samples."""
+    if catalog_level in ('N4', 'N5', 'old-3', 'old-4'):
+        # The old 4級 profile binds both Body and Choice to Kyokasho.
+        return 'assets/fonts-62132bcec1e5182e.css'
+    return 'assets/fonts.css'
+
+
 MARKS=[('cell','Cell'),('rounded-cell','Rounded Cell'),('hollow-cell','Hollow Cell'),
        ('fill','Fill'),('rounded-fill','Rounded Fill'),('hollow-rounded-cell','Hollow Rounded Cell'),
        ('neon','Neon'),('flame','Flame'),('great-flame','Great Flame'),
@@ -92,9 +101,12 @@ def settings(themes,reader=False,labelled=True,*,initial=None):
         spacing+=f'<label><input type="radio" name="spacing" value="{value}"'+(' checked'if value=='standard'else '')+f'><span>{label}<small>{ratio}</small></span></label>'
     spacing+='''</div></div>
 '''
-    content+='<section data-settings="reading">'+RUBI_ROW+'''<div class="setting-row"><div><h3>text size</h3><p>100% uses the PDF’s type size. Auto uses larger text on narrow screens and returns to 100% as space allows. Changing text size reflows words, independently of paper zoom.</p></div><div><label class="range-label">text size <output id="text-output">auto</output><input id="text-size" type="range" min="25" max="500" value="100"></label><div class="button-row"><button type="button" id="auto-text">auto</button><button type="button" id="source-text">100%</button></div></div></div>
+    content+='<section data-settings="reading">'+RUBI_ROW
+    if reader:
+        content+='''<div class="setting-row"><div><h3>text size</h3><p>100% uses the PDF’s type size. Auto uses larger text on narrow screens and returns to 100% as space allows. Changing text size reflows words, independently of paper zoom.</p></div><div><label class="range-label">text size <output id="text-output">auto</output><input id="text-size" type="range" min="25" max="500" value="100"></label><div class="button-row"><button type="button" id="auto-text">auto</button><button type="button" id="source-text">100%</button></div></div></div>
 <div class="setting-row"><div><h3>paper zoom</h3><p>Auto adapts to your screen, enlarging up to 140%. Adjusting its slider uses spare side margins before scrolling becomes necessary. Choose 100% for the PDF’s fixed A4 size, or fit width to fit A4 to your screen.</p></div><div><label class="range-label">paper zoom <output id="zoom-output">auto</output><input id="paper-zoom" type="range" min="25" max="500" value="100"></label><div class="button-row"><button type="button" data-zoom="auto">auto</button><button type="button" data-zoom="fit">fit width</button><button type="button" data-zoom="reference">100%</button></div></div></div>
-<div class="setting-row"><div><h3>paper border</h3><p>Show an outline around the paper.</p></div><label class="switch"><input id="visible-paper" type="checkbox">show paper border</label></div>
+'''
+    content+='''<div class="setting-row"><div><h3>paper border</h3><p>Show an outline around the paper.</p></div><label class="switch"><input id="visible-paper" type="checkbox">show paper border</label></div>
 '''+spacing+'''<details class="fine-adjustment"><summary>fine spacing adjustments</summary><p class="control-help">100% matches the PDF spacing. Adjusting either slider creates custom spacing.</p><label class="range-label">line spacing <output id="line-output">90%</output><input id="line-adjust" type="range" min="10" max="200" value="90"></label><label class="range-label">block gaps <output id="block-output">75%</output><input id="block-adjust" type="range" min="10" max="200" value="75"></label></details></section>
 <section data-settings="behavior">'''+ANSWER_MODE_ROW+'''<div class="setting-row"><div><h3>STAR behavior</h3><p>Show the full order when you choose the correct answer or auto-spoil reveals it.</p></div><div class="segmented star-behavior"><label><input id="show-star-order" type="radio" name="star-behavior" value="show" checked><span>show<small class="star-sample">4 → 3 → 2 → 1</small></span></label><label><input type="radio" name="star-behavior" value="hide"><span>hide<small>keep the order hidden</small></span></label></div></div></section>'''
     content+='<section data-settings="marking">'

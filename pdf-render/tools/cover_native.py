@@ -6,13 +6,17 @@ BASE=Path(__file__).resolve().parents[1]
 def escape(s):
     return ''.join({'\\':r'\textbackslash{}','{':r'\{','}':r'\}','%':r'\%','&':r'\&','#':r'\#','_':r'\_','$':r'\$','~':r'\textasciitilde{}','^':r'\textasciicircum{}'}.get(c,c)for c in s)
 def generate(m, family, common, tex_path):
-    if m.get('publication',{}).get('kind') in ['sample', 'practice_set']:
+    kind = m.get('publication', {}).get('kind')
+    if kind == 'sample':
         from h28_publication_cover import generate as generate_publication
         return generate_publication(m, common, tex_path)
     if m.get('coverage') == 'partial_available_written':
         return generate_partial(m, common, tex_path)
-    if m.get('publication',{}).get('kind') == 'workbook':
-        return generate_workbook(m, common, tex_path)
+    if kind in ('workbook', 'practice_set'):
+        heading, minutes, reading = workbook_heading(m)
+        m['printed_minutes'] = minutes
+    else:
+        heading, minutes, reading = None, m['minutes'], m['minute_reading']
     fam=family['native']
     g=family['geometry']
     # Vector frame is identified by area. All rule coordinates are in PDF bp.
@@ -36,13 +40,15 @@ def generate(m, family, common, tex_path):
         from norubi_covers import spans as norubi_spans
         spans,removed=norubi_spans(fam)
         m['removed_cover_reading_spans']=removed
+    if kind == 'practice_set':
+        spans = without_time(spans)
     for s in spans:
         # Replace row 4 English as one native sentence to preserve word spaces across split source runs.
         if 585<s['y_pt']<598 and (s['text'].isascii() or s['role']=='page_count'):
             if s['text']=='This':
                 run(X(s['x_pt']),Y(s['y_pt']),58,9.2,'Latin',f'This question booklet has {m["displayed_body_folios"]} pages.')
             continue
-        t=s['text'].replace('{pages}',str(m['displayed_body_folios'])).replace('{minutes}',str(m['minutes'])).replace('{minute_reading}',m['minute_reading'])
+        t=s['text'].replace('{pages}',str(m['displayed_body_folios'])).replace('{minutes}',str(minutes)).replace('{minute_reading}',reading)
         t=re.sub(r'has(\d+)pages\.',r'has \1 pages.',t)
         # Standardize item and field numerals to actual text; retain their native rule boxes separately.
         if s['role']=='page_count' and t.isdigit():t=str(m['displayed_body_folios'])
@@ -52,8 +58,18 @@ def generate(m, family, common, tex_path):
             x0,y0,x1,y1=r['rect_pt'];lines.append('\\RuleRect{%.5f}{%.5f}{%.5f}{%.5f}{%.5f}'%(X(x0),Y(y0),X(x1)-X(x0),Y(y1)-Y(y0),r['width_bp']))
         else:
             (x0,y0),(x1,y1)=r['points'];lines.append('\\RuleLine{%.5f}{%.5f}{%.5f}{%.5f}{%.5f}'%(X(x0),Y(y0),X(x1),Y(y1),r['width_bp']))
-    datew=88 if m['measurement_family']=='exam_2018_N2'else 58
-    run(105-datew/2,47.5,datew,(34 if m['measurement_family']=='exam_2018_N2' else 26),'Date',f'( {" ".join(m["date_label"])} )')
+    if heading:
+        lines.append(centered(47.5, 20, 'Date', heading))
+        if kind == 'practice_set':
+            lines.append(centered(121, 19, 'Date', f'({m["question_count"]} questions in the full set)'))
+            from public_paths import CONTAINED
+            year, count = CONTAINED[m['unit']]
+            extra = m['question_count'] - count
+            lines.append(centered(285, 10, 'Latin',
+                                  f'This practice set includes all {count} scored questions from the {year} workbook and {extra} additional questions.'))
+    else:
+        datew=88 if m['measurement_family']=='exam_2018_N2'else 58
+        run(105-datew/2,47.5,datew,(34 if m['measurement_family']=='exam_2018_N2' else 26),'Date',f'( {" ".join(m["date_label"])} )')
     if m['code']:
         lines.append('\\CodeCircle{14.5}{13.8}{%s}'%m['code'])
     if m['copyright_year']:
@@ -65,69 +81,77 @@ def generate(m, family, common, tex_path):
     return p
 
 
-def generate_workbook(m, common, tex_path):
-    """Explicit editorial workbook front; no invented sitting or examination time."""
-    publication = m['publication']
-    identities = {
-        'N1_workbook_2018': ('JLPT_WORKBOOK_2018_N1', 2018, 'N1'),
-        'N2_workbook_2018': ('JLPT_WORKBOOK_2018_N2', 2018, 'N2'),
-        'N3_workbook_2018': ('JLPT_WORKBOOK_2018_N3', 2018, 'N3'),
-        'N2_workbook_2012': ('JLPT_WORKBOOK_2012_N2', 2012, 'N2'),
-        'N4_workbook_2012': ('JLPT_WORKBOOK_2012_N4', 2012, 'N4'),
-        'N4_workbook_2018': ('JLPT_WORKBOOK_2018_N4', 2018, 'N4'),
-        'N5_workbook_2012': ('JLPT_WORKBOOK_2012_N5', 2012, 'N5'),
-        'N5_workbook_2018': ('JLPT_WORKBOOK_2018_N5', 2018, 'N5'),
-    }
-    if (publication['id'], publication['year'], m['level']) != identities.get(m['unit']):
+# The printed durations are the same in both official workbook volumes.
+# Keep these separate from the editorial's (absent) sitting and exam time.
+WORKBOOK_TIMES = {
+    'N1': {'combined_written': (110, 'ぷん')},
+    'N2': {'combined_written': (105, 'ふん')},
+    'N3': {'vocabulary': (30, 'ぷん'), 'language_knowledge': (70, 'ぷん')},
+    'N4': {'vocabulary': (30, 'ぷん'), 'language_knowledge': (60, 'ぷん')},
+    'N5': {'vocabulary': (25, 'ふん'), 'language_knowledge': (50, 'ぷん')},
+}
+
+
+def workbook_heading(m):
+    from public_paths import publication
+    pub = m['publication']
+    expected = publication(m['unit'])
+    if (not expected or expected['level'] != m['level']
+            or any(pub.get(k) != expected[k] for k in ('kind', 'id', 'year', 'title', 'sitting'))):
         raise ValueError('Workbook cover requires the exact admitted registry identity')
-    expected_title = 'Official Practice Workbook' + (' Vol. 2' if publication['year'] == 2018 else '')
-    if publication['title'] != expected_title:
-        raise ValueError('Workbook title differs from its registered volume')
-    if m['minutes'] is not None or m.get('date_label') is not None:
-        raise ValueError('Workbook front must not inherit exam timing or sitting')
-    titles = {'vocabulary': ('言語知識（文字・語彙）', 'Vocabulary'),
-              'language_knowledge': ('言語知識（文法）・読解', 'Grammar and Reading'),
-              'combined_written': ('言語知識（文字・語彙・文法）・読解', 'Vocabulary, Grammar and Reading')}
-    title, english = titles[m['booklet_id']]
-    def run(x,y,w,size,font,text):
-        return '\\put(105,-%s){\\makebox(0,0){\\%s\\fontsize{%sbp}{%sbp}\\selectfont %s}}' % (y,font,size,size,escape(text))
-    lines = [run(27,42,156,19,'SansBold','日本語能力試験'),
-             run(27,61,156,26,'Heavy','公式問題集'),
-             run(27,83,156,18,'Latin',f'{publication["year"]} {publication["title"]}'),
-             run(27,108,156,44,'SansBold',m['level']),
-             r'\RuleLine{27}{136}{183}{136}{0.7}',
-             run(27,154,156,18,'SansBold',title),
-             run(27,171,156,15,'Latin',english),
-             run(27,202,156,12,'Latin',f'Editorial booklet: {m["displayed_body_folios"]} body pages'),
-             run(27,221,156,11,'Latin',f'Native editorial rendition of the verified {publication["year"]} workbook.'),
-             run(27,233,156,11,'Latin','Page count refers to this edition.'), r'\EditorialMark']
-    p=Path(tex_path)
-    p.write_text('\\def\\CoverMarkOpacity{'+str(common['mark']['opacity'])+'}\n'+'\\def\\CoverMarkSize{'+str(common['mark']['size_bp'])+'}\n'+r'\documentclass[a4paper]{article}'+'\n'+r'\input{'+(BASE/'tex/cover-components.tex').as_posix()+'}\n'+r'\begin{document}\null'+'\n'+r'\AddToShipoutPictureFG*{\AtPageUpperLeft{\setlength{\unitlength}{1mm}'+'\n'+'\n'.join(lines)+'\n}}\n'+r'\end{document}'+'\n',encoding='utf-8')
-    return p
+    if any(m.get(k) is not None for k in ('minutes', 'date_label', 'code', 'copyright_year')):
+        raise ValueError('Workbook front must not inherit sitting details')
+    if pub['kind'] == 'practice_set':
+        from h28_publication_cover import validate_front
+        validate_front(m)
+        return '2011/2012 · Expanded Practice Set', None, ''
+    minutes, reading = WORKBOOK_TIMES[m['level']][m['booklet_id']]
+    return f'{pub["year"]} · {pub["title"]}', minutes, reading
+
+
+def without_time(spans):
+    """Remove the parenthesized time as a unit, including the kana suffix on N3V."""
+    index, = (i for i, span in enumerate(spans) if span['role'] == 'time')
+    if spans[index-1]['text'] != '（' or spans[index+1]['text'] not in ('分）', '{minute_reading}）'):
+        raise ValueError('Unexpected practice set timing row')
+    return spans[:index-1] + spans[index+2:]
+
+
+def centered(y, size, font, text):
+    return (r'\put(105,-%s){\makebox(0,0)[b]{\%s\fontsize{%sbp}{%sbp}\selectfont %s}}'
+            % (y, font, size, size, escape(text)))
 
 
 def generate_partial(m, common, tex_path):
-    """An explicit untimed front for the one authorized incomplete recovery."""
-    expected = {'vocabulary': 6, 'language_knowledge': 14}
-    if (m['unit'] != 'N3_07_2026' or m['level'] != 'N3'
+    """Explicit untimed fronts for the two bounded N3 recoveries."""
+    december = m['unit'] == 'N3_12_2026'
+    expected = {'vocabulary': 5, 'language_knowledge': 5} if december else {'vocabulary': 6, 'language_knowledge': 14}
+    if (m['unit'] not in ('N3_07_2026', 'N3_12_2026') or m['level'] != 'N3'
             or m['booklet_id'] not in expected or m['recovered_questions'] != expected[m['booklet_id']]
             or m['minutes'] is not None or not m.get('partial_warning') or m.get('publication')):
         raise ValueError('Partial front requires the exact untimed N3 recovery')
     vocabulary = m['booklet_id'] == 'vocabulary'
     title = '言語知識（文字・語彙）' if vocabulary else '言語知識（文法）'
     english = 'Vocabulary: 6 recovered questions' if vocabulary else 'Grammar: 14 recovered questions'
+    date = 'July 2026 · available recovered content'
+    scope = 'One recovered worked example is included in Grammar.'
+    if december:
+        date = 'December 2026 · reconstructed practice questions'
+        english = ('5 vocabulary questions reconstructed from Chinese translations' if vocabulary
+                   else '5 grammar questions reconstructed from worked solutions')
+        scope = 'Full N3 timing for reference only · 30 min vocabulary / 70 min grammar and reading'
     def run(y, size, font, text):
         return '\\put(105,-%s){\\makebox(0,0){\\%s\\fontsize{%sbp}{%sbp}\\selectfont %s}}' % (y, font, size, size, escape(text))
     lines = [run(40, 19, 'SansBold', '日本語能力試験 N3'),
              run(64, 23, 'Heavy', '部分復元・練習用'),
              run(86, 21, 'SansBold', 'PARTIAL PRACTICE'),
-             run(106, 15, 'Latin', 'July 2026 · available recovered content'),
+             run(106, 15, 'Latin', date),
              r'\RuleLine{27}{127}{183}{127}{0.7}',
              run(146, 18, 'SansBold', title), run(165, 14, 'Latin', english),
              run(188, 12, 'SansBold', '問題番号の欠番は原資料の復元状況によるものです。'),
              run(205, 11, 'Latin', 'Original numbering gaps are preserved.'),
              run(219, 11, 'Latin', 'No recovered reading passages. This is not a complete paper.'),
-             run(233, 11, 'Latin', 'One recovered worked example is included in Grammar.'),
+             run(233, 11, 'Latin', scope),
              run(251, 11, 'Latin', f'This editorial booklet: {m["displayed_body_folios"]} body page' + ('s' if m['displayed_body_folios'] != 1 else '')),
              r'\EditorialMark']
     p = Path(tex_path)

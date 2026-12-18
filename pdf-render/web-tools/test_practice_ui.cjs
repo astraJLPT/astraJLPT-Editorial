@@ -23,7 +23,9 @@ function reader(autoGrade=false,saved={},paper={}){
   const preferences={autoGrade,timerEnabled:false,timerDirection:'down'},answers=Object.fromEntries(Object.entries(saved).map(([id,a])=>[id,P.restoreAnswer(a)]));
   const snapshots=[],document={body:new Element(),createElement:()=>new Element(),addEventListener(){}};
   const context={AstraPractice:P,document,window:{addEventListener(){}},setTimeout(){},clearTimeout(){}};
-  vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../web-src/practice-ui.js'),'utf8'),context);
+  context.AstraMessages={english:JSON.parse(fs.readFileSync(path.join(__dirname,'../../astraJLPT/locale/en.json'),'utf8')),languages:{en:{}}};
+  vm.createContext(context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../web-src/locale.js'),'utf8'),context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../web-src/practice-ui.js'),'utf8'),context);
   const saveAnswers=()=>snapshots.push(JSON.parse(JSON.stringify(answers)));
   const ui=context.AstraPracticeUI({$,$$,data:{paper:{unit:'test',level:'N1',timer:{seconds:600},...paper},questions},
     storage:{openPractice(){return {read:()=>null};},savePaper(){}},prefix:'test:',prefs:()=>preferences,persist(){},progress(){},syncPaper(){},applyAutoSpoil(){},saveAnswers,

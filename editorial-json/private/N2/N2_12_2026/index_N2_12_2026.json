@@ -667,6 +667,60 @@
         "28": "S14 introduction and Q70–71",
         "29": "S14 speech contest notice, eligibility, schedule, four-column table, application and contact"
       }
+    },
+    {
+      "path": "src/CodexDownloads/N2_12_2026/Gokakuya/source/v1-snapshot.json",
+      "sha256": "c4b21e02e57c27b5268f55c682a627fcf2cbafa11196501fa8fc03430f630c50",
+      "bytes": 202078,
+      "type": "practice_questions",
+      "coverage": "Gokakuya v1, 60 groups and 71 questions in one written section. No answer key.",
+      "acquisition_index": "src/CodexDownloads/index-2026-12-n1-n2.json",
+      "role": "supplementary_comparison"
+    },
+    {
+      "path": "src/CodexDownloads/N2_12_2026/Gokakuya/source/exam-with-answers.html",
+      "sha256": "4284fb10abfcf234ec8ecb48e831ad6ebcb8a9b380c5c64b93d8a4fa39263a0a",
+      "bytes": 2040694,
+      "type": "practice_solutions",
+      "coverage": "Gokakuya practice answers and explanations, #cau-1 through #cau-71. Same reconstruction as v1.",
+      "acquisition_index": "src/CodexDownloads/index-2026-12-n1-n2.json",
+      "role": "supplementary_comparison"
+    },
+    {
+      "path": "src/CodexDownloads/N2_12_2026/Gokakuya/paper.html",
+      "sha256": "843b557196a96dedfe4217db8981996de148af580eeaf418e1b4bc007f48c873",
+      "bytes": 273392,
+      "type": "offline_view",
+      "coverage": "Local combination of the v1 practice questions and solutions. No additional witness.",
+      "acquisition_index": "src/CodexDownloads/index-2026-12-n1-n2.json",
+      "role": "supplementary_comparison"
+    },
+    {
+      "path": "src/CodexDownloads/N2_12_2026/Gokakuya/source/dated-answers.2026-12-10.html",
+      "sha256": "cdcd2d3dafa9d290f5be97b2831bfd4bf86013871bde32d251a20727e722d9c1",
+      "bytes": 855309,
+      "type": "dated_answer_article",
+      "coverage": "Gokakuya answer article captured 10 December. Separate question order.",
+      "acquisition_index": "src/CodexDownloads/index-2026-12-n1-n2.json",
+      "role": "supplementary_comparison"
+    },
+    {
+      "path": "src/CodexDownloads/N2_12_2026/Gokakuya/source/dated-answers.html",
+      "sha256": "602676d9e57f784d8cd8d87336204aa44c45ac2a2fb484b59da8b9b12ab29e09",
+      "bytes": 867738,
+      "type": "dated_answer_article",
+      "coverage": "17 December capture. The 14 written tables match the earlier article.",
+      "acquisition_index": "src/CodexDownloads/index-2026-12-n1-n2.json",
+      "role": "supplementary_comparison"
+    },
+    {
+      "path": "src/CodexDownloads/N2_12_2026/NihongoAZ/jlpt-n2-12-2026.pdf",
+      "sha256": "956c61224818ec8b94b7a48a6bf8cda3c09583ca334e68bca385532899523908",
+      "bytes": 8603235,
+      "type": "answered_study_reproduction",
+      "coverage": "Sakura Nihongo Gakko, acquired via NihongoAZ. Written pp2–18 and key p31. Shared distinctive errors and reference spans with Gokakuya v1.",
+      "acquisition_index": "src/CodexDownloads/index-2026-12-n1-n2.json",
+      "role": "supplementary_comparison"
     }
   ],
   "selection": {
@@ -709,5 +763,13 @@
     "facebook_manual_order": "Numeric filename prefix. Written images 1–18 cover all numbered questions; image 6 omits Q47 stem and slots. The listening gallery 19–35 has two copies each of folios 3 and 6, and lacks folios 5 and 9.",
     "lineage": "The clear PDF reflows the same pagination and repeatedly prints errors from the principal OCR. Uno Japano retypes nearly the same text and item order, including shared unusual errors. Answer numerals or word counts from these related products do not constitute independent votes."
   },
-  "blind_key_review": "blind_key_review_N2_12_2026.json"
+  "blind_key_review": "blind_key_review_N2_12_2026.json",
+  "post_review_underlines": {
+    "current_projection_sha256": "08ca1816048b853b7f4234deeb58944c00c6fef0f1ffd34f51461f663cb50674",
+    "edit_ids": [
+      "N2_12_2026-E019",
+      "N2_12_2026-E020",
+      "N2_12_2026-E021"
+    ]
+  }
 }

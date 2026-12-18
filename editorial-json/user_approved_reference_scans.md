@@ -4,9 +4,9 @@ Release adaptation of `preprocess/user_approved_reference_scans.md`, preserving 
 
 ## Decisions that remain in force
 
-These are the **five retained editorial departures from approved scan pages**, supported by item-specific repairs or explicit editorial choices. They are exceptions with recorded reasons, not evidence for normalizing other papers. A principal difference describes an actual current departure; it does not automatically mean an error or uncertainty. A clear printed form can still be deliberately repaired when there is a strong reason.
+These are the **five original registered departures from approved scan pages**, supported by item-specific repairs or explicit editorial choices. They are exceptions with recorded reasons, not evidence for normalizing other papers. A principal difference describes an actual current departure; it does not automatically mean an error or uncertainty. A clear printed form can still be deliberately repaired when there is a strong reason.
 
-Source-agreement rows and false comparisons are removed from this table. Public review cases are separate and follow the [phase-specific closure authority](audit-method/record-contract.md#case-status-and-closure-authority), including the authorized final housekeeping review after the main audit through 2010. Source agreement alone does not close them. N2 July 2018's missing-page/retyped-page cases are excluded from accepted-page calibration. The approved formatting suggestions have all been applied; their former comparisons and exact before/after values remain in the finalization run.
+The owner confirmed these five choices as settled for practice. They cover nine linked case records. Approval of a scan establishes the scope of evidence. Each case separately records [who settled the question](audit-method/record-contract.md#case-status-and-closure-authority). The missing or retyped pages of N2 July 2018 remain outside scan approval.
 
 The links below point to live unit records; they own the current value, alternatives and rationale. Historical approval does not turn a selected repair into witnessed print. The difficulty rationale for the N2 compromise is not proof of exam intent.
 
@@ -17,6 +17,12 @@ The links below point to live unit records; they own the current value, alternat
 | N2_12_2024-PD-002 — user compromise | [Current departure](<N2/N2_12_2024/principal_differences_N2_12_2024.jsonl>), [case](<N2/N2_12_2024/unresolved_cases_N2_12_2024.jsonl>) |
 | N2_12_2024-PD-003 — extra particle | [Current departure](<N2/N2_12_2024/principal_differences_N2_12_2024.jsonl>), [case](<N2/N2_12_2024/unresolved_cases_N2_12_2024.jsonl>) |
 | N3_07_2025-PD-004 — explanatory ending | [Current departure](<N3/N3_07_2025/principal_differences_N3_07_2025.jsonl>), [case](<N3/N3_07_2025/unresolved_cases_N3_07_2025.jsonl>) |
+
+### Later review of scan differences
+
+- [N5 July 2025 Q20, choice ①](N5/N5_07_2025/principal_differences_N5_07_2025.jsonl#L1) retains the existing しゅうかんご for 2週間後 with the owner's endorsement. Physical page 16 gives しゅうかんあと. The reason for the scan's reading is unknown. This is a separate Principal Difference with no linked case.
+- [N2 December 2024 Q55, choice ④](N2/N2_12_2024/unresolved_cases_N2_12_2024.jsonl#L21) follows 守ること on physical page 20. The owner reversed the earlier kana normalization. The former comparison survives in the case history.
+- [The housekeeping review](audit-method/housekeeping-review.md) describes the scope of the check and the Restored papers that lack an approved scan.
 
 Verified style observations are summarized in [reference_scan_style_notes.md](audit-method/reference-style.md); operational defaults belong to [audit_order.md](audit-method/evidence-procedure.md#operational-decision-table). Neither changes this approval registry.
 

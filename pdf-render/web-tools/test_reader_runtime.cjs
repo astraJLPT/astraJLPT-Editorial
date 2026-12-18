@@ -1159,6 +1159,11 @@ function questions(unit){
 }
 async function checkCachedGrading(browser){
   const stable='4d31c8bd', unit='N1_07_2014', id='vocab-q022', path='assets/questions/'+unit+'.js';
+  // Use the last external-key shell before 8639c257 and the corrected payload
+  // immediately before 9516d31c. Pin their published versions as well.
+  const external='2c6d15a4',corrected='d076353b';
+  assert.ok(asset('papers/'+unit+'.html',external).includes(path+'?v=25fecd52190f'));
+  assert.equal(require('node:crypto').createHash('sha256').update(asset(path,corrected)).digest('hex').slice(0,12),'991958409ac9');
   const url=origin+'/papers/'+unit+'.html';
   const oldVersion=require('node:crypto').createHash('sha256').update(asset(path,stable)).digest('hex').slice(0,12);
   const currentBinding=questions(unit).find(q=>q.id===id).binding;
@@ -1183,7 +1188,7 @@ async function checkCachedGrading(browser){
     }finally{await context.close();}
   }
   // These shells grade from an external script and must reject a mismatched response.
-  for(const [reader,payload,runtime] of [[stable,false,stable],['a90c3d9d',stable,false],['a90c3d9d',stable,stable]]){
+  for(const [reader,payload,runtime] of [[stable,false,stable],[external,stable,false],[external,stable,stable]]){
     await visit(reader,payload,async({page,choose,record,score,fresh,errors})=>{
       assert.equal(await page.getByRole('button',{name:'Reload paper'}).isVisible(),true);
       assert.equal(await page.locator('#'+id+'-2').isDisabled(),true);
@@ -1206,7 +1211,7 @@ async function checkCachedGrading(browser){
     assert.deepEqual(await record(),{selected:1,firstSelected:1,firstCorrect:true,binding:currentBinding});
   });
   // Reproduce the durable bad save with the two unmodified released artifacts.
-  await visit(stable,'c428f1df',async({page,choose,score,record,fresh})=>{
+  await visit(stable,corrected,async({page,choose,score,record,fresh})=>{
     await choose(2);await score(0,'1/1');
     assert.equal(await page.locator('#'+id+' .answer-announcement').textContent(),'Correct.');
     assert.deepEqual(await record(),{selected:2,firstCorrect:true,binding:currentBinding});
@@ -1416,7 +1421,7 @@ async function checkTimerPreferences(browser){
     await confirm.click();assert.equal(await page.locator('#timer-display').textContent(),'0:00:00');
     assert.equal(await page.locator('#timer-limit-preview').textContent(),'0:00:30');
     await click('[name=timer-enabled][value=no]');assert.equal(await page.locator('#timer-limit-preview').textContent(),'0:00:30');
-    await click('[name=timer-enabled][value=yes]');await click('#remember');
+    await click('[name=timer-enabled][value=yes]');await click('#remember');await click('#forget-dialog .warning-confirm');
     await page.locator(bannerReset).click();await box.check();await confirm.click();
     assert.equal(await choice('timer-reset-warning'),'hide');assert.deepEqual(await record(),{remember:false,epoch:1});
     await page.reload();assert.equal(await choice('timer-reset-warning'),'show');assert.equal(await page.locator('#remember').isChecked(),false);
@@ -1457,12 +1462,12 @@ async function checkBanner(browser,rubi){
       assert.deepEqual(state.heights,state.stacked?[36,23,23,36]:[36,36,36,36],label);
       assert.ok(!state.labels[0]||state.labels[1],label+' timer words returned before top');
       assert.ok(!state.labels[1]||state.labels[2],label+' settings hidden before top');
-      assert.ok(!state.labels[3]||state.labels[2],label+' settings takes priority when correct widens the score');
       if(examMode)assert.ok(!state.labels[3],label+' hidden grades must omit correct');
-      else if(state.width>=357)assert.ok(state.labels[3],label+' both labels fit beside a short score');
+      else if(state.width>=357||width===320)assert.ok(state.labels[3],label+' correct fits beside the score');
       if(state.labels[3])assert.ok(state.afterCount,label+' correct must follow the count on the same line');
       if(state.layout!=='full')assert.ok(state.secondLine,label+' feedback detail must be on the second line');
-      assert.ok(state.labels.every((visible,i)=>!visible||previous[i]),label+' a label reappeared');
+      assert.ok(state.labels.slice(0,3).every((visible,i)=>!visible||previous[i]),label+' a control label reappeared');
+      if(state.labels[3]&&!previous[3])assert.ok(previous[2]&&!state.labels[2],label+' only collapsing settings frees space for correct');
       assert.ok(!alreadyStacked||state.stacked,label+' timer buttons unstacked');
       if(!state.stacked)assert.ok(Math.abs(state.gap)<.1,label+' separated timer hitboxes');
       assert.ok(state.controlNames.every(Boolean),label+' icon buttons need accessible names');
@@ -1520,7 +1525,7 @@ async function checkBanner(browser,rubi){
       let low=320,high=390;
       while(high-low>1){
         const width=Math.floor((low+high)/2);await resize(width);
-        if(await correct.isVisible())high=width;else low=width;
+        if(await settings.isVisible()&&await correct.isVisible())high=width;else low=width;
       }
       await resize(low);
       assert.ok(!await correct.isVisible()&&await settings.isVisible(),'keep settings when the full score is too wide');
@@ -1703,7 +1708,7 @@ async function checkSharedSession(browser,rubi){
     await peer.goto(origin+'/levels/N1.html');assert.equal((await record()).position,1000);
     // Saving is restarted on the catalog, which has no paper state of its own.
     await click(reader,'#timer-banner [data-timer-action=pause]');
-    await click(peer,'#remember');await reader.waitForFunction(()=>!document.querySelector('#remember').checked);
+    await click(peer,'#remember');await click(peer,'#forget-dialog .warning-confirm');await reader.waitForFunction(()=>!document.querySelector('#remember').checked);
     assert.equal(await record(),null);
     await click(peer,'#remember');await reader.waitForFunction(()=>document.querySelector('#remember').checked);
     assert.equal(await reader.locator('.answer-radio:checked').count(),0);
@@ -1717,7 +1722,7 @@ async function checkSharedSession(browser,rubi){
     // Suspend incoming events like a background tab. Its unrelated settings edit
     // can observe the new preferences before its first answer synchronizes.
     await reader.evaluate(()=>window.addEventListener('storage',e=>e.stopImmediatePropagation(),true));
-    await click(peer,'#remember');await click(peer,'#remember');
+    await click(peer,'#remember');await click(peer,'#forget-dialog .warning-confirm');await click(peer,'#remember');
     await click(peer,'#clear-answers');await click(peer,'#confirm-paper-action');await answer(peer,0);
     await click(reader,'[name=timer-controls][value=hide]');
     await answer(reader,2);
@@ -2444,7 +2449,7 @@ async function checkLlmPromptVisits(browser){
     assert.equal(await editor.inputValue(),'Latest '+secondTitle);
     assert.equal(await page.locator('#llm-manual-copy').count(),0);
     await page.evaluate(()=>{navigator.clipboard.writeText=async text=>{window.copiedExport=text;};});
-    await activate('#remember');
+    await activate('#remember');await activate('#forget-dialog .warning-confirm');
     await editor.fill('Draft while browser saving is off');
     await saveTemplate('My shared prompt');
     await activate('#remember');
@@ -2581,7 +2586,7 @@ async function checkLlmExport(browser){
     const paperWidths=await widths();
     const blank=(await copy()).data;
     assert.deepEqual([blank.correct_answers,blank.total_questions,blank.sections],[0,questions(unit).length,[]]);
-    const resetLabels=['reset settings prompt','reset website prompt'];
+    const resetLabels=['restore settings prompt','reset website prompt'];
     assert.deepEqual(await page.locator('.llm-paper-editor .button-row button').allTextContents(),resetLabels);
     const gap=selector=>page.locator(selector).evaluate(el=>getComputedStyle(el).columnGap);
     assert.equal(await gap('.llm-paper-editor .button-row'),await gap('.browser-actions'));
@@ -2691,7 +2696,7 @@ async function checkLlmExport(browser){
     assert.equal(await page.locator('#llm-disclosure').getAttribute('open'),null);
     assert.equal(allQuestions((await copy()).data)[0].user_answer,3);
     await click('#llm-disclosure summary');
-    const websiteWarning='Restore the recommended prompt for all papers? This will replace your settings prompt and the prompt in this paper with the website prompt. This action cannot be undone.';
+    const websiteWarning='Reset the prompt for all papers with the default prompt supplied by this website? This will replace your prompt in settings and in this paper. This action cannot be undone.';
     await click('#llm-reset-paper-website');
     assert.equal(await page.locator('#llm-confirm-text').textContent(),websiteWarning);
     await click('#llm-confirm .warning-cancel');

@@ -132,7 +132,7 @@ body[data-grades-hidden=true] .spoiled-margin { color: var(--neutral); }
   font-weight: 400;
 }
 .marking-grid label[data-marking="margin"] .mark-icon {
-  font: italic 700 21px/1.3 Georgia, serif;
+  font: italic 700 21px/1.3 var(--ui-margin);
   transform: rotate(-8deg);
 }
 @media (prefers-reduced-motion: reduce) {

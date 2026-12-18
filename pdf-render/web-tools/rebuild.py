@@ -14,23 +14,23 @@ from package_paths import resource
 from release_contract import contract
 from public_paths import html_path,site_pdf
 
-def install_runtime_assets():
-    # Reader shells load one bundle; these helpers must precede app.js.
-    scripts=('theme-colors.js','reader-sizing.js','browser-memory.js','practice-model.js','llm-export.js','practice-ui.js','question-version.js','app.js')
-    (web.SITE/'assets/app.js').write_bytes(b'\n'.join(
-        (web.WEB/'web-src'/name).read_bytes() for name in scripts))
-    (web.SITE/'assets/question-version.js').write_bytes((web.WEB/'web-src/question-version.js').read_bytes())
-    (web.SITE/'assets/pdf-typography.css').write_bytes(
-        (web.WEB/'web-src/pdf-typography.css').read_bytes())
+def answer_marking_css():
     # Embed the two rows of marks once in the versioned stylesheet, including offline readers.
     marks=(web.WEB/'web-src/number-marks.svg').read_text('utf-8')
     marks=re.sub(r'>\s+<','><',marks.strip()).replace('"',"'")
     marking_css=(web.WEB/'web-src/answer-marking.css').read_text('utf-8')
     marking_css=marking_css.replace('url("number-marks.svg")',
         'url("data:image/svg+xml,'+quote(marks,safe=" /:='.,-")+'")')
-    (web.SITE/'assets/answer-marking.css').write_text(marking_css,encoding='utf-8',newline='\n')
-    (web.SITE/'assets/site.css').write_bytes(b'\n'.join(
-        (web.WEB/'web-src'/name).read_bytes() for name in ('site.css','reader-options.css','practice.css')))
+    return marking_css.encode('utf-8')
+
+def install_runtime_assets():
+    from locale_assets import bundles
+    for name, content in bundles().items():
+        (web.SITE/'assets'/name).write_bytes(content)
+    (web.SITE/'assets/question-version.js').write_bytes((web.WEB/'web-src/question-version.js').read_bytes())
+    (web.SITE/'assets/pdf-typography.css').write_bytes(
+        (web.WEB/'web-src/pdf-typography.css').read_bytes())
+    (web.SITE/'assets/answer-marking.css').write_bytes(answer_marking_css())
     from interface_assets import refresh
     refresh(web.SITE)
     from llm_figures import install_corrected_figures
@@ -91,17 +91,56 @@ def changed_outputs(outputs):
 
 
 def version_selected(markup,outputs):
+    from locale_assets import prime
+    markup=prime(markup)
     def version(match):
         name=match[2];data=outputs[name] if name in outputs else (web.SITE/name).read_bytes()
         return match[1]+name+'?v='+hashlib.sha256(data).hexdigest()[:12]+'"'
     return re.sub(r'(\b(?:data-src|href|src)="(?:\.\./)*)(assets/[^"?#]+\.(?:css|js))(?:\?v=[0-9a-fA-F]+)?"',version,markup)
 
 
+def review_whitespace(markup):
+    # Preserve literal line-end whitespace in excerpts without introducing trailing blanks.
+    return re.sub(r'[ \t]+(?=\n)', lambda m: ''.join(f'&#{ord(c)};' for c in m[0]), markup)
+
+
+def review_page(unit, review, outputs):
+    from shared_styles import reuse_site_styles
+    from review_refresh import page as refresh_review
+    from package_sources import rewrite_review
+    name = 'reviews/' + unit + '.html'
+    page = web.SITE / name
+    soup = parse_html(page.read_text('utf-8'))
+    refresh_review(soup, review)
+    packaged, _ = rewrite_review(page, str(soup))
+    result = version_selected(reuse_site_styles(web.SITE, name, packaged), outputs)
+    outputs[name] = review_whitespace(result).encode('utf-8')
+
+
+def prepare_reviews(units):
+    """Refresh only review metadata when reader text, counts and anchors are unchanged."""
+    from review_refresh import prepare as prepare_review
+    from renditions import select
+    from question_data import read_page_data
+    outputs = {}
+    for unit in units:
+        review = prepare_review(select(web.compose(unit), 'regular'), web)
+        reader = (web.SITE / html_path(unit)).read_text('utf-8')
+        if read_page_data(reader)['paper']['case_counts'] != review['counts']:
+            raise ValueError('Changed record counts require --refresh-reviews for ' + unit)
+        previous = (web.SITE / 'reviews' / (unit + '.html')).read_text('utf-8')
+        anchors = set(re.findall(r'<section class="review-group"[^>]* id="([^"]+)"', previous))
+        if anchors != set(review['mapping'].values()):
+            raise ValueError('Changed review anchors require --refresh-reviews for ' + unit)
+        review_page(unit, review, outputs)
+    return changed_outputs(outputs)
+
+
 def prepare(units,refresh_reviews=False):
     """Prepare every selected output in memory before any installation."""
     from font_profiles import installed_profile
     from shared_styles import reuse_site_styles
-    from review_refresh import prepare as prepare_review, reader as refresh_reader, page as refresh_review
+    from review_refresh import prepare as prepare_review, reader as refresh_reader
     from renditions import select
     from image_html import artwork,inventory
     from question_data import asset_path,export_asset,read_page_data,reader_page_data
@@ -162,11 +201,7 @@ def prepare(units,refresh_reviews=False):
         outputs[name]=version_selected(reader_page_data(result,data,export_version),outputs).encode('utf-8')
         results.append({'unit':unit,'questions':len(questions),'status':'pass'})
         if review:
-            name='reviews/'+unit+'.html';page=web.SITE/name
-            soup=parse_html(page.read_text('utf-8'));refresh_review(soup,review)
-            from package_sources import rewrite_review
-            packaged,_=rewrite_review(page,str(soup))
-            outputs[name]=version_selected(reuse_site_styles(web.SITE,name,packaged),outputs).encode('utf-8')
+            review_page(unit, review, outputs)
         print(unit,'HTML reader verified',flush=True)
     return changed_outputs(outputs),results
 
@@ -196,11 +231,17 @@ def main():
     parser.add_argument('--write',action='store_true',help='Install the fully validated selected batch; otherwise report changes without writing')
     parser.add_argument('--refresh-reviews',action='store_true',help='Also refresh the selected public review registers')
     parser.add_argument('--refresh-shared-assets',action='store_true',help='Explicit full-site runtime/practice/style refresh; requires --write and no --unit')
+    parser.add_argument('--reviews-only', action='store_true', help='Refresh review pages without rebuilding reader bodies')
     args=parser.parse_args()
+    if args.reviews_only and (args.refresh_reviews or args.refresh_shared_assets):
+        parser.error('--reviews-only cannot be combined with a reader or runtime refresh')
     if args.refresh_shared_assets and (not args.write or args.unit):
         parser.error('--refresh-shared-assets requires --write without --unit')
     units=list(dict.fromkeys(canonical_unit(u) for u in args.unit)) if args.unit else list(contract()['owners'])
-    outputs,results=prepare(units,args.refresh_reviews)
+    if args.reviews_only:
+        outputs, results = prepare_reviews(units), []
+    else:
+        outputs,results=prepare(units,args.refresh_reviews)
     if args.write:install(outputs)
     if args.refresh_shared_assets:
         install_runtime_assets()

@@ -2,7 +2,7 @@
 from pathlib import Path
 import html
 import json
-import re
+import tempfile
 import sys
 import unittest
 
@@ -10,23 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LOCALE = ROOT / 'astraJLPT/locale'
 sys.path[:0] = [str(ROOT / 'pdf-render/web-tools'), str(ROOT / 'pdf-render/tools')]
 from review_ui import registers
-
-
-def read_dictionary(path):
-    def unique(pairs):
-        values = {}
-        for key, value in pairs:
-            if key in values:
-                raise ValueError(f'{path}: duplicate key {key}')
-            if not isinstance(value, str) or not value.strip() or "[DON'T TRANSLATE]" in value:
-                raise ValueError(f'{path}: invalid value for {key}')
-            values[key] = value
-        return values
-
-    values = json.loads(path.read_bytes().decode('utf-8'), object_pairs_hook=unique)
-    if not isinstance(values, dict) or not values:
-        raise ValueError(f'{path}: expected a dictionary of messages')
-    return values
+from locale_review import compare, read_dictionary, registry, validate
 
 
 class LocaleTest(unittest.TestCase):
@@ -44,23 +28,44 @@ class LocaleTest(unittest.TestCase):
             self.assertIn(key, en)
 
     def test_translations(self):
-        en = read_dictionary(LOCALE / 'en.json')
-        tokens = re.compile(r'\{\w+\}|[{}]|SHIFT\+CLICK|ALT\+SHIFT\+D|astraJLPT|来年')
+        en = validate()
+        self.assertEqual({key for key in en if key.startswith('language.')},
+                         {'language.label', 'language.loading', 'language.loadError', 'language.useCurrent'})
+        self.assertEqual(next(iter(registry())), 'en')
         for path in LOCALE.glob('*.json'):
-            if path.name == 'en.json':
-                continue
-            with self.subTest(language=path.stem):
-                messages = read_dictionary(path)
-                # Partial contributions can omit keys, but cannot override English-only text.
-                self.assertEqual(messages.keys() - en.keys(), set())
-                for key, text in messages.items():
-                    self.assertCountEqual(tokens.findall(text), tokens.findall(en[key]), key)
-                    if key in ('catalog.restored', 'reader.noRubi', 'reader.tabTitleNoRubi'):
-                        self.assertIn('rubi', text, key)
-                    if key == 'export.beforePreview':
-                        self.assertTrue(text.endswith('→ { … }'), key)
-                    if key == 'export.afterPreview':
-                        self.assertTrue(text.startswith('{ … } →'), key)
+            if path.name != 'en.json':
+                with self.subTest(language=path.stem):
+                    read_dictionary(path, en)
+
+    def test_contributor_comparison(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'incoming.json'
+            path.write_text(json.dumps({'catalog.choose': 'Example'}), encoding='utf-8')
+            report = compare('vi', path)
+            self.assertEqual(report['changed'], 1)
+            self.assertEqual(report['removed'], len(read_dictionary(LOCALE / 'vi.json')) - 1)
+            for invalid in ('{}', '{"catalog.choose":""}', '{"reader.reviewCount":"fixed"}',
+                            '{"catalog.choose":"a","catalog.choose":"b"}', '{"catalog.chooseLevel":"missing"}',
+                            '{"catalog.choose":{"html":"x"}}', '{"export.beforePreview":"reversed"}'):
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    path.write_text(invalid, encoding='utf-8')
+                    compare('vi', path)
+
+    def test_optional_first_try_label(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'id.json'
+            messages = read_dictionary(LOCALE / 'id.json')
+            key = 'reader.firstTryShort'
+            messages.pop(key)
+            path.write_text(json.dumps(messages), encoding='utf-8')
+            report = compare('id', path)
+            self.assertEqual(report['missing'], 0)
+            self.assertEqual(report['removed'], 1)
+            self.assertEqual(report['changes'][key]['english'], read_dictionary(LOCALE / 'en.json')['reader.firstTry'])
+            messages[key] = 'pertama {correct}'
+            path.write_text(json.dumps(messages), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, key):
+                compare('id', path)
 
     def test_review_coverage_notes(self):
         fixed = read_dictionary(LOCALE / 'internal/english-only.json')

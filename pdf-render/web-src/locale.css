@@ -1,0 +1,123 @@
+/* The main banner scrolls away. Leave the reader's sticky controls independent. */
+.progress-correct:first-child:before{content:none}
+.progress-correct:first-child:after{content:' '}
+.language-picker{position:relative;margin-inline-start:auto;flex:none;line-height:1}
+.topbar:has(.language-picker+.settings){gap:clamp(12px,1.6vw,24px)}
+.language-picker+.settings{margin-inline-start:0}
+.language-control{--label-start:27px;position:relative;display:grid;align-items:center;min-height:36px;padding-inline:var(--label-start) 20px;color:var(--text);font:15px/1.4 var(--ui-brand);white-space:nowrap}
+/* Keep the native hit area taller than the visible frame on touch screens. */
+.language-control:before{content:"";position:absolute;inset:0;border:1px solid var(--edge-strong);border-radius:3px;background:var(--bg)}
+.language-control svg{position:absolute;inset-inline-start:6px;width:16px;height:16px;pointer-events:none}
+.language-control:after{content:"";position:absolute;inset-inline-end:7px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg);pointer-events:none}
+/* Stack all names in one grid cell so the widest rendered name sizes the native select. */
+.language-control span{grid-area:1/1;visibility:hidden}
+.language-control select{appearance:none;position:absolute;inset:0;width:100%;height:100%;padding-block:0;padding-inline:var(--label-start) 12px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+/* A closed native menu may lay out unselected options. Only use the web face
+   for a visible or selected name, including while a translation is pending. */
+.language-control [lang=vi]{font-family:"Times New Roman",serif}
+.language-control select:is(:open) option[lang=vi],
+.language-control:has(option[lang=vi]:checked) :is(select,[lang=vi]),
+html[lang=vi] :is(.entrance-title h1,.historical h2,.catalog-heading h1,.paper-card h2,.empty-state h2,.source-page h1){font-family:var(--ui-vietnamese)}
+.language-control select:focus{outline:none}
+.language-control:focus-within:before{outline:2px solid var(--accent);outline-offset:-1px}
+.reader-page .topbar:has(.language-status>:not([hidden])){z-index:31}
+.language-status{position:absolute;top:100%;right:0;font:12px/1.4 system-ui,sans-serif;width:max-content;max-width:min(65vw,260px);text-align:right}
+.language-status span,.language-status button{display:block;background:var(--raised);border:1px solid var(--edge);border-radius:6px;padding:6px 10px}
+.language-status button{color:var(--accent);width:100%}
+#language-keep{margin-top:4px}
+.reader-page .topbar .paper-nav{min-width:0;flex-wrap:wrap}
+html:not([lang=en]) .settings-panel :is(.setting-row,.segmented,.button-row,.range-label,.mark-choice,.theme-editor) :is(button,label,span,h3,p){overflow-wrap:anywhere;white-space:normal}
+html:not([lang=en]) .settings-panel .setting-row>*{min-width:0}
+html:not([lang=en]) .settings-panel .settings-tabs{flex-wrap:wrap;gap:8px 16px;justify-content:flex-start}
+html:not([lang=en]) .settings-panel .segmented label{min-width:0}
+html:not([lang=en]) :is(.paper-launch-links,.paper-nav,.catalog-navigation,.entrance-foot){flex-wrap:wrap}
+html:not([lang=en]) .paper-nav>a{white-space:normal}
+html:not([lang=en]) .level-card-caption{letter-spacing:normal}
+html:not([lang=en]) .practice-dialog{overflow-wrap:anywhere}
+@media(min-width:651px){
+  .language-control{--label-start:24px;padding-inline-end:19px}
+  .language-control svg{inset-inline-start:5px}
+  .language-control:after{inset-inline-end:6px}
+}
+@media(max-width:650px){
+  .topbar:has(.language-picker){padding-block:11px}
+  .topbar:has(.language-picker+.settings){gap:8px}
+  .topbar>.settings>summary:has(.settings-label-text){min-width:44px;height:44px}
+  .reader-page .topbar .language-picker{order:1}
+  .reader-page .topbar .paper-nav{order:2;flex-basis:100%}
+  .language-control{min-height:44px}
+  .language-control:before{inset-block:4px}
+  html:not([lang=en]) .settings-panel .settings-tabs{column-gap:10px}
+  html:not([lang=en]) .catalog-heading{flex-wrap:wrap;gap:8px}
+  html:not([lang=en]) .catalog-heading h1{white-space:normal;overflow-wrap:anywhere;font-size:clamp(32px,9vw,46px)}
+  html:not([lang=en]) .catalog-heading>p{margin-inline-start:auto}
+  html:not([lang=en]) .catalog-navigation{display:flex;gap:10px 16px;align-items:center}
+  html:not([lang=en]) .catalog-sort{position:static;transform:none;margin-inline-start:auto;flex-wrap:wrap}
+}
+@media(max-width:460px){
+  .topbar:has(.language-picker){padding-inline:12px}
+  .topbar>.settings>summary:has(.settings-label-text){font-size:11px;gap:3px;padding-inline:0}
+}
+@media(max-width:400px){
+  .topbar>.settings>summary .settings-label-text{display:none}
+}
+@media(max-width:350px){
+  .language-control{--label-start:22px;font-size:14px;padding-inline-end:18px}
+  .language-control svg{inset-inline-start:4px;width:15px;height:15px}
+  .topbar:has(.language-picker+.settings){padding-inline:7px;gap:4px}
+}
+@media(width < 320px){
+  .language-control{--label-start:6px}
+  .language-control svg{display:none}
+  .topbar:has(.language-picker+.settings) .wordmark{font-size:clamp(16px,20vw - 43px,21px)}
+}
+
+/* The banner keeps the wordmark on the left and Settings on the right.
+   The Japanese paper, including its scroll and zoom origin, stays LTR. */
+html[dir=rtl] :is(.topbar,.reader-subbar,.paper-stage,.card-label,.site-footer){direction:ltr}
+html[dir=rtl] :is(.language-control,.language-status,.settings-panel,.paper-nav,#progress,
+  .paper-stage > :not(.paper,.paper-frame),.review-controls,.review-overview,#review-count){direction:rtl}
+html[dir=rtl] :is(.review-content [data-review-msg],.paper :is(.result-text,.answer-announcement,.star-unavailable,a[href*="/reviews/"])){
+  direction:rtl;unicode-bidi:isolate
+}
+html[dir=rtl] :is(.settings-panel [lang=ja],.settings-panel [lang=en],.star-sample,.clock-preview,
+  .timer-field input,.percentage-readout,[data-color-hex],.theme-card,.table-flip,
+  [name=llm-position]+span small,[name=llm-scope]+span small,[name=auto-spoil][value=yes]+span small,
+  [name=auto-grade]+span small,
+  #progress-count,.time-used-value,#score-sections th,#score-sections td:nth-child(2),a[data-rubi-only],
+  [data-ruby-stat=original],[data-ruby-stat=kanji-coverage]){direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] :is(#progress-count,#score-sections td:nth-child(2),.time-used-value){white-space:nowrap}
+html[dir=rtl] .llm-prompt{unicode-bidi:plaintext}
+html[dir=rtl] :is(.review-overview,.paper-stage .coverage-notice){border-left:0;border-right:2px solid var(--accent)}
+html[dir=rtl] :is(.practice-dialog th,.practice-dialog td){text-align:start}
+html[dir=rtl] .catalog-sort{right:auto;left:0}
+html[dir=rtl] .missing-questions ul{padding-inline:1.5em 0}
+html[dir=rtl] .paper-card h2 span{padding-inline:0.3em 0}
+html[lang=ar] :is(.entrance-foot>span,.paper-card h2,.metadata .badge,.review-label){letter-spacing:normal}
+/* Monospace fallbacks can space joined Arabic letters apart. Keep numerals
+   and technical previews stable while letting Arabic use a proportional face. */
+html[lang=ar] .settings-panel{--settings-font:"Roboto Mono",system-ui,sans-serif}
+html[lang=ar] :is(.collection-note,.entrance-foot p,.settings>summary,.timer-action-label,
+  .practice-dialog,.grade-button,.practice-dialog [data-dialog-close],.llm-prompt,.llm-paper-editor){
+  font-family:"Roboto Mono",system-ui,sans-serif
+}
+html[lang=ar] :is(.entrance-foot p,.collection-note,.paper-card p,.paper-launch-links .start-link,.coverage-notice){font-size:13px;line-height:1.6}
+html[lang=ar] :is(.level-card-caption,.entrance-foot>span,.settings-tabs label){font-size:12px}
+html[lang=ar] .practice-dialog{font-size:14px}
+html[lang=ar] .practice-dialog table{font:13px/1.6 system-ui,sans-serif;overflow-wrap:normal}
+#score-title:focus{outline-offset:4px}
+html[lang=ar] .grade-behavior [name=auto-grade]+span small{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap}
+html[lang=ar] .grade-behavior .grade-button.sample-button{padding-inline:3px}
+@media(min-width:851px){
+  html[dir=rtl] .theme-editor{border-left:0;border-right:1px solid var(--edge-soft);padding-inline:18px 5px}
+}
+@media(max-width:650px){
+  html[lang=ar] .paper-card h2{line-height:1.3}
+  html[dir=rtl] .paper-nav>a:first-child:before{content:'→'}
+  html[dir=rtl] .catalog-heading>p{text-align:end}
+}
+@media(max-width:430px){
+  html[lang=ar] #score-dialog{padding-inline:10px}
+  html[lang=ar] .practice-dialog :is(th,td){font-size:12px;padding-inline:3px}
+  html[lang=ar] #score-sections th{white-space:normal}
+}

@@ -237,6 +237,14 @@ def document_navigation(path,markup,*,workbooks_only=False):
     from source_links import (paper_navigation, launch_links, source_row, installed_principals,
                               official_link, principal_target)
     kind=path.parent.name
+    if kind in ('papers', 'reviews') and path.stem in registered_workbooks():
+        # Retained shells can still name the original sitting of an expanded set.
+        date = date_info(path.stem)
+        tag, suffix = ('title', ' · astraJLPT') if kind == 'papers' else ('h1', '')
+        title = escape(date['level'] + ' · ' + date['sitting'] + suffix)
+        markup, count = re.subn(f'<{tag}>[^<]*</{tag}>', lambda _: f'<{tag}>{title}</{tag}>', markup)
+        if count != 1:
+            raise ValueError('Expected one workbook ' + tag + ': ' + path.name)
     if kind=='papers':
         nav=paper_navigation(path.stem,date_info(path.stem))
         if path.stem in registered_workbooks():
@@ -266,12 +274,13 @@ def document_navigation(path,markup,*,workbooks_only=False):
 
 
 def workbook_pages():
-    """Prepare only workbook links and current set metadata in existing shells."""
+    """Refresh workbook titles, links and current set metadata in existing shells."""
     from release_contract import registered_workbooks
     from source_links import installed_principals,principal_target,source_row
     paths=set()
     for unit,book in registered_workbooks().items():
         paths.update((SITE/'papers'/(unit+'.html'),SITE/'levels'/(book['level']+'.html')))
+        paths.add(SITE/'reviews'/(unit+'.html'))
         target=principal_target(source_row(unit),installed_principals())
         if target and target.startswith('sources/'):paths.add(SITE/target)
     outputs={}

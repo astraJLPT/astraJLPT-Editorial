@@ -1,0 +1,1274 @@
+{
+  "unit": "N3_12_2026",
+  "principal": {
+    "path": "editorial-json/private/N3/N3_12_2026/principal_source_set_N3_12_2026.json",
+    "sha256": "97f478f75590224fcd708b6b33d19f5341ec61f6b1a609f4fc27e7161b8788f1"
+  },
+  "scope": "Native Hujiang December 2026 N3 explanations in article order. Normalized typographic spacing and line wraps. Only the ten recoverable four-way rows have typed section targets. Sections retain Chinese 解析 contexts and Japanese solved underlines BEFORE changing them into questions. Options are indexed by their explicit numbers, dropping teaching glosses. See cue inventory for source form and continuations. Red 正解 marks are distinct from separate grid evidence.",
+  "absence": "No Japanese vocabulary prompts, blank STAR rows, rubric commands, worked example of how to answer, original covers, source ruby, charts, passage text, glossary or questions for reading. Missing distractors and unknown Japanese wording stay absent. Parenthetical readings are inline annotations to explanations. ／ separates speaker lines. Teaching comments and branding excluded. V26–35 and R23–38 have only separate grid support in this family.",
+  "headings": [
+    "問題 1",
+    "問題 2",
+    "問題 3",
+    "問題 1",
+    "問題 2",
+    "問題 3"
+  ],
+  "sections": [
+    {
+      "id": "vocab-s03",
+      "part": "vocab",
+      "heading": "問題 3",
+      "items": [
+        {
+          "id": "vocab-q016",
+          "stem": "敲了好几次高桥先生房间的门，但是没有得到回应。",
+          "options": [
+            "たたいた",
+            "ふいた",
+            "なでた",
+            "つつんだ"
+          ],
+          "key": 1
+        },
+        {
+          "id": "vocab-q018",
+          "stem": "去书店的时候，能不能顺便去一下邮局帮我寄封信？",
+          "options": [
+            "ついでに",
+            "どうせ",
+            "いまにも",
+            "もしも"
+          ],
+          "key": 1
+        },
+        {
+          "id": "vocab-q020",
+          "stem": "因为口袋上有一个洞，放在里面的钱掉出来了。",
+          "options": [
+            "傷",
+            "穴",
+            "跡",
+            "陰"
+          ],
+          "key": 2
+        },
+        {
+          "id": "vocab-q022",
+          "stem": "仅凭这里写的内容，我不太明白，希望你能解释得更加详细一些。",
+          "options": [
+            "したしく",
+            "きびしく",
+            "珍しく",
+            "詳しく"
+          ],
+          "key": 4
+        },
+        {
+          "id": "vocab-q024",
+          "stem": "即使使用便宜的食材，只要在制作方法上多花些心思，也能做出美味的料理。",
+          "options": [
+            "世話",
+            "工夫",
+            "活用",
+            "歓迎"
+          ],
+          "key": 2
+        }
+      ]
+    },
+    {
+      "id": "reading-s02",
+      "part": "reading",
+      "heading": "問題 2",
+      "items": [
+        {
+          "id": "reading-q014",
+          "stem": {
+            "html": "定休日は毎週火曜日です。火曜日<u>2 が　3 祝日　★1 の　4 場合</u>は営業します。"
+          },
+          "options": [
+            "の",
+            "が",
+            "祝日",
+            "場合"
+          ],
+          "key": 1
+        },
+        {
+          "id": "reading-q015",
+          "stem": {
+            "html": "先週の日曜日は私は<u>1 もうすぐ　4 二十歳になる　★3 娘　2 のために</u>、前から娘が欲しがっていた時計を買いに行った。"
+          },
+          "options": [
+            "もうすぐ",
+            "のために",
+            "娘",
+            "二十歳になる"
+          ],
+          "key": 3
+        },
+        {
+          "id": "reading-q016",
+          "stem": {
+            "html": "そろそろ新入社員の歓迎会のお店を予約したほうがいいですね。全員が<u>4 参加する　1 とすると　★2 お店は　3 30人ぐらい</u>入れるところを探さないといけないですね。"
+          },
+          "options": [
+            "とすると",
+            "お店は",
+            "30人ぐらい",
+            "参加する"
+          ],
+          "key": 2
+        },
+        {
+          "id": "reading-q017",
+          "stem": {
+            "html": "昨日の夜、突然雨が<u>3 降ってきたので　1 やむまで　★4 駅で待っていたら　2 家に帰るのが</u>遅くなってしまった。"
+          },
+          "options": [
+            "やむまで",
+            "家に帰るのが",
+            "降ってきたので",
+            "駅で待っていたら"
+          ],
+          "key": 4
+        },
+        {
+          "id": "reading-q018",
+          "stem": {
+            "html": "先週出張で、有名なお寺のある街に泊まった。<u>★1 せっかく　4 近くまできたのだから　3 見て帰りたい　2 と思ったが</u>、時間がなくて見に行けなかった。"
+          },
+          "options": [
+            "せっかく",
+            "と思ったが",
+            "見て帰りたい",
+            "近くまできたのだから"
+          ],
+          "key": 1
+        }
+      ]
+    }
+  ],
+  "source_inventory": [
+    {
+      "sequence": 1,
+      "booklet": "v",
+      "number": 1,
+      "task": 1,
+      "grid_key": 3,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/01.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "请在十字路口右转。",
+      "headwords_or_phrases": [
+        "右折（うせつ）"
+      ],
+      "red_key": 3
+    },
+    {
+      "sequence": 2,
+      "booklet": "v",
+      "number": 2,
+      "task": 1,
+      "grid_key": 1,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/01.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "和朋友排成一队。",
+      "headwords_or_phrases": [
+        "列（れつ）"
+      ],
+      "red_key": 1
+    },
+    {
+      "sequence": 3,
+      "booklet": "v",
+      "number": 3,
+      "task": 1,
+      "grid_key": 4,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/01.jpg",
+        "Hujiang/1444101/02.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "把行李寄存后再出去吧。",
+      "headwords_or_phrases": [
+        "預ける（あずける）"
+      ],
+      "red_key": 4
+    },
+    {
+      "sequence": 4,
+      "booklet": "v",
+      "number": 4,
+      "task": 1,
+      "grid_key": 4,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/02.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "父亲在经营一所小公司。",
+      "headwords_or_phrases": [
+        "経営（けいえい）"
+      ],
+      "red_key": 4
+    },
+    {
+      "sequence": 5,
+      "booklet": "v",
+      "number": 5,
+      "task": 1,
+      "grid_key": 1,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/02.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "哪个是必需的？",
+      "headwords_or_phrases": [
+        "必要（ひつよう）"
+      ],
+      "red_key": 1
+    },
+    {
+      "sequence": 6,
+      "booklet": "v",
+      "number": 6,
+      "task": 1,
+      "grid_key": 2,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/02.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "妻子外出了。",
+      "headwords_or_phrases": [
+        "妻（つま）"
+      ],
+      "red_key": 2
+    },
+    {
+      "sequence": 7,
+      "booklet": "v",
+      "number": 7,
+      "task": 1,
+      "grid_key": 3,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/02.jpg",
+        "Hujiang/1444101/03.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "这块肉很厚。",
+      "headwords_or_phrases": [
+        "厚い（あつい）"
+      ],
+      "red_key": 3
+    },
+    {
+      "sequence": 8,
+      "booklet": "v",
+      "number": 8,
+      "task": 1,
+      "grid_key": 1,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/03.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "这部电影的后半场非常有趣。",
+      "headwords_or_phrases": [
+        "後半（こうはん）"
+      ],
+      "red_key": 1
+    },
+    {
+      "sequence": 9,
+      "booklet": "v",
+      "number": 9,
+      "task": 2,
+      "grid_key": 3,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/04.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "伊藤的性格很开朗。",
+      "headwords_or_phrases": [
+        "性格（せいかく）"
+      ],
+      "red_key": 3
+    },
+    {
+      "sequence": 10,
+      "booklet": "v",
+      "number": 10,
+      "task": 2,
+      "grid_key": 4,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/04.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "两个国家之间的关系变好了。",
+      "headwords_or_phrases": [
+        "関係（かんけい）"
+      ],
+      "red_key": 4
+    },
+    {
+      "sequence": 11,
+      "booklet": "v",
+      "number": 11,
+      "task": 2,
+      "grid_key": 2,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/04.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "为了身体健康，适当的运动也是很重要的。",
+      "headwords_or_phrases": [
+        "適当（てきとう）"
+      ],
+      "red_key": 2
+    },
+    {
+      "sequence": 12,
+      "booklet": "v",
+      "number": 12,
+      "task": 2,
+      "grid_key": 3,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/04.jpg",
+        "Hujiang/1444101/05.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "铃木保护了我。",
+      "headwords_or_phrases": [
+        "守る（まもる）"
+      ],
+      "red_key": 3
+    },
+    {
+      "sequence": 13,
+      "booklet": "v",
+      "number": 13,
+      "task": 2,
+      "grid_key": 4,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/05.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "该食品请在加热后食用。",
+      "headwords_or_phrases": [
+        "加熱（かねつ）"
+      ],
+      "red_key": 4
+    },
+    {
+      "sequence": 14,
+      "booklet": "v",
+      "number": 14,
+      "task": 2,
+      "grid_key": 1,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/05.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "这家工厂主要制造供出口的机械。",
+      "headwords_or_phrases": [
+        "主に（おもに）"
+      ],
+      "red_key": 1
+    },
+    {
+      "sequence": 15,
+      "booklet": "v",
+      "number": 15,
+      "task": 3,
+      "grid_key": 3,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/06.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "在车站前买了一块土地，并在那块土地上建了一栋房子。",
+      "headwords_or_phrases": [
+        "土地（とち）"
+      ],
+      "red_key": 3
+    },
+    {
+      "sequence": 16,
+      "booklet": "v",
+      "number": 16,
+      "task": 3,
+      "grid_key": 1,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/06.jpg"
+      ],
+      "scored_projection": "vocab-q016",
+      "translation_or_summary": "敲了好几次高桥先生房间的门，但是没有得到回应。",
+      "headwords_or_phrases": [
+        "たたいた（叩いた）",
+        "ふいた（吹いた・拭いた）",
+        "なでた（撫でた）",
+        "つつんだ（包んだ）"
+      ],
+      "red_key": 1
+    },
+    {
+      "sequence": 17,
+      "booklet": "v",
+      "number": 17,
+      "task": 3,
+      "grid_key": 4,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/06.jpg",
+        "Hujiang/1444101/07.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "出门之前，请再确认一遍护照是否放在包里。",
+      "headwords_or_phrases": [
+        "確認（かくにん）"
+      ],
+      "red_key": 4
+    },
+    {
+      "sequence": 18,
+      "booklet": "v",
+      "number": 18,
+      "task": 3,
+      "grid_key": 1,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/07.jpg"
+      ],
+      "scored_projection": "vocab-q018",
+      "translation_or_summary": "去书店的时候，能不能顺便去一下邮局帮我寄封信？",
+      "headwords_or_phrases": [
+        "ついでに",
+        "どうせ",
+        "いまにも",
+        "もしも"
+      ],
+      "red_key": 1
+    },
+    {
+      "sequence": 19,
+      "booklet": "v",
+      "number": 19,
+      "task": 3,
+      "grid_key": 2,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/07.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "这部手机是运用制造电脑的技术制造出来的。",
+      "headwords_or_phrases": [
+        "応用（おうよう）"
+      ],
+      "red_key": 2
+    },
+    {
+      "sequence": 20,
+      "booklet": "v",
+      "number": 20,
+      "task": 3,
+      "grid_key": 2,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/07.jpg",
+        "Hujiang/1444101/08.jpg"
+      ],
+      "scored_projection": "vocab-q020",
+      "translation_or_summary": "因为口袋上有一个洞，放在里面的钱掉出来了。",
+      "headwords_or_phrases": [
+        "傷（きず）",
+        "穴（あな）",
+        "跡（あと）",
+        "陰（かげ）"
+      ],
+      "red_key": 2
+    },
+    {
+      "sequence": 21,
+      "booklet": "v",
+      "number": 21,
+      "task": 3,
+      "grid_key": 4,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/08.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "我想在购买之前先试用一下，请问有商品样品吗？",
+      "headwords_or_phrases": [
+        "サンプル"
+      ],
+      "red_key": 4
+    },
+    {
+      "sequence": 22,
+      "booklet": "v",
+      "number": 22,
+      "task": 3,
+      "grid_key": 4,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/08.jpg",
+        "Hujiang/1444101/09.jpg"
+      ],
+      "scored_projection": "vocab-q022",
+      "translation_or_summary": "仅凭这里写的内容，我不太明白，希望你能解释得更加详细一些。",
+      "headwords_or_phrases": [
+        "したしく（親しく）",
+        "きびしく（厳しく）",
+        "珍しく（めずらしく）",
+        "詳しく（くわしく）"
+      ],
+      "red_key": 4
+    },
+    {
+      "sequence": 23,
+      "booklet": "v",
+      "number": 23,
+      "task": 3,
+      "grid_key": 1,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/09.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "接下来要参加跑步比赛的选手们，全员排好队，等待开始的信号。",
+      "headwords_or_phrases": [
+        "合図（あいず）"
+      ],
+      "red_key": 1
+    },
+    {
+      "sequence": 24,
+      "booklet": "v",
+      "number": 24,
+      "task": 3,
+      "grid_key": 2,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/09.jpg"
+      ],
+      "scored_projection": "vocab-q024",
+      "translation_or_summary": "即使使用便宜的食材，只要在制作方法上多花些心思，也能做出美味的料理。",
+      "headwords_or_phrases": [
+        "世話（せわ）",
+        "工夫（くふう）",
+        "活用（かつよう）",
+        "歓迎（かんげい）"
+      ],
+      "red_key": 2
+    },
+    {
+      "sequence": 25,
+      "booklet": "v",
+      "number": 25,
+      "task": 3,
+      "grid_key": 3,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [
+        "Hujiang/1444101/10.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "扔掉太可惜了，所以洗干净再用一次吧。",
+      "headwords_or_phrases": [
+        "もったいない"
+      ],
+      "red_key": 3
+    },
+    {
+      "sequence": 26,
+      "booklet": "v",
+      "number": 26,
+      "task": 4,
+      "grid_key": 1,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 27,
+      "booklet": "v",
+      "number": 27,
+      "task": 4,
+      "grid_key": 3,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 28,
+      "booklet": "v",
+      "number": 28,
+      "task": 4,
+      "grid_key": 3,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 29,
+      "booklet": "v",
+      "number": 29,
+      "task": 4,
+      "grid_key": 4,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 30,
+      "booklet": "v",
+      "number": 30,
+      "task": 4,
+      "grid_key": 2,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 31,
+      "booklet": "v",
+      "number": 31,
+      "task": 5,
+      "grid_key": 2,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 32,
+      "booklet": "v",
+      "number": 32,
+      "task": 5,
+      "grid_key": 4,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 33,
+      "booklet": "v",
+      "number": 33,
+      "task": 5,
+      "grid_key": 3,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 34,
+      "booklet": "v",
+      "number": 34,
+      "task": 5,
+      "grid_key": 1,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 35,
+      "booklet": "v",
+      "number": 35,
+      "task": 5,
+      "grid_key": 2,
+      "grid": "Hujiang/1444088/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 36,
+      "booklet": "g",
+      "number": 1,
+      "task": 1,
+      "grid_key": 4,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/01.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "买了很多书，每次都想着要读，可放进书架后一页也没读过的书一大堆\"。",
+      "headwords_or_phrases": [
+        "も"
+      ],
+      "red_key": 4
+    },
+    {
+      "sequence": 37,
+      "booklet": "g",
+      "number": 2,
+      "task": 1,
+      "grid_key": 1,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/01.jpg",
+        "Hujiang/1444102/02.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "我认为，写作文重要的是写只有自己才能写出来的东西。",
+      "headwords_or_phrases": [
+        "に",
+        "しか"
+      ],
+      "red_key": 1
+    },
+    {
+      "sequence": 38,
+      "booklet": "g",
+      "number": 3,
+      "task": 1,
+      "grid_key": 1,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/02.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "我在中学教数学。对我来说，最开心的事就是学生们能喜欢上数学。",
+      "headwords_or_phrases": [
+        "にとって"
+      ],
+      "red_key": 1
+    },
+    {
+      "sequence": 39,
+      "booklet": "g",
+      "number": 4,
+      "task": 1,
+      "grid_key": 3,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/02.jpg",
+        "Hujiang/1444102/03.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "我叔叔在大学时打工的那家公司工作，干了30年，甚至当上了社长。",
+      "headwords_or_phrases": [
+        "にまで"
+      ],
+      "red_key": 3
+    },
+    {
+      "sequence": 40,
+      "booklet": "g",
+      "number": 5,
+      "task": 1,
+      "grid_key": 2,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/03.jpg",
+        "Hujiang/1444102/04.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "我：新商品的海报，我在A和B之间很纠结。森先生，您怎么看？／森：我觉得A和B都不错，不过要我说的话，我更喜欢B。",
+      "headwords_or_phrases": [
+        "AもBも悪くない",
+        "どちらかといえば"
+      ],
+      "red_key": 2
+    },
+    {
+      "sequence": 41,
+      "booklet": "g",
+      "number": 6,
+      "task": 1,
+      "grid_key": 1,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/04.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "我弄丢了一支很喜欢的笔。到处找都找不到，所以想再买一支同样的。",
+      "headwords_or_phrases": [
+        "気に入っていたペンをなくしてしまった",
+        "どこを探しても見つからない"
+      ],
+      "red_key": 1
+    },
+    {
+      "sequence": 42,
+      "booklet": "g",
+      "number": 7,
+      "task": 1,
+      "grid_key": 3,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/04.jpg",
+        "Hujiang/1444102/05.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "把煮好的米饭冷冻起来，用微波炉一热就能马上吃。",
+      "headwords_or_phrases": [
+        "冷凍しておけば",
+        "電子レンジで温めてすぐ食べられる"
+      ],
+      "red_key": 3
+    },
+    {
+      "sequence": 43,
+      "booklet": "g",
+      "number": 8,
+      "task": 1,
+      "grid_key": 2,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/05.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "我：妈妈，有没有已经可以端上桌的菜？有的话，我就拿去摆到桌上。／妈妈：啊，那就拜托你了。",
+      "headwords_or_phrases": [
+        "運んでもいい",
+        "あったら"
+      ],
+      "red_key": 2
+    },
+    {
+      "sequence": 44,
+      "booklet": "g",
+      "number": 9,
+      "task": 1,
+      "grid_key": 2,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/06.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "朋友送了我三个甜甜圈。我本来想分给妹妹的，可是太好吃了，不知不觉就全吃光了。",
+      "headwords_or_phrases": [
+        "友達にドーナツを三つもらった",
+        "妹にもあげようと思ったのに",
+        "～てしまう"
+      ],
+      "red_key": 2
+    },
+    {
+      "sequence": 45,
+      "booklet": "g",
+      "number": 10,
+      "task": 1,
+      "grid_key": 4,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/06.jpg",
+        "Hujiang/1444102/07.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "我感冒卧床时，我家狗一定会来到我身边。它好像很担心我，特别可爱。",
+      "headwords_or_phrases": [
+        "心配してくれているようで"
+      ],
+      "red_key": 4
+    },
+    {
+      "sequence": 46,
+      "booklet": "g",
+      "number": 11,
+      "task": 1,
+      "grid_key": 2,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/07.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "往皮包上涂这种乳霜，包包就不容易脏了。",
+      "headwords_or_phrases": [
+        "塗ると",
+        "汚れにくくなる"
+      ],
+      "red_key": 2
+    },
+    {
+      "sequence": 47,
+      "booklet": "g",
+      "number": 12,
+      "task": 1,
+      "grid_key": 3,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/08.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "受付：您好，感谢您的来电。这里是田村美容院。／我:啊，喂喂，我想预约一下。／受付：谢谢您。您是想预约对吧。",
+      "headwords_or_phrases": [
+        "予約をしたいんですけど",
+        "ご予約ですね"
+      ],
+      "red_key": 3
+    },
+    {
+      "sequence": 48,
+      "booklet": "g",
+      "number": 13,
+      "task": 1,
+      "grid_key": 4,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/08.jpg",
+        "Hujiang/1444102/09.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "鞋子要是穿着不合脚的，对身体不好，所以买之前最好先在店里试穿一下。",
+      "headwords_or_phrases": [
+        "履き続けると",
+        "体によくない",
+        "必ず履いてみたほうがいい"
+      ],
+      "red_key": 4
+    },
+    {
+      "sequence": 49,
+      "booklet": "g",
+      "number": 14,
+      "task": 2,
+      "grid_key": 1,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/10.jpg"
+      ],
+      "scored_projection": "reading-q014",
+      "red_key": 1,
+      "worked_order": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "marked_constituent": 3,
+      "wrap": "Fourth label 4 ends the line, 場合 continues on next."
+    },
+    {
+      "sequence": 50,
+      "booklet": "g",
+      "number": 15,
+      "task": 2,
+      "grid_key": 3,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/10.jpg",
+        "Hujiang/1444102/11.jpg"
+      ],
+      "scored_projection": "reading-q015",
+      "red_key": 3,
+      "worked_order": [
+        1,
+        4,
+        3,
+        2
+      ],
+      "marked_constituent": 3,
+      "wrap": "Fourth label 2 ends the line, のために continues on next."
+    },
+    {
+      "sequence": 51,
+      "booklet": "g",
+      "number": 16,
+      "task": 2,
+      "grid_key": 2,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/11.jpg"
+      ],
+      "scored_projection": "reading-q016",
+      "red_key": 2,
+      "worked_order": [
+        4,
+        1,
+        2,
+        3
+      ],
+      "marked_constituent": 3,
+      "wrap": "30人 wraps to ぐらい. 入れる is outside the underline."
+    },
+    {
+      "sequence": 52,
+      "booklet": "g",
+      "number": 17,
+      "task": 2,
+      "grid_key": 4,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/12.jpg"
+      ],
+      "scored_projection": "reading-q017",
+      "red_key": 4,
+      "worked_order": [
+        3,
+        1,
+        4,
+        2
+      ],
+      "marked_constituent": 3,
+      "wrap": "Station character 駅 ends the line at the starred slot. で待っていたら continues on next."
+    },
+    {
+      "sequence": 53,
+      "booklet": "g",
+      "number": 18,
+      "task": 2,
+      "grid_key": 1,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/12.jpg",
+        "Hujiang/1444102/13.jpg"
+      ],
+      "scored_projection": "reading-q018",
+      "red_key": 1,
+      "worked_order": [
+        1,
+        4,
+        3,
+        2
+      ],
+      "marked_constituent": 1,
+      "wrap": "First slot starts immediately after the period, on the preceding line from slots two to four."
+    },
+    {
+      "sequence": 54,
+      "booklet": "g",
+      "number": 19,
+      "task": 3,
+      "grid_key": 1,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/14.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "关于日本邮票的文章。",
+      "headwords_or_phrases": [
+        "貼ればいいか聞きました"
+      ],
+      "red_key": 1
+    },
+    {
+      "sequence": 55,
+      "booklet": "g",
+      "number": 20,
+      "task": 3,
+      "grid_key": 3,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/14.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "我想祖母应该会很高兴。",
+      "headwords_or_phrases": [
+        "喜ぶ＋だろう＋と＋思います"
+      ],
+      "red_key": 3
+    },
+    {
+      "sequence": 56,
+      "booklet": "g",
+      "number": 21,
+      "task": 3,
+      "grid_key": 2,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/15.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": null,
+      "headwords_or_phrases": [
+        "それに"
+      ],
+      "red_key": 2
+    },
+    {
+      "sequence": 57,
+      "booklet": "g",
+      "number": 22,
+      "task": 3,
+      "grid_key": 4,
+      "grid": "Hujiang/1444089/01.webp",
+      "images": [
+        "Hujiang/1444102/15.jpg"
+      ],
+      "scored_projection": null,
+      "translation_or_summary": "邮票也许有很多种类。",
+      "headwords_or_phrases": [
+        "かもしれません"
+      ],
+      "red_key": 4
+    },
+    {
+      "sequence": 58,
+      "booklet": "g",
+      "number": 23,
+      "task": 4,
+      "grid_key": 4,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 59,
+      "booklet": "g",
+      "number": 24,
+      "task": 4,
+      "grid_key": 3,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 60,
+      "booklet": "g",
+      "number": 25,
+      "task": 4,
+      "grid_key": 1,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 61,
+      "booklet": "g",
+      "number": 26,
+      "task": 4,
+      "grid_key": 2,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 62,
+      "booklet": "g",
+      "number": 27,
+      "task": 5,
+      "grid_key": 3,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 63,
+      "booklet": "g",
+      "number": 28,
+      "task": 5,
+      "grid_key": 3,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 64,
+      "booklet": "g",
+      "number": 29,
+      "task": 5,
+      "grid_key": 4,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 65,
+      "booklet": "g",
+      "number": 30,
+      "task": 5,
+      "grid_key": 1,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 66,
+      "booklet": "g",
+      "number": 31,
+      "task": 5,
+      "grid_key": 4,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 67,
+      "booklet": "g",
+      "number": 32,
+      "task": 5,
+      "grid_key": 2,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 68,
+      "booklet": "g",
+      "number": 33,
+      "task": 6,
+      "grid_key": 2,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 69,
+      "booklet": "g",
+      "number": 34,
+      "task": 6,
+      "grid_key": 3,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 70,
+      "booklet": "g",
+      "number": 35,
+      "task": 6,
+      "grid_key": 1,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 71,
+      "booklet": "g",
+      "number": 36,
+      "task": 6,
+      "grid_key": 4,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 72,
+      "booklet": "g",
+      "number": 37,
+      "task": 7,
+      "grid_key": 4,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    },
+    {
+      "sequence": 73,
+      "booklet": "g",
+      "number": 38,
+      "task": 7,
+      "grid_key": 2,
+      "grid": "Hujiang/1444090/01.webp",
+      "images": [],
+      "scored_projection": null
+    }
+  ]
+}

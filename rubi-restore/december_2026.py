@@ -1,4 +1,4 @@
-"""Generate, review and replay the two December 2026 restoration overlays.
+"""Generate, review and replay the December 2026 restoration overlays.
 
 generate and parity require the separately maintained original rubi-restore
 research directory (--research). Replay uses the packaged model, donor cells,
@@ -19,9 +19,19 @@ ROOT = Path(__file__).resolve().parent.parent
 RESEARCH = ROOT / "rubi-restore"
 PASS4 = RESEARCH / "runs/ruby4-20261106"
 MODEL = RESEARCH / "runs/ruby3-20261105/presence-model.json.gz"
-STAGE = ROOT / "gitignored_docs/dec26-work/rubi"
-RELEASE = "rubi-december-20261210-v1"
-UNITS = ("N1_12_2026", "N2_12_2026")
+RELEASES = {
+    "N1_12_2026": "rubi-december-20261210-v1",
+    "N2_12_2026": "rubi-december-20261210-v1",
+    "N3_12_2026": "rubi-december-20261217-v1",
+}
+UNITS = tuple(RELEASES)
+# July 2026 N3 is partial. Also exercise a restored N3 with all twelve
+# sections and observed source readings before admitting new candidates.
+CONTROLS = {
+    "N1_12_2026": ("N1_07_2026",),
+    "N2_12_2026": ("N2_07_2026",),
+    "N3_12_2026": ("N3_07_2026", "N3_07_2024"),
+}
 sys.path[:0] = [str(RESEARCH / "tools"), str(ROOT / "pdf-render/tools")]
 from ruby_core import KANJI_RE, Projection, file_hash, json_hash
 from ruby2_scope import iter_current, masked, protect, provisional_slots
@@ -30,6 +40,11 @@ from ruby2_scope import iter_current, masked, protect, provisional_slots
 def read(path):
     payload = path.read_bytes()
     return json.loads(gzip.decompress(payload) if path.suffix == ".gz" else payload)
+
+
+def stage(unit):
+    work = "n3-work" if unit.startswith("N3_") else "dec26-work"
+    return ROOT / "gitignored_docs" / work / "rubi"
 
 
 def write(path, value):
@@ -135,7 +150,9 @@ def case_records(editorial):
         for line in path.read_text(encoding="utf-8-sig").splitlines():
             if line.strip():
                 row = json.loads(line)
-                result[row.get("case_id") or row["difference_id"]] = row
+                key = row.get("case_id") or row["difference_id"]
+                assert key not in result, "Duplicate case or difference " + key
+                result[key] = row
     return result
 
 
@@ -154,13 +171,21 @@ def occurrence_scopes(unit, fields, cases):
     if not path.exists():
         return {}, []
     scopes = defaultdict(list)
-    for rule in read(path)["fields"]:
+    record = read(path)
+    assert record["unit"] == unit and record["release"] == RELEASES[unit]
+    seen = set()
+    for rule in record["fields"]:
         field, proj, _ = fields[rule["pointer"]]
         assert rule["owner"] == field["owner"] and rule["field_sha256"] == json_hash(field["value"])
+        assert rule["cases"] and rule["risk_spans"] and rule["review"].strip()
         for key, digest in rule["cases"].items():
             assert json_hash(cases[key]) == digest
+            assert cases[key]["item_id"] == field["owner"]
+            # A second rule for one case could unmask the first rule's risk.
+            assert (rule["pointer"], key) not in seen
+            seen.add((rule["pointer"], key))
         for a, b, literal in rule["risk_spans"]:
-            assert a < b and proj.text[a:b] == literal
+            assert 0 <= a < b <= len(proj.text) and proj.text[a:b] == literal
         scopes[rule["pointer"]].append(rule)
     return scopes, [binding(path)]
 
@@ -172,7 +197,7 @@ def census(document, rows, allowances):
         sid = section["id"]
         task = document["layout"]["sections"][sid]["task"]
         stats[sid] = dict(unit=document["unit"], section=sid, level=document["exam"]["historical_level"],
-                          era=document["exam"]["generation"], year=2026, public_class="restored",
+                          era=document["exam"]["generation"], year=int(document["unit"][-4:]), public_class="restored",
                           lineage="december-2026-" + document["unit"][:2], part=section["part"],
                           task=task, family=allowances.family(task), kanji=0, source_covered=0, source_groups=0,
                           current_inferred_covered=0, current_inferred_groups=0)
@@ -228,7 +253,7 @@ def generate(document, cases, engine, modules, lineage):
     allowances, selection, base_policy, eligibility, frequency_policy, rank = modules
     from reading_resources import dictionary, tokenizer
     unit = document["unit"]
-    metadata = {"year": 2026, "month": int(unit[3:5]), "original_level": unit[:2],
+    metadata = {"year": int(unit[-4:]), "month": int(unit[3:5]), "original_level": unit[:2],
                 "family": "modern_sitting", "content_kind": "modern"}
     rows = opportunities(document, resources, cases, metadata)
     fields, roles = model3.fieldmap(document)
@@ -291,7 +316,10 @@ def scores_match(rows):
 def make_candidates(unit, folder, engine, modules):
     editorial, dest, *_ = paths(unit)
     doc = read(editorial)
-    control = parity(unit[:2] + "_07_2026", folder, engine, modules)
+    assert doc["unit"] == unit
+    control, *extra = [parity(u, folder, engine, modules) for u in CONTROLS[unit]]
+    if extra:
+        control["supplementary_controls"] = extra
     cases = case_records(editorial)
     rows = generate(doc, cases, engine, modules, "december-2026-" + unit[:2])
     scores_match(rows)
@@ -308,7 +336,14 @@ def make_candidates(unit, folder, engine, modules):
                        "data/lexical/2026-10-09/jmdict_furigana/JmdictFurigana.json.zip",
                        "data/lexical/2026-10-09/jmdict_furigana/JmnedictFurigana.json.zip",
                        "vendor/sudachidict_core/resources/system.dic"]
-    write(dest, {"unit": unit, "release": RELEASE, "model_sources": [binding(p) for p in provenance],
+    if unit == "N3_12_2026":
+        provenance.extend([RESEARCH / "tools/ruby2_scope.py", RESEARCH / "tools/ruby_core.py",
+                           PASS4 / "candidate_policy.py", PASS4 / "candidate_policy_v2.py",
+                           PASS4 / "candidate_policy_v3.py", PASS4 / "rank_candidates.py",
+                           *[RESEARCH / f"datasets/features/{u}.json.gz" for u in CONTROLS[unit]]])
+        original_inputs.extend(["runs/ruby2-20261105/partitions-v3.json", "runs/ruby3-20261105/replay.py",
+                                "data/frequency/2026-10-09/bccwj_suw/BCCWJ_frequencylist_suw_ver1_1.zip"])
+    write(dest, {"unit": unit, "release": RELEASES[unit], "model_sources": [binding(p) for p in provenance],
                  "editorial_case_sources": case_bindings(editorial, doc) +
                  occurrence_scopes(unit, engine[1].fieldmap(doc)[0], cases)[1],
                  "generation_parity": control,
@@ -362,8 +397,8 @@ def parity(unit, folder, engine, modules):
               "exact_frequency_lookups_matched_on_shared_eligible_rows": frequency_checks,
               "matched_section_coverage_forecasts_and_allowances": len(sections),
               "historical_paper_additional_allowance_reproduced": paper["additional_allowance"],
-              "scope": "Historical implementation compatibility check on July 2026. December is generated separately."}
-    write(STAGE / ("parity-" + unit + ".json"), record)
+              "scope": f"Historical implementation compatibility check on July {unit[-4:]}. December is generated separately."}
+    write(stage(unit) / ("parity-" + unit + ".json"), record)
     print(unit, len(rows), "historical candidate identities, 58-column vectors and scores matched", flush=True)
     return record
 
@@ -378,11 +413,13 @@ def context(document, row):
 
 def check_candidates(doc, rows, fields, cases, selection):
     projected = {p: (f, Projection(f["value"]), 0) for p, f in fields.items()}
-    scopes, _ = occurrence_scopes(doc["unit"], projected, cases)
+    scopes, refs = occurrence_scopes(doc["unit"], projected, cases)
     blocks = provisional_slots(doc, list(cases.values()), [])
     for r in rows:
         field, proj, _ = projected[r["pointer"]]
         assert all(field[k] == r[k] for k in ("task", "role", "section", "owner", "slot", "unit"))
+        assert 0 <= r["a"] < r["b"] <= len(proj.text) and len(r["vector"]) == 58
+        assert KANJI_RE.search(r["base"]) and re.fullmatch("[ぁ-ゖー]+", r["rd"])
         assert r["hash"] == json_hash(field["value"]) and proj.text[r["a"]:r["b"]] == r["base"]
         assert r["id"] == "rr26-" + selection.identity(r).removeprefix("rr4-")
         assert r["case_ids"] == masked(field, blocks)
@@ -397,17 +434,29 @@ def check_candidates(doc, rows, fields, cases, selection):
             assert r["review_guard"] == "protected:" + safety, r["id"]
         if unresolved or proj.overlaps_ruby(r["a"], r["b"]) or field["role"] in ("heading", "example"):
             assert r["review_guard"], r["id"]
+    return refs
+
+
+def check_queue_binding(unit, doc, queue):
+    assert doc["unit"] == queue["unit"] == unit and queue["release"] == RELEASES[unit]
+    assert doc["provenance"]["ruby_overlay"] == {"path": paths(unit)[-1].name, "release_id": RELEASES[unit]}
+    control = queue["generation_parity"]
+    for owner, receipt in zip(CONTROLS[unit], [control, *control.get("supplementary_controls", [])], strict=True):
+        assert receipt["owner"] == owner
+        assert receipt["ranked"] == binding(PASS4 / "ranked-v6" / (owner + ".jsonl.gz"))
 
 
 def selection_state(unit, modules):
     editorial, queue_path, reviews_path, _, _ = paths(unit)
     doc, queue = read(editorial), read(queue_path)
+    check_queue_binding(unit, doc, queue)
     fields = {f["pointer"]: f for f in iter_current(doc)}
     assert queue["field_hashes"] == {ptr: json_hash(f["value"]) for ptr, f in fields.items()}
-    for ref in queue["model_sources"] + queue["editorial_case_sources"] + [queue["generation_parity"]["ranked"]]:
+    for ref in queue["model_sources"]:
         assert file_hash(ROOT / ref["path"]) == ref["sha256"], ref
     rows = queue["rows"]
-    check_candidates(doc, rows, fields, case_records(editorial), modules[1])
+    scope_refs = check_candidates(doc, rows, fields, case_records(editorial), modules[1])
+    assert queue["editorial_case_sources"] == case_bindings(editorial, doc) + scope_refs
     scores_match(rows)
     allocation_record = allocation(doc, rows, modules[0])
     assert allocation_record == queue["allocation"]
@@ -442,6 +491,7 @@ def rebind_admin_cases(unit):
 
 
 def output(unit, modules, mode):
+    release = RELEASES[unit]
     editorial, queue_path, review_path, coverage_path, overlay_path = paths(unit)
     doc, fields, queue, decisions, reviews, selected, gaps, skipped = selection_state(unit, modules)
     rows = queue["rows"]
@@ -461,7 +511,7 @@ def output(unit, modules, mode):
                             "excerpt": text[max(0, a-38):a] + "【" + text[a:b] + "】" + text[b:b+38],
                             "same_spelling_reading_occurrence": [occurrences.index(row["id"]) + 1, len(occurrences)],
                             "full_item": context(doc, row)})
-        write(STAGE / f"packet-{unit}.json", packets)
+        write(stage(unit) / f"packet-{unit}.json", packets)
         for i, r in enumerate(packets, 1):
             print(i, r["id"], r["owner"], r["slot"], r["base"] + "/" + r["reading"],
                   r["same_spelling_reading_occurrence"], r["excerpt"].replace("\n", " "))
@@ -472,7 +522,7 @@ def output(unit, modules, mode):
     assert inspected["unit"] == unit
     assert inspected.get("source_groups", inspected.get("observed_source_body_groups")) == len(queue["allocation"]["source_ruby"])
     assert all(r["id"] in reviews and reviews[r["id"]]["reread"] == "suitable" for r in selected)
-    assert decisions["unit"] == unit and decisions["release"] == RELEASE
+    assert decisions["unit"] == unit and decisions["release"] == release
     assert {r["id"] for r in selected} == {r["id"] for r in reviews.values() if r["reread"] == "suitable"}
     annotations, used = [], defaultdict(set)
     for row in selected:
@@ -489,11 +539,11 @@ def output(unit, modules, mode):
                             "basis": "inferred", "decision": "accepted", "acceptance_route": "ranked_allowance_and_occurrence_review",
                             "rule": "same_level_observed_print_model_with_bound_context_review",
                             "model_score": row["rank_score"], "score_is_calibrated_probability": False,
-                            "release_id": RELEASE, "review_record_id": RELEASE + ":" + row["id"]})
+                            "release_id": release, "review_record_id": release + ":" + row["id"]})
     field_order = {p: n for n, p in enumerate(fields)}
     annotations.sort(key=lambda a: (field_order[a["pointer"]], a["start"]))
     overlay = {"overlay_schema_version": 2, "projection_version": "html-base-codepoints-v1", "unit_id": unit,
-               "release_id": RELEASE, "processing_status": "context_reviewed_inferred_ruby",
+               "release_id": release, "processing_status": "context_reviewed_inferred_ruby",
                "binding": "current-editorial-fields-v1", "annotations": annotations}
     alloc = queue["allocation"]
     sections = []
@@ -506,7 +556,7 @@ def output(unit, modules, mode):
                          "added_groups": len(choices), "added_covered_kanji": sum(r["covered_kanji"] for r in choices),
                          "unused_allowance": gaps[sid]})
     assert all(s["additional_allowance"] == s["added_covered_kanji"] + s["unused_allowance"] for s in sections)
-    coverage = {"unit": unit, "release": RELEASE, "model": "priorgloss 58-column frozen scorer; fresh candidate projections",
+    coverage = {"unit": unit, "release": release, "model": "priorgloss 58-column frozen scorer; fresh candidate projections",
                 "candidate_count": len(rows), "reviewed_occurrences": len(reviews),
                 "rejected_occurrences": sum(r["reread"] == "reject" for r in reviews.values()),
                 "screening_counts": dict(sorted(Counter(r["review_guard"] or "review_eligible" for r in rows).items())),
@@ -529,12 +579,13 @@ def main():
         raise SystemExit("Run without Python optimization so all evidence checks execute.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("generate", "packet", "install", "verify", "parity", "rebind-admin"))
-    parser.add_argument("units", nargs="*", choices=(*UNITS, "N1_07_2026", "N2_07_2026"))
+    parser.add_argument("units", nargs="*", metavar="UNIT")
     parser.add_argument("--research", type=Path, default=ROOT.parent / "rubi-restore")
     args = parser.parse_args()
-    units = args.units or (("N1_07_2026", "N2_07_2026") if args.action == "parity" else UNITS)
-    if args.action == "parity" and any(u in UNITS for u in units):
-        parser.error("Parity uses the two July 2026 historical controls.")
+    controls = tuple(u for group in CONTROLS.values() for u in group)
+    units = args.units or (controls if args.action == "parity" else UNITS)
+    if args.action == "parity" and any(u not in controls for u in units):
+        parser.error("Parity controls are " + ", ".join(controls))
     if args.action != "parity" and any(u not in UNITS for u in units):
         parser.error("Only December 2026 restoration outputs may be written.")
     folder = args.research.resolve()

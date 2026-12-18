@@ -33,7 +33,7 @@ from review_json import json_text
 from theme_colors import prepare as prepare_themes, theme_css
 from size_report import measure_site
 from collection import UNITS, CONFIG, ENTRIES, PATH as COLLECTION_PATH, release_for, date_info, domains, validate_identity
-from source_links import paper_navigation  # Also used by first_reader.
+from source_links import paper_navigation, principal_link  # Also used by first_reader.
 from web_star import star_data
 from practice_rankings import breakdown, safe_json
 from question_data import read_playable_editorial
@@ -643,15 +643,19 @@ def reviews(m,entry,themes,font_stylesheet,assessment,writer=write):
     unit=m['unit'];root=HUB/'editorial-json'/unit[:2]/unit;date=date_info(unit)
     counts={kind:sum(bool(l.strip()) for l in track(root/f'{kind}_{unit}.jsonl').read_text(encoding='utf-8-sig').splitlines()) for kind in ['unresolved_cases','principal_differences']}
     from review_sources import bundle
-    target,source_links=bundle(m,HUB,copy,sha)
+    source_links=bundle(m,HUB,copy,sha)
+    target=source_links['default']
     rows={kind:[json.loads(l)for l in track(root/f'{kind}_{unit}.jsonl').read_text(encoding='utf-8-sig').splitlines()if l.strip()] for kind in ['unresolved_cases','principal_differences']}
-    content,m['web_review']=review_registers(m,rows,'../'+target,lambda value:review_markup(value,m),source_links)
-    statuses=collections.Counter(r['status'] for r in rows['unresolved_cases'])
-    source_list='<ul>'+''.join(f'<li><a href="{esc(link)}">{esc(key.replace("_"," "))} source</a></li>' for key,link in source_links.items() if key!='default' and '/' not in key)+'</ul>'
+    content,m['web_review']=review_registers(m,rows,target,lambda value:review_markup(value,m),source_links)
+    if target.startswith('https://'):
+        # The repository index lists the images in article order. Records link directly to members.
+        source_list=''
+    else:
+        source_list='<ul>'+''.join(f'<li><a href="{esc(link)}">{esc(key.replace("_"," "))} source</a></li>' for key,link in source_links.items() if key!='default' and '/' not in key)+'</ul>'
     score=assessment['index'] if assessment['index'] is not None else 'Unassessed'
     breakdown_html=breakdown(assessment)
     history='<details><summary>Assessment evidence and original source scores</summary><pre>'+json_text(assessment)+'</pre></details>'
-    body=f'<main id="content" class="review-page"><div class="review-content"><a href="../levels/{date['catalog_level']}.html">← {date['level']} papers</a><h1>{date['level']} · {date['sitting']}</h1><p>Uncertainty index: <strong>{score}</strong> · {counts["principal_differences"]} differences · {statuses["unresolved"]} unresolved · {statuses["provisional_fix"]} provisional fixes</p>{breakdown_html}<p>This is an editorial evidence assessment, not a probability, an error rate or a practice score.</p>{history}<a href="../{target}" target="_blank" rel="noopener">Open principal source ↗</a>{source_list}{content}</div></main>'
+    body=f'<main id="content" class="review-page"><div class="review-content"><a href="../levels/{date['catalog_level']}.html">← {date['level']} papers</a><h1>{date['level']} · {date['sitting']}</h1><p>Uncertainty index: <strong>{score}</strong></p>{breakdown_html}<p>This is an editorial evidence assessment, not a probability, an error rate or a practice score.</p>{history}{principal_link(target)}{source_list}{content}</div></main>'
     writer(f'reviews/{unit}.html',shell('Developer review · '+unit,body,themes,'../',data={'review':True},font_stylesheet=font_stylesheet));return counts
 
 def main():

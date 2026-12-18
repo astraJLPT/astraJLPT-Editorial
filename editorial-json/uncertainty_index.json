@@ -48738,14 +48738,14 @@
       "month": 12,
       "evidence_base": 1000,
       "evidence_tier": 3,
-      "concern_points": 34,
-      "index": 1034,
+      "concern_points": 35,
+      "index": 1035,
       "concern_counts": {
         "metadata_flags": 0,
         "missing_units": 0,
         "major_defects": 2,
         "minor_defects": 11,
-        "uncertain_fields": 2
+        "uncertain_fields": 3
       },
       "principal_history": {
         "unit": "N2_12_2026",
@@ -48763,8 +48763,8 @@
         "missing_units": 0,
         "major_defects": 2,
         "minor_defects": 11,
-        "uncertain_fields": 2,
-        "uncertainty_index": 134,
+        "uncertain_fields": 3,
+        "uncertainty_index": 135,
         "score_evidence": [
           {
             "id": "N2_12_2026-S-001",
@@ -48782,11 +48782,15 @@
             "kind": "major_defects",
             "item_id": "reading-b007",
             "field": "/content",
-            "locator": "Physical page 18. S11 (2) closing paragraph, contrast with さらなる興味 / S11 (2) closing paragraph, contrast with さらなる興味",
-            "evidence": "A good preparation method sustains curiosity about the interviewee. The preceding account explicitly describes 相手への興味が薄れてしまっていた, and the parallel clause describes increased interest. The surviving literal reference to losing the person’s talk is unexplained.",
+            "locator": "Physical page 18. S11 (2), paragraph beginning ところが and the closing paragraph.",
+            "evidence": "A good preparation method sustains curiosity about the interviewee. The preceding account explicitly describes 相手への興味が薄れてしまっていた, and the parallel clause describes increased interest. The surviving literal reference to losing the person’s talk is unexplained. The two Q59–60 underline issues affect this same passage field and add no separate points.",
             "audit_records": [
               "N2_12_2026-D010",
-              "N2_12_2026-C002"
+              "N2_12_2026-C002",
+              "N2_12_2026-D024",
+              "N2_12_2026-C009",
+              "N2_12_2026-D025",
+              "N2_12_2026-C010"
             ]
           },
           {
@@ -48938,9 +48942,21 @@
             "audit_records": [
               "N2_12_2026-C005"
             ]
+          },
+          {
+            "id": "N2_12_2026-S-016",
+            "kind": "uncertain_fields",
+            "item_id": "vocab-q023",
+            "field": "/stem",
+            "locator": "Physical page 6. S5 Q23, endpoint after 会釈.",
+            "evidence": "The four past-tense paraphrases support marking 会釈した. The principal marks the noun alone, a possible lexical target. The longer span in Gokakuya and Sakura remains provisional.",
+            "audit_records": [
+              "N2_12_2026-D026",
+              "N2_12_2026-C008"
+            ]
           }
         ],
-        "assessment_origin": "December 2026 new written audit, using the published assessment definitions."
+        "assessment_origin": "December 2026 new written audit, using the published assessment definitions. The 17 December v1 comparison adds one uncertain field at Q23."
       },
       "evidence": [
         {
@@ -49264,6 +49280,711 @@
           "locator": "2-27",
           "audit": "editorial-json/private/N1/N1_12_2026/audit_work/supplementary_comparison_N1_12_2026.json",
           "basis": "Matched all 66 written questions by content. The new retype supplies additional wording and presentation evidence with uncertain independence."
+        }
+      ]
+    },
+    {
+      "unit": "N3_12_2026",
+      "sample": false,
+      "year": 2026,
+      "month": 12,
+      "evidence_base": 1000,
+      "evidence_tier": 3,
+      "concern_points": 820,
+      "index": 1820,
+      "concern_counts": {
+        "metadata_flags": 0,
+        "missing_units": 82,
+        "major_defects": 0,
+        "minor_defects": 0,
+        "uncertain_fields": 0
+      },
+      "principal_history": {
+        "unit": "N3_12_2026",
+        "level": "N3",
+        "year": 2026,
+        "month": 12,
+        "principal_path": "editorial-json/private/N3/N3_12_2026/principal_source_set_N3_12_2026.json",
+        "principal_sha256": "97f478f75590224fcd708b6b33d19f5341ec61f6b1a609f4fc27e7161b8788f1",
+        "written_physical_pages": [],
+        "review_status": "complete_written_review",
+        "provenance_status": "known_reconstruction",
+        "provenance_points": 200,
+        "provenance_basis": "Dated solutions, translations and partial glosses reconstruct the test. Every question lacks an unfilled original or its options. Count each once, plus the nine distinct missing texts. The same gaps subsume disagreements over their wording, order and keys.",
+        "metadata_flags": 0,
+        "missing_units": 82,
+        "major_defects": 0,
+        "minor_defects": 0,
+        "uncertain_fields": 0,
+        "uncertainty_index": 299,
+        "score_evidence": [
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q001",
+            "field": "",
+            "locator": "Hujiang/1444101/01.jpg · V1",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-001"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q002",
+            "field": "",
+            "locator": "Hujiang/1444101/01.jpg · V2",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-002"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q003",
+            "field": "",
+            "locator": "Hujiang/1444101/01.jpg, Hujiang/1444101/02.jpg · V3",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-003"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q004",
+            "field": "",
+            "locator": "Hujiang/1444101/02.jpg · V4",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-004"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q005",
+            "field": "",
+            "locator": "Hujiang/1444101/02.jpg · V5",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-005"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q006",
+            "field": "",
+            "locator": "Hujiang/1444101/02.jpg · V6",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-006"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q007",
+            "field": "",
+            "locator": "Hujiang/1444101/02.jpg, Hujiang/1444101/03.jpg · V7",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-007"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q008",
+            "field": "",
+            "locator": "Hujiang/1444101/03.jpg · V8",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-008"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q009",
+            "field": "",
+            "locator": "Hujiang/1444101/04.jpg · V9",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-009"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q010",
+            "field": "",
+            "locator": "Hujiang/1444101/04.jpg · V10",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-010"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q011",
+            "field": "",
+            "locator": "Hujiang/1444101/04.jpg · V11",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-011"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q012",
+            "field": "",
+            "locator": "Hujiang/1444101/04.jpg, Hujiang/1444101/05.jpg · V12",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-012"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q013",
+            "field": "",
+            "locator": "Hujiang/1444101/05.jpg · V13",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-013"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q014",
+            "field": "",
+            "locator": "Hujiang/1444101/05.jpg · V14",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-014"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q015",
+            "field": "",
+            "locator": "Hujiang/1444101/06.jpg · V15",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-015"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q016",
+            "field": "",
+            "locator": "Hujiang/1444101/06.jpg · V16",
+            "evidence": "Japanese stem absent. Four headwords with translated context.",
+            "id": "N3_12_2026-S-016"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q017",
+            "field": "",
+            "locator": "Hujiang/1444101/06.jpg, Hujiang/1444101/07.jpg · V17",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-017"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q018",
+            "field": "",
+            "locator": "Hujiang/1444101/07.jpg · V18",
+            "evidence": "Japanese stem absent. Four headwords with translated context.",
+            "id": "N3_12_2026-S-018"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q019",
+            "field": "",
+            "locator": "Hujiang/1444101/07.jpg · V19",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-019"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q020",
+            "field": "",
+            "locator": "Hujiang/1444101/07.jpg, Hujiang/1444101/08.jpg · V20",
+            "evidence": "Japanese stem absent. Four headwords with translated context.",
+            "id": "N3_12_2026-S-020"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q021",
+            "field": "",
+            "locator": "Hujiang/1444101/08.jpg · V21",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-021"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q022",
+            "field": "",
+            "locator": "Hujiang/1444101/08.jpg, Hujiang/1444101/09.jpg · V22",
+            "evidence": "Japanese stem absent. Four headwords with translated context.",
+            "id": "N3_12_2026-S-022"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q023",
+            "field": "",
+            "locator": "Hujiang/1444101/09.jpg · V23",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-023"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q024",
+            "field": "",
+            "locator": "Hujiang/1444101/09.jpg · V24",
+            "evidence": "Japanese stem absent. Four headwords with translated context.",
+            "id": "N3_12_2026-S-024"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q025",
+            "field": "",
+            "locator": "Hujiang/1444101/10.jpg · V25",
+            "evidence": "Japanese stem absent. Only the target survives with translated context.",
+            "id": "N3_12_2026-S-025"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q026",
+            "field": "",
+            "locator": "Hujiang/1444088/01.webp · V26",
+            "evidence": "Key only. No paraphrase or usage question.",
+            "id": "N3_12_2026-S-026"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q027",
+            "field": "",
+            "locator": "Hujiang/1444088/01.webp · V27",
+            "evidence": "Key only. No paraphrase or usage question.",
+            "id": "N3_12_2026-S-027"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q028",
+            "field": "",
+            "locator": "Hujiang/1444088/01.webp · V28",
+            "evidence": "Key only. No paraphrase or usage question.",
+            "id": "N3_12_2026-S-028"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q029",
+            "field": "",
+            "locator": "Hujiang/1444088/01.webp · V29",
+            "evidence": "Key only. No paraphrase or usage question.",
+            "id": "N3_12_2026-S-029"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q030",
+            "field": "",
+            "locator": "Hujiang/1444088/01.webp · V30",
+            "evidence": "Key only. No paraphrase or usage question.",
+            "id": "N3_12_2026-S-030"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q031",
+            "field": "",
+            "locator": "Hujiang/1444088/01.webp · V31",
+            "evidence": "Key only. No paraphrase or usage question.",
+            "id": "N3_12_2026-S-031"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q032",
+            "field": "",
+            "locator": "Hujiang/1444088/01.webp · V32",
+            "evidence": "Key only. No paraphrase or usage question.",
+            "id": "N3_12_2026-S-032"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q033",
+            "field": "",
+            "locator": "Hujiang/1444088/01.webp · V33",
+            "evidence": "Key only. No paraphrase or usage question.",
+            "id": "N3_12_2026-S-033"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q034",
+            "field": "",
+            "locator": "Hujiang/1444088/01.webp · V34",
+            "evidence": "Key only. No paraphrase or usage question.",
+            "id": "N3_12_2026-S-034"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "vocab-q035",
+            "field": "",
+            "locator": "Hujiang/1444088/01.webp · V35",
+            "evidence": "Key only. No paraphrase or usage question.",
+            "id": "N3_12_2026-S-035"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q001",
+            "field": "",
+            "locator": "Hujiang/1444102/01.jpg · G1",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-036"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q002",
+            "field": "",
+            "locator": "Hujiang/1444102/01.jpg, Hujiang/1444102/02.jpg · G2",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-037"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q003",
+            "field": "",
+            "locator": "Hujiang/1444102/02.jpg · G3",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-038"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q004",
+            "field": "",
+            "locator": "Hujiang/1444102/02.jpg, Hujiang/1444102/03.jpg · G4",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-039"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q005",
+            "field": "",
+            "locator": "Hujiang/1444102/03.jpg, Hujiang/1444102/04.jpg · G5",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-040"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q006",
+            "field": "",
+            "locator": "Hujiang/1444102/04.jpg · G6",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-041"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q007",
+            "field": "",
+            "locator": "Hujiang/1444102/04.jpg, Hujiang/1444102/05.jpg · G7",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-042"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q008",
+            "field": "",
+            "locator": "Hujiang/1444102/05.jpg · G8",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-043"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q009",
+            "field": "",
+            "locator": "Hujiang/1444102/06.jpg · G9",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-044"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q010",
+            "field": "",
+            "locator": "Hujiang/1444102/06.jpg, Hujiang/1444102/07.jpg · G10",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-045"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q011",
+            "field": "",
+            "locator": "Hujiang/1444102/07.jpg · G11",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-046"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q012",
+            "field": "",
+            "locator": "Hujiang/1444102/08.jpg · G12",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-047"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q013",
+            "field": "",
+            "locator": "Hujiang/1444102/08.jpg, Hujiang/1444102/09.jpg · G13",
+            "evidence": "Explanation without a complete question or option set.",
+            "id": "N3_12_2026-S-048"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q014",
+            "field": "",
+            "locator": "Hujiang/1444102/10.jpg · G14",
+            "evidence": "Numbered worked answer only. The empty-slot question is absent.",
+            "id": "N3_12_2026-S-049"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q015",
+            "field": "",
+            "locator": "Hujiang/1444102/10.jpg, Hujiang/1444102/11.jpg · G15",
+            "evidence": "Numbered worked answer only. The empty-slot question is absent.",
+            "id": "N3_12_2026-S-050"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q016",
+            "field": "",
+            "locator": "Hujiang/1444102/11.jpg · G16",
+            "evidence": "Numbered worked answer only. The empty-slot question is absent.",
+            "id": "N3_12_2026-S-051"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q017",
+            "field": "",
+            "locator": "Hujiang/1444102/12.jpg · G17",
+            "evidence": "Numbered worked answer only. The empty-slot question is absent.",
+            "id": "N3_12_2026-S-052"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q018",
+            "field": "",
+            "locator": "Hujiang/1444102/12.jpg, Hujiang/1444102/13.jpg · G18",
+            "evidence": "Numbered worked answer only. The empty-slot question is absent.",
+            "id": "N3_12_2026-S-053"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q019",
+            "field": "",
+            "locator": "Hujiang/1444102/14.jpg · G19",
+            "evidence": "Cloze note only. Missing insertion question and distractors.",
+            "id": "N3_12_2026-S-054"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q020",
+            "field": "",
+            "locator": "Hujiang/1444102/14.jpg · G20",
+            "evidence": "Cloze note only. Missing insertion question and distractors.",
+            "id": "N3_12_2026-S-055"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q021",
+            "field": "",
+            "locator": "Hujiang/1444102/15.jpg · G21",
+            "evidence": "Cloze note only. Missing insertion question and distractors.",
+            "id": "N3_12_2026-S-056"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q022",
+            "field": "",
+            "locator": "Hujiang/1444102/15.jpg · G22",
+            "evidence": "Cloze note only. Missing insertion question and distractors.",
+            "id": "N3_12_2026-S-057"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q023",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G23",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-058"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q024",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G24",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-059"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q025",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G25",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-060"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q026",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G26",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-061"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q027",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G27",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-062"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q028",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G28",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-063"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q029",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G29",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-064"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q030",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G30",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-065"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q031",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G31",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-066"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q032",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G32",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-067"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q033",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G33",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-068"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q034",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G34",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-069"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q035",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G35",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-070"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q036",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G36",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-071"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q037",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G37",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-072"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-q038",
+            "field": "",
+            "locator": "Hujiang/1444090/01.webp · G38",
+            "evidence": "No reading question or alternatives. Grid digit only.",
+            "id": "N3_12_2026-S-073"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-b001",
+            "field": "",
+            "locator": "19–22 stamp cloze",
+            "evidence": "Shared passage or notice absent. Only the last two grammar images describe the passage.",
+            "id": "N3_12_2026-S-074"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-b002",
+            "field": "",
+            "locator": "23 potato flowers",
+            "evidence": "Shared passage or notice absent. No text accompanies the reading grid.",
+            "id": "N3_12_2026-S-075"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-b003",
+            "field": "",
+            "locator": "24 refund memo",
+            "evidence": "Shared passage or notice absent. No text accompanies the reading grid.",
+            "id": "N3_12_2026-S-076"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-b004",
+            "field": "",
+            "locator": "25 lecture",
+            "evidence": "Shared passage or notice absent. No text accompanies the reading grid.",
+            "id": "N3_12_2026-S-077"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-b005",
+            "field": "",
+            "locator": "26 power symbol",
+            "evidence": "Shared passage or notice absent. No text accompanies the reading grid.",
+            "id": "N3_12_2026-S-078"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-b006",
+            "field": "",
+            "locator": "27–29 photos",
+            "evidence": "Shared passage or notice absent. No text accompanies the reading grid.",
+            "id": "N3_12_2026-S-079"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-b007",
+            "field": "",
+            "locator": "30–32 zoo",
+            "evidence": "Shared passage or notice absent. No text accompanies the reading grid.",
+            "id": "N3_12_2026-S-080"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-b008",
+            "field": "",
+            "locator": "33–36 medicine",
+            "evidence": "Shared passage or notice absent. No text accompanies the reading grid.",
+            "id": "N3_12_2026-S-081"
+          },
+          {
+            "kind": "missing_units",
+            "item_id": "reading-b009",
+            "field": "",
+            "locator": "37–38 event information",
+            "evidence": "Shared passage or notice absent. No text accompanies the reading grid.",
+            "id": "N3_12_2026-S-082"
+          }
+        ],
+        "assessment_origin": "December 2026 N3 written audit. Native image regions in article order."
+      },
+      "evidence": [
+        {
+          "kind": "december_written_review",
+          "source": "editorial-json/private/N3/N3_12_2026/principal_source_set_N3_12_2026.json",
+          "sha256": "97f478f75590224fcd708b6b33d19f5341ec61f6b1a609f4fc27e7161b8788f1",
+          "locator": "Vocabulary images 1–10, grammar images 1–15",
+          "audit": "editorial-json/private/N3/N3_12_2026/editorial_audit.md",
+          "basis": "Dated solutions, translations and partial glosses reconstruct the test. Every question lacks an unfilled original or its options. Count each once, plus the nine distinct missing texts. The same gaps subsume disagreements over their wording, order and keys."
         }
       ]
     }

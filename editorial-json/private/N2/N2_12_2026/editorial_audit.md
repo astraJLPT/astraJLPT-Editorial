@@ -1,5 +1,7 @@
 # December 2026 N2 written editorial audit
 
+**Current edition, 17 December 2026.** [Practice-paper comparison and decisions](#december-review) · 71 grades preserved · three provisional underline repairs · one register correction. The 10 and 12 December notes and hashes below describe those earlier reviews.
+
 **Disposition** — audited with residual uncertainty, 10 December 2026. The December set supports 71 scored written questions, 284 choices and 14 supporting blocks in 14 sections. Q1–30 test vocabulary, Q31–51 grammar and Q52–71 reading. All scored numbers have one Japanese-context answer. The source history remains unverified.
 
 ## Principal, comparison and coverage
@@ -211,3 +213,40 @@ A fresh offline reviewer received the 71 written questions, headings and passage
 | Q69 | 4 | The delayed effects of teaching support patience. The reviewer gave this inference medium confidence because two glossary entries have no anchor. Case C007 remains open. |
 
 The review evaluates the written reconstruction. The historical answer sheet and the missing educational passage material remain unverified.
+
+<a id="december-review"></a>
+
+## 17 December 2026 · Gokakuya practice paper v1
+
+The owner approved the four proposals together for the practice edition. Codex proposed the edits. The owner explicitly requested provisional treatment for Q23. Approval lets readers use the revised spans while the historical endpoints remain open. The review introduces no case closures and changes no answer. The dated entries above describe the earlier editions.
+
+### Evidence and matching
+
+The review used the archive captured on 17 December, exam `3fc72339-cce0-49c5-affd-cd847e498bc5`, version 1. The [source index](index_N2_12_2026.json) records each archived file, byte count and SHA-256. The [practice questions](https://gokakuya.com/en/exams/n2-2026-12) come from the snapshot. The [answer page](https://gokakuya.com/en/exams/n2-2026-12/answers) supplies the key and explanations at `#cau-N`. The combined offline view uses `#qN`. All three represent one question witness. The [dated answer article](https://gokakuya.com/ja/jlpt-n2-december-2026-answers) has a different sequence. Its fourteen written tables match the 10 December capture.
+
+Matching by task, context, stem and the four options gave a unique identity mapping for Q1–71 and choices 1–4. All 60 practice groups were accounted for. The 13 groups with stimuli correspond to 14 blocks because A and B are separate in the editorial. The practice key and its explanation numbers agree with all 71 grades. All five STAR rows retain the four fragment boundaries, the third-slot star and the verified orders. The earlier article crosswalk above applies only to the article. Regional order carries no weight in the independence assessment.
+
+Shared defects include bare 偉大, ばかげん, 知っているそうだ, 自信を承認, 相手の話を失う, 子どもはある, the doubled を in Q66 and the two unanchored education glosses. Sakura also matches v1 on the three newly adopted endpoints, 心に残る声かけ and the missing Q67 underlines. These coincidences support shared ancestry. Sakura retains 今月 at Q38 and drops the surrounding Q47 stem, while v1 supplies 今日 and a short sentence close to dated Q44. The direction of borrowing is unknown. Treat the explanations as arguments and the overlapping reproductions as related evidence.
+
+### Decisions
+
+| Edit and records | Observation and decision |
+|---|---|
+| E019 · C008 · D026 | Q23. Xianyu p6 and Uno 3 stop at 会釈. Sakura p3 and v1 group 22, stem node 2 include した. All four answers are past-tense predicates. Mark 会釈した before the full stop. Among nine comparable past-tense items in 160 earlier N2 paraphrase questions, eight include した. July 2016 Q24 shows why the shorter target remains plausible. |
+| E020 · C009 · D024 | Q59. Xianyu p18 and Uno 11 omit a passage underline. Match the quote on p19 and Uno 12, from 自分 through ました, leaving ぼくは and the full stop outside. Sakura p10 and v1 group 54, passage 3, node 5 show that span. |
+| E021 · C010 · D025 | Q60. The same local pages underline the whole conclusion in the passage and only そんな準備 in the stem. Mark the referent alone as in Sakura p11 and v1 group 54, passage 7, node 25. C002 concerns the object of 失う earlier in this paragraph. The two issues remain distinct. |
+| D022 · register correction | The old `editorial_reading` ended with “inside the unframed passage.” It now ends with “inside the framed passage.” The 12 December frame entry and physical p12 of both installed PDFs establish the latter. The principal retains parenthetical numbers. This correction changes neither authored content nor layout and needs no uncertainty case or second frame edit. |
+
+Node indexes are zero-based. Underlining the Q59 and Q60 references has strong editorial support from the question stems. Reconstruction confidence remains medium for all three open provisional fixes because the principal is unverified and the alternative passage layouts may share a source. Each case retains the actual typed field before its own edit. Current snapshots for C002, C009, C010, D010, D024 and D025 include both passage edits. The C002 review preview isolates the wording difference through D010, with both complete snapshots still available.
+
+C001–C004 retain their provisional readings. The v1 explanations explicitly identify the Q14 grammatical issue and propose the exact C002 repair. C005–C007 remain unresolved. No intact alternative for option 3 of Q15, same-sitting worked STAR example or recoverable text for スパン and 性急に emerged. Keep いろいろな声かけ and both Q67 reference marks. The surviving pupil quotation describes an individual moment of care (Q68 choice 2). Delayed results support Q69 choice 4 with residual uncertainty.
+
+Retain the usage sequence 3–1–2–3–4, 今日のうちに at Q38, the full Tanaka dialogue in Q47, the four melody blanks and all prior reading repairs. Q63 choice 1 describes a belief about motivating people. Choice 3 assumes an upbringing the passage never gives. All twelve contest table cells match, with five and seven minute limits and six places each. The principal, grades, options, glossary positions, layout and STAR records are unchanged.
+
+### Current checks
+
+The [ledger](fixlog_N2_12_2026.jsonl) has 21 entries, preserving the original 18 as an exact byte prefix. There are 26 principal differences and ten open cases, seven provisional fixes and three unresolved. Method 3 adds one uncertain field at Q23. Both interview references share the already counted major concern in `reading-b007 /content`. Two major defects, eleven minor defects and three uncertain fields give 35 points and index **1035**. The archived principal assessment is unchanged.
+
+The 12 December blind review retains its original digest and answers. The [transcription verifier](../../../audit-method/verify_transcription.py) checks the current question projection against the index, reverses only E019–E021 in memory and checks the exact earlier projection. It rejects any intervening text change. The current grades and STAR orders are checked against the sealed answers. The 17 December review had access to earlier results.
+
+Regeneration matched all 2,407 July control candidates and reproduced the 2,287 December candidates with the same identities and scores. All 129 prior decisions stand. Seven accepted field hashes changed with the interview markup. All 127 readings, spans and annotation IDs remain unchanged. The two 32-page PDFs preserve all extracted text. Page-by-page raster comparison isolates the three underlines to physical pp6 and 21 in both editions. Q23 accepts its previous answer binding so saved work survives the revision. See the [current verification record](release_verification_N2_12_2026.json) for hashes and test scope.

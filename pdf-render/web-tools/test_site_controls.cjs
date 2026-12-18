@@ -50,8 +50,11 @@ function installed(){
       const name=path.join(kind,file),html=read(name);
       if(!html.includes('id="page-data"')){assert.match(html,/location\.replace/);continue;}
       pages++;
-      for(const id of ['boar','settings','rubi-hide','rubi-show','paper-zoom','text-size','cross-wrong']){
+      for(const id of ['boar','settings','rubi-hide','rubi-show','visible-paper','line-adjust','block-adjust','cross-wrong']){
         assert.equal(html.split('id="'+id+'"').length,2,name+' '+id);
+      }
+      for(const id of ['paper-zoom','text-size','auto-text','source-text']){
+        assert.equal(html.split('id="'+id+'"').length-1,kind==='papers'?1:0,name+' '+id);
       }
       assert.match(html,/class="settings-label-text">settings<\/span>/,name);
       const checked=html.match(/<input\b(?=[^>]*name="settings-view")(?=[^>]*checked)[^>]*value="(\w+)"/);
@@ -80,6 +83,12 @@ function installed(){
         assert.deepEqual(docs,links.get(path.basename(file,'.html')),name);
         assert.match(docs[0][0],/^\.\.\/assets\/pdfs\//);assert.match(docs[1][0],/^\.\.\/assets\/pdfs-norubi\//);
         assert.match(docs.at(-1)[1],/^Open (GitHub )?principal source$/);
+        if(file==='N3_12_2026.html'){
+          assert.deepEqual(docs.at(-1),[
+            'https://github.com/astraJLPT/astraJLPT-Editorial/tree/main/additional-assets/principals/N3_12_2026',
+            'Open GitHub principal source'
+          ]);
+        }
         if(docs.length===4){assert.equal(docs[2][1],'Official Download');official++;}
         else assert.equal(docs.length,3);
         links.delete(path.basename(file,'.html'));
@@ -87,7 +96,7 @@ function installed(){
     }
   }
   assert.equal(links.size,0);assert.equal(official,15);
-  assert.equal(partial,9);assert.equal(samples,5);
+  assert.equal(partial,10);assert.equal(samples,5);
   console.log('PASS '+pages+' pages, generated PDF pairs, official downloads and principal destinations');
 }
 async function check(browser,width){
@@ -119,8 +128,10 @@ async function check(browser,width){
     assert.deepEqual(await page.locator('[name=settings-view]+span').allTextContents(),['paper','behavior','marking','theme','timer','LLM','browser']);
     assert.equal(await page.locator('#boar img').evaluate(el=>el.naturalWidth>0&&el.clientWidth===66&&el.clientHeight===44),true,name);
     if(initial!=='reading'){
-      assert.equal(await page.locator('.settings-label-text').isVisible(),true,name);
+      assert.equal(await page.locator('.settings-label-text').isVisible(),width>400,name);
+      assert.equal(await page.locator('#settings>summary').getAttribute('aria-label'),'Open settings',name);
       assert.equal(await page.locator('#timer-limit-form').count(),0);
+      assert.equal(await page.locator('#text-size,#paper-zoom,#text-percent,#zoom-percent,[data-zoom]').count(),0,name);
     }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name);
   }
@@ -138,11 +149,18 @@ async function check(browser,width){
     assert.equal(await field.inputValue(),value);
   };
   const visibleLinks=()=>page.locator('.paper-launch-links').first().locator('a:visible').allTextContents();
+  // Reader sizing survives visits to pages that only expose shared settings.
+  await go('papers/N4_workbook_2018.html','reading');
+  await open();await percent('text','150');await percent('zoom','110');await close();
   await go('index.html','appearance');
   await open();await tab('reading');
-  await percent('text','150');await percent('zoom','110');
   await page.locator('label[for=rubi-hide]').click();
+  await page.locator('.fine-adjustment>summary').click();
+  await page.locator('#line-adjust').press('ArrowRight');await settle();
+  assert.equal(await page.locator('#line-output').textContent(),'91%');
   await radio('spacing','compact');
+  await settle();
+  assert.deepEqual(await page.locator('#line-output,#block-output').allTextContents(),['80%','50%']);
   await tab('marking');
   assert.notEqual(await page.locator('[data-mark=circle] .question-no').evaluate(e=>getComputedStyle(e,'::after').maskImage),'none');
   await radio('marking','margin');await radio('circle-correct','circle');
@@ -157,7 +175,7 @@ async function check(browser,width){
   await page.locator('label:has(>[name=auto-grade][value=hide])').click();
   await radio('unclick-answer','disable');
   await tab('reading');
-  assert.equal(await page.locator('#text-percent').inputValue(),'150');
+  assert.deepEqual(await page.locator('#line-output,#block-output').allTextContents(),['80%','50%']);
   await page.locator('label[for=rubi-show]').click();
   await close();
   assert.match(await page.locator('.paper-launch-links [data-rubi-only]:visible').first().getAttribute('href'),/pdfs\/N1_2018\.workbook\.pdf$/);

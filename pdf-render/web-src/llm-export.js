@@ -2,8 +2,9 @@
 globalThis.AstraLlmExport = function(context) {
   'use strict';
   const {$,$$,data,prefs,persist,syncPreferences,storage,answers,syncPaper,reportAnswers,toast}=context;
-  const defaultPrompt='I’ve finished {unit_name}. For each question marked wrong, give the question number, my choice, and the correct answer. In one or two sentences, point to the Japanese word, grammar pattern, or passage detail that explains why the correct answer fits and what rules out my choice.';
-  const paper=data.paper, title=$('#score-title')?.textContent || '';
+  const {t}=AstraLocale;
+  const defaultPrompt=()=>t('export.defaultPrompt');
+  const paper=data.paper, title=()=>$('#score-title')?.textContent || '';
   const source=paper && ($('#rubi-startup[data-src]') || $('#llm-data'));
   let sections,loading;
   async function readPayload() {
@@ -33,10 +34,10 @@ globalThis.AstraLlmExport = function(context) {
     }).catch(()=>null).finally(()=>{loading=null;});
     return loading;
   }
-  const template=()=>prefs().llmPrompt ?? defaultPrompt;
-  const expand=text=>text.replaceAll('{unit_name}',()=>title);
+  const template=()=>prefs().llmPrompt ?? defaultPrompt();
+  const expand=text=>text.replaceAll('{unit_name}',title);
   const warnOnUnload=event=>{event.preventDefault();event.returnValue='';};
-  let paperDraft=null, loadedTemplate=template(), confirmedAction=null;
+  let paperDraft=null, loadedTemplate=template(), confirmedAction=null, confirmation;
 
   function choices(name, label, help, options) {
     const cards=options.map(([value,text,preview])=>
@@ -74,10 +75,14 @@ globalThis.AstraLlmExport = function(context) {
     if(dirty())window.addEventListener('beforeunload',warnOnUnload);
     else window.removeEventListener('beforeunload',warnOnUnload);
   }
+  function labelConfirmation(){
+    $('#llm-confirm-text').textContent=t(confirmation.message);
+    confirmButton.textContent=t(confirmation.label);
+  }
   function confirm(message, label, action) {
     if(confirmDialog.open)return;
-    $('#llm-confirm-text').textContent=message;
-    confirmButton.textContent=label;
+    confirmation={message,label};
+    labelConfirmation();
     confirmedAction=action;
     confirmDialog.showModal();
   }
@@ -95,7 +100,7 @@ globalThis.AstraLlmExport = function(context) {
   }
   function leave(action) {
     if(!dirty()){action();return;}
-    confirm('Your prompt has unsaved changes. Close without saving them?', 'close without saving', ()=>{
+    confirm('export.unsaved','export.discard', ()=>{
       discardDraft();
       action();
     });
@@ -110,14 +115,15 @@ globalThis.AstraLlmExport = function(context) {
   });
   field.addEventListener('input',updateDirty);
   function setTemplate(value) {
-    if(typeof value!=='string'||value===defaultPrompt)delete prefs().llmPrompt;
+    if(typeof value!=='string')delete prefs().llmPrompt;
     else prefs().llmPrompt=value;
   }
   function saveTemplate(value, fromPaper=false) {
     syncPreferences();
-    const previous=template();
-    setTemplate(value);
-    if(value!==previous&&!persist()){
+    // A custom prompt can equal the default after switching languages.
+    const previous=prefs().llmPrompt;
+    setTemplate(value===defaultPrompt()?undefined:value);
+    if(prefs().llmPrompt!==previous&&!persist()){
       setTemplate(previous);
       if(fromPaper)paperResetError.hidden=false;
       else{
@@ -135,11 +141,9 @@ globalThis.AstraLlmExport = function(context) {
   save.addEventListener('click',()=>saveTemplate(field.value));
   function confirmWebsiteReset(event) {
     const fromPaper=event.currentTarget.id==='llm-reset-paper-website';
-    const affected=paper?'your settings prompt and the prompt in this paper':'your settings prompt';
-    confirm('Restore the recommended prompt for all papers? This will replace '+affected+' with the website prompt. This action cannot be undone.',
-      'reset website prompt',()=>{
-        if(saveTemplate(defaultPrompt,fromPaper)){paperDraft=null;displayPrompt();}
-      });
+    confirm(paper?'export.confirmWebsitePaper':'export.confirmWebsite','export.resetWebsite',()=>{
+      if(saveTemplate(defaultPrompt(),fromPaper)){paperDraft=null;displayPrompt();}
+    });
   }
   $('#llm-reset-default').addEventListener('click',confirmWebsiteReset);
   for(const [name,key] of [['llm-enabled','llmEnabled'],['llm-scope','llmScope'],['llm-position','llmPosition']]){
@@ -185,7 +189,7 @@ globalThis.AstraLlmExport = function(context) {
     bottom.insertAdjacentHTML('afterend',`<div class="llm-paper-editor">
       <label for="llm-paper-prompt">Prompt</label><textarea id="llm-paper-prompt" class="llm-prompt" rows="6" autocomplete="off" aria-describedby="llm-paper-help"></textarea>
       <p id="llm-paper-help" class="control-help">Edits last until you reload or leave this paper. To change the starting prompt for future visits, use Settings → LLM.</p>
-      <div class="button-row"><button type="button" id="llm-reset-paper">reset settings prompt</button>
+      <div class="button-row"><button type="button" id="llm-reset-paper">restore settings prompt</button>
       <button type="button" id="llm-reset-paper-website">reset website prompt</button>
       <span id="llm-paper-reset-error" role="alert" hidden>Could not reset the website prompt. Check browser storage and try again.</span></div></div>`);
     editor=bottom.nextElementSibling;
@@ -206,8 +210,7 @@ globalThis.AstraLlmExport = function(context) {
       paperDraft=paperField.value===expand(template())?null:paperField.value;
     });
     $('#llm-reset-paper').addEventListener('click',()=>confirm(
-      "Replace this paper’s prompt with the one saved in Settings? Your saved prompt stays the same.",
-      'reset settings prompt',()=>{syncPreferences();paperDraft=null;paperResetError.hidden=true;displayPrompt();}));
+      'export.confirmPaper','export.resetFromSettings',()=>{syncPreferences();paperDraft=null;paperResetError.hidden=true;displayPrompt();}));
     $('#llm-reset-paper-website').addEventListener('click',confirmWebsiteReset);
   }
   window.addEventListener('pageshow',event=>{
@@ -236,8 +239,8 @@ globalThis.AstraLlmExport = function(context) {
     );
     const material=sections || await loadSections();
     if(!prefs().llmEnabled)return;
-    if(!material){toast('Could not load this paper’s export text. Try Export to LLM again.',exportButton.closest('dialog'));return;}
-    const payload=AstraPractice.exportPaper(paper.unit,title,material,snapshot,auto,scope);
+    if(!material){toast(t('export.loadError'),exportButton.closest('dialog'));return;}
+    const payload=AstraPractice.exportPaper(paper.unit,title(),material,snapshot,auto,scope,t('export.firstTryNotRecorded'));
     const json=JSON.stringify(payload,null,2);
     let text=json;
     if(prompt.trim()){
@@ -265,11 +268,26 @@ globalThis.AstraLlmExport = function(context) {
           manual=$('#llm-manual-copy');
           $('button',manual).addEventListener('click',()=>manual.close());
         }
+        localizeCopy(manual);
         const output=$('textarea',manual);output.value=text;manual.showModal();output.focus();output.select();
         return;
       }
     }
-    toast('Copied to clipboard',host);
+    toast(t('export.copied'),host);
   }
-  return {apply, dirty, leave};
+  function localizeCopy(dialog){
+    $('#llm-copy-label',dialog).textContent=t('export.copyTitle');
+    $('p',dialog).textContent=t('export.copyHelp');
+    $('textarea',dialog).setAttribute('aria-label',t('export.copyArea'));
+    $('button',dialog).textContent=t('grade.close');
+  }
+  function localize(){
+    if(exportButton)exportButton.textContent=t('export.action');
+    const manual=$('#llm-manual-copy');
+    if(manual)localizeCopy(manual);
+    if(confirmDialog.open)labelConfirmation();
+    // apply() leaves dirty settings and per-paper edits intact, including empty prompts.
+    apply();
+  }
+  return {apply, dirty, leave, localize};
 };

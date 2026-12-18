@@ -16,13 +16,14 @@
     "reading_guard:tokenizer_oov": 3,
     "reading_guard:unverified_personal_name": 7,
     "reading_guard:unverified_place_name": 1,
-    "review_eligible": 2440,
+    "review_eligible": 2431,
     "unresolved_field:N1_12_2026-PD-layout-reading-b001": 2,
     "unresolved_field:N1_12_2026-career-excerpt,N1_12_2026-PD-passage-reading-b008": 9,
     "unresolved_field:N1_12_2026-coaching-advice,N1_12_2026-PD-passage-reading-b011": 1,
     "unresolved_field:N1_12_2026-coaching-option,N1_12_2026-PD-012": 5,
     "unresolved_field:N1_12_2026-reading-criterion,N1_12_2026-PD-passage-reading-b004": 28,
     "unresolved_field:N1_12_2026-survey-conclusion,N1_12_2026-PD-010": 18,
+    "unresolved_field:N1_12_2026-survey-distractor": 9,
     "unresolved_field:N1_12_2026-survey-experts,N1_12_2026-PD-009": 22,
     "unresolved_field:N1_12_2026-survey-needs,N1_12_2026-PD-008": 23,
     "unresolved_field:N1_12_2026-survey-priority,N1_12_2026-PD-q59-options-1": 8,
@@ -33,9 +34,9 @@
   },
   "selection_skips_after_context_review": {
     "protected": 229,
-    "allowance": 2399,
+    "allowance": 2390,
     "administrative_or_worked_template": 121,
-    "unresolved_field": 146,
+    "unresolved_field": 155,
     "reading_guard": 13,
     "unverified_proper_name": 3
   },
@@ -53,7 +54,7 @@
   },
   "candidates": {
     "path": "editorial-json/private/N1/N1_12_2026/rubi_candidates_N1_12_2026.json.gz",
-    "sha256": "9bcb4d3f70fff6a91dc42c733c8282a78b0d8395161fce21dd8a4a7840b008e7"
+    "sha256": "916982bf88ebc81fc8514f4609c37e7020a316e3ff5b9f3bb0cb399042bd5f10"
   },
   "decisions": {
     "path": "editorial-json/private/N1/N1_12_2026/rubi_review_N1_12_2026.json",

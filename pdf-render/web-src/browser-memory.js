@@ -129,17 +129,22 @@ globalThis.AstraBrowserMemory = class {
   }
   removeKeys(matches) {
     try {
-      const store=this.getStorage();
-      for(let i=store.length-1;i>=0;i--) {
+      const store=this.getStorage(),keys=[];
+      // Removing an entry can reorder the remaining storage keys.
+      for(let i=0;i<store.length;i++) {
         const key=store.key(i);
-        if(key?.startsWith(this.prefix)&&matches(key.slice(this.prefix.length)))store.removeItem(key);
+        if(key?.startsWith(this.prefix)&&matches(key.slice(this.prefix.length)))keys.push(key);
       }
-    } catch (_) {this.available=false;}
+      for(const key of keys)store.removeItem(key);
+      return keys.every(key=>store.getItem(key)===null);
+    } catch (_) {this.available=false;return false;}
   }
   forget() {
     const epoch=this.preferences().epoch+1;
     // Publish opt-out before clearing records so open tabs cannot recreate them.
-    this.write('preferences',{remember:false,epoch});
-    this.removeKeys(key=>key!=='preferences');
+    if(!this.readable||!this.write('preferences',{remember:false,epoch}))return false;
+    const saved=this.read('preferences');
+    if(saved?.remember!==false||saved.epoch!==epoch||Object.hasOwn(saved,'values'))return false;
+    return this.removeKeys(key=>key!=='preferences');
   }
 };

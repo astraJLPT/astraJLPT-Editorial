@@ -108,12 +108,15 @@
 .timer-banner[data-paused=true] #timer-display{color:var(--muted)}
 #timer-banner-controls{display:flex;gap:0}
 .timer-action-icon{min-width:1em;text-align:center}
-.reader-subbar[data-layout]:not([data-layout=full]) #progress-detail{display:block;line-height:1.3}
+#progress-short{display:none}
+.reader-subbar[data-layout]:not([data-layout=full],[data-short-detail]) #progress-detail,
+.reader-subbar[data-short-detail] #progress-short{display:block;line-height:1.3}
+.reader-subbar[data-short-detail] #progress-detail{display:none}
 .reader-subbar[data-layout]:not([data-layout=full]) #progress-detail:before{content:none}
 .reader-subbar[data-layout]:not([data-layout=full]) .settings>summary{padding-inline:2px}
 .reader-subbar:is([data-layout=timer-icons],[data-layout=top-icon],[data-layout=compact],[data-layout=settings-icon],[data-layout=stacked],[data-layout=overflow]) .timer-action-label,
 .reader-subbar:is([data-layout=top-icon],[data-layout=compact],[data-layout=settings-icon],[data-layout=stacked],[data-layout=overflow]) .return-top-label,
-.reader-subbar:is([data-hide-correct],[data-layout=overflow]) .progress-correct,
+.reader-subbar[data-hide-correct] .progress-correct,
 .reader-subbar:is([data-layout=settings-icon],[data-layout=stacked],[data-layout=overflow]) .settings-label-text{display:none}
 .reader-subbar:is([data-layout=compact],[data-layout=settings-icon],[data-layout=stacked],[data-layout=overflow]){--group-gap:2px;padding-inline:2px}
 .reader-subbar:is([data-layout=compact],[data-layout=settings-icon],[data-layout=stacked],[data-layout=overflow]) .return-top{min-width:20px;padding-inline:2px}
@@ -122,9 +125,12 @@
 .reader-subbar:is([data-layout=stacked],[data-layout=overflow]) :is(.section-nav,.timer-banner){gap:2px}
 .reader-subbar:is([data-layout=stacked],[data-layout=overflow]) #timer-banner-controls{display:grid}
 .reader-subbar:is([data-layout=stacked],[data-layout=overflow]) .timer-banner button{height:23px}
-.reader-subbar[data-layout=overflow]{grid-template-columns:max-content max-content minmax(min-content,1fr);overflow-x:auto;scrollbar-width:none}
+.reader-subbar[data-layout=overflow]{grid-template-columns:max-content max-content minmax(min-content,1fr);height:auto;overflow-x:auto;scrollbar-width:none}
 .reader-subbar[data-layout=overflow] .reader-actions{width:auto}
-.reader-subbar[data-layout=overflow] #progress-detail{white-space:normal}
+.reader-subbar[data-layout=overflow] #progress{min-width:min-content}
+.reader-subbar[data-layout=overflow] :is(#progress-detail,#progress-short){white-space:normal}
+.reader-subbar[data-wrap-actions]{grid-template-columns:max-content 1fr}
+.reader-subbar[data-wrap-actions] .reader-actions{grid-column:1 / -1;justify-self:stretch;justify-content:space-between}
 .grade-toolbar{max-width:794px;margin:12px auto;padding:0 16px;display:flex;justify-content:center}
 .js .grade-toolbar{display:flex}
 .grade-toolbar:not(:has(button:not([hidden]))){display:none}

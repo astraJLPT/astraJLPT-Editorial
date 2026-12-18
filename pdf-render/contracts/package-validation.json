@@ -357,10 +357,10 @@
     "result": "pass",
     "practice_rankings": "pass",
     "ai_ready_json": "pass",
-    "packaged_files": 5457,
-    "paired_pdf_files": 406,
-    "local_html_links": 16944,
-    "website_bytes": 888509570,
+    "packaged_files": 5519,
+    "paired_pdf_files": 408,
+    "local_html_links": 16936,
+    "website_bytes": 883139270,
     "failures": []
   },
   "documentation_and_unit_identity_migration": {
@@ -3992,5 +3992,244 @@
     "unchanged_reader_timers": 201,
     "site_changes": "Only the seconds and reference ratios changed in the two sample readers.",
     "browser_checks": "Chromium and Firefox verified fresh limits, saved limits, elapsed time, answers and the “use exam limit” action across reloads."
+  },
+  "december_n3_written_20261217": {
+    "baseline_git": "c393a698cf2abbc5f1cae5671278bf1ec7d753e6",
+    "unit": "N3_12_2026",
+    "owners": 204,
+    "paired_pdf_files": 408,
+    "canonical_questions": 16935,
+    "modern": {
+      "owners": 125,
+      "questions": 8366,
+      "complete": 118,
+      "partial": 2,
+      "samples": 5
+    },
+    "result": "pass_with_documented_uncertainties",
+    "verification": {
+      "path": "editorial-json/private/N3/N3_12_2026/verification_N3_12_2026.json",
+      "sha256": "8bff2c5cb218fdfeb7824410a09ee05747e5553f733da3cd8ac93dcb780bc6b7",
+      "bytes": 26145
+    },
+    "release_sha256": "07db62de877c1184b8bb36d39ec595cec82b6a3f36ee14c668adb9dcb75033b1",
+    "previous_owners_unchanged": 203,
+    "previous_pdfs_unchanged": 406,
+    "prior_progress_bindings_unchanged": 203,
+    "unmodified_shared_faces": 6,
+    "installed_N3_font_supplements": 4,
+    "website_bytes_added": 1422166,
+    "new_files": 61,
+    "website_bytes": 890032654
+  },
+  "december_n2_practice_review_20261217": {
+    "baseline_git": "14220b50af13b771e3f67f8b4aecb11f98ac31e0",
+    "unit": "N2_12_2026",
+    "result": "pass_with_documented_uncertainties",
+    "verification": {
+      "path": "editorial-json/private/N2/N2_12_2026/release_verification_N2_12_2026.json",
+      "sha256": "c449e22c593ffb81f9fc9c4055b4d6f714e1574a05e7f050337aeac20fc6c3fe",
+      "bytes": 28495
+    },
+    "release_sha256": "8984edbae496013d0b77a17d51e36385fab3dbc8fd2378a30c346faecfff6930",
+    "questions": 71,
+    "ordered_options": 284,
+    "grade_changes": 0,
+    "verified_star_orders": 5,
+    "restored_readings": 127,
+    "changed_physical_pages_in_both_pdfs": [
+      6,
+      21
+    ],
+    "unchanged_pdf_files": 406,
+    "unchanged_other_owners": 203,
+    "preserved_browser_answers": 71,
+    "other_unchanged_case_previews": true,
+    "unmodified_shared_faces": 6,
+    "N2_font_supplements": 7,
+    "website_bytes": 890091859,
+    "website_bytes_added": 59205
+  },
+  "shared_paper_fonts_20261218": {
+    "baseline_git": "e44dc77ff2fffbc9d4d8b0da7b0ec95e9fc1ec29",
+    "release_sha256": "ab42408cca2891fa98a84eb0a4ed9f2c1f11abf450eb417e52f9ea4ab66699a5",
+    "owners": 204,
+    "profiles": {
+      "linked_pages": 423,
+      "reader_stylesheets": 23,
+      "all_stylesheets": 25
+    },
+    "paper_woff2": {
+      "sources": 26,
+      "files": 25,
+      "bytes": 9545128,
+      "supplements": 0,
+      "reserved_face_codepoints": 325
+    },
+    "all_woff2": {
+      "before": 17653808,
+      "after": 9698824,
+      "unchanged_interface_bytes": 153696
+    },
+    "website_bytes": {
+      "before": 890091859,
+      "after": 882116045
+    },
+    "benchmark": {
+      "path": "pdf-render/contracts/paper-font-benchmark.json",
+      "sha256": "6b61406d0aa2f326e8c34cdc29249a180ea627faf1da00712a5ac839cde626a0"
+    },
+    "result": "pass",
+    "migration": "All 423 installed pages verified against the clean launch inventory. Two independent CSS scans agreed. Newly composed document hashes for the accepted roster replace the earlier two-document exemption list.",
+    "native": "Repeated all 25 production files and both experimental subsets from pinned programs byte for byte. The installed rebuild matched the 25 files and role contract. Tested outlines, glyph names, advances, line metrics, hint programs, CFF operations and layout closure. The two Kyoka sources generated identical bytes.",
+    "unchanged_pdf_sha256": {
+      "paired": 408,
+      "other_deployed": 55
+    },
+    "removed": {
+      "font_supplements": 18,
+      "extension_only_profiles": 3,
+      "stale_site_references": 0
+    },
+    "performance": {
+      "engine": "Chromium",
+      "cold_repeat_readers": 12,
+      "widths_px": [
+        390,
+        1280
+      ],
+      "profiles": 4,
+      "phone_journeys": 18,
+      "desktop_journeys_cpu_6x": 18,
+      "unique_destination_states": 264,
+      "fully_cached_font_downloads": 0,
+      "result": "No confirmed regression in the final direct journeys or reader comparisons. Two first paint warnings persisted into initial rechecks. Desktop N5 passed a 21-pair extension and measured 176 and 180 ms over all 33 pairs. At 6x CPU, N4 workbook to July N1 passed a balanced 24-pair extension and measured 168 and 166 ms over all 36 pairs. See the benchmark for warnings, controls and rejected designs.",
+      "trace": "Median DecodeFont thread CPU decreased on each of the five representative readers."
+    },
+    "rendering": {
+      "chromium_readers": 47,
+      "widths_px": [
+        390,
+        1280
+      ],
+      "furigana": [
+        "show",
+        "hide"
+      ],
+      "maximum_text_fragment_delta_px": 0,
+      "geometry": "Measured both actual furigana transitions with fonts loaded. Initial fitting varied on repeated loads of the launch N4 July 2013 reader.",
+      "former_extensions": "Pixels and platform font identities verified on all three December readers.",
+      "additional_review_glyphs": 28,
+      "review_pages": 16,
+      "settings_previews": 15
+    },
+    "checks": {
+      "scoped_reader": "Verified native coverage and profile versions for December N1, N2 and N3. All three now use zero supplements. Synthetic missing-character detection passed.",
+      "read_only": [
+        "shared_font_roles.py",
+        "shared_font_roles.py --baseline e44dc77ff2fffbc9d4d8b0da7b0ec95e9fc1ec29",
+        "font_subsets.py",
+        "locale_assets.py",
+        "paper_fonts.py --check"
+      ],
+      "python_unittest": {
+        "web_fonts": 18,
+        "practice_pages": 20,
+        "web_assets": 7,
+        "locale": 5,
+        "rebuild": 13,
+        "reader_projection": 5,
+        "shared_styles": 3
+      },
+      "javascript": [
+        "practice",
+        "practice_ui",
+        "locale",
+        "site_controls",
+        "app_initialization",
+        "timer_ui",
+        "paper_fonts",
+        "font_performance",
+        "font_decode"
+      ],
+      "interface_fonts": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "reader_runtime": {
+        "status": "pass",
+        "checks": 113,
+        "layoutBaseline": "e44dc77ff2fffbc9d4d8b0da7b0ec95e9fc1ec29"
+      },
+      "note_reflow": {
+        "readers": 6,
+        "configurations_per_engine": 84,
+        "engines": [
+          "chromium",
+          "firefox"
+        ]
+      }
+    },
+    "fixture_history": "Two missing prior grading revisions were replaced with the last external-key reader before 8639c257 and the corrected question payload before 9516d31c. The test now also pins both published versions. The layout baseline remains the launch revision.",
+    "independent_review": "Rechecked the comparison matrix, timing rechecks, cache costs, native source mapping, admission rules and standalone builder imports."
+  },
+  "workbook_covers_20261218": {
+    "baseline_git": "659060cf725cf42f91f319d428ec994fbc46a5e7",
+    "release_sha256": "d439975d79a4d89a5841f90eac1a8b63080b57a0be4978beaf8cac385b265926",
+    "units": [
+      "N1_set_2011_2012",
+      "N1_workbook_2018",
+      "N2_workbook_2012",
+      "N2_workbook_2018",
+      "N3_set_2011_2012",
+      "N3_workbook_2018",
+      "N4_workbook_2012",
+      "N4_workbook_2018",
+      "N5_workbook_2012",
+      "N5_workbook_2018"
+    ],
+    "booklets_per_variant": 16,
+    "pdfs": 20,
+    "thumbnails": 10,
+    "readers": 10,
+    "website_bytes": {
+      "before": 882116045,
+      "after": 879201913
+    },
+    "result": "pass",
+    "pdf_bytes_change": -3118653,
+    "thumbnail_bytes_change": 204521,
+    "native": "Built both variants with LuaLaTeX. Repeated assembly with PyMuPDF 1.28.0 produced all 20 installed hashes. All 408 installed files matched their renderer receipts.",
+    "covers": "Compared all 32 final covers to the native fronts before font subsetting. Word positions and MuPDF pixels at 72, 108 and 144 dpi matched, as did Poppler pixels at 96 dpi.",
+    "body": "All 532 body pages retained the same content streams, extracted text, word positions, page geometry, links and MuPDF RGB pixels at 96 dpi.",
+    "unchanged_pdfs": 388,
+    "unchanged_thumbnails": 194,
+    "reader_checks": "All ten scoped reader rebuilds and thumbnail checks returned no changes. Existing reader HTML differs only in the two PDF hashes.",
+    "python_tests": {
+      "workbook_release": 9,
+      "sample_presentation": 6,
+      "practice_pages": 20,
+      "rebuild": 13
+    },
+    "catalog_checks": {
+      "levels": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5"
+      ],
+      "widths_px": [
+        1366,
+        390,
+        320
+      ],
+      "browsers": [
+        "chromium",
+        "firefox"
+      ],
+      "checks": "Verified the first two recommended cards, decoded image dimensions, reader links and both PDF targets before and after changing sort order. Chromium site controls also passed."
+    }
   }
 }

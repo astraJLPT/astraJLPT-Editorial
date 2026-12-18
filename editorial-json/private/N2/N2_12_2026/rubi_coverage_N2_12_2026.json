@@ -14,17 +14,18 @@
     "reading_guard:tokenizer_oov": 4,
     "reading_guard:unverified_personal_name": 32,
     "reading_guard:unverified_place_name": 2,
-    "review_eligible": 1777,
+    "review_eligible": 1775,
     "unresolved_field:N2_12_2026-C002,N2_12_2026-D010": 7,
     "unresolved_field:N2_12_2026-C003,N2_12_2026-D013": 7,
     "unresolved_field:N2_12_2026-C004,N2_12_2026-D014": 5,
-    "unresolved_field:N2_12_2026-C007": 126
+    "unresolved_field:N2_12_2026-C007": 126,
+    "unresolved_field:N2_12_2026-C010": 2
   },
   "selection_skips_after_context_review": {
     "protected": 202,
-    "allowance": 1648,
+    "allowance": 1646,
     "administrative_or_worked_template": 123,
-    "unresolved_field": 145,
+    "unresolved_field": 147,
     "reading_guard": 40
   },
   "source_ruby_review": {
@@ -43,11 +44,11 @@
   },
   "candidates": {
     "path": "editorial-json/private/N2/N2_12_2026/rubi_candidates_N2_12_2026.json.gz",
-    "sha256": "d5fcc8eb8f0f29e43d0eb2267f920a334830fb9ff4a4d9c86912f179ec8fc472"
+    "sha256": "b48db7d4c3d7036150304ba8e894c01f4c68a8584c1044aadca3a32af9510e3a"
   },
   "decisions": {
     "path": "editorial-json/private/N2/N2_12_2026/rubi_review_N2_12_2026.json",
-    "sha256": "a4b7c4de02eece194a8c8e1586afc05e586db561e7201b8c48d86cc91ce2e647"
+    "sha256": "2a757a2a41bc59c764099330e30688ccf6e8f8251063c51fbb985cd038b75fe8"
   },
   "paper": {
     "unit": "N2_12_2026",

@@ -16,6 +16,25 @@ UNITS=('N3_07_2025','N3_12_2023','N3_12_2024','N3_12_2025',
        'N4_12_2025','N5_07_2025','N5_12_2025')
 
 class ScopedRebuild(unittest.TestCase):
+    def test_wording_preview_survives_unrelated_underline_changes(self):
+        from review_ui import case_preview
+        old, new = '相手の話を失う', '相手への興味を失う'
+        before = {'html': '気づきました。' + old + 'どころか。'}
+        after = {'html': '<u>気づきました</u>。' + new + 'どころか。'}
+        case = dict(case_id='c', status='provisional_fix', field='/content',
+                    before=before, current_value=after)
+        diff = dict(linked_case_ids=['c'], field='/content', current_value=after,
+                    categories=['wording'], principal={'reading': old}, editorial_reading=new)
+        rows = [('principal_differences', diff)]
+        self.assertEqual(case_preview(case, rows), (old, new))
+        for other in ([], rows * 2, [('principal_differences', diff | {'linked_case_ids': []})]):
+            self.assertEqual(case_preview(case, other), (before, after))
+        for extra in ('別の変更', new, '<strong></strong>'):
+            changed = {'html': after['html'] + extra}
+            self.assertEqual(case_preview(case | {'current_value': changed},
+                             [('principal_differences', diff | {'current_value': changed})]),
+                             (before, changed))
+
     def test_review_links_require_the_complete_published_image(self):
         import base64,hashlib
         from review_ui import link_evidence_images

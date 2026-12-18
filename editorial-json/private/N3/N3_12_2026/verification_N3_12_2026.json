@@ -1,0 +1,757 @@
+{
+  "unit": "N3_12_2026",
+  "audit_date": "2026-12-17",
+  "result": "pass_with_documented_uncertainties",
+  "prior_revision": "c393a698cf2abbc5f1cae5671278bf1ec7d753e6",
+  "scope": "Partial written reconstruction. No listening, publication, historical re-adjudication or shared font change.",
+  "release": {
+    "accepted_release": {
+      "path": "pdf-render/contracts/accepted-release.json",
+      "sha256": "07db62de877c1184b8bb36d39ec595cec82b6a3f36ee14c668adb9dcb75033b1",
+      "bytes": 1664501
+    },
+    "owner_count": 204,
+    "installed_pdf_count": 408,
+    "modern_owners": 125,
+    "modern_questions": 8366,
+    "questions_all_owners": 16935,
+    "schema": "4.1.0",
+    "N3_profile_revision": 31,
+    "annotation_release": "rubi-december-20261217-v1",
+    "reader_binding_format": "authored-question-v1",
+    "reader_semantics": {
+      "regular": {
+        "questions_sha256": "4985fe978ed3cb2b7bb5076546d0680976b14f8b2ac0cd096cec30b23ce6cb7c",
+        "answer_tokens_sha256": "402b9eb69b8b114292d55450cba86bd5e98eec736840d7c967443f7e32197a3a"
+      },
+      "norubi": {
+        "questions_sha256": "4985fe978ed3cb2b7bb5076546d0680976b14f8b2ac0cd096cec30b23ce6cb7c",
+        "answer_tokens_sha256": "402b9eb69b8b114292d55450cba86bd5e98eec736840d7c967443f7e32197a3a"
+      }
+    }
+  },
+  "audit_records": [
+    {
+      "path": "editorial-json/N3/N3_12_2026/editorial_N3_12_2026.json",
+      "sha256": "6b4e7d4a0edc065a3aefae99337d9bfd675d0ed6a70c11de783d122f8d713848",
+      "bytes": 52876
+    },
+    {
+      "path": "editorial-json/N3/N3_12_2026/ruby_N3_12_2026.json",
+      "sha256": "5182a4881b9a6c77d03f6696d873e0330d7fc8d5e200d43a61cf56d0d0aad13d",
+      "bytes": 16995
+    },
+    {
+      "path": "editorial-json/N3/N3_12_2026/unresolved_cases_N3_12_2026.jsonl",
+      "sha256": "29454b5e64a1b52425a2aa177e693f394dc04099f7b275c94b503f53c0a804d7",
+      "bytes": 56590
+    },
+    {
+      "path": "editorial-json/N3/N3_12_2026/principal_differences_N3_12_2026.jsonl",
+      "sha256": "78aea2a15a66971a38235d703f3d5676201ccaa0243092f6f27e2434a076cb08",
+      "bytes": 16908
+    },
+    {
+      "path": "editorial-json/private/N3/N3_12_2026/editorial_audit.md",
+      "sha256": "2e5893e9e7bea2e24a7a2250e032bdb5538380ab39736d911c132924fc88363e",
+      "bytes": 13740
+    },
+    {
+      "path": "editorial-json/private/N3/N3_12_2026/index_N3_12_2026.json",
+      "sha256": "2ddbb8cb0823c86da6c2afa7b82f7617ef098594f99e9de058f86606de99f2da",
+      "bytes": 99356
+    },
+    {
+      "path": "editorial-json/private/N3/N3_12_2026/principal_source_set_N3_12_2026.json",
+      "sha256": "97f478f75590224fcd708b6b33d19f5341ec61f6b1a609f4fc27e7161b8788f1",
+      "bytes": 19348
+    },
+    {
+      "path": "editorial-json/private/N3/N3_12_2026/rubi_coverage_N3_12_2026.json",
+      "sha256": "6baf2fd6385e420a622c4d55eb670f1e3a48f0af7b62d93fc78297a98d1e0289",
+      "bytes": 3618
+    },
+    {
+      "path": "editorial-json/private/N3/N3_12_2026/audit_work/principal_baseline_N3_12_2026.json",
+      "sha256": "211611a8b8255d68e4ac0f77df58059b66d89efa29c5bc069de96d189f5b0afd",
+      "bytes": 33035
+    },
+    {
+      "path": "editorial-json/private/N3/N3_12_2026/fixlog_N3_12_2026.jsonl",
+      "sha256": "cbd3ca3dec3bef621b901978f024e7cd8b5be5369e47fac810f9894b84c40c57",
+      "bytes": 24714
+    }
+  ],
+  "source_integrity": {
+    "files_size_and_hash_rechecked": 181,
+    "available_members_in_article_order": 25,
+    "packaged_members_identical": 25,
+    "archives": [
+      {
+        "folder": "src/CodexDownloads/N3_12_2026",
+        "files": 174,
+        "index": "index-2026-12-n3.json",
+        "index_sha256": "4e3143178f0d1bc236eeb78772e726d7c83fa5b18f5569801a241ac488d8f508",
+        "verification": "verification-2026-12-n3.json",
+        "verification_sha256": "21851e6bc10331772b06449705c656e340edad6307a9f518cc503f2a86f66982"
+      },
+      {
+        "folder": "src/CodexDownloads/N3_12_2026-Poll",
+        "files": 7,
+        "index": "index.json",
+        "index_sha256": "eb0982050b01beb7ce19b15e60be336fc081b6fe7ffa68ff07da23878827c21a",
+        "verification": "verification.json",
+        "verification_sha256": "f11984f0360eaa17acceedbf2ba6df43726d6b04ce7f5c4ea1af5f88d6434149"
+      }
+    ],
+    "main_archive_offline_checks": {
+      "verified_indexed_files": 172,
+      "indexed_bytes": 35632960,
+      "sha256_and_size_all_match": true,
+      "image_files_decoded_and_linked": 105,
+      "internal_links_and_anchors": 570,
+      "source_hyperlinks": 23,
+      "offline_pages": 26
+    },
+    "poll_written_rows": 73,
+    "limits": "Two videos were accessible as preview frames. Complete video and caption tracks were unavailable. No authenticated original paper or blank composition sheet was recovered.",
+    "rejected_facebook_images": 30,
+    "principal_location": {
+      "folder": "additional-assets/principals/N3_12_2026",
+      "github_folder": "https://github.com/astraJLPT/astraJLPT-Editorial/tree/main/additional-assets/principals/N3_12_2026",
+      "stored_bytes": 16756549,
+      "deployed_images": 0,
+      "review_image_links": 36,
+      "distinct_cited_images": 13,
+      "review_folder_links": 24
+    }
+  },
+  "coverage": {
+    "vocabulary": {
+      "positions": 35,
+      "recovered": [
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "gaps": 30
+    },
+    "grammar": {
+      "positions": 22,
+      "recovered": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "gaps": 17
+    },
+    "reading": {
+      "positions": 16,
+      "recovered": [],
+      "gaps": 16
+    },
+    "practice_questions": 10,
+    "missing_questions": 63,
+    "unavailable_intact_source_questions": 73,
+    "missing_texts": 9,
+    "worked_example": "absent",
+    "method": 3,
+    "uncertainty_index": 1820
+  },
+  "transcription": {
+    "command": "python -B editorial-json/audit-method/verify_transcription.py N1_12_2026 N2_12_2026 N3_12_2026 --sources ../src",
+    "results": [
+      {
+        "unit": "N1_12_2026",
+        "questions": 66,
+        "edits": 154,
+        "cases": 21,
+        "differences": 63,
+        "baseline_sha256": "54b9054622cce223e3e96dee1cca37ff4fb7fc221d2182c33787dff04e02ab22",
+        "fixlog_sha256": "478a8eabb003c70ef51e75f735601c59dfc3bb9f2fdc798b2a5844d3e6492c53"
+      },
+      {
+        "unit": "N2_12_2026",
+        "questions": 71,
+        "edits": 18,
+        "cases": 7,
+        "differences": 23,
+        "baseline_sha256": "929564638cfece49b8e2c415e5db71acacd41e6b032ca0b330465ed3e57d3a85",
+        "fixlog_sha256": "5aa2461ca9e8b8a2b87803112e5e7963801eea9449399898f7bea4ac66438baa"
+      },
+      {
+        "unit": "N3_12_2026",
+        "questions": 10,
+        "edits": 12,
+        "cases": 23,
+        "differences": 12,
+        "baseline_sha256": "211611a8b8255d68e4ac0f77df58059b66d89efa29c5bc069de96d189f5b0afd",
+        "fixlog_sha256": "cbd3ca3dec3bef621b901978f024e7cd8b5be5369e47fac810f9894b84c40c57"
+      }
+    ],
+    "cases": {
+      "provisional_fix": 10,
+      "unresolved": 13
+    },
+    "difference_rows": 12,
+    "layout_overrides": 0,
+    "tests": 8,
+    "command_with_rejected_sources": "python -B editorial-json/audit-method/verify_transcription.py N1_12_2026 N2_12_2026 N3_12_2026 --sources ../src --rejected-sources ../src_slop_trash"
+  },
+  "independent_review": {
+    "linguistic_reviewers": 2,
+    "initial_agreements": 5,
+    "worked_positions": [
+      3,
+      3,
+      3,
+      3,
+      1
+    ],
+    "held_orders": 5,
+    "reason": "Only worked markings survive for this bank. There is no matching unfilled source. The complete solution fields remain null.",
+    "blind_review_input_sha256": "39212fcae3b37be7eb5ed406ea558186d11925e9b2fd5dfcbee1450c78368969",
+    "key_matches": 10,
+    "worked_order_matches": 5,
+    "disagreements": []
+  },
+  "rubi": {
+    "parity": {
+      "N3_07_2026": 197,
+      "N3_07_2024": 1572
+    },
+    "features": 58,
+    "candidates": 94,
+    "coverage": {
+      "kanji": 141,
+      "source_groups": 0,
+      "source_covered_kanji": 0,
+      "additional_allowance": 58,
+      "added_groups": 20,
+      "added_covered_kanji": 37,
+      "unused_allowance": 21
+    },
+    "historical_replay": {
+      "owners": 201,
+      "candidate_scores_reproduced": 321988,
+      "new_selections_reproduced": 12815,
+      "starting_annotations": 719,
+      "final_pass4_groups": 13534,
+      "installed_final_annotations": 13616,
+      "unreviewed_selected": 0,
+      "result": "pass"
+    },
+    "december_verify": {
+      "N1_12_2026": {
+        "kanji": 4769,
+        "source_groups": 0,
+        "source_covered_kanji": 0,
+        "additional_allowance": 73,
+        "added_groups": 40,
+        "added_covered_kanji": 70,
+        "unused_allowance": 3
+      },
+      "N2_12_2026": {
+        "kanji": 3443,
+        "source_groups": 0,
+        "source_covered_kanji": 0,
+        "additional_allowance": 226,
+        "added_groups": 127,
+        "added_covered_kanji": 212,
+        "unused_allowance": 14
+      },
+      "N3_12_2026": {
+        "kanji": 141,
+        "source_groups": 0,
+        "source_covered_kanji": 0,
+        "additional_allowance": 58,
+        "added_groups": 20,
+        "added_covered_kanji": 37,
+        "unused_allowance": 21
+      }
+    },
+    "generation": [
+      "python rubi-restore/december_2026.py generate N3_12_2026 --research \"../rubi-restore\"",
+      "python rubi-restore/december_2026.py packet N3_12_2026",
+      "python rubi-restore/december_2026.py install N3_12_2026",
+      "python rubi-restore/december_2026.py verify"
+    ],
+    "replay": "python -B rubi-restore/replay.py",
+    "tests": 4
+  },
+  "validation": {
+    "result": "pass",
+    "editorial_schema_version": "4.1.0",
+    "units": 204,
+    "star_units": 125,
+    "star": {
+      "questions": 598,
+      "verified": 590,
+      "accepted": 3,
+      "held": 5
+    }
+  },
+  "pdfs": [
+    {
+      "mode": "regular",
+      "path": "astraJLPT/assets/pdfs/N3_12_2026.pdf",
+      "sha256": "e439622d93003a31ca29916fe6d30fdc04b3e049174e3768643eed62e3ee9111",
+      "bytes": 438440,
+      "pages": 4,
+      "visual_review_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "body_input_sha256": "ff254d041ff8847f6c9852849f9aa5e4c5989f7a8a8ae67b3db6259303e7244b",
+      "assembly_receipt": "pdf-render/work/N3_12_2026/regular/assembly.json",
+      "render_receipt": "pdf-render/work/N3_12_2026/regular/result.json",
+      "body_folios": [
+        1,
+        1
+      ],
+      "repeat_compilation_identical": true
+    },
+    {
+      "mode": "norubi",
+      "path": "astraJLPT/assets/pdfs-norubi/N3_12_2026.pdf",
+      "sha256": "0dcb68fb514c52da965397a10fe3c406a1554673a4064dd2ec6a368bc9498afb",
+      "bytes": 435940,
+      "pages": 4,
+      "visual_review_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "body_input_sha256": "deef3129ec6a7bce90c94dcc80bca9c80cb486ddc369e4cdd915388d711e8239",
+      "assembly_receipt": "pdf-render/work/N3_12_2026/norubi/assembly.json",
+      "render_receipt": "pdf-render/work/N3_12_2026/norubi/result.json",
+      "body_folios": [
+        1,
+        1
+      ],
+      "repeat_compilation_identical": true
+    }
+  ],
+  "render_and_install": {
+    "commands": [
+      "python -B pdf-render/render.py --unit N3_12_2026 --variant both",
+      "python -B pdf-render/install.py --unit N3_12_2026 --write",
+      "python -B pdf-render/install.py --unit N3_12_2026",
+      "python -B pdf-render/render.py --all --variant both --no-compile"
+    ],
+    "review": "All eight pages inspected. Each file has two partial covers and one numbered body per booklet. Full timing is shown for reference. The composition slot wrap, first-position star, kana, folios and answers were checked in both modes.",
+    "installed_stale": 0,
+    "native_tex_validated": 408,
+    "warnings": "The all-owner TeX pass reported a Beautiful Soup URL-like HTML string during an earlier unit. All 408 models validated. Only the new pair was recompiled."
+  },
+  "installed_outputs": [
+    {
+      "path": "astraJLPT/papers/N3_12_2026.html",
+      "sha256": "880b04d0972081fcdfcb9cb06b183a678673c6f6677767053ca8d7a5e338b49e",
+      "bytes": 113960
+    },
+    {
+      "path": "astraJLPT/reviews/N3_12_2026.html",
+      "sha256": "9d2e601b65709693dd2a020fb3f062626b9742f725060f7ebc56a40094c82a91",
+      "bytes": 232032
+    },
+    {
+      "path": "additional-assets/principals/N3_12_2026/README.md",
+      "sha256": "e7a6593f5eb0ea9012a45ce2576a85930c31ee814e7464278b8a47f3d2f950e8",
+      "bytes": 2136
+    },
+    {
+      "path": "astraJLPT/assets/covers/N3_12_2026.png",
+      "sha256": "22fc385e8e78233a97afe939f1aed86f09e981760ad665ba2ceb9c4e18973715",
+      "bytes": 20291
+    },
+    {
+      "path": "astraJLPT/assets/questions/N3_12_2026.js",
+      "sha256": "62c606e48a4b9e9b9fa0c825506479c6ac3b38af909a8c3517896fa55a384876",
+      "bytes": 4008
+    },
+    {
+      "path": "astraJLPT/levels/N3.html",
+      "sha256": "730f546a18b6b7141b56f3bd5876f641a4bef331e3c646fe176aaeb9a1cb5aaa",
+      "bytes": 104409
+    },
+    {
+      "path": "astraJLPT/index.html",
+      "sha256": "4622b3f3499c81838ab7d3a2d261e68fd34946eff0af1e379d3d10b73ecae3e3",
+      "bytes": 50786
+    },
+    {
+      "path": "ai-ready-json/astraJLPT_N3.json",
+      "sha256": "7256e9dcdf38357c315fa2215b9cd3d6dff0e6f8d520c0b31a3d63b6582d41e0",
+      "bytes": 2849839
+    }
+  ],
+  "fonts": {
+    "extensions": [
+      {
+        "path": "astraJLPT/assets/fonts/b338caa746daa6ac-0-6f1115aacb8f0516.woff2",
+        "sha256": "6f1115aacb8f05166e88e65d6bd68960fa6bc741ab7eeadf0fcb61b6289d570f",
+        "bytes": 36500,
+        "source": "assets/fonts/b338caa746daa6ac-0.woff",
+        "source_sha256": "b338caa746daa6ac445aec2b2e8201fc888ab5f7a74e946b8445f776ee8b721c",
+        "codepoints": 33
+      },
+      {
+        "path": "astraJLPT/assets/fonts/8563d912f7a90640-0-7cf52316c8cc0d4d.woff2",
+        "sha256": "7cf52316c8cc0d4dc3244e13bb89591194426bbfeed5d63183a9ef7c2992ccc8",
+        "bytes": 31228,
+        "source": "assets/fonts/8563d912f7a90640-0.woff",
+        "source_sha256": "8563d912f7a9064079623c2497fbeefe89d4060f13346df56d667273a71d50dc",
+        "codepoints": 41
+      },
+      {
+        "path": "astraJLPT/assets/fonts/5905a6fb914d6f27-0-0a5d0585d3acc973.woff2",
+        "sha256": "0a5d0585d3acc973c7561459a78527514f1eb993cf30f1051cd903808d9589de",
+        "bytes": 83272,
+        "source": "assets/fonts/5905a6fb914d6f27-0.woff",
+        "source_sha256": "5905a6fb914d6f27a6e9e8995e69a61f86033812ddbeaf9bbec3dabd271d9a95",
+        "codepoints": 96
+      },
+      {
+        "path": "astraJLPT/assets/fonts/05817e8ecde26621-0-7ed05ead95ba5280.woff2",
+        "sha256": "7ed05ead95ba5280f94f9e01f384c7185732c84ed626230e658a08b2e53637eb",
+        "bytes": 15068,
+        "source": "assets/fonts/05817e8ecde26621-0.woff",
+        "source_sha256": "05817e8ecde2662112f922ec6c4d9f49f417ec70b631f04a46b1b6392a64fbdb",
+        "codepoints": 96
+      }
+    ],
+    "bytes": 166068,
+    "source_comparison": "Verified code points, outlines and metrics, including a fresh regeneration. FontTools emitted Zapf and PaintType notices during subsetting. All four checks passed.",
+    "shared_roles": "424 pages checked, 6 shared faces verified"
+  },
+  "reader": {
+    "commands": [
+      "python -B pdf-render/web-tools/first_reader.py --unit N3_12_2026 --write",
+      "python -B pdf-render/web-tools/first_reader.py --unit N3_12_2026",
+      "python -B pdf-render/web-tools/first_reader.py --unit N3_12_2026 --check-fonts",
+      "python -B pdf-render/web-tools/rebuild.py --unit N3_12_2026 --refresh-reviews",
+      "python -B pdf-render/web-tools/review_json.py --check",
+      "python -B pdf-render/web-tools/shared_font_roles.py",
+      "node pdf-render/web-tools/test_reader_runtime.cjs --note-reflow --unit N3_12_2026",
+      "node pdf-render/web-tools/test_reader_runtime.cjs --note-reflow --unit N3_07_2026 --unit N3_12_2025 --unit N1_12_2026 --unit N2_12_2026 --unit N3_1997 --unit N3_12_2026",
+      "python -B pdf-render/web-tools/rebuild.py"
+    ],
+    "scoped_review_rebuild": {
+      "owners": 1,
+      "reader_bodies": 1,
+      "written": false,
+      "changed_files": [],
+      "result": "pass"
+    },
+    "first_reader_all_december": {
+      "changed": [],
+      "written": false
+    },
+    "normalized_reviews": "204 reviews, 0 stale, 0 bytes saved by normalization",
+    "reflow": "Reader reflow: 1 readers, 14 configurations {\"circles\":0,\"headwords\":0,\"definitions\":0,\"literals\":0,\"illustrations\":0}",
+    "control_run": "Reader reflow: 6 readers, 84 configurations {\"circles\":5,\"headwords\":72,\"definitions\":0,\"literals\":0,\"illustrations\":0}",
+    "full_dry_run": {
+      "owners": 204,
+      "reader_bodies": 204,
+      "written": false,
+      "changed_files": [
+        "papers/N1_07_2009.html",
+        "papers/N1_1996.html",
+        "papers/N1_1998.html",
+        "papers/N1_2000.html",
+        "papers/N1_2001.html",
+        "papers/N1_2003.html",
+        "papers/N1_2004.html",
+        "papers/N1_2005.html",
+        "papers/N1_2006.html",
+        "papers/N1_2007.html",
+        "papers/N2_07_2019.html",
+        "papers/N2_12_2009.html",
+        "papers/N2_1993.html",
+        "papers/N2_1998.html",
+        "papers/N2_1999.html",
+        "papers/N2_2000.html",
+        "papers/N2_2001.html",
+        "papers/N2_2002.html",
+        "papers/N2_2003.html",
+        "papers/N2_2005.html",
+        "papers/N2_2006.html",
+        "papers/N2_2007.html",
+        "papers/N2_2008.html",
+        "papers/N3_07_2021.html",
+        "papers/N3_07_2026.html",
+        "papers/N3_1993.html",
+        "papers/N3_1996.html",
+        "papers/N3_1997.html",
+        "papers/N3_2000.html",
+        "papers/N3_2002.html",
+        "papers/N3_2003.html",
+        "papers/N3_2004.html",
+        "papers/N3_2006.html",
+        "papers/N3_2007.html",
+        "papers/N3_2008.html",
+        "papers/N3_2009.html",
+        "papers/N4_12_2009.html",
+        "papers/N4_1990.html",
+        "papers/N4_1991.html",
+        "papers/N4_1992.html",
+        "papers/N4_1993.html",
+        "papers/N4_1994.html",
+        "papers/N4_1995.html",
+        "papers/N4_1996.html",
+        "papers/N4_1997.html",
+        "papers/N4_1998.html",
+        "papers/N4_1999.html",
+        "papers/N4_2001.html",
+        "papers/N4_2002.html",
+        "papers/N4_2003.html",
+        "papers/N4_2004.html",
+        "papers/N4_2005.html",
+        "papers/N4_2006.html",
+        "papers/N4_2007.html"
+      ],
+      "result": "pass"
+    },
+    "dry_run_analysis": {
+      "note": "The 54 proposed shell rewrites concern earlier readers. Each passed the body text, reader ID and answer checks. No rewrite was installed. The prior reader and review files match the starting commit except for locale and application version tokens.",
+      "first_differences": "52 have a 34-character increase and the same no-script stylesheet tag serialization difference. N2_07_2019 has a blank line change and N3_07_2021 has encoded leading spaces.",
+      "compared_in_detail": [
+        "N1_07_2009",
+        "N2_07_2019",
+        "N3_07_2021",
+        "N3_07_2026",
+        "N4_2007"
+      ],
+      "sample_result": "Matched element sequence, attributes and non-whitespace text after HTML parsing, equivalent empty and valueless attribute forms and void-element normalization. Indentation could affect rendering, so the installed layout was preserved."
+    }
+  },
+  "installed_browser_checks": {
+    "method": "Opened the N3 catalog, reader and review in Playwright with external traffic disabled. Resolved GitHub folder and image URLs against the checkout. Verified the 25 images in index order and the links in all 35 records. Checked both PDF downloads, readings, stems, labels, numbers, option keys, section links, grading, reload and STAR holds.",
+    "runs": [
+      {
+        "engine": "chromium",
+        "width": 1280,
+        "initialTimer": "1:40:00",
+        "paper": 10,
+        "domains": [
+          "Vocabulary",
+          "Grammar"
+        ],
+        "progress": "10 / 10correctFirst try 10/10",
+        "reloaded": true,
+        "disclosures": 35,
+        "images": 25,
+        "fonts": 4,
+        "errors": []
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "initialTimer": "1:40:00",
+        "paper": 10,
+        "domains": [
+          "Vocabulary",
+          "Grammar"
+        ],
+        "progress": "10 / 10correct\nFirst try 10/10",
+        "reloaded": true,
+        "disclosures": 35,
+        "images": 25,
+        "fonts": 4,
+        "errors": []
+      },
+      {
+        "engine": "firefox",
+        "width": 1280,
+        "initialTimer": "1:40:00",
+        "paper": 10,
+        "domains": [
+          "Vocabulary",
+          "Grammar"
+        ],
+        "progress": "10 / 10correctFirst try 10/10",
+        "reloaded": true,
+        "disclosures": 35,
+        "images": 25,
+        "fonts": 4,
+        "errors": []
+      },
+      {
+        "engine": "firefox",
+        "width": 390,
+        "initialTimer": "1:40:00",
+        "paper": 10,
+        "domains": [
+          "Vocabulary",
+          "Grammar"
+        ],
+        "progress": "10 / 10correct\nFirst try 10/10",
+        "reloaded": true,
+        "disclosures": 35,
+        "images": 25,
+        "fonts": 4,
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "width": 1280,
+        "initialTimer": "1:40:00",
+        "paper": 10,
+        "domains": [
+          "Vocabulary",
+          "Grammar"
+        ],
+        "progress": "10 / 10correctFirst try 10/10",
+        "reloaded": true,
+        "disclosures": 35,
+        "images": 25,
+        "fonts": 4,
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "width": 390,
+        "initialTimer": "1:40:00",
+        "paper": 10,
+        "domains": [
+          "Vocabulary",
+          "Grammar"
+        ],
+        "progress": "10 / 10correct\nFirst try 10/10\n",
+        "reloaded": true,
+        "disclosures": 35,
+        "images": 25,
+        "fonts": 4,
+        "errors": []
+      }
+    ],
+    "booklet_minutes": [
+      30,
+      70
+    ],
+    "combined_seconds": 6000,
+    "options": 40,
+    "reading_groups_shown_and_hidden": [
+      20,
+      0
+    ],
+    "star_holds_visible": 5,
+    "star_reveals": 0,
+    "passage_jumps": "No passages in the partial edition. Both existing section anchors checked.",
+    "difference_targets": 12,
+    "native_images": 25,
+    "image_validation": "Checked image sizes, hashes and native dimensions. To limit decoder memory, checked content via 320-pixel browser bitmaps and used separate image loads for native dimensions.",
+    "chromium_select_same_option_and_reload": [
+      {
+        "width": 390,
+        "n": 1,
+        "correct": 4,
+        "score": "4 / 10correct\nFirst try 4/10"
+      },
+      {
+        "width": 1280,
+        "n": 2,
+        "correct": 3,
+        "score": "3 / 10correctFirst try 3/10"
+      },
+      {
+        "width": 390,
+        "n": 3,
+        "correct": 1,
+        "score": "1 / 10correct\nFirst try 1/10"
+      },
+      {
+        "width": 1280,
+        "n": 4,
+        "correct": 2,
+        "score": "2 / 10correctFirst try 2/10"
+      }
+    ]
+  },
+  "regression": {
+    "prior_revision": "c393a698cf2abbc5f1cae5671278bf1ec7d753e6",
+    "previous_files": 5473,
+    "prior_release_owners_unchanged": 203,
+    "prior_readers_and_reviews_equal_excluding_locale_and_app_versions": 406,
+    "cache_only_html": 420,
+    "changed_prior_N3_card_ranks_only": [
+      "N3_07_2026",
+      "N3_sample_2009"
+    ],
+    "unchanged_bytes_by_group": {
+      "additional-assets": 155,
+      "ai-ready-json": 4,
+      "astraJLPT/assets/covers": 203,
+      "astraJLPT/assets/fonts": 44,
+      "astraJLPT/assets/illustrations": 893,
+      "astraJLPT/assets/pdfs-norubi": 203,
+      "astraJLPT/assets/pdfs": 203,
+      "astraJLPT/assets/principals": 60,
+      "astraJLPT/assets/questions": 203,
+      "editorial-json": 1730,
+      "pdf-render": 64
+    },
+    "AI_comparison": "All prior N3 units and restored readings match after removing the new unit from both arrays. The other four levels are byte-identical.",
+    "site_changes": "Five localized partial-coverage notices, the corresponding bundle and cache tokens, and one new level card. The two later N3 entries each move one place. No earlier source, illustration, PDF, cover, question asset or font changed.",
+    "July_N3_control": "N3_07_2026 has 21 option-bearing records. One is a worked example, leaving 20 scored items.",
+    "rejected_facebook_images_preserved": 30
+  },
+  "tests": {
+    "renderer_suite": "python -B -m unittest discover -s pdf-render/tests -v",
+    "renderer_passed": 191,
+    "star_subset_passed": 42,
+    "rubi_passed": 4,
+    "transcription_passed": 8,
+    "rerun": "Verified principal placement, repository links and citation identities after moving the image set. Rebuilt both PDF variants with the bundled TinyTeX and reproduced the installed hashes.",
+    "site_controls": {
+      "command": "node pdf-render/web-tools/test_site_controls.cjs",
+      "active_pages": 423,
+      "chromium_widths": [
+        1366,
+        390,
+        320
+      ],
+      "result": "pass"
+    }
+  },
+  "exports": {
+    "commands": [
+      "python build_ai_ready_json.py",
+      "python build_ai_ready_json.py --check"
+    ],
+    "levels": 5,
+    "N3_units": 33,
+    "restored_annotations_matched": 20,
+    "scored_items_matched": 10,
+    "held_orders_null": 5,
+    "prior_units_unchanged": true
+  },
+  "package_check": {
+    "command": "python verify.py",
+    "result_record": "pdf-render/contracts/package-validation.json",
+    "field": "final_package_verification"
+  },
+  "source_separation": {
+    "active_sources": 181,
+    "matching_excluded_originals": 51,
+    "resolved_mock_exclusion_citations": 6,
+    "mock_question_ids_in_current_comparison": 0,
+    "aligned_positions": 73,
+    "scored_items": 10,
+    "original_images_identical": 25,
+    "migration": {
+      "path": "src_slop_trash/migration.json",
+      "bytes": 21213,
+      "sha256": "b673393587f8e82c6c6492f73308343c5a58078a8d201780fb65ee514828f869"
+    },
+    "editorial_files_preserved_outside_package": 4
+  }
+}

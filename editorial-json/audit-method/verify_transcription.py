@@ -1,7 +1,8 @@
 """Replay a new unit's typed edit ledger and check its public snapshots and raw sources.
 
 Run from any directory with the unit names as arguments. The source tree is
-optional outside the original audit workstation; pass --sources to check it.
+optional outside the original audit workstation. Pass --sources to check the
+sitting evidence and --rejected-sources to check the separate originals.
 """
 import argparse
 import hashlib
@@ -58,9 +59,57 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verify_blind_review(doc, review):
-    """Compare a sealed question-only review with the current scored items."""
-    unit = doc["unit"]
+def scored(items):
+    return {k: q for k, q in items.items() if "stem" in q and q.get("type") != "example"}
+
+
+def check_sequences(unit, inventory, sequences):
+    """Older single sequences retain their global sort and uniqueness check."""
+    manual = [r for r in inventory if "manual_number" in r]
+    actual = [r["manual_number"] for r in manual]
+    if sequences is None:
+        check(actual == sorted(set(actual)), f"{unit} manual image order")
+        return
+    expected = [(name, n) for name, size in sequences.items() for n in range(1, size + 1)]
+    check(expected and all(type(n) is int for n in actual)
+          and [(r.get("source_set"), r["manual_number"]) for r in manual] == expected,
+          f"{unit} manual sequence order or coverage")
+    for row in manual:
+        path = Path(row["path"])
+        check(path.parent.name == row["source_set"] and path.stem.split("_")[0] == str(row["manual_number"]),
+              f"{unit} manual number does not match source")
+
+
+def image_members(unit, members, inventory):
+    for get in (lambda m: m["witness_id"], lambda m: m["principal"]["path"],
+                lambda m: m["principal"]["sha256"]):
+        check(len({get(m) for m in members}) == len(members), f"{unit} ambiguous member")
+    for member in members:
+        principal = member["principal"]
+        matches = [r for r in inventory if r.get("path") == principal["path"]]
+        check(len(matches) == 1 and matches[0]["sha256"] == principal["sha256"]
+              and matches[0].get("witness_id") == member["witness_id"]
+              and member["written_body_physical_pages"] == [] and member["locator"].strip()
+              and matches[0]["locator"] == member["locator"], f"{unit} unbound native member")
+    return {m["witness_id"]: m for m in members}
+
+
+def check_principal(row, principal_hash, members, pages):
+    p = row["principal"]
+    label = row["difference_id"]
+    check(p.get("locator", "").strip(), f"{label} missing locator")
+    if members:
+        member = members.get(p.get("witness_id"))
+        check(member and p["physical_pages"] == [] and p.get("path") == member["principal"]["path"]
+              and p["sha256"] == member["principal"]["sha256"]
+              and p["locator"] == member["regions"].get(row["item_id"]), f"{label} uncovered native region")
+    else:
+        check(p["sha256"] == principal_hash and p["physical_pages"]
+              and all(type(n) is int and n > 0 and n in pages for n in p["physical_pages"]),
+              f"{label} missing or out-of-scope PDF page")
+
+
+def review_projection_digest(doc):
     allowed = ("id", "type", "content", "stem", "options")
     projected = [
         {"heading": section["heading"], "items": [
@@ -69,10 +118,41 @@ def verify_blind_review(doc, review):
         ]}
         for section in doc["sections"]
     ]
-    digest = hashlib.sha256(canonical(projected).encode("utf-8")).hexdigest()
-    check(review["unit"] == unit and digest == review["input_canonical_sha256"],
+    return hashlib.sha256(canonical(projected).encode("utf-8")).hexdigest()
+
+
+def before_underline_edits(doc, ledger, receipt):
+    """Recover exactly the markup seen by a prior reviewer, using only named underline edits."""
+    unit = doc["unit"]
+    check(review_projection_digest(doc) == receipt["current_projection_sha256"],
+          f"{unit} changed post-review projection")
+    edits = receipt["edit_ids"]
+    rows = [r for r in ledger if r.get("edit_id") in edits]
+    check(edits and len(set(edits)) == len(edits) and [r["edit_id"] for r in rows] == edits,
+          f"{unit} missing or reordered post-review edits")
+    original = deepcopy(doc)
+    items = index(original["sections"])
+    for row in reversed(rows):
+        key, ptr = row["item_id"], row["field"]
+        before, after = row["before"], row["after"]
+        check(row["unit"] == unit and key in items and ptr in ("/content", "/stem")
+              and not row.get("target_area") and field(items[key], ptr) == after
+              and all(isinstance(v, dict) and set(v) == {"html"} and isinstance(v["html"], str)
+                      for v in (before, after))
+              and before != after
+              and re.sub("</?u>", "", before["html"]) == re.sub("</?u>", "", after["html"]),
+              f"{unit} invalid post-review underline edit {row['edit_id']}")
+        items[key][ptr[1:]] = before
+    return original
+
+
+def verify_blind_review(doc, review, ledger=(), underlines=None):
+    """Verify the sealed question input and compare the answers with today's scored items."""
+    unit = doc["unit"]
+    original = doc if underlines is None else before_underline_edits(doc, ledger, underlines)
+    check(review["unit"] == unit and review_projection_digest(original) == review["input_canonical_sha256"],
           f"{unit} stale blind review input")
-    questions = {k: q for k, q in index(doc["sections"]).items() if "stem" in q}
+    questions = scored(index(doc["sections"]))
     results = {r["item_id"]: r for r in review["results"]}
     check(len(results) == len(review["results"]) == review["questions"] and results.keys() == questions.keys(),
           f"{unit} blind review coverage")
@@ -82,12 +162,89 @@ def verify_blind_review(doc, review):
     check(conflicts == review["reviewer_disagreements"] and len(results) - len(conflicts) == review["matches"],
           f"{unit} blind answer comparison")
     stars = [k for k, q in questions.items() if "star" in q]
+    for k in stars:
+        check(sorted(results[k]["order"]) == [1, 2, 3, 4]
+              and results[k]["order"][questions[k]["star"]["star_position"] - 1] == results[k]["choice"],
+              f"{unit} blind STAR selection {k}")
     matches = sum(results[k]["order"] == questions[k]["star"]["order"] for k in stars)
     check(len(stars) == review["star_orders_checked"] and matches == review["star_orders_matching"],
           f"{unit} blind STAR comparison")
 
 
-def verify(unit, source_root):
+def verify_image_reviews(doc, baseline, members, path):
+    """Keep blind language judgments separate from the solved image's mark."""
+    review = read(path)
+    neutral = path.parent / review["input_file"]
+    check(sha(neutral) == review["input_sha256"] and read(neutral) == review["input"], "Blind STAR input")
+    worked = {r["scored_projection"]: r for r in baseline["source_inventory"] if "worked_order" in r}
+    stars = {k: q for k, q in scored(index(doc["sections"])).items() if "star" in q}
+    check(list(stars) == review["item_order"] == list(worked), "Worked STAR coverage")
+    for i, ((k, q), (sentence, options)) in enumerate(zip(stars.items(), review["input"], strict=True)):
+        row, star = worked[k], q["star"]
+        position = row["marked_constituent"]
+        slots = " ".join("★" if j == position else "_" for j in range(1, 5))
+        check(sentence.replace("＿＿　＿＿　＿＿　＿＿", f" {slots} ") == q["stem"] and options == q["options"],
+              f"Changed blind wording {k}")
+        check(star["star_position"] == position and row["worked_order"][position - 1] == q["key"],
+              f"Worked selection {k}")
+        for evidence in star["position_evidence"]:
+            match, = [m for m in members.values() if m["principal"]["path"] == evidence["source_path"]]
+            check(match["principal"]["sha256"] == evidence["source_sha256"]
+                  and match["regions"][k] == evidence["locator"]
+                  and evidence["position_scope"] == "worked_constituent"
+                  and evidence["observed_position"] == position, f"Unbound worked position {k}")
+        initial = [a for a in star["order_evidence"] if a.get("stage") == "initial"]
+        check(len(initial) == len(review["initial"]) >= 2
+              and {a["reviewer"] for a in initial} == review["initial"].keys(), f"Blind STAR reviewers {k}")
+        for a in initial:
+            actual = review["initial"][a["reviewer"]][i]
+            check(a["record_sha256"] == sha(path) and a["basis"] == actual["basis"]
+                  and a["reviewed_order"] == actual["order"], f"Blind STAR judgment {k}")
+
+
+def source_member(row, namespace):
+    parts = re.split(r"[/\\]", row["path"])
+    check(parts[0] == namespace and len(parts) > 1 and
+          all(part not in ("", ".", "..") and ":" not in part for part in parts),
+          f"Invalid {namespace} path: {row['path']}")
+    return Path(*parts[1:])
+
+
+def check_bytes(root, row, namespace):
+    path = root / source_member(row, namespace)
+    check(path.resolve().is_relative_to(root.resolve()) and path.is_file()
+          and path.stat().st_size == row.get("bytes", path.stat().st_size)
+          and sha(path) == row["sha256"], f"Raw source mismatch: {path}")
+
+
+def check_sources(unit, source_index, source_root, rejected_root):
+    """Keep the numbered mock sequences and their hashes out of principal lookup."""
+    active = source_index["sources"]
+    paths = [source_member(row, "src") for row in active]
+    check(len(set(paths)) == len(paths), f"{unit} duplicate source path")
+    rejected = source_index.get("rejected_sources")
+    if rejected is not None:
+        records = rejected["files"]
+        excluded = [source_member(row, "src_slop_trash") for row in records]
+        check(len(set(excluded)) == len(records) == rejected["count"] > 0,
+              f"{unit} incomplete or repeated rejection record")
+        check({r["sha256"] for r in records}.isdisjoint(r["sha256"] for r in active),
+              f"{unit} rejected material in the active inventory")
+        check(not any("manual_number" in row for row in active),
+              f"{unit} rejected sequence in sitting evidence")
+        check_sequences(unit, records, rejected["manual_sequences"])
+        if rejected_root:
+            check_bytes(rejected_root, rejected["migration"], "src_slop_trash")
+            for row in records:
+                check_bytes(rejected_root, row, "src_slop_trash")
+    else:
+        check_sequences(unit, active, source_index.get("manual_sequences"))
+    if source_root:
+        for row in active:
+            check_bytes(source_root, row, "src")
+
+
+def verify(unit, source_root, rejected_root=None):
     check(re.fullmatch(r"N[1-5]_(?:07|12)_\d{4}", unit), f"Invalid unit {unit}")
     public = EDITORIAL / unit[:2] / unit
     private = EDITORIAL / "private" / unit[:2] / unit
@@ -100,11 +257,34 @@ def verify(unit, source_root):
     source_index = read(private / f"index_{unit}.json")
     inventory = source_index["sources"]
     if source_index.get("blind_key_review"):
-        verify_blind_review(doc, read(private / source_index["blind_key_review"]))
+        review_path = private / source_index["blind_key_review"]
+        review = read(review_path)
+        verify_blind_review(doc, review, ledger, source_index.get("post_review_underlines"))
+        if "worked_orders_matching" in review:
+            check(sha(review_path.parent / review["input"]) == review["input_canonical_sha256"],
+                  f"{unit} unbound question file")
+            worked = {r["scored_projection"]: r for r in baseline["source_inventory"] if "worked_order" in r}
+            matches = sum(r["order"] == worked[r["item_id"]]["worked_order"]
+                          for r in review["results"] if r["item_id"] in worked)
+            check(matches == review["worked_orders_matching"] == len(worked), f"{unit} worked STAR orders")
     witness = doc["provenance"]["source_witness"]
     principal_hash = witness["source_sha256"]
     check(principal_hash == baseline["principal"]["sha256"], f"{unit} baseline source")
     check(doc["unit"] == baseline["unit"] == unit, f"{unit} document identities")
+    members = {}
+    if witness.get("source_set_members"):
+        manifest_path = private / f"principal_source_set_{unit}.json"
+        manifest = read(manifest_path)
+        check(manifest["unit"] == unit and manifest["members"] == witness["source_set_members"]
+              and witness["source_path"] == manifest_path.relative_to(EDITORIAL.parent).as_posix()
+              and principal_hash == sha(manifest_path) and not witness["written_physical_pages"],
+              f"{unit} changed source manifest")
+        check(source_index["baseline_sha256"] == sha(baseline_path), f"{unit} changed baseline")
+        members = image_members(unit, manifest["members"], inventory)
+        for name, digest in source_index["audit_files"].items():
+            check(sha(private / name) == digest, f"{unit} changed audit record {name}")
+        verify_image_reviews(doc, baseline, members, private / source_index["blind_star_review"])
+    check_sources(unit, source_index, source_root, rejected_root)
     replay = deepcopy(baseline["sections"])
     previous = index(replay)
     current = index(doc["sections"])
@@ -199,20 +379,19 @@ def verify(unit, source_root):
         check(case["status"] != "provisional_fix" or "before" in case, case["case_id"])
     diff_ids = {row["difference_id"] for row in differences}
     check(len(diff_ids) == len(differences), f"{unit} duplicate difference IDs")
+    pages = set()
+    if not members:
+        # The inspected PDF includes the cover, outside the body page range.
+        pdf, = [r for r in inventory if r.get("sha256") == principal_hash and r["path"] == witness["source_path"]]
+        page_map = pdf["page_map"]
+        pages = set(map(int, page_map)) if isinstance(page_map, dict) else {r["physical_page"] for r in page_map}
+        check(pages <= set(range(1, pdf["physical_pages"] + 1)), f"{unit} invalid PDF inventory")
     for row in differences:
         p = row["principal"]
-        check(p["sha256"] == principal_hash and p["locator"] and all(isinstance(n, int) and n > 0 for n in p["physical_pages"]), row["difference_id"])
-        check(p["physical_pages"], f"Missing PDF page for {row['difference_id']}")
+        check_principal(row, principal_hash, members, pages)
         check(p["reading_status"] != "unreadable" or p["reading"] is None, row["difference_id"])
         check(set(row["linked_case_ids"]) <= case_ids, row["difference_id"])
-    if source_root:
-        raw = [row for row in inventory if row.get("path", "").replace("\\", "/").startswith("src/")]
-        images = [row["manual_number"] for row in raw if "manual_number" in row]
-        check(images == sorted(images) and len(images) == len(set(images)), f"{unit} manual image order")
-        for row in raw:
-            path = source_root.joinpath(*re.split(r"[/\\]", row["path"])[1:])
-            check(path.is_file() and sha(path) == row["sha256"], f"Raw source mismatch: {path}")
-    questions = [q for q in current.values() if "stem" in q]
+    questions = list(scored(current).values())
     for q in questions:
         check(len(q["options"]) == 4 and q["key"] in (1, 2, 3, 4), q["id"])
     return {"unit": unit, "questions": len(questions), "edits": len(ledger), "cases": len(cases),
@@ -223,8 +402,9 @@ def verify(unit, source_root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("unit", nargs="+")
-    parser.add_argument("--sources", type=Path, help="Original src directory, including 2026_12")
+    parser.add_argument("--sources", type=Path, help="Active src directory")
+    parser.add_argument("--rejected-sources", type=Path, help="Optional src_slop_trash directory")
     args = parser.parse_args()
     for name in args.unit:
-        print(json.dumps(verify(name, args.sources), ensure_ascii=False))
+        print(json.dumps(verify(name, args.sources, args.rejected_sources), ensure_ascii=False))
 

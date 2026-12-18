@@ -14,6 +14,7 @@ OFFICIAL_OMISSIONS = {
 # Original vocabulary and grammar/reading question totals from these units' written audits.
 # The two booklets number their questions independently. A worked example has no scored position.
 ORIGINAL_PART_TOTALS = {
+    "N3_12_2026": (35, 38),
     "N3_07_2026": (35, 38),
     "N3_2000": (55, 50),
     "N3_2002": (55, 50),

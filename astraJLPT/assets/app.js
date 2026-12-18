@@ -1,3 +1,603 @@
+globalThis.AstraMessages = {"languages":{"en":{"name":"English"},"id":{"name":"Bahasa Indonesia","version":"bcc88c6ddc0d"},"vi":{"name":"Tiếng Việt","version":"ba3212182e45"},"zh-Hans":{"name":"简体中文","version":"7446a98d506a"},"zh-Hant":{"name":"繁體中文","version":"0bc75471c174"},"ar":{"name":"العربية","dir":"rtl","version":"6e1e60ce3e8e"}},"english":{"browser.developerEnabled":"Developer mode and older chapters enabled.\nSHIFT+CLICK the top-left astraJLPT logo or\nALT+SHIFT+D to toggle Developer mode.","browser.developerHidden":"Developer mode and older chapters hidden.","browser.forgetConfirm":"This will turn off saving and delete all saved data for this site on this browser, including your settings, answers, practice counts, timers, and reading positions. This action cannot be undone.","browser.forgetError":"Couldn’t confirm that all saved data was deleted. Check browser storage and try again.","browser.forgotten":"Saved data removed from this browser and turned off \"remember this browser\".","browser.progressError":"Current paper progress couldn't be saved. Free up some browser storage and try again.","browser.resetConfirm":"This will reset your settings for this site to their defaults on this browser. This action cannot be undone.","browser.saveOff":"Saving is off. This visit stays in memory and your progress will reset when you reload the page.","browser.saved":"Saved on this browser. Settings are shared across pages. Your answers and position are saved in each paper.","browser.storageUnavailable":"Browser storage is unavailable. You can still read and answer though.","browser.timerError":"Couldn’t save the timer. Check browser storage and try again.","caseReview.all":"All records","caseReview.alternative":"Alternative","caseReview.authority":"Decision authority","caseReview.batch":"Batch implementation approved","caseReview.before":"Before","caseReview.clear":"Clear filters","caseReview.comparison":"Comparison confidence","caseReview.confidence":"Reconstruction confidence","caseReview.context":"Current editorial context","caseReview.count":"{shown} of {total} records","caseReview.delegated_verification":"Delegated verification by Codex","caseReview.difference":"Principal differences","caseReview.editorial":"Editorial","caseReview.endorsed":"Existing choice endorsed","caseReview.find":"Find","caseReview.guide":"Open includes unresolved questions and provisional fixes. A practice decision can be settled even when the original wording is uncertain. Batch approval covers implementation only.","caseReview.high":"High","caseReview.history":"Decision history","caseReview.individual":"Individual decision","caseReview.kept_open":"Owner-reviewed, still open","caseReview.linked":"Linked cases","caseReview.low":"Low","caseReview.medium":"Medium","caseReview.open":"Open","caseReview.owner":"Owner review","caseReview.owner_approved":"Owner-approved","caseReview.owner_decided":"Owner-decided","caseReview.paper":"Open in paper →","caseReview.principal":"Principal","caseReview.proposed":"Proposed by Codex","caseReview.provisional_fix":"Provisional fix","caseReview.related":"Linked differences","caseReview.remaining":"Remaining uncertainty","caseReview.resolved":"Resolved for practice","caseReview.reviewed":"Reviewed in part","caseReview.status":"Status","caseReview.support":"Confidence","caseReview.total":"Cases","caseReview.undocumented":"Authority undocumented","caseReview.unknown":"Individual review undocumented","caseReview.unresolved":"Unresolved","catalog.allLevels":"← All levels","catalog.back":"← {level} papers","catalog.cases":"Cases & principal differences →","catalog.choose":"Choose your level.","catalog.chooseAnother":"Choose another level →","catalog.chooseLevel":"Choose {level}","catalog.collectionNote":"Written components only, check {readme} for Listening.","catalog.coverAlt":"{level} {sitting} PDF cover","catalog.empty":"No available written papers.","catalog.explore":"Explore {level} ↗","catalog.githubPrincipal":"Open GitHub principal source ↗","catalog.homeTitle":"Choose your level · astraJLPT","catalog.kanjiHint":"Authored kanji occurrences covered by original or restored ruby / all authored kanji occurrences × 100 (report coverage definition). Image text and generated examples are excluded.","catalog.newest":"Newest first","catalog.newestNote":"Ordered from newest to oldest.","catalog.noPapers":"No available written papers","catalog.official":"Official Download ↗","catalog.officialMirrorHint":"The JLPT website is PWNED lol, when they're back up this will hyperlink them","catalog.oldLevel":"Old {level}","catalog.oldNote":"The old 級-level system, different from the modern N-levels.","catalog.oldScope":"{years} historical collection","catalog.older":"The older chapters","catalog.olderDescription":"Written papers from the old test, with separate 1級, 2級, 3級 and 4級 collections. These levels are distinct from modern N1–N5.","catalog.oldest":"Oldest first","catalog.oldestNote":"Ordered from oldest to newest.","catalog.paperCount":"{count} written papers","catalog.partPdf":"{section} PDF ↗","catalog.partial":"Partial paper","catalog.principal":"Open principal source ↗","catalog.principalPdfs":"Principal source PDFs","catalog.principalSection":"Principal source","catalog.readme":"GitHub README","catalog.recommended":"Recommended first","catalog.recommendedNote":"Ordered with higher quality papers presented first.","catalog.restored":"restored rubi: {count}","catalog.restoredHint":"Added ruby groups in the selected release","catalog.rubiHint":"Original source/editorial ruby groups","catalog.sample":"Official sample","catalog.scope":"{years} collection","catalog.sort":"Sort by:","catalog.sourceTitle":"Principal sources · {paper} · astraJLPT","catalog.start":"Start paper →","catalog.tabTitle":"{level} papers · astraJLPT","catalog.unassessed":"Unassessed","catalog.uncertainty":"Uncertainty index: {value}","catalog.workbookParts":"This workbook has separate written-section PDFs.","catalog.written":"WRITTEN COLLECTION","coverage.grammarReading":"Grammar/Reading","coverage.grammarReadingLower":"grammar/reading","coverage.missingBySection":"{section} ({count} missing) — {questions}.","coverage.missingOne":"WARNING: {count} {section} question missing ({questions}).","coverage.missingOther":"WARNING: {count} {section} questions missing ({questions}).","coverage.missingTotal":"WARNING: {count} questions missing.","coverage.noReading":"No playable cloze or reading-comprehension questions.","coverage.number":"Q{number}","coverage.officialOmission":"WARNING: Official Download does not have {references}.","coverage.partialSummary":"{count} of {total} questions available · {domains}","coverage.questions":"Q{numbers}","coverage.range":"Q{first}–{last}","coverage.sectionQuestions":"{section} {questions}","coverage.showMissing":"Show missing question numbers","coverage.summary":"{count} questions · {domains}","coverage.vocabulary":"Vocabulary","coverage.vocabularyLower":"vocabulary","export.action":"Export to LLM","export.afterPreview":"{ … } → Prompt","export.beforePreview":"Prompt → { … }","export.beginning":"beginning","export.confirmPaper":"Replace this paper’s prompt with the one saved in Settings? Your saved prompt stays the same.","export.confirmWebsite":"Reset the prompt for all papers with the default prompt supplied by this website? This will replace your prompt in settings. This action cannot be undone.","export.confirmWebsitePaper":"Reset the prompt for all papers with the default prompt supplied by this website? This will replace your prompt in settings and in this paper. This action cannot be undone.","export.copied":"Copied to clipboard","export.copyArea":"Export text","export.copyHelp":"Clipboard access is unavailable. Copy the selected text.","export.copyTitle":"Copy your export","export.defaultPrompt":"I’ve finished {unit_name}. For each question marked wrong, give the question number, my choice, and the correct answer. In one or two sentences, point to the Japanese word, grammar pattern, or passage detail that explains why the correct answer fits and what rules out my choice.","export.discard":"close without saving","export.end":"end","export.firstTryNotRecorded":"The original first-try choice was not recorded.","export.full":"full","export.globalHelp":"Save a starting prompt for all papers. {unit_name} inserts the paper title. Leave the prompt blank to copy JSON only.","export.loadError":"Could not load this paper’s export text. Try Export to LLM again.","export.paperHelp":"Edits last until you reload or leave this paper. To change the starting prompt for future visits, use Settings → LLM.","export.paperPrompt":"Prompt","export.position":"insert location","export.positionHelp":"Choose where the prompt appears in the copied text.","export.prompt":"prompt","export.resetError":"Could not reset the website prompt. Check browser storage and try again.","export.resetFromSettings":"restore settings prompt","export.resetWebsite":"reset website prompt","export.save":"save settings prompt","export.saveError":"Could not save this prompt. Check browser storage and try again.","export.scope":"export behavior","export.scopeHelp":"use wrong only to save your tokens. full includes correct and unanswered questions.","export.showHelp":"Show an “Export to LLM” button at the bottom of the paper, or in the \"Grade now\" screen if you use exam mode.","export.showPrompt":"Show Export to LLM prompt","export.tab":"LLM","export.unanswered":"unanswered","export.unsaved":"Your prompt has unsaved changes. Close without saving them?","export.wrong":"wrong only","grade.answers":"Answers","grade.close":"Close","grade.gradeNow":"Grade now","grade.method":"Method","grade.paperTitle":"{level} {sitting}","grade.pauseTimer":"Pause timer","grade.resetTimer":"Reset timer","grade.score":"Score","grade.section":"Section","grade.tableCaption":"Scores for the available written sections","grade.timeUp":"Time’s up","grade.timeUpBody":"Your countdown has finished. You can keep answering or adjust the timer.","language.label":"Language","language.loadError":"Could not load this translation. Try again.","language.loading":"Loading translation…","language.useCurrent":"Use {language}","paper.calendarSitting":"{month} {year}","paper.displayTitle":"{level} · {sitting}","paper.grammar":"Grammar","paper.monthDecember":"December","paper.monthJuly":"July","paper.officialSample":"{year} official sample","paper.practiceSet":"Exam {years} · Workbook","paper.publicationSitting":"{year} · {publication}","paper.reading":"Reading","paper.workbook":"Official Practice Workbook Vol. {volume}","paper.workbookFirst":"Official Practice Workbook","paperNote.N3_07_2026":"Partial practice: six vocabulary and fourteen grammar questions, plus one recovered worked example. No recovered reading passages. Original numbering gaps and uncertainty retained.","paperNote.N3_12_2026":"Partial practice. Five vocabulary prompts reconstructed from Chinese explanations and five grammar items from worked rows. No reading passages or worked example recovered. Numbering gaps preserved.","paperNote.N3_2000":"You can answer 100 questions, including all 50 in the reading/grammar section. Vocabulary questions 21, 22, 23, 25 and 31 are missing.","paperNote.N3_2002":"Partial practice paper: 98 available scored questions. Original vocabulary questions 22, 24, 26, 28, 30, 33, 35 are omitted because their original answer distinctions are unrecovered. Original numbering and all recovered contexts are retained. Separately, 6 original worked examples are missing; they are not scored-question omissions. Original covers are unavailable.","paperNote.N3_2006":"Partial practice paper: 102 available questions (52 vocabulary, 50 reading/grammar) of 105 expected. Vocabulary original 21, 26, 27 omitted because the correct kanji form repeats identically and original choice distinctions are unrecovered. No renumbering. Reading 48–50 are provisionally recovered secondary text.","paperNote.N4_12_2009":"Partial practice: 30 vocabulary and 47 reading/grammar questions, with three surviving worked examples. Vocabulary questions 11–15, 33–35 and 39–40 are missing. Two opening instructions are provisional; the original opening examples are unrecovered. Original numbering is retained.","paperNote.N4_2000":"Partial practice paper: 86 available scored questions. Original vocabulary question 21 is omitted because its original answer distinctions are unrecovered. Original numbering and all recovered contexts are retained. All five recovered worked examples are retained. Original covers are unavailable.","paperNote.N4_2002":"Partial practice paper: 83 available scored questions. Original vocabulary questions 19, 22, 23, 24 are omitted because their original answer distinctions are unrecovered. Original numbering and all recovered contexts are retained. Separately, 5 original worked examples are missing; they are not scored-question omissions. Original covers are unavailable.","paperNote.N4_2006":"Partial practice paper: 86 usable questions (39 vocabulary, 47 reading/grammar) of 87 expected. Original vocabulary 24 omitted because choices 3 and 4 both read 来年; no original choice distinctions/order recovered. All retained question numbers are unchanged.","practice.adjusted":"Adjusted practice estimate","practice.allow":"allow","practice.allowPreview":"click again to unclick","practice.autoSpoil":"auto-spoil","practice.autoSpoilHelp":"(Not recommended) shows the correct answer even when you choose the wrong answer. you shouldn't use this; just try again if you get a question wrong.","practice.cancel":"Cancel","practice.cancelLower":"cancel","practice.clear":"Clear","practice.clearAnswers":"Clear answers","practice.clearConfirm":"Clear this paper's answers and practice counts?","practice.clearImmediately":"clear or spoil immediately","practice.confirm":"are you sure?","practice.correct":"{count} correct","practice.countFrom":"from {time}","practice.countUp":"The timer is still counting up.","practice.countdown":"The timer is still running down.","practice.disable":"disable","practice.disablePreview":"don't allow unclick","practice.dont":"don't","practice.elapsed":"Elapsed time: {time}","practice.frozen":"Timer frozen","practice.frozenDescription":"You have attempted every question in the paper, your timer has been frozen.","practice.frozenExam":"Real time is still running until the moment you click Grade now.","practice.frozenLabel":"{timeDescription} (frozen)","practice.hideGrade":"Hide grade","practice.historical":"Historical scores use vocabulary /100 and reading + grammar /200.","practice.invalidLimit":"Enter hours:minutes:seconds with a time limit greater than zero.","practice.invalidTime":"Enter hours:minutes:seconds.","practice.limitRestored":"Exam time limit restored.","practice.limitUpdated":"Time limit updated.","practice.linear":"Simple linear","practice.linearHelp":"Simple linear: correct answers ÷ scored questions × the section maximum.","practice.notRecorded":"Not recorded","practice.overtime":"Time used is still being recorded in overtime.","practice.paperLimit":"paper limit","practice.partial":"This paper is partial. Only available questions are scored.","practice.pauseLabel":"pause timer","practice.paused":"The timer is paused.","practice.pausedLabel":"{timeDescription} (paused)","practice.realTime":"Real time: {time}","practice.realTimeHelp":"Real time: snapshots when you click Grade now.","practice.remaining":"Time remaining: {time}","practice.resetCountDown":"this will reset the timer back to the time limit for this paper. your elapsed time will reset to 0.","practice.resetCountUp":"this will reset your elapsed time to 0.","practice.resetImmediately":"immediately ↺ reset","practice.resetPreview":"reset","practice.resume":"resume","practice.resumeLabel":"resume timer","practice.showWarning":"display warning first","practice.skipWarning":"Don't show warning again","practice.spoil":"spoil","practice.spoilAll":"spoil all","practice.spoilAllHelp":"(Not recommended) crRAshiNg oUT? no problem! why solve the exam if you can get it to automatically fill in all the correct answers for you!","practice.spoilConfirm":"this will automatically fill all the correct answers for you!","practice.subtotal":"Subtotal: {subtotal}","practice.subtotalWithGrades":"Subtotal: {subtotal}  ( {grades} )","practice.tables":"Original point-allocation tables ↗","practice.timeUpdated":"Current time updated.","practice.timeUsed":"Time used: {time}","practice.timeUsedHelp":"Time used: stops when you attempted the last question.","practice.timerReset":"Timer reset.","practice.tryAgain":"⟶ try again","practice.unanswered":"{count} unanswered","practice.unavailable":"Unavailable","practice.unclick":"unclick answer","practice.unclickHelp":"Clear an answer to leave the question unanswered and reset its first try.","practice.verified":"Verified historical weights","practice.warnClear":"clear/spoil warning","practice.warnClearHelp":"Shows the \"are you sure?\" screen when you click Clear answers or spoil all.","practice.warnReset":"↺ reset warning","practice.warnResetHelp":"Shows the \"are you sure?\" screen when you click ↺ reset timer","practice.warnResetName":"reset warning","practice.warnUnansweredOne":"Warning: {count} unanswered question. {status}","practice.warnUnansweredOther":"Warning: {count} unanswered questions. {status}","practice.weightedHelp":"Weighted sections use the original question weights for the scored questions, normalized to the section maximum and rounded to the nearest whole number.","practice.wrong":"{count} wrong","practice.zero":"The countdown has reached zero.","reader.answerCleared":"Answer cleared.","reader.answered":"Answered {answered}/{total}","reader.colorOverride":"Custom colors override the selected text color source.","reader.correct":"Correct","reader.correctAnnouncement":"Correct.","reader.customColorOne":"{theme} · {count} custom setting","reader.customColorOther":"{theme} · {count} custom settings","reader.decisionDiagram":"Decision diagram","reader.developerMode":"Developer mode","reader.firstTry":"First try {correct}/{total}","reader.fit":"fit","reader.hideFurigana":"Hide furigana","reader.incorrect":"Incorrect; try again","reader.marked":"Answer selected. Options {first} and {second} are marked.","reader.noRubi":"no rubi","reader.originalColors":"{theme} · Original colors","reader.originalSpellingForWord":"Unaltered original spelling choice {option} for {word}","reader.pdf":"PDF ↗","reader.percentHint":"Enter a percentage; press Enter or leave the field to apply.","reader.printedKanjiGlyph":"printed kanji glyph, question {question}, choice {option}","reader.printedOrthographicGlyph":"{item} option {option} printed orthographic glyph","reader.printedSpelling":"Printed spelling choice {question}-{option}","reader.progressCorrect":"{score} correct","reader.progressDetail":"{progress} · {detail}","reader.progressHidden":"{score} grade hidden","reader.progressWord":"correct","reader.reload":"Reload paper","reader.reveal":"Incorrect. The correct answer is {answer}.","reader.review":"Review","reader.ruledVerticalLetter":"Ruled vertical letter","reader.screen":"screen","reader.screenLayout":"screen layout","reader.selected":"Answer selected.","reader.showFurigana":"Show furigana","reader.skip":"Skip to content","reader.sourceOrthographyGlyph":"source orthography glyph Q{question} option {option}","reader.starOrder":"STAR answer order","reader.starUnderReview":"Full STAR order under review.","reader.subjects":"Jump to subject","reader.tabTitle":"{level} · {sitting} · astraJLPT","reader.tabTitleNoRubi":"{level} · {sitting} · no rubi · astraJLPT","reader.table":"Table","reader.textPercent":"Text size percentage","reader.toggleDeveloper":"Toggle developer mode and older chapters","reader.top":"top","reader.topHint":"Return to top","reader.versionMismatch":"This paper and its answer data are from different versions. Reload before answering.","reader.verticalPassage":"Vertical passage","reader.verticalPassageWithDiagram":"Vertical passage with diagram","reader.workedExample":"Worked answer example","reader.wrongAnnouncement":"Incorrect. Try again.","reader.zoomPercent":"Paper zoom percentage","reader.zoomValue":"{percent}% of {layout}","reader.zoomValueAuto":"Auto, {percent}% of {layout}","reader.zoomValueFit":"{percent}% of {layout}, fit to screen width","redirect.continue":"Continue to the current unit","redirect.message":"This reader or review has moved.","redirect.title":"Moved · astraJLPT","settings.appearance.allPalettes":"all {count} Monkeytype palettes","settings.appearance.auto":"auto","settings.appearance.autoChoosesTheMoreReadablePalette":"Auto chooses the more readable palette color. Choose sub or text to set it yourself; answer colors adapt.","settings.appearance.findAPalette":"find a palette","settings.appearance.monkeytypeReadingTextColor":"Monkeytype reading text color","settings.appearance.readingTextColor":"reading text color","settings.appearance.searchThemes":"search themes","settings.appearance.sub":"sub","settings.appearance.text":"text","settings.appearance.theme":"theme","settings.appearance.threeRandomPicks":"three random picks","settings.behavior.answerMode":"answer mode","settings.behavior.autoGrade":"auto-grade","settings.behavior.autoGradeImmediatelyShowsWhetherYour":"auto-grade immediately shows whether your answer is correct or wrong. exam mode hides them and you can check your answers with “Grade now”.","settings.behavior.examMode":"exam mode","settings.behavior.hide":"hide","settings.behavior.keepTheOrderHidden":"keep the order hidden","settings.behavior.show":"show","settings.behavior.showTheFullOrderWhenYou":"Show the full order when you choose the correct answer or auto-spoil reveals it.","settings.behavior.starBehavior":"STAR behavior","settings.browser.dangerZoneRememberThisBrowser":"(danger zone) remember this browser","settings.browser.developerMode":"developer mode","settings.browser.forgetAllSavedData":"forget all saved data","settings.browser.hideDeveloperTools":"hide developer tools","settings.browser.resetSettings":"reset settings","settings.browser.saveSettingsAnswersTimersAndPosition":"save settings, answers, timers and position","settings.browser.savingIsOnByDefaultNo":"Saving is on by default. No account required.","settings.marking.answerMarking":"answer marking","settings.marking.bold":"bold","settings.marking.cell":"cell","settings.marking.circle":"circle","settings.marking.circleCorrectQuestions":"circle correct questions","settings.marking.cross":"cross","settings.marking.crossWrongQuestions":"cross wrong questions","settings.marking.fill":"fill","settings.marking.flame":"flame","settings.marking.greatFlame":"great flame","settings.marking.hide":"hide","settings.marking.hollowCell":"hollow cell","settings.marking.hollowRoundedCell":"hollow rounded cell","settings.marking.margin":"margin","settings.marking.neon":"neon","settings.marking.number":"number","settings.marking.putACircleOnTheQuestion":"Put a circle on the question number boxes for questions with a correct answer.","settings.marking.putACrossOnTheQuestion":"Put a cross on the question number boxes for questions with a wrong answer.","settings.marking.roundedCell":"rounded cell","settings.marking.roundedFill":"rounded fill","settings.panel.behavior":"behavior","settings.panel.browser":"browser","settings.panel.closeSettings":"Close settings","settings.panel.marking":"marking","settings.panel.openSettings":"Open settings","settings.panel.panelHeading":"settings","settings.panel.paper":"paper","settings.panel.settings":"Settings","settings.panel.settingsCategories":"Settings categories","settings.panel.theme":"theme","settings.panel.timer":"timer","settings.reading.100MatchesThePdfSpacingAdjusting":"100% matches the PDF spacing. Adjusting either slider creates custom spacing.","settings.reading.100UsesThePdfSType":"100% uses the PDF’s type size. Auto uses larger text on narrow screens and returns to 100% as space allows. Changing text size reflows words, independently of paper zoom.","settings.reading.adjustLineSpacingAndGapsBetween":"Adjust line spacing and gaps between blocks.","settings.reading.auto":"auto","settings.reading.autoAdaptsToYourScreenEnlarging":"Auto adapts to your screen, enlarging up to 140%. Adjusting its slider uses spare side margins before scrolling becomes necessary. Choose 100% for the PDF’s fixed A4 size, or fit width to fit A4 to your screen.","settings.reading.autoValue":"Auto","settings.reading.blockGaps":"block gaps","settings.reading.compact":"compact","settings.reading.displayFurigana":"display furigana","settings.reading.fineSpacingAdjustments":"fine spacing adjustments","settings.reading.fitWidth":"fit width","settings.reading.fitWidthValue":"Fit width","settings.reading.hide":"hide","settings.reading.lineSpacing":"line spacing","settings.reading.originalPdf":"original PDF","settings.reading.paperBorder":"paper border","settings.reading.paperZoom":"paper zoom","settings.reading.setFuriganaWithTheArrowKeys":"Set furigana with the arrow keys","settings.reading.show":"show","settings.reading.showAnOutlineAroundThePaper":"Show an outline around the paper.","settings.reading.showPaperBorder":"show paper border","settings.reading.spacing":"spacing","settings.reading.spacingPreview":"{line}% line · {gap}% gap","settings.reading.standard":"standard","settings.reading.textSize":"text size","settings.timer.adjustTimer":"adjust timer","settings.timer.applyLimit":"apply limit","settings.timer.applyTime":"apply time","settings.timer.bannerControls":"banner controls","settings.timer.countDown":"count down","settings.timer.countDownFromTheTimeLimit":"Count down from the time limit or count up from zero. Switching preserves your elapsed time.","settings.timer.countUp":"count up","settings.timer.currentTime":"current time","settings.timer.disabled":"disabled","settings.timer.enabled":"enabled","settings.timer.enterHoursMinutesSeconds":"Enter hours:minutes:seconds.","settings.timer.hide":"hide","settings.timer.pause":"pause","settings.timer.resetTimer":"reset timer","settings.timer.setAShorterChallengeOrAdjust":"Set a shorter challenge or adjust your current time.","settings.timer.show":"show","settings.timer.showPauseResumeAndResetBeside":"Show pause/resume and reset beside the timer.","settings.timer.showThePaperTimerTimeUsed":"Show the paper timer. Time used is recorded even when the timer is hidden.","settings.timer.timeLimit":"time limit","settings.timer.timer":"timer","settings.timer.timerBehavior":"timer behavior","settings.timer.useExamLimit":"use exam limit","theme.appliesToCorrectWrongAndGradeless":"Applies to correct, wrong and gradeless answers.","theme.background":"background","theme.buttonsControls":"buttons & controls","theme.cellFill":"cell fill","theme.chooseASwatchOrEnterHex":"Choose a swatch or enter hex. Transparent borders accept #RRGGBBAA. Reset restores the theme color.","theme.colors":"colors","theme.correct":"correct","theme.correctTextNumbers":"correct text & numbers","theme.customize":"Customize theme colors","theme.fillOpacity":"fill opacity","theme.fillStyle":"fill style","theme.gradelessAnswer":"gradeless answer","theme.hex":"{color} hex","theme.interfaceAccent":"interface accent","theme.moreColors":"more colors","theme.opacity":"opacity","theme.opacityName":"{color} opacity","theme.paperOutline":"paper outline","theme.readingText":"reading text","theme.reset":"reset","theme.resetColor":"Reset {color}","theme.resetOpacity":"Reset {color} opacity","theme.resetThis":"Reset this theme","theme.secondaryText":"secondary text","theme.softDividers":"soft dividers","theme.strongBorders":"strong borders","theme.swatch":"{color} swatch","theme.wordmarkJlpt":"wordmark · JLPT","theme.wrong":"wrong"},"optional":{"reader.firstTryShort":"reader.firstTry"}};
+/* Shared interface language. Only the registry and English are part of the bundle. */
+globalThis.AstraLocale = (() => {
+  'use strict';
+  const {languages,english,optional={}}=globalThis.AstraMessages;
+  const known=code=>typeof code==='string' && Object.hasOwn(languages,code);
+  const direction=code=>languages[code].dir||'ltr';
+  // Accept Arabic-Indic and extended Arabic-Indic input with any interface language.
+  // The low four bits are the digit in both ranges. A pasted percent may include U+061C.
+  function normalizeNumber(value){
+    return value.replace(/[٠-٩۰-۹]/g,digit=>digit.charCodeAt(0)&15)
+      .replace(/٫/g,'.').replace(/٪\u061c?$/,'%');
+  }
+  let active='en', messages=english;
+  const t=(key,values={})=>{
+    const template=messages[key]??english[key];
+    if(template===undefined&&Object.hasOwn(optional,key))return '';
+    if(template===undefined)throw new Error('Unknown translation key '+key);
+    // A literal {unit_name} in a prompt or its help belongs to the export editor.
+    return template.replace(/\{(\w+)\}/g,(token,name)=>Object.hasOwn(values,name)?values[name]:token);
+  };
+  function validate(data){
+    if(!data || typeof data!=='object' || Array.isArray(data))throw new Error('Invalid dictionary');
+    const valid=Object.create(null);
+    const tokens=value=>(value.match(/\{\w+\}|[{}]/g)||[]).sort().join();
+    for(const [key,value] of Object.entries(data)){
+      const source=Object.hasOwn(optional,key)?optional[key]:key;
+      if(Object.hasOwn(english,source) && typeof value==='string' && value.trim() && tokens(value)===tokens(english[source]))valid[key]=value;
+    }
+    if(!Object.keys(valid).length)throw new Error('Empty dictionary');
+    return valid;
+  }
+
+  // Keep the original text nodes, input controls, inline samples and event handlers.
+  // Bind only known interface elements, never arbitrary examination text or records.
+  const bindings=[];
+  function bind(node,key,attr){
+    if(!node)return;
+    const get=typeof key==='function'?key:()=>t(key);
+    if(attr){
+      bindings.push(()=>node.setAttribute(attr,get()));
+      return;
+    }
+    const text=node.nodeType===Node.TEXT_NODE?node:[...node.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.data.trim());
+    if(!text)return;
+    const prefix=text.data.match(/^\s*/)[0],suffix=text.data.match(/\s*$/)[0];
+    bindings.push(()=>{text.data=prefix+get()+suffix;});
+  }
+  function all(selector,key,attr,root=document){
+    for(const node of root.querySelectorAll(selector))bind(node,key,attr);
+  }
+  function group(root,prefix,map){
+    if(!root)return;
+    for(const [name,selector] of Object.entries(map))all(selector,prefix+'.'+name,null,root);
+  }
+  // Keep dictionaries plain text. Only the existing markup in these two settings
+  // supplies tags and colors. A translator can reorder the words or omit a term.
+  const coloredWords={
+    'unclick-click':{id:'klik',vi:'click','zh-Hans':'点','zh-Hant':'點',ar:'اضغط'},
+    'unclick-clear':{id:'unclick',vi:'bỏ chọn','zh-Hans':'取消选择','zh-Hant':'取消選取',ar:'لإلغاء الاختيار'},
+    'score-wrong':{id:'salah',vi:'sai','zh-Hans':'错题','zh-Hant':'錯題',ar:'الأخطاء'},
+    'score-correct':{id:'benar',vi:'đúng','zh-Hans':'答对','zh-Hant':'答對',ar:'الصحيحة'}
+  };
+  function bindColored(node,key){
+    if(!node)return;
+    const original=[...node.childNodes],marks=[...node.children];
+    bindings.push(()=>{
+      if(active==='en'||!Object.hasOwn(messages,key)){
+        node.replaceChildren(...original);
+        return;
+      }
+      const text=t(key),matches=[];
+      for(const mark of marks){
+        const word=mark.className==='score-unanswered'?t('export.unanswered'):coloredWords[mark.className]?.[active];
+        if(!word)continue;
+        const index=text.indexOf(word);
+        if(index>=0&&index===text.lastIndexOf(word))matches.push({index,word,mark});
+      }
+      const parts=[];
+      let offset=0;
+      for(const {index,word,mark} of matches.sort((a,b)=>a.index-b.index)){
+        if(index<offset)continue;
+        const span=mark.cloneNode(false);
+        span.textContent=word;
+        parts.push(text.slice(offset,index),span);
+        offset=index+word.length;
+      }
+      node.replaceChildren(...parts,text.slice(offset));
+    });
+  }
+  function bindSettings(){
+    const panel=document.querySelector('#settings');
+    if(!panel)return;
+    const section=name=>panel.querySelector('[data-settings="'+name+'"]');
+    const nameOf=value=>value.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());
+    function row(selector,prefix,heading,help,labels={}){
+      const root=panel.querySelector(selector)?.closest('.setting-row');
+      if(!root)return;
+      const key=slug=>slug.includes('.')?slug:prefix+'.'+slug;
+      if(heading){
+        bind(root.querySelector('h3'),key(heading));
+        all('.segmented[aria-label]',key(heading),'aria-label',root);
+      }
+      if(help)bind(root.querySelector('p'),key(help));
+      for(const input of root.querySelectorAll('input[type=radio]')){
+        bind(input.nextElementSibling,key(labels[input.value]||nameOf(input.value)));
+      }
+    }
+    all('#settings>summary','settings.panel.openSettings','aria-label');
+    all('#settings>summary','settings.panel.settings','title');
+    all('#close-settings','settings.panel.closeSettings','aria-label');
+    all('.settings-tabs','settings.panel.settingsCategories','aria-label');
+    all('.settings-label-text,.settings-title h2','settings.panel.panelHeading');
+    for(const input of panel.querySelectorAll('[name=settings-view]')){
+      const tab={reading:'paper',appearance:'theme'}[input.value]||input.value;
+      bind(input.nextElementSibling,tab==='llm'?'export.tab':'settings.panel.'+tab);
+    }
+    group(section('appearance'),'settings.appearance',{
+      theme:'.theme-picker .setting-heading h3',threeRandomPicks:'.settings-label',findAPalette:'.theme-search',
+      readingTextColor:'#monkeytype-text-source h3',autoChoosesTheMoreReadablePalette:'#monkeytype-text-source p:first-of-type'
+    });
+    all('.theme-picker details>summary',()=>t('settings.appearance.allPalettes',{count:AstraThemes.monkeytype.length}));
+    all('#theme-search','settings.appearance.searchThemes','placeholder');
+    all('#monkeytype-text-source .segmented','settings.appearance.monkeytypeReadingTextColor','aria-label');
+    for(const input of panel.querySelectorAll('[name=text-source]'))bind(input.nextElementSibling,'settings.appearance.'+input.value);
+    group(section('appearance'),'theme',{
+      colors:'.color-editor-heading h3',reset:'#reset-theme-colors',chooseASwatchOrEnterHex:'#color-format-help',
+      moreColors:'.advanced-colors>summary',fillOpacity:'.fill-opacity-controls h4',
+      appliesToCorrectWrongAndGradeless:'.fill-opacity-controls p',opacity:'.color-opacity'
+    });
+    all('.theme-editor','theme.customize','aria-label');
+    all('#reset-theme-colors','theme.resetThis','aria-label');
+    const colors={bg:'background',text:'readingText',muted:'secondaryText',accent:'interfaceAccent',
+      correct:'correct',wrong:'wrong',neutral:'gradelessAnswer',raised:'buttonsControls',
+      'correct-ink':'correctTextNumbers',edge:'paperOutline','edge-soft':'softDividers',
+      'edge-strong':'strongBorders','logo-secondary':'wordmarkJlpt','cell-fill':'cellFill',fill:'fillStyle'};
+    for(const control of panel.querySelectorAll('.color-row,.fill-opacity-row')){
+      const id=control.dataset.colorRow||control.querySelector('[data-fill-opacity]').dataset.fillOpacity;
+      const key='theme.'+colors[id];
+      bind(control.querySelector('label'),key);
+      for(const [attr,role] of Object.entries({'color-hex':'hex','color-swatch':'swatch','color-alpha':'opacityName',
+          'fill-opacity':'opacityName','color-reset':'resetColor','fill-reset':'resetOpacity'})){
+        const target=control.querySelector('[data-'+attr+']');
+        const label=()=>t('theme.'+role,{color:t(key)});
+        bind(target,label,'aria-label');
+        if(target?.hasAttribute('title'))bind(target,label,'title');
+      }
+    }
+    const reading='settings.reading';
+    row('#rubi-heading',reading,null,'displayFurigana');
+    row('#text-size',reading,'textSize','100UsesThePdfSType');
+    row('#paper-zoom',reading,'paperZoom','autoAdaptsToYourScreenEnlarging');
+    row('#visible-paper',reading,'paperBorder','showAnOutlineAroundThePaper');
+    row('[name=spacing]',reading,'spacing','adjustLineSpacingAndGapsBetween',{original:'originalPdf'});
+    group(section('reading'),reading,{
+      textSize:'label[for=text-size]',paperZoom:'label[for=paper-zoom]',auto:'#auto-text,[data-zoom=auto]',
+      fitWidth:'[data-zoom=fit]',showPaperBorder:'label:has(#visible-paper)',fineSpacingAdjustments:'.fine-adjustment>summary',
+      '100MatchesThePdfSpacingAdjusting':'.fine-adjustment>p',lineSpacing:'label:has(#line-adjust)',blockGaps:'label:has(#block-adjust)'
+    });
+    for(const input of panel.querySelectorAll('[name=spacing]')){
+      const sample=input.nextElementSibling.querySelector('small');
+      const [line,gap]=sample.textContent.match(/\d+/g);
+      bind(sample,()=>t('settings.reading.spacingPreview',{line,gap}));
+    }
+    all('#rubi-show','reader.showFurigana','aria-label');
+    all('#rubi-hide','reader.hideFurigana','aria-label');
+    all('#text-percent','reader.textPercent','aria-label');
+    all('#zoom-percent','reader.zoomPercent','aria-label');
+    all('#zoom-percent,#text-percent','reader.percentHint','title');
+    row('[name=auto-grade]','settings.behavior','answerMode','autoGradeImmediatelyShowsWhetherYour',{show:'autoGrade',hide:'examMode'});
+    row('#show-star-order','settings.behavior','starBehavior','showTheFullOrderWhenYou');
+    all('[name=star-behavior][value=show]+span small:not(.star-sample)','settings.behavior.showTheFullOrderWhenYou');
+    all('[name=star-behavior][value=hide]+span small','settings.behavior.keepTheOrderHidden');
+    all('.grade-button.sample-button:not(.llm-export-button)','grade.gradeNow');
+    row('[name=unclick-answer]','practice','unclick','unclickHelp');
+    all('[name=unclick-answer][value=disable]+span small','practice.disablePreview');
+    bindColored(panel.querySelector('[name=unclick-answer][value=allow]+span small'),'practice.allowPreview');
+    for(const [name,label] of [['auto-spoil','autoSpoil'],['spoil-all','spoilAll']])
+      row('[name='+name+']','practice',label,label+'Help',{yes:'spoil',no:'dont'});
+    all('[name=auto-spoil][value=no]+span small','practice.tryAgain');
+    all('.paper-button-sample,[data-paper-action=spoil]','practice.spoilAll');
+    all('#clear-answers,[data-paper-action=clear]','practice.clearAnswers');
+    row('[name=circle-correct]','settings.marking','circleCorrectQuestions','putACircleOnTheQuestion');
+    row('[name=cross-wrong]','settings.marking','crossWrongQuestions','putACrossOnTheQuestion');
+    all('.marking-heading h3','settings.marking.answerMarking');
+    for(const choice of panel.querySelectorAll('.mark-choice'))bind(choice.querySelector('.mark-name'),'settings.marking.'+nameOf(choice.dataset.marking));
+    const timer='settings.timer';
+    row('[name=timer-enabled]',timer,'timer','showThePaperTimerTimeUsed',{yes:'enabled',no:'disabled'});
+    row('[name=timer-controls]',timer,'bannerControls','showPauseResumeAndResetBeside');
+    row('[name=timer-direction]',timer,'timerBehavior','countDownFromTheTimeLimit',{up:'countUp',down:'countDown'});
+    row('.timer-adjust',timer,'adjustTimer','setAShorterChallengeOrAdjust');
+    group(section('timer'),timer,{timeLimit:'[for=timer-limit]',currentTime:'[for=timer-current]',
+      enterHoursMinutesSeconds:'#timer-format-help',applyLimit:'#timer-limit-form button',applyTime:'#timer-current-form button',
+      useExamLimit:'[data-timer-action=exam]',pause:'.timer-controls-preview b:first-child'});
+    for(const [name,heading,off] of [['timer-reset-warning','warnReset','resetImmediately'],['clear-spoil-warning','warnClear','clearImmediately']]){
+      row('[name='+name+']',timer,'practice.'+heading,'practice.'+heading+'Help');
+      all('[name='+name+'][value=show]+span small','practice.showWarning');
+      all('[name='+name+'][value=hide]+span small','practice.'+off);
+    }
+    bind(panel.querySelector('[name=timer-reset-warning]')?.closest('.segmented'),'practice.warnResetName','aria-label');
+    all('.timer-controls-preview b:last-child','practice.resetPreview');
+    for(const preview of panel.querySelectorAll('.clock-preview')){
+      if(preview.textContent===english['practice.paperLimit'])bind(preview,'practice.paperLimit');
+    }
+    all('[data-timer-action=reset] .timer-action-label,#confirm-timer-reset','settings.timer.resetTimer');
+    for(const attr of ['title','aria-label'])all('[data-timer-action=reset]','grade.resetTimer',attr);
+    row('#remember','settings.browser','dangerZoneRememberThisBrowser',null);
+    group(section('browser'),'settings.browser',{
+      saveSettingsAnswersTimersAndPosition:'label:has(#remember)',resetSettings:'#reset-preferences',
+      forgetAllSavedData:'#forget',developerMode:'.developer-settings h3',hideDeveloperTools:'#disable-dev'
+    });
+    const explanation=panel.querySelector('.developer-settings p');
+    if(explanation)explanation.lang='en';
+    all('.practice-confirm h2','practice.confirm');
+    all('.practice-confirm .warning-cancel:not(#cancel-paper-action)','practice.cancelLower');
+    all('.reset-warning-choice','practice.skipWarning');
+    all('#reset-preferences-dialog .warning-confirm','settings.browser.resetSettings');
+    all('#reset-preferences-dialog p','browser.resetConfirm');
+    all('#forget-dialog .warning-confirm','settings.browser.forgetAllSavedData');
+    all('#forget-dialog p','browser.forgetConfirm');
+  }
+
+  function bindExport(){
+    function choices(name,label,help,labels,previews={}){
+      const inputs=document.querySelectorAll('[name=llm-'+name+']');
+      const row=inputs[0]?.closest('.setting-row');
+      if(!row)return;
+      bind(row.querySelector('h3'),'export.'+label);
+      bind(row.querySelector('.segmented'),'export.'+label,'aria-label');
+      const paragraph=row.querySelector('p');
+      if(name==='scope')bindColored(paragraph,'export.'+help);
+      else bind(paragraph,'export.'+help);
+      for(const input of inputs){
+        const value=labels[input.value]||'export.'+input.value;
+        bind(input.nextElementSibling,value);
+        if(previews[input.value])bind(input.nextElementSibling.querySelector('small'),'export.'+previews[input.value]);
+      }
+    }
+    choices('enabled','tab','showHelp',{yes:'settings.timer.enabled',no:'settings.timer.disabled'});
+    choices('scope','scope','scopeHelp',{});
+    choices('position','position','positionHelp',{},{beginning:'beforePreview',end:'afterPreview'});
+    all('.score-unanswered[title]','export.unanswered','title');
+    group(document,'export',{
+      action:'.llm-export-button',prompt:'[for=llm-default-prompt]',paperPrompt:'[for=llm-paper-prompt]',
+      paperHelp:'#llm-paper-help',globalHelp:'.llm-settings-editor p',save:'#llm-save',saveError:'#llm-save-error',
+      resetFromSettings:'#llm-reset-paper',resetWebsite:'#llm-reset-default,#llm-reset-paper-website',
+      resetError:'#llm-paper-reset-error',showPrompt:'#llm-disclosure summary'
+    });
+  }
+
+  function sitting(value){
+    const plain=value.replace(/\u00a0/g,' ');
+    let m=plain.match(/^(July|December) (\d+)$/);
+    if(m)return t('paper.calendarSitting',{month:t('paper.month'+m[1]),year:m[2]});
+    m=plain.match(/^(\d+) official sample$/);
+    if(m)return t('paper.officialSample',{year:m[1]});
+    m=plain.match(/^Exam (.+) · Workbook$/);
+    if(m)return t('paper.practiceSet',{years:m[1]});
+    m=plain.match(/^(\d+) · Official Practice Workbook(?: Vol\. (\d+))?$/);
+    if(m)return t('paper.publicationSitting',{year:m[1],
+      publication:m[2]?t('paper.workbook',{volume:m[2]}):t('paper.workbookFirst')});
+    return value;
+  }
+  function readerTitle(paper,hide){
+    return t(hide?'reader.tabTitleNoRubi':'reader.tabTitle',{level:paper.level,sitting:sitting(paper.sitting)});
+  }
+  function section(value,lower=false){
+    const key={vocabulary:'coverage.vocabulary','grammar/reading':'coverage.grammarReading',
+      grammar:'paper.grammar',reading:'paper.reading'}[value.toLowerCase()];
+    return key?t(key+(lower?'Lower':'')):value;
+  }
+  const joinList=items=>items.join(active==='ar'?'، ':active.startsWith('zh-')?'、':', ');
+  function numbers(list){
+    return joinList(list.split(', ').map(part=>{
+      const [first,last]=part.slice(1).split('–');
+      return last?t('coverage.range',{first,last}):t('coverage.number',{number:first});
+    }));
+  }
+  function bindCoverage(card){
+    const summary=card.querySelector('.scope');
+    const parts=summary?.textContent.match(/^(\d+)(?: of (\d+))? questions(?: available)? · (.+?)(\.?)$/);
+    if(parts){
+      const [,count,total,domains,end]=parts;
+      bind(summary,()=>t(total?'coverage.partialSummary':'coverage.summary',
+        {count,total,domains:joinList(domains.split(', ').map(v=>section(v)))})+(end&&active.startsWith('zh-')?'。':end));
+    }
+    for(const warning of card.querySelectorAll('.catalog-warning strong')){
+      const label=warning.textContent;
+      const missing=label.match(/^WARNING: (\d+) (vocabulary|grammar\/reading) questions? missing \((.+)\)\.$/);
+      const total=label.match(/^WARNING: (\d+) questions missing\.$/);
+      const omitted=label.match(/^WARNING: Official Download does not have (Vocabulary )?Q(.+)\.$/);
+      if(missing)bind(warning,()=>t(missing[1]==='1'?'coverage.missingOne':'coverage.missingOther',
+        {count:missing[1],section:section(missing[2],true),questions:numbers(missing[3])}));
+      if(total){
+        bind(warning,()=>t('coverage.missingTotal',{count:total[1]}));
+        bind(warning.nextSibling,'coverage.noReading');
+      }
+      if(omitted)bind(warning,()=>{
+        const refs=omitted[2].split(', ');
+        const questions=t('coverage.questions',{numbers:active==='vi'?new Intl.ListFormat('vi').format(refs):joinList(refs)});
+        const references=omitted[1]?t('coverage.sectionQuestions',{section:t('coverage.vocabulary'),questions}):questions;
+        return t('coverage.officialOmission',{references});
+      });
+    }
+    for(const item of card.querySelectorAll('.missing-questions li')){
+      const m=item.textContent.match(/^(.+) \((\d+) missing\) — (.+)\.$/);
+      if(m)bind(item,()=>t('coverage.missingBySection',{section:section(m[1]),count:m[2],questions:numbers(m[3])}));
+    }
+  }
+  function bindCatalog(){
+    group(document,'catalog',{
+      choose:'.entrance h1',written:'.entrance-foot>span',
+      older:'#historical h2',olderDescription:'#historical p',allLevels:'.catalog .back-link',
+      sort:'.catalog-sort',recommended:'#catalog-sort [value=recommended]',newest:'#catalog-sort [value=newest]',
+      oldest:'#catalog-sort [value=oldest]',sample:'.metadata .source-name',partial:'.metadata .badge',
+      cases:'a.review',empty:'.empty-state h2',chooseAnother:'.empty-state a',principalPdfs:'.source-page h2',
+      workbookParts:'.source-page>p:not(:has(a))'
+    });
+    if(document.querySelector('.entrance'))bind(document.querySelector('title'),'catalog.homeTitle');
+    const note=document.querySelector('.entrance-foot p'),readme=note?.querySelector('a');
+    if(readme)bindings.push(()=>{
+      const [before,after]=t('catalog.collectionNote').split('{readme}');
+      readme.textContent=t('catalog.readme');
+      note.replaceChildren(before,readme,after);
+    });
+    for(const card of document.querySelectorAll('.level-card')){
+      const level=card.querySelector('.card-label text').textContent;
+      bind(card,()=>t('catalog.chooseLevel',{level}),'aria-label');
+      const caption=card.querySelector('.level-card-caption');
+      // The arrow stays in its own decorative span.
+      bind(caption,()=>t('catalog.explore',{level}).replace(/\s*↗$/,''));
+    }
+    for(const item of document.querySelectorAll('#historical li')){
+      const link=item.querySelector('a'),level=link.textContent.split(' ').pop();
+      const count=item.lastChild.data.match(/\d+/)?.[0];
+      bind(link,()=>t('catalog.oldLevel',{level}));
+      bind(item,()=>'· '+(count?t('catalog.paperCount',{count}):t('catalog.noPapers')));
+    }
+    const heading=document.querySelector('.catalog-heading h1');
+    if(heading){
+      const level=heading.textContent,old=level.startsWith('Old ');
+      const levelName=()=>old?t('catalog.oldLevel',{level:level.slice(4)}):level;
+      bind(heading,levelName);
+      bind(document.querySelector('title'),()=>t('catalog.tabTitle',{level:levelName()}));
+      const scope=document.querySelector('.catalog-heading p'),years=scope.textContent.split(' ')[0];
+      bind(scope,()=>t(old?'catalog.oldScope':'catalog.scope',{years}));
+      if(old)all('.collection-note','catalog.oldNote');
+    }
+    for(const card of document.querySelectorAll('.paper-card')){
+      const image=card.querySelector('.paper-cover img'),title=card.querySelector('h2 a');
+      const cover=image.alt.match(/^((?:Old )?\S+) (.+) PDF cover$/);
+      if(cover){
+        const [,level,date]=cover;
+        bind(image,()=>t('catalog.coverAlt',{level:level.startsWith('Old ')?t('catalog.oldLevel',{level:level.slice(4)}):level,sitting:sitting(date)}),'alt');
+        const sample=!!card.querySelector('.source-name');
+        bind(title,()=>sample?t('paper.displayTitle',{level,sitting:sitting(date)}):sitting(date));
+      }
+      const index=card.querySelector('.metrics span:first-child');
+      if(index){
+        const value=index.textContent.split(': ')[1];
+        bind(index,()=>t('catalog.uncertainty',{value:value==='Unassessed'?t('catalog.unassessed'):value}));
+      }
+      const restored=card.querySelector('[data-ruby-stat=restored]');
+      if(restored){
+        const count=restored.textContent.split(': ')[1];
+        bind(restored,()=>t('catalog.restored',{count}));
+      }
+      bindCoverage(card);
+    }
+    all('.missing-questions summary','coverage.showMissing');
+    for(const [stat,key] of [['original','rubiHint'],['restored','restoredHint'],['kanji-coverage','kanjiHint']])
+      all('[data-ruby-stat="'+stat+'"]','catalog.'+key,'title');
+    const source=document.querySelector('.source-page h1');
+    if(source){
+      const [level,...parts]=source.textContent.split(' · ');
+      const name=()=>t('paper.displayTitle',{level,sitting:sitting(parts.join(' · '))});
+      bind(source,name);
+      bind(document.querySelector('title'),()=>t('catalog.sourceTitle',{paper:name()}));
+      for(const a of document.querySelectorAll('.source-page li a')){
+        const part=a.textContent.split(' PDF')[0];
+        bind(a,()=>t('catalog.partPdf',{section:section(part)}));
+      }
+    }
+    for(const link of document.querySelectorAll('.paper-launch-links a,.paper-nav a,.source-page>a,.source-page>p a')){
+      const label=link.textContent,back=label.match(/^← (.+) papers$/);
+      if(back)bind(link,()=>t('catalog.back',{level:back[1]}));
+      else if(link.hasAttribute('data-rubi-only'))bind(link,'reader.pdf');
+      else if(label===english['reader.review'])bind(link,'reader.review');
+      else for(const key of ['start','official','principal','githubPrincipal','principalSection']){
+        if(label===english['catalog.'+key])bind(link,'catalog.'+key);
+      }
+      if(link.title===english['catalog.officialMirrorHint'])bind(link,'catalog.officialMirrorHint','title');
+    }
+  }
+
+  function bindPaperLabel(node,attr,key,values){
+    // The region name belongs to the interface. Its tables and passages stay Japanese.
+    for(const child of node.children){
+      if(!child.hasAttribute('lang'))child.lang='ja';
+    }
+    const update=()=>{
+      node.lang=Object.hasOwn(messages,key)?active:'en';
+      node.setAttribute(attr,t(key,values));
+    };
+    update();
+    bindings.push(update);
+  }
+  function bindReader(paper){
+    for(const clock of document.querySelectorAll('[name=timer-direction]+span .clock-preview')){
+      const before=clock.previousSibling,after=document.createTextNode('');
+      clock.after(after);
+      bindings.push(()=>{[before.data,after.data]=t('practice.countFrom').split('{time}');});
+    }
+    const date=document.querySelector('.paper-nav .muted')?.nextSibling;
+    if(date)bind(date,()=>sitting(paper.sitting));
+    all('.rendition-label',()=>'· '+t('reader.noRubi'));
+    all('.section-nav','reader.subjects','aria-label');
+    for(const link of document.querySelectorAll('.section-nav a'))link.lang='ja';
+    all('.return-top-label','reader.top');
+    for(const attr of ['title','aria-label'])all('.return-top','reader.topHint',attr);
+    const note=document.querySelector('.coverage-notice'),key='paperNote.'+paper.unit;
+    if(note&&english[key]){
+      note.textContent=english[key];
+      bind(note,key);
+    }
+    all('.paper a[href*="/reviews/"]','catalog.cases');
+    all('.result-correct','reader.correct');
+    all('.result-wrong','reader.incorrect');
+    all('.star-unavailable','reader.starUnderReview');
+    const feedback=document.querySelectorAll('.paper :is(.result-text,.answer-announcement,.star-unavailable,a[href*="/reviews/"])');
+    const labelFeedback=()=>{for(const el of feedback)el.lang=active;};
+    labelFeedback();
+    bindings.push(labelFeedback);
+    all('#time-up-title','grade.timeUp');
+    all('#time-up-dialog p','grade.timeUpBody');
+    all('dialog button[data-dialog-close]:not(.warning-cancel)','grade.close');
+    all('#score-dialog caption','grade.tableCaption');
+    const columns=['section','score','answers','method'];
+    document.querySelectorAll('#score-dialog thead th').forEach((th,i)=>bind(th,'grade.'+columns[i]));
+    const title=document.querySelector('#score-title'),original=[...title.childNodes];
+    // Focusing Close can scroll the results out of view even on the initial English page.
+    document.querySelector('#score-dialog [data-dialog-close]').autofocus=false;
+    title.tabIndex=-1;
+    title.autofocus=true;
+    bindings.push(()=>{
+      if(active==='en')title.replaceChildren(...original);
+      else title.textContent=t('grade.paperTitle',{level:paper.level,sitting:sitting(paper.sitting)});
+    });
+    all('#timer-frozen-title','practice.frozen');
+    // Keep time values live while allowing the translated label to follow the time.
+    for(const [id,key] of [['score-time','timeUsed'],['score-real-time','realTime'],['timer-frozen-time','timeUsed']]){
+      const value=document.getElementById(id);
+      if(!value)continue;
+      const before=value.previousSibling,after=document.createTextNode('');
+      value.after(after);
+      bindings.push(()=>{[before.data,after.data]=t('practice.'+key).split('{time}');});
+    }
+    for(const node of document.querySelectorAll('.paper [aria-label],.paper img[alt]')){
+      const attr=node.hasAttribute('aria-label')?'aria-label':'alt',label=node.getAttribute(attr);
+      const fixed=['starOrder','decisionDiagram','table','verticalPassage','verticalPassageWithDiagram','workedExample','ruledVerticalLetter'];
+      const key=fixed.find(k=>english['reader.'+k]===label);
+      if(key){bindPaperLabel(node,attr,'reader.'+key);continue;}
+      for(const [slug,pattern] of [
+        ['printedSpelling',/^Printed spelling choice (?<question>.+)-(?<option>\d+)$/],
+        ['printedKanjiGlyph',/^printed kanji glyph, question (?<question>\d+), choice (?<option>\d+)$/],
+        ['sourceOrthographyGlyph',/^source orthography glyph Q(?<question>\d+) option (?<option>\d+)$/],
+        ['originalSpellingForWord',/^Unaltered original spelling choice *(?<option>\d+) for *(?<word>.+)$/],
+        ['printedOrthographicGlyph',/^(?<item>\S+) option *(?<option>\d+) printed orthographic glyph$/]
+      ]){
+        const m=label.match(pattern);
+        if(m){
+          bindPaperLabel(node,attr,'reader.'+slug,m.groups);
+          break;
+        }
+      }
+    }
+  }
+
+  function mount(data,preferredLanguage,commit,refresh){
+    const base=new URL('../locale/',document.currentScript?.src || document.querySelector('#theme-data')?.src || document.baseURI);
+    const bar=document.querySelector('.topbar');
+    if(!bar)return;
+    const control=document.createElement('div');
+    control.className='language-picker';
+    control.innerHTML='<label class="language-control"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><select id="language"></select></label><div class="language-status" role="status"><span hidden></span><button type="button" hidden></button></div>';
+    const select=control.querySelector('select');
+    const status=control.querySelector('[role=status] span'),retry=control.querySelector('button');
+    const keep=document.createElement('button');
+    keep.type='button';keep.hidden=true;keep.id='language-keep';
+    retry.id='language-retry';
+    retry.after(keep);
+    for(const [code,item] of Object.entries(languages)){
+      const option=new Option(item.name,code);
+      option.lang=code;
+      option.dir=direction(code);
+      select.add(option);
+      const name=document.createElement('span');
+      name.setAttribute('aria-hidden','true');
+      name.lang=code;
+      name.textContent=item.name;
+      select.before(name);
+    }
+    bar.insertBefore(control,bar.querySelector(':scope > .settings'));
+    function label(code=active){
+      select.value=code;
+      select.setAttribute('aria-label',t('language.label'));
+    }
+    bindSettings();
+    bindExport();
+    bindCatalog();
+    if(data.paper){
+      document.querySelector('.paper').dir='ltr';
+      bindReader(data.paper);
+    }
+    if(data.review){
+      const review=document.querySelector('main');
+      review.lang='en';
+      review.dir='ltr';
+      for(const node of document.querySelectorAll('.review-content [data-review-msg]')){
+        const key='caseReview.'+node.dataset.reviewMsg;
+        if(Object.hasOwn(english,key)){
+          bind(node,key);
+          bindings.push(()=>{node.lang=active;});
+        }
+      }
+    }
+    all('.skip-link','reader.skip');
+    all('#boar','reader.toggleDeveloper','aria-label');
+    all('.site-footer .developer-only','reader.developerMode');
+    const pending=window.astraLocaleRequest;
+    let startup=pending,serial=0,retryRequest;
+    async function choose(code,save=false,force=false){
+      const request=++serial;
+      retry.hidden=true;
+      keep.hidden=true;
+      status.hidden=true;
+      if(!known(code))code='en';
+      label(code);
+      if(code!==active){
+        let next=english;
+        if(code!=='en'){
+          status.textContent=t('language.loading');
+          status.hidden=false;
+          try{
+            const early=startup;
+            startup=null;
+            const response=early?.code===code && !force?await early.response:
+              await fetch(new URL(code+'.json?v='+languages[code].version,base),{cache:force?'no-cache':'default'});
+            if(!response?.ok)throw new Error('Unavailable language');
+            next=validate(await response.json());
+          }catch{
+            if(serial!==request)return;
+            status.hidden=true;
+            label();
+            retry.textContent=t('language.loadError');
+            retry.hidden=false;
+            // The picker already displays the fallback, so selecting it again fires no change.
+            if(active!==(preferredLanguage()||'en')){
+              keep.textContent=t('language.useCurrent',{language:languages[active].name});
+              keep.hidden=false;
+            }
+            retryRequest=()=>choose(code,save,true);
+            return;
+          }
+        }
+        if(serial!==request)return;
+        messages=next;
+        active=code;
+        document.documentElement.lang=code;
+        document.documentElement.dir=direction(code);
+        for(const update of bindings)update();
+        status.hidden=true;
+        label();
+        refresh();
+      }
+      if(save)commit(code);
+    }
+    select.addEventListener('change',()=>choose(select.value,true));
+    retry.addEventListener('click',()=>{select.focus({preventScroll:true});retryRequest();});
+    keep.addEventListener('click',()=>{select.focus({preventScroll:true});choose(active,true);});
+    choose(preferredLanguage());
+    return code=>choose(code);
+  }
+  // A mismatched grading script stops the reader before settings can be mounted.
+  async function localizeReload(){
+    const notice=document.getElementById('question-reload'),pending=window.astraLocaleRequest;
+    if(!notice||!pending)return;
+    try{
+      const response=await pending.response;
+      if(!response?.ok)return;
+      messages=validate(await response.json());
+      notice.lang=pending.code;
+      notice.dir=direction(pending.code);
+      notice.firstChild.data=t('reader.versionMismatch')+' ';
+      notice.querySelector('button').textContent=t('reader.reload');
+    }catch{} // Keep the existing English recovery message available.
+  }
+  return {t,known,mount,normalizeNumber,readerTitle,localizeReload,get language(){return active;}};
+})();
+
 /* Color math shared by the editor and its non-browser regression checks. */
 globalThis.AstraThemeColors = (() => {
   'use strict';
@@ -278,18 +878,23 @@ globalThis.AstraBrowserMemory = class {
   }
   removeKeys(matches) {
     try {
-      const store=this.getStorage();
-      for(let i=store.length-1;i>=0;i--) {
+      const store=this.getStorage(),keys=[];
+      // Removing an entry can reorder the remaining storage keys.
+      for(let i=0;i<store.length;i++) {
         const key=store.key(i);
-        if(key?.startsWith(this.prefix)&&matches(key.slice(this.prefix.length)))store.removeItem(key);
+        if(key?.startsWith(this.prefix)&&matches(key.slice(this.prefix.length)))keys.push(key);
       }
-    } catch (_) {this.available=false;}
+      for(const key of keys)store.removeItem(key);
+      return keys.every(key=>store.getItem(key)===null);
+    } catch (_) {this.available=false;return false;}
   }
   forget() {
     const epoch=this.preferences().epoch+1;
     // Publish opt-out before clearing records so open tabs cannot recreate them.
-    this.write('preferences',{remember:false,epoch});
-    this.removeKeys(key=>key!=='preferences');
+    if(!this.readable||!this.write('preferences',{remember:false,epoch}))return false;
+    const saved=this.read('preferences');
+    if(saved?.remember!==false||saved.epoch!==epoch||Object.hasOwn(saved,'values'))return false;
+    return this.removeKeys(key=>key!=='preferences');
   }
 };
 
@@ -396,10 +1001,11 @@ globalThis.AstraPractice = (() => {
     const prior=question.previous;
     if(!current&&(!prior||binding!==prior.binding||!option(prior.key)))return null;
     const next=restoreAnswer(saved);
-    // Only the old binding proves which key a boolean-only hit was graded against.
-    if(!current&&!option(next.firstSelected)&&next.firstCorrect===true)next.firstSelected=prior.key;
+    // An unchanged key leaves even a boolean-only first verdict valid.
+    const regrade=prior&&prior.key!==question.key;
+    if(regrade&&!current&&!option(next.firstSelected)&&next.firstCorrect===true)next.firstSelected=prior.key;
     if(option(next.firstSelected))next.firstCorrect=next.firstSelected===question.key;
-    else if(prior&&typeof next.firstCorrect==='boolean'){
+    else if(regrade&&typeof next.firstCorrect==='boolean'){
       // A cached runtime could write its old verdict under the corrected binding.
       delete next.firstCorrect;
       next.firstUnknown=true;
@@ -437,19 +1043,19 @@ globalThis.AstraPractice = (() => {
     }
     return counts;
   }
-  function exportAnswer(question, record, firstTry) {
+  function exportAnswer(question, record, firstTry, firstTryNote) {
     let selected=record?.selected ?? null;
     if(firstTry)question={...question,current_answer:selected};
-    if(firstTry&&record?.firstUnknown)return {...question,user_answer:null,result:'unknown',answer_note:'The original first-try choice was not recorded.'};
+    if(firstTry&&record?.firstUnknown)return {...question,user_answer:null,result:'unknown',answer_note:firstTryNote};
     if(firstTry && typeof record?.firstCorrect==='boolean'){
       // An older first-try miss has no recoverable option, even if the current choice is wrong.
       selected=record.firstSelected ?? (record.firstCorrect ? question.key : null);
-      if(selected===null)return {...question,user_answer:null,result:'wrong',answer_note:'The original first-try choice was not recorded.'};
+      if(selected===null)return {...question,user_answer:null,result:'wrong',answer_note:firstTryNote};
     }
     const result=selected===null?'unanswered':selected===question.key?'correct':'wrong';
     return {...question,user_answer:selected,result};
   }
-  function exportPaper(unit,title,sections,answers,firstTry,scope) {
+  function exportPaper(unit,title,sections,answers,firstTry,scope,firstTryNote='The original first-try choice was not recorded.') {
     const exported=[];
     let correctAnswers=0,totalQuestions=0;
     for(const section of sections){
@@ -458,7 +1064,7 @@ globalThis.AstraPractice = (() => {
         const questions=[];
         totalQuestions+=group.questions.length;
         for(const question of group.questions){
-          const row=exportAnswer(question,answers[question.id],firstTry);
+          const row=exportAnswer(question,answers[question.id],firstTry,firstTryNote);
           if(row.result==='correct')correctAnswers++;
           if(scope==='full'||row.result==='wrong')questions.push(row);
         }
@@ -528,8 +1134,9 @@ globalThis.AstraPractice = (() => {
 globalThis.AstraLlmExport = function(context) {
   'use strict';
   const {$,$$,data,prefs,persist,syncPreferences,storage,answers,syncPaper,reportAnswers,toast}=context;
-  const defaultPrompt='I’ve finished {unit_name}. For each question marked wrong, give the question number, my choice, and the correct answer. In one or two sentences, point to the Japanese word, grammar pattern, or passage detail that explains why the correct answer fits and what rules out my choice.';
-  const paper=data.paper, title=$('#score-title')?.textContent || '';
+  const {t}=AstraLocale;
+  const defaultPrompt=()=>t('export.defaultPrompt');
+  const paper=data.paper, title=()=>$('#score-title')?.textContent || '';
   const source=paper && ($('#rubi-startup[data-src]') || $('#llm-data'));
   let sections,loading;
   async function readPayload() {
@@ -559,10 +1166,10 @@ globalThis.AstraLlmExport = function(context) {
     }).catch(()=>null).finally(()=>{loading=null;});
     return loading;
   }
-  const template=()=>prefs().llmPrompt ?? defaultPrompt;
-  const expand=text=>text.replaceAll('{unit_name}',()=>title);
+  const template=()=>prefs().llmPrompt ?? defaultPrompt();
+  const expand=text=>text.replaceAll('{unit_name}',title);
   const warnOnUnload=event=>{event.preventDefault();event.returnValue='';};
-  let paperDraft=null, loadedTemplate=template(), confirmedAction=null;
+  let paperDraft=null, loadedTemplate=template(), confirmedAction=null, confirmation;
 
   function choices(name, label, help, options) {
     const cards=options.map(([value,text,preview])=>
@@ -600,10 +1207,14 @@ globalThis.AstraLlmExport = function(context) {
     if(dirty())window.addEventListener('beforeunload',warnOnUnload);
     else window.removeEventListener('beforeunload',warnOnUnload);
   }
+  function labelConfirmation(){
+    $('#llm-confirm-text').textContent=t(confirmation.message);
+    confirmButton.textContent=t(confirmation.label);
+  }
   function confirm(message, label, action) {
     if(confirmDialog.open)return;
-    $('#llm-confirm-text').textContent=message;
-    confirmButton.textContent=label;
+    confirmation={message,label};
+    labelConfirmation();
     confirmedAction=action;
     confirmDialog.showModal();
   }
@@ -621,7 +1232,7 @@ globalThis.AstraLlmExport = function(context) {
   }
   function leave(action) {
     if(!dirty()){action();return;}
-    confirm('Your prompt has unsaved changes. Close without saving them?', 'close without saving', ()=>{
+    confirm('export.unsaved','export.discard', ()=>{
       discardDraft();
       action();
     });
@@ -636,14 +1247,15 @@ globalThis.AstraLlmExport = function(context) {
   });
   field.addEventListener('input',updateDirty);
   function setTemplate(value) {
-    if(typeof value!=='string'||value===defaultPrompt)delete prefs().llmPrompt;
+    if(typeof value!=='string')delete prefs().llmPrompt;
     else prefs().llmPrompt=value;
   }
   function saveTemplate(value, fromPaper=false) {
     syncPreferences();
-    const previous=template();
-    setTemplate(value);
-    if(value!==previous&&!persist()){
+    // A custom prompt can equal the default after switching languages.
+    const previous=prefs().llmPrompt;
+    setTemplate(value===defaultPrompt()?undefined:value);
+    if(prefs().llmPrompt!==previous&&!persist()){
       setTemplate(previous);
       if(fromPaper)paperResetError.hidden=false;
       else{
@@ -661,11 +1273,9 @@ globalThis.AstraLlmExport = function(context) {
   save.addEventListener('click',()=>saveTemplate(field.value));
   function confirmWebsiteReset(event) {
     const fromPaper=event.currentTarget.id==='llm-reset-paper-website';
-    const affected=paper?'your settings prompt and the prompt in this paper':'your settings prompt';
-    confirm('Restore the recommended prompt for all papers? This will replace '+affected+' with the website prompt. This action cannot be undone.',
-      'reset website prompt',()=>{
-        if(saveTemplate(defaultPrompt,fromPaper)){paperDraft=null;displayPrompt();}
-      });
+    confirm(paper?'export.confirmWebsitePaper':'export.confirmWebsite','export.resetWebsite',()=>{
+      if(saveTemplate(defaultPrompt(),fromPaper)){paperDraft=null;displayPrompt();}
+    });
   }
   $('#llm-reset-default').addEventListener('click',confirmWebsiteReset);
   for(const [name,key] of [['llm-enabled','llmEnabled'],['llm-scope','llmScope'],['llm-position','llmPosition']]){
@@ -711,7 +1321,7 @@ globalThis.AstraLlmExport = function(context) {
     bottom.insertAdjacentHTML('afterend',`<div class="llm-paper-editor">
       <label for="llm-paper-prompt">Prompt</label><textarea id="llm-paper-prompt" class="llm-prompt" rows="6" autocomplete="off" aria-describedby="llm-paper-help"></textarea>
       <p id="llm-paper-help" class="control-help">Edits last until you reload or leave this paper. To change the starting prompt for future visits, use Settings → LLM.</p>
-      <div class="button-row"><button type="button" id="llm-reset-paper">reset settings prompt</button>
+      <div class="button-row"><button type="button" id="llm-reset-paper">restore settings prompt</button>
       <button type="button" id="llm-reset-paper-website">reset website prompt</button>
       <span id="llm-paper-reset-error" role="alert" hidden>Could not reset the website prompt. Check browser storage and try again.</span></div></div>`);
     editor=bottom.nextElementSibling;
@@ -732,8 +1342,7 @@ globalThis.AstraLlmExport = function(context) {
       paperDraft=paperField.value===expand(template())?null:paperField.value;
     });
     $('#llm-reset-paper').addEventListener('click',()=>confirm(
-      "Replace this paper’s prompt with the one saved in Settings? Your saved prompt stays the same.",
-      'reset settings prompt',()=>{syncPreferences();paperDraft=null;paperResetError.hidden=true;displayPrompt();}));
+      'export.confirmPaper','export.resetFromSettings',()=>{syncPreferences();paperDraft=null;paperResetError.hidden=true;displayPrompt();}));
     $('#llm-reset-paper-website').addEventListener('click',confirmWebsiteReset);
   }
   window.addEventListener('pageshow',event=>{
@@ -762,8 +1371,8 @@ globalThis.AstraLlmExport = function(context) {
     );
     const material=sections || await loadSections();
     if(!prefs().llmEnabled)return;
-    if(!material){toast('Could not load this paper’s export text. Try Export to LLM again.',exportButton.closest('dialog'));return;}
-    const payload=AstraPractice.exportPaper(paper.unit,title,material,snapshot,auto,scope);
+    if(!material){toast(t('export.loadError'),exportButton.closest('dialog'));return;}
+    const payload=AstraPractice.exportPaper(paper.unit,title(),material,snapshot,auto,scope,t('export.firstTryNotRecorded'));
     const json=JSON.stringify(payload,null,2);
     let text=json;
     if(prompt.trim()){
@@ -791,19 +1400,35 @@ globalThis.AstraLlmExport = function(context) {
           manual=$('#llm-manual-copy');
           $('button',manual).addEventListener('click',()=>manual.close());
         }
+        localizeCopy(manual);
         const output=$('textarea',manual);output.value=text;manual.showModal();output.focus();output.select();
         return;
       }
     }
-    toast('Copied to clipboard',host);
+    toast(t('export.copied'),host);
   }
-  return {apply, dirty, leave};
+  function localizeCopy(dialog){
+    $('#llm-copy-label',dialog).textContent=t('export.copyTitle');
+    $('p',dialog).textContent=t('export.copyHelp');
+    $('textarea',dialog).setAttribute('aria-label',t('export.copyArea'));
+    $('button',dialog).textContent=t('grade.close');
+  }
+  function localize(){
+    if(exportButton)exportButton.textContent=t('export.action');
+    const manual=$('#llm-manual-copy');
+    if(manual)localizeCopy(manual);
+    if(confirmDialog.open)labelConfirmation();
+    // apply() leaves dirty settings and per-paper edits intact, including empty prompts.
+    apply();
+  }
+  return {apply, dirty, leave, localize};
 };
 
 /* Practice controls use the same browser-memory contract as the reader. */
 globalThis.AstraPracticeUI = function(context) {
   'use strict';
   const {$,$$,data,storage,prefix,prefs,persist,progress,remember,epoch}=context;
+  const {t}=AstraLocale;
   const model=AstraPractice, paper=data.paper;
   let revealed=false,lastAuto=prefs().autoGrade;
   let reportAnswers={};
@@ -812,6 +1437,8 @@ globalThis.AstraPracticeUI = function(context) {
   let fitBanner;
   if(banner){
     const start=$('.reader-start',banner),nav=$('.section-nav',banner),actions=$('.reader-actions',banner);
+    const score=$('#progress',banner),count=$('#progress-count',banner),correct=$('.progress-correct',banner);
+    const short=$('#progress-short',banner);
     let frame=0;
     const usedWidth=()=>{
       const style=getComputedStyle(banner);
@@ -825,6 +1452,8 @@ globalThis.AstraPracticeUI = function(context) {
         const width=banner.clientWidth;
         banner.dataset.layout='full';
         banner.removeAttribute('data-hide-correct');
+        banner.removeAttribute('data-short-detail');
+        banner.removeAttribute('data-wrap-actions');
         banner.style.removeProperty('--banner-extra-gap');
         const roomy=usedWidth();
         if(roomy<=width)return;
@@ -845,25 +1474,43 @@ globalThis.AstraPracticeUI = function(context) {
             banner.setAttribute('data-hide-correct','');
             const shorter=usedWidth();
             if(shorter<=width)return;
-            if(shorter===needed)banner.removeAttribute('data-hide-correct');
+            // The next layout frees more room by collapsing settings to its icon.
+            banner.removeAttribute('data-hide-correct');
           }
         }
+        // With the timer controls stacked, both score lines share this much room.
+        // A long first-try line alone must never hide the grade on the first line.
+        const room=width-usedWidth()+score.getBoundingClientRect().width;
+        if(count.getBoundingClientRect().width+correct.getBoundingClientRect().width>room)
+          banner.setAttribute('data-hide-correct','');
+        const full=usedWidth();
+        if(full<=width)return;
+        if(short.textContent){
+          banner.setAttribute('data-short-detail','');
+          const abbreviated=usedWidth();
+          if(abbreviated<=width)return;
+          if(abbreviated>=full)banner.removeAttribute('data-short-detail');
+        }
         banner.dataset.layout='overflow';
+        if(banner.scrollWidth>width){
+          // At extreme zoom the score and gear need a row of their own.
+          banner.setAttribute('data-wrap-actions','');
+          banner.removeAttribute('data-hide-correct');
+          banner.removeAttribute('data-short-detail');
+        }
       });
     };
     const observer=new ResizeObserver(fitBanner);
     for(const node of [banner,start,nav,actions])observer.observe(node);
-    // The second line can mask a shorter count from ResizeObserver.
-    const count=$('#progress-count',banner);
-    if(count)new MutationObserver(()=>{
-      if(banner.hasAttribute('data-hide-correct'))fitBanner();
-    }).observe(count,{childList:true,characterData:true,subtree:true});
+    // A wider line can mask changes in the other line from ResizeObserver.
+    new MutationObserver(fitBanner).observe(score,{childList:true,characterData:true,subtree:true,attributeFilter:['hidden']});
     document.fonts.ready.then(fitBanner);
   }
   function showDialog(id){
     const dialog=$(id);if(!dialog||dialog.open)return;
     if(!context.exportUI?.dirty())$('#settings').open=false;
     dialog.showModal();
+    if(id==='#score-dialog')dialog.scrollTop=0;
   }
   // These controls require scripting. Share their markup across both editions
   // and initialize it against the same anchors in previously cached readers.
@@ -936,6 +1583,11 @@ globalThis.AstraPracticeUI = function(context) {
   const optionalActions=paper?$$('[data-paper-action]'):[];
   const limitPreview=$('#timer-limit-preview'),countdownFrom=$('#countdown-from');
   let cancelDelay;
+  function describeAction(spoil){
+    $('#paper-action-description').textContent=t(spoil?'practice.spoilConfirm':'practice.clearConfirm');
+    $('#cancel-paper-action').textContent=t(spoil?'practice.cancelLower':'practice.cancel');
+    $('#confirm-paper-action').textContent=t(spoil?'practice.spoilAll':'practice.clear');
+  }
   for(const button of [...optionalActions,...$$('#clear-answers')])button.addEventListener('click',()=>{
     const action=button.dataset.paperAction||'clear';
     context.syncPaper();
@@ -946,9 +1598,7 @@ globalThis.AstraPracticeUI = function(context) {
     actionDialog.dataset.action=action;
     delete actionDialog.dataset.restored;
     $('#paper-action-skip').checked=false;
-    $('#paper-action-description').textContent=spoil?'this will automatically fill all the correct answers for you!':"Clear this paper's answers and practice counts?";
-    $('#cancel-paper-action').textContent=spoil?'cancel':'Cancel';
-    $('#confirm-paper-action').textContent=spoil?'spoil all':'Clear';
+    describeAction(spoil);
     button.focus({preventScroll:true});
     actionDialog.showModal();
   });
@@ -970,7 +1620,7 @@ globalThis.AstraPracticeUI = function(context) {
     actionDialog.close();
   });
   function renderElapsed(node,milliseconds=timer.state.elapsed){
-    if(milliseconds===null){node.textContent='Not recorded';delete node.dataset.overtime;return false;}
+    if(milliseconds===null){node.textContent=t('practice.notRecorded');delete node.dataset.overtime;return false;}
     const elapsed=Math.floor(milliseconds/1000),limit=timer.state.limit/1000;
     const value=model.format(elapsed)+' / '+model.format(limit),overtime=elapsed>limit;
     if(node.textContent!==value)node.textContent=value;
@@ -981,12 +1631,8 @@ globalThis.AstraPracticeUI = function(context) {
     const overtime=renderElapsed(scoreTime);
     if(scoreWarning.hidden!==(unanswered===0))scoreWarning.hidden=unanswered===0;
     if(!unanswered)return;
-    let status='The timer is still running down.';
-    if(!timer.advancing)status='The timer is paused.';
-    else if(overtime)status='Time used is still being recorded in overtime.';
-    else if(timer.state.direction==='up')status='The timer is still counting up.';
-    else if(timer.expired)status='The countdown has reached zero.';
-    const warning='Warning: '+unanswered+' unanswered question'+(unanswered===1?'':'s')+'. '+status;
+    const status=t(!timer.advancing?'practice.paused':overtime?'practice.overtime':timer.state.direction==='up'?'practice.countUp':timer.expired?'practice.zero':'practice.countdown');
+    const warning=t(unanswered===1?'practice.warnUnansweredOne':'practice.warnUnansweredOther',{count:unanswered,status});
     if(scoreWarning.textContent!==warning)scoreWarning.textContent=warning;
   }
   function refreshScore(){
@@ -996,38 +1642,43 @@ globalThis.AstraPracticeUI = function(context) {
     for(const section of score.sections){
       const row=document.createElement('tr');
       const label=document.createElement('th'),points=document.createElement('td'),answers=document.createElement('td'),method=document.createElement('td');
-      label.scope='row';label.textContent=section.label;
-      if(section.score===null){points.textContent='Unavailable';answers.textContent='—';}
+      label.scope='row';label.lang='ja';label.textContent=section.label;
+      if(section.score===null){points.textContent=t('practice.unavailable');answers.textContent='—';}
       else{
         points.textContent=section.score+' / '+section.maximum;
         const correct=document.createElement('span'),wrong=document.createElement('span');
-        correct.className='score-correct';correct.textContent=section.correct+' correct';
-        wrong.className='score-wrong';wrong.textContent=(section.answered-section.correct)+' wrong';
-        answers.append(correct,' · ',wrong,' · '+(section.total-section.answered)+' unanswered');
-        method.textContent=section.exact?'Verified historical weights':section.weighted?'Adjusted practice estimate':'Simple linear';
+        correct.className='score-correct';correct.textContent=t('practice.correct',{count:section.correct});
+        wrong.className='score-wrong';wrong.textContent=t('practice.wrong',{count:section.answered-section.correct});
+        answers.append(correct,' · ',wrong,' · '+t('practice.unanswered',{count:section.total-section.answered}));
+        method.textContent=t(section.exact?'practice.verified':section.weighted?'practice.adjusted':'practice.linear');
       }
       row.append(label,points,answers,method);target.append(row);
     }
-    const subtotal=score.questions?score.total+' / '+score.maximum:'Unavailable';
-    $('#score-total').textContent='Subtotal: '+subtotal+(score.letters.length?'  ( '+score.letters.join(' • ')+' )':'');
+    const subtotal=score.questions?score.total+' / '+score.maximum:t('practice.unavailable');
+    const total=$('#score-total');
+    if(score.letters.length){
+      const grades=document.createElement('span');
+      grades.lang='ja';grades.dir='ltr';grades.textContent=score.letters.join(' • ');
+      const [before,after]=t('practice.subtotalWithGrades',{subtotal}).split('{grades}');
+      total.replaceChildren(before,grades,after);
+    }else total.textContent=t('practice.subtotal',{subtotal});
     unanswered=score.questions-score.answered;
     timer.tick(Date.now(),prefs().timerDirection);renderScoreTime();
     const notes=[];
-    if(score.old)notes.push('Historical scores use vocabulary /100 and reading + grammar /200.');
-    if(score.sections.some(s=>s.score!==null&&s.weighted))notes.push('Weighted sections use the original question weights for the scored questions, normalized to the section maximum and rounded to the nearest whole number.');
-    if(score.sections.some(s=>s.score!==null&&!s.weighted))notes.push('Simple linear: correct answers ÷ scored questions × the section maximum.');
-    notes.push('Time used: stops when you attempted the last question.','Real time: snapshots when you click Grade now.');
+    if(score.old)notes.push(t('practice.historical'));
+    if(score.sections.some(s=>s.score!==null&&s.weighted))notes.push(t('practice.weightedHelp'));
+    if(score.sections.some(s=>s.score!==null&&!s.weighted))notes.push(t('practice.linearHelp'));
+    notes.push(t('practice.timeUsedHelp'),t('practice.realTimeHelp'));
     $('#score-explanation').innerText=notes.join('\n');
-    $('#score-coverage').textContent=paper.partial?'This paper is partial. Only available questions are scored.':'';
+    $('#score-coverage').textContent=paper.partial?t('practice.partial'):'';
     const source=$('#score-source');source.replaceChildren();
-    if(paper.scoring?.source_path){const link=document.createElement('a');link.href='../'+paper.scoring.source_path;link.target='_blank';link.rel='noopener';link.textContent='Original point-allocation tables ↗';source.append(link);}
+    if(paper.scoring?.source_path){const link=document.createElement('a');link.href='../'+paper.scoring.source_path;link.target='_blank';link.rel='noopener';link.textContent=t('practice.tables');source.append(link);}
     return score;
   }
   function grading(){
     const auto=prefs().autoGrade;
     context.exportUI?.apply();
-    if(paper)$('#timer-frozen-description').textContent='You have attempted every question in the paper, your timer has been frozen.'+
-      (auto?'':' Real time is still running until the moment you click Grade now.');
+    if(paper)$('#timer-frozen-description').textContent=t('practice.frozenDescription')+(auto?'':' '+t('practice.frozenExam'));
     if(auto!==lastAuto){revealed=false;lastAuto=auto;$('#score-dialog')?.close();}
     if(paper&&feedbackVisible()){
       context.syncPaper();
@@ -1035,7 +1686,7 @@ globalThis.AstraPracticeUI = function(context) {
     }
     document.body.dataset.gradesHidden=String(!feedbackVisible());
     for(const row of $$('[data-color-row=neutral]'))row.hidden=auto;
-    for(const button of $$('[data-grade]')){button.hidden=auto;button.textContent=revealed?'Hide grade':'Grade now';button.setAttribute('aria-pressed',String(revealed));}
+    for(const button of $$('[data-grade]')){button.hidden=auto;button.textContent=t(revealed?'practice.hideGrade':'grade.gradeNow');button.setAttribute('aria-pressed',String(revealed));}
     for(const live of $$('.answer-announcement'))live.textContent='';
     progress();
   }
@@ -1080,7 +1731,8 @@ globalThis.AstraPracticeUI = function(context) {
     const revision=Number.isFinite(existing?.revision)?existing.revision:0;
     if(existing?.version===2&&revision>timerRevision&&!edited){adoptTimer(existing);return;}
     timer.state.revision=timerRevision=Math.max(Date.now(),timerRevision+1,revision+1);
-    timerRecord.save(timer.state,epoch(),version=>timer.legacyRecord(prefs().timerDisabledTotal||0,version));
+    const saved=timerRecord.save(timer.state,epoch(),version=>timer.legacyRecord(prefs().timerDisabledTotal||0,version));
+    if(saved===false&&!storage.available)queueMicrotask(()=>context.toast(t('browser.timerError'),$('dialog[open]')));
   }
   function adoptTimer(record,now=Date.now()){
     if(record?.version!==2||!Number.isFinite(record.revision)||record.revision<=timerRevision)return;
@@ -1104,13 +1756,15 @@ globalThis.AstraPracticeUI = function(context) {
   function renderBanner(){
     const value=model.format(timer.seconds());
     if(value!==displayedTime){timerDisplay.textContent=value;displayedTime=value;}
-    const description=(prefs().timerDirection==='up'?'Elapsed time: ':'Time remaining: ')+value+(timer.state.frozen?' (frozen)':timer.advancing?'':' (paused)');
+    const timeDescription=t(prefs().timerDirection==='up'?'practice.elapsed':'practice.remaining',{time:value});
+    const description=timer.advancing?timeDescription:t(timer.state.frozen?'practice.frozenLabel':'practice.pausedLabel',{timeDescription});
     if(description!==displayedLabel){timerDisplay.setAttribute('aria-label',description);displayedLabel=description;}
     if(timer.advancing!==displayedRunning){
       displayedRunning=timer.advancing;timerBanner.dataset.paused=String(!displayedRunning);
       for(const {button,text,icon} of pauseControls){
-        const label=displayedRunning?'pause':'resume';
-        button.setAttribute('aria-label',label+' timer');button.title=label+' timer';
+        const label=t(displayedRunning?'settings.timer.pause':'practice.resume');
+        const hint=t(displayedRunning?'practice.pauseLabel':'practice.resumeLabel');
+        button.setAttribute('aria-label',hint);button.title=hint;
         if(text){text.textContent=label;icon.textContent=displayedRunning?'Ⅱ':'▶';}else button.textContent=label;
       }
       fitBanner?.();
@@ -1158,11 +1812,10 @@ globalThis.AstraPracticeUI = function(context) {
       field.setCustomValidity('');
     }
     saveTimer(true);renderTimer();
-    $('#timer-edit-status').textContent=action==='exam'?'Exam time limit restored.':action==='reset'?'Timer reset.':'';
+    $('#timer-edit-status').textContent=action==='exam'?t('practice.limitRestored'):action==='reset'?t('practice.timerReset'):'';
   }
   function renderResetDescription(){
-    const description=$('#timer-reset-description'),text=prefs().timerDirection==='up'?
-      'this will reset your elapsed time to 0.':'this will reset the timer back to the time limit for this paper. your elapsed time will reset to 0.';
+    const description=$('#timer-reset-description'),text=t(prefs().timerDirection==='up'?'practice.resetCountUp':'practice.resetCountDown');
     if(description.textContent!==text)description.textContent=text;
   }
   for(const button of $$('[data-timer-action]'))button.addEventListener('click',()=>{
@@ -1186,14 +1839,19 @@ globalThis.AstraPracticeUI = function(context) {
     timerAction('reset');resetDialog.close();
   });
   for(const name of ['limit','current']){
-    $('#timer-'+name)?.addEventListener('input',e=>{e.target.dataset.dirty='true';e.target.setCustomValidity('');});
-    $('#timer-'+name+'-form')?.addEventListener('submit',e=>{
-      e.preventDefault();const field=$('#timer-'+name),seconds=model.parse(field.value);
-      if(seconds===null||name==='limit'&&seconds===0){field.setCustomValidity('Enter hours:minutes:seconds'+(name==='limit'?' with a time limit greater than zero.':'.'));field.reportValidity();return;}
+    const form=$('#timer-'+name+'-form'),field=$('#timer-'+name);
+    if(!form||!field)continue;
+    // The shell's ASCII pattern runs before submit. Normalize first, then validate the time.
+    form.noValidate=true;
+    field.addEventListener('input',()=>{field.dataset.dirty='true';field.setCustomValidity('');});
+    form.addEventListener('submit',e=>{
+      e.preventDefault();const seconds=model.parse(AstraLocale.normalizeNumber(field.value));
+      if(seconds===null||name==='limit'&&seconds===0){field.setCustomValidity(t(name==='limit'?'practice.invalidLimit':'practice.invalidTime'));field.reportValidity();return;}
+      field.value=model.format(seconds);
       context.syncPaper();
       adoptTimer(remember()?timerRecord.read():null);
       timer[name==='limit'?'setLimit':'setCurrent'](seconds,Date.now());
-      delete field.dataset.dirty;saveTimer(true);renderTimer();$('#timer-edit-status').textContent=(name==='limit'?'Time limit':'Current time')+' updated.';
+      delete field.dataset.dirty;saveTimer(true);renderTimer();$('#timer-edit-status').textContent=t(name==='limit'?'practice.limitUpdated':'practice.timeUpdated');
     });
   }
   for(const input of $$('[name=timer-enabled]'))input.addEventListener('change',()=>{
@@ -1217,7 +1875,7 @@ globalThis.AstraPracticeUI = function(context) {
     select.value=prefs().catalogSort;
     const cards=$$('.paper-grid>.paper-card');cards.sort((a,b)=>model.compare(a.dataset,b.dataset,select.value));
     for(const card of cards)card.parentElement.append(card);
-    const note=$('#catalog-order-note');note.textContent=select.value==='recommended'?'Ordered with higher quality papers presented first.':select.value==='newest'?'Ordered from newest to oldest.':'Ordered from oldest to newest.';
+    const note=$('#catalog-order-note');note.textContent=t('catalog.'+select.value+'Note');
   }
   $('#catalog-sort')?.addEventListener('change',e=>{prefs().catalogSort=e.target.value;sortCatalog();persist();});
   function apply(){
@@ -1262,7 +1920,19 @@ globalThis.AstraPracticeUI = function(context) {
     document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timerWake);timerWake=0;}else wakeTimer();});
     if(![1,2].includes(savedTimer?.version)||savedTimer.realElapsed===undefined||savedTimer.frozen!==timer.state.frozen)saveTimer();
   }
-  return {apply,refreshScore,setComplete,restoreTimer,get reportAnswers(){return reportAnswers;},get revealed(){return revealed;},get feedbackVisible(){return feedbackVisible();},save:()=>saveTimer(true)};
+  function localize(){
+    const order=$('#catalog-sort');
+    if(order)$('#catalog-order-note').textContent=t('catalog.'+order.value+'Note');
+    if(!paper)return;
+    displayedRunning=undefined;
+    $('#timer-edit-status').textContent='';
+    for(const [,field] of timerFields)if(field.validity.customError)field.setCustomValidity(t(field.id==='timer-limit'?'practice.invalidLimit':'practice.invalidTime'));
+    if(actionDialog.open)describeAction(actionDialog.dataset.action==='spoil');
+    $('#timer-frozen-description').textContent=t('practice.frozenDescription')+(prefs().autoGrade?'':' '+t('practice.frozenExam'));
+    for(const button of $$('[data-grade]'))button.textContent=t(revealed?'practice.hideGrade':'grade.gradeNow');
+    renderTimer();fitBanner?.();
+  }
+  return {apply,localize,refreshScore,setComplete,restoreTimer,get reportAnswers(){return reportAnswers;},get revealed(){return revealed;},get feedbackVisible(){return feedbackVisible();},save:()=>saveTimer(true)};
 };
 
 // Cached readers still load grading keys from an external script.
@@ -1288,7 +1958,7 @@ function matchingReaderQuestions(shared) {
 if (typeof document !== 'undefined' && document.getElementById('question-data') &&
     !matchingReaderQuestions(globalThis.AstraQuestions)) globalThis.AstraQuestions = null;
 
-/* Local progressive enhancement. No network, account, or model dependency. */
+/* English and the full reader work without a translation request. */
 (() => {
   'use strict';
   document.documentElement.classList.add('js');
@@ -1301,12 +1971,17 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     if(node.childNodes.length===1&&node.firstChild.nodeType===Node.TEXT_NODE)node.firstChild.data=value;
     else node.textContent=value;
   }
+  const {t}=AstraLocale;
+  let syncLanguage;
   const data = JSON.parse($('#page-data').textContent);
   const themeData = globalThis.AstraThemes;
   const themes = [...themeData.originals, ...themeData.monkeytype];
   if(data.paper&&!data.questions){
     const shared=globalThis.AstraQuestions;
-    if(!matchingReaderQuestions(shared))return;
+    if(!matchingReaderQuestions(shared)){
+      AstraLocale.localizeReload();
+      return;
+    }
     if(shared?.unit!==data.paper.unit||!Array.isArray(shared.questions))throw new Error('Missing question data for '+data.paper.unit);
     data.questions=shared.questions;
   }
@@ -1321,6 +1996,9 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     progressCorrect.className='progress-correct';progressCorrect.textContent='correct';
     progressRoot.replaceChildren(progressCount,progressCorrect,progressDetail);
   }
+  const progressShort=document.createElement('span');
+  progressShort.id='progress-short';
+  progressDetail?.after(progressShort);
   const catalog=$('.theme-catalog');
   const catalogInputs=catalog?$$('input[name=theme]',catalog):[];
   // Keep parser-created radios: inserting 187 of them into a finished reader
@@ -1354,6 +2032,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   storage.removeKeys(key=>key.startsWith('llm-prompt:'));
   function normalizePreferences(values={}) {
     const next={...defaults,...values};
+    if(!AstraLocale.known(next.language)||next.language==='en')delete next.language;
     if(next.rubi!=='hide')next.rubi='show';
     for(const key of ['autoGrade','allowUnclick','timerEnabled','llmEnabled','circleCorrect','crossWrong'])if(typeof next[key]!=='boolean')next[key]=defaults[key];
     if(next.llmScope!=='full')next.llmScope='wrong';
@@ -1384,7 +2063,8 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   }
   const saved = storage.preferences();
   let preferences=normalizePreferences(saved.values),remember=saved.remember,answers={},restoring=false;
-  let previousPreferences=null,observedPreferences=JSON.stringify(saved),sessionEpoch=saved.epoch;
+  let previousPreferences=JSON.parse(JSON.stringify(preferences));
+  let observedPreferences=JSON.stringify(saved),sessionEpoch=saved.epoch;
   const rubiControls=$$('[name=rubi]'),readerTitle=document.title;
   // The native reader uses sibling selectors. In the enhanced reader keep
   // the radios in the settings panel's normal tab order and focus trap.
@@ -1397,19 +2077,22 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   function displayRubi(mode){
     document.body.dataset.rubi=mode;
     if(!data.paper)return;
-    const title=mode==='hide'?readerTitle.replace(/ · astraJLPT$/,' · no rubi · astraJLPT'):readerTitle;
+    const title=AstraLocale.language==='en'?(mode==='hide'?readerTitle.replace(/ · astraJLPT$/,' · no rubi · astraJLPT'):readerTitle):AstraLocale.readerTitle(data.paper,mode==='hide');
     if(document.title!==title)document.title=title;
   }
   if(rubiControls.length)displayRubi(preferences.rubi);
   function status() {
-    setText($('#save-status'),remember&&paperRecord?.unsaved?"Current paper progress couldn't be saved. Free up some browser storage and try again.":!storage.available?'Browser storage is unavailable. You can still read and answer though.':remember?'Saved on this browser. Settings are shared across pages. Your answers and position are saved in each paper.':'Saving is off. This visit stays in memory and your progress will reset when you reload the page.');
+    setText($('#save-status'),t(remember&&paperRecord?.unsaved?'browser.progressError':!storage.available?'browser.storageUnavailable':remember?'browser.saved':'browser.saveOff'));
   }
   function persist(enable=false) {
     if(!remember&&!enable)return true;
     const record=storage.savePreferences(preferences,enable?null:previousPreferences,enable);
     if(record){
+      const lastLanguage=preferences.language;
       const next=normalizePreferences(record.values),changed=JSON.stringify(next)!==JSON.stringify(preferences);
       preferences=next;previousPreferences=JSON.parse(JSON.stringify(next));observedPreferences=JSON.stringify(record);
+      // A concurrent preference can arrive through the merge before its storage event.
+      if(lastLanguage!==next.language)syncLanguage?.(next.language);
       if(changed)apply();
     } else if(storage.available){remember=false;$('#remember').checked=false;}
     status();
@@ -1422,7 +2105,9 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     if(serialized===observedPreferences&&!newSession)return;
     observedPreferences=serialized;remember=record.remember;
     if(remember){
+      const lastLanguage=preferences.language;
       preferences=normalizePreferences(record.values);
+      if(lastLanguage!==preferences.language)syncLanguage?.(preferences.language);
       previousPreferences=JSON.parse(JSON.stringify(preferences));
       if(newSession){
         sessionEpoch=record.epoch;
@@ -1432,7 +2117,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
         practiceUI?.restoreTimer();
       }
       apply();
-    }else{$('#remember').checked=false;status();}
+    }else{syncLanguage?.(AstraLocale.language);$('#remember').checked=false;status();}
   }
   function toast(message,host) {
     const t=$('#toast'),parent=host||document.body;
@@ -1458,9 +2143,9 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     const bg=effectiveColors.bg;
     document.body.dataset.brightness=wcagLuminance(bg.slice(0,3).map(v=>v/255))>.179?'light':'dark';
     document.body.style.colorScheme=document.body.dataset.brightness;
-    if(label)label.textContent='Custom colors override the selected text color source.';
+    if(label)label.textContent=t('reader.colorOverride');
     const count=Object.keys(custom).length+Object.keys(fills).length;
-    $('#color-edit-status').textContent=theme.name+(count?' · '+count+' custom setting'+(count===1?'':'s'):' · Original colors');
+    $('#color-edit-status').textContent=t(count?(count===1?'reader.customColorOne':'reader.customColorOther'):'reader.originalColors',{theme:theme.name,count});
     $('#reset-theme-colors').disabled=!count;
     for(const {role,field,swatch,alpha,reset} of editableColors){
       const color=effectiveColors[role.id];
@@ -1565,7 +2250,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     if($('#historical'))$('#historical').hidden=!value;
     $('#boar')?.setAttribute('aria-pressed',String(value));
     try{sessionStorage.setItem(prefix+'developer',String(value));sessionStorage.removeItem(prefix+'historical');}catch(_){}
-    if(announce)toast(value?'Developer mode and older chapters enabled.\nSHIFT+CLICK the top-left astraJLPT logo or\nALT+SHIFT+D to toggle Developer mode.':'Developer mode and older chapters hidden.');
+    if(announce)toast(t(value?'browser.developerEnabled':'browser.developerHidden'));
   }
   setDev(Boolean(data.review)||dev,false);
   $('#disable-dev')?.addEventListener('click',()=>setDev(false));
@@ -1590,8 +2275,76 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     }
   }
   $('#theme-search')?.addEventListener('input',e=>{const term=e.target.value.trim().toLowerCase();for(const card of $$('.theme-catalog .theme-card'))card.hidden=!card.textContent.toLowerCase().includes(term);});
-  function filterReview(){const kind=$('#review-filter')?.value||'all',term=($('#review-search')?.value||'').trim().toLowerCase();const groups=$$('.review-group');let shown=0;for(const group of groups){group.hidden=!(kind==='all'||group.dataset.kinds.split(' ').includes(kind))||!group.textContent.toLowerCase().includes(term);if(!group.hidden)shown++;}if($('#review-count'))$('#review-count').textContent=shown+' / '+groups.length+' item groups';}
-  $('#review-filter')?.addEventListener('change',filterReview);$('#review-search')?.addEventListener('input',filterReview);filterReview();
+  // Preserve searches for readings and also match phrases across ruby boundaries.
+  const reviewText=new Map();
+  function reviewMatches(node,term){
+    if(!reviewText.has(node)){
+      let text=node.textContent;
+      if($('rt,rp',node)){
+        const base=node.cloneNode(true);
+        for(const reading of $$('rt,rp',base))reading.remove();
+        text+='\n'+base.textContent;
+      }
+      reviewText.set(node,text.toLowerCase());
+    }
+    return reviewText.get(node).includes(term);
+  }
+  // A single item can have several independently reviewed fields.
+  function filterReview(){
+    const controls=$('.review-controls');
+    if(!controls)return;
+    const status=$('#review-filter').value, authority=$('#review-authority').value;
+    const owner=$('#review-owner').value, confidence=$('#review-confidence').value;
+    const term=$('#review-search').value.trim().toLowerCase();
+    let shown=0,total=0;
+    for(const group of $$('.review-group')){
+      const sharedMatch=!term||$$('.review-group-heading,.review-context,.coverage-notice',group)
+        .some(node=>reviewMatches(node,term));
+      let visible=false;
+      for(const record of $$('.review-record',group)){
+        const row=record.dataset;
+        const match=(status==='all'||row.status===status||
+            (status==='open'&&['unresolved','provisional_fix'].includes(row.status)))&&
+          (authority==='all'||row.authority===authority)&&
+          (owner==='all'||row.owner===owner||(owner==='batch'&&row.batch==='1'))&&
+          (confidence==='all'||row.confidence===confidence)&&
+          (sharedMatch||reviewMatches(record,term));
+        record.hidden=!match;
+        total++;
+        if(match){visible=true;shown++;}
+      }
+      group.hidden=!visible;
+    }
+    const count=$('#review-count');
+    count.lang=AstraLocale.language;
+    setText(count,t('caseReview.count',{shown,total}));
+  }
+  function clearReview(){
+    for(const select of $$('.review-controls select'))select.value='all';
+    $('#review-search').value='';
+    filterReview();
+  }
+  if(data.review&&$('#review-clear')){
+    $('.review-controls').addEventListener('change',filterReview);
+    $('#review-search').addEventListener('input',filterReview);
+    $('#review-clear').addEventListener('click',clearReview);
+    function revealReview(){
+      const target=document.getElementById(location.hash.slice(1));
+      if(target?.matches('.review-record,.review-group')&&target.hidden){
+        clearReview();
+        target.scrollIntoView();
+      }
+    }
+    window.addEventListener('hashchange',revealReview);
+    // Following the current fragment again does not fire hashchange.
+    $('.review-content').addEventListener('click',event=>{
+      if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      const link=event.target.closest('a[href^="#"]');
+      if(link&&link.hash===location.hash)revealReview();
+    });
+    filterReview();
+    revealReview();
+  }
   const paper=$('.paper'), stage=$('.paper-stage');
   // Cached readers put the gutter before the stem. Its native grid alignment
   // and the printed anchors both use the mark after the four choices.
@@ -1705,6 +2458,8 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   // existed. Each slider keeps its own label; the textbox has a separate name.
   for(const [id,key,outputId,label]of[['text-size','text','text-output','Text size'],['paper-zoom','zoom','zoom-output','Paper zoom']]){
     const slider=$('#'+id);if(!slider)continue;
+    // Older cached non-reader pages may still include these rows.
+    if(!paper){slider.closest('.setting-row')?.remove();continue;}
     const wrapper=document.createElement('div'),caption=document.createElement('label'),readout=document.createElement('span');
     const mode=document.createElement('span'),field=document.createElement('input');
     wrapper.className='range-label sizing-control';caption.htmlFor=id;caption.textContent=label.toLowerCase();
@@ -1717,7 +2472,8 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     field.addEventListener('input',()=>{control.dirty=true;});
     field.addEventListener('blur',()=>{
       if(!control.dirty)return;control.dirty=false;
-      const raw=field.value.trim(),number=Number(raw.replace(/%$/,'').trim());
+      const raw=AstraLocale.normalizeNumber(field.value.trim());
+      const number=Number(raw.replace(/%$/,'').trim());
       if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)\s*%?$/.test(raw)&&Number.isFinite(number)){
         const value=Math.max(Number(slider.min),Math.min(Number(slider.max),Math.round(number)));
         field.value=String(value);changeSizing(key,value);
@@ -1728,14 +2484,12 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
       if(event.key==='Escape'){event.preventDefault();event.stopPropagation();control.dirty=false;field.value=control.value;field.blur();}
     });
   }
-  function percentage(key,value,mode){
+  function percentage(key,value){
     const control=percentageControls.get(key);if(!control)return;
     control.value=String(value);if(!control.dirty)control.field.value=control.value;
-    if(!paper)control.field.placeholder=value===''?'—':'';
-    setText(control.mode,mode);
   }
   function sizing(){
-    if(!sizingFrame)sizingFrame=requestAnimationFrame(()=>applySizing());
+    if(paper&&!sizingFrame)sizingFrame=requestAnimationFrame(()=>applySizing());
   }
   let headingMetricsKey='';
   if(paper){
@@ -2989,36 +3743,34 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
       for(const [slot,name,value] of changes){slot.style.setProperty(name,value+'px');spacedClozes.add(slot);}
     }
   }
-  // Auto and fit resolve against an actual paper. Outside the reader leave
-  // their percentage blank, while keeping manual inputs and presets live.
-  function reflectSizing(available=sizingPolicy.A4,scale,metrics){
+  // A language switch can reuse the layout and must leave in-progress edits alone.
+  function reflectSizingLabels(){
+    if(!currentLayout)return;
+    const {responsive}=currentLayout,zoom=percentageControls.get('zoom');
+    const mode=responsive?t('reader.screen')+' · ':'A4 · ';
+    setText(percentageControls.get('text').mode,preferences.text==='auto'?t('settings.reading.auto')+' · ':'');
+    setText(zoom.mode,(preferences.zoom==='auto'?t('settings.reading.auto')+' · ':preferences.zoom==='fit'?t('reader.fit')+' · ':'')+mode);
+    zoom.slider.setAttribute('aria-valuetext',t(preferences.zoom==='auto'?'reader.zoomValueAuto':preferences.zoom==='fit'?'reader.zoomValueFit':'reader.zoomValue',{percent:zoom.value,layout:responsive?t('reader.screenLayout'):'A4'}));
+  }
+  function reflectSizing(available,scale,{width:layout,zoom,responsive}){
     const zoomControl=$('#paper-zoom');
-    if(!zoomControl)return; // Older cached catalogs have no paper controls.
-    const {width:layout,zoom,responsive}=metrics||{};
     const width=sizingPolicy.A4,auto=preferences.text==='auto';
-    const text=auto?(metrics?Math.round(scale*100):''):preferences.text;
-    percentage('text',text,auto?'auto · ':'');
-    $('#text-size').value=text||100;
-    const percent=metrics?Math.round(zoom*100):preferences.zoom==='reference'?100:Number(preferences.zoom)||'';
+    const text=auto?Math.round(scale*100):preferences.text;
+    percentage('text',text);
+    $('#text-size').value=text;
+    const percent=Math.round(zoom*100);
     // Fit width is a shortcut, not a lower bound on manual magnification.
     zoomControl.min=Math.max(1,Math.min(25,Math.floor(available/width*100),percent||100));
     zoomControl.max=Math.max(500,Math.ceil(available/width*100),percent);
     zoomControl.value=percent||100;
-    const mode=metrics?(responsive?'screen · ':'A4 · '):'';
-    percentage('zoom',percent,(preferences.zoom==='auto'?'auto · ':preferences.zoom==='fit'?'fit · ':'')+mode);
-    if(!metrics){
-      $('#text-size').setAttribute('aria-valuetext',auto?'Auto':text+'%');
-      zoomControl.setAttribute('aria-valuetext',percent?percent+'%':preferences.zoom==='fit'?'Fit width':'Auto');
-    }else zoomControl.setAttribute('aria-valuetext',(preferences.zoom==='auto'?'Auto, ':'')+percent+'% of '+(responsive?'screen layout':'A4')+(preferences.zoom==='fit'?', fit to screen width':''));
-    for(const button of $$('[data-zoom]'))button.setAttribute('aria-pressed',String(button.dataset.zoom===preferences.zoom||(button.dataset.zoom==='reference'&&(!metrics||!responsive&&Math.abs(layout-width)<.01)&&Number(preferences.zoom)===100)));
+    percentage('zoom',percent);
+    reflectSizingLabels();
+    for(const button of $$('[data-zoom]'))button.setAttribute('aria-pressed',String(button.dataset.zoom===preferences.zoom||(button.dataset.zoom==='reference'&&!responsive&&Math.abs(layout-width)<.01&&Number(preferences.zoom)===100)));
     $('#auto-text').setAttribute('aria-pressed',String(preferences.text==='auto'));
     $('#source-text').setAttribute('aria-pressed',String(Number(preferences.text)===100));
-    $('#line-adjust').value=preferences.line;$('#block-adjust').value=preferences.block;
-    setText($('#line-output'),preferences.line+'%');setText($('#block-output'),preferences.block+'%');
   }
   function applySizing(layoutOnly=false){
     cancelAnimationFrame(sizingFrame);sizingFrame=0;
-    if(!paper)return reflectSizing();
     const width=sizingPolicy.A4,available=Math.max(1,stage.clientWidth-parseFloat(getComputedStyle(stage).paddingLeft)-parseFloat(getComputedStyle(stage).paddingRight));
     const mobile=window.innerWidth<=650;
     const marginLayout=preferences.marking==='margin'?(preferences.autoSpoil?'pair':'single'):null;
@@ -3092,6 +3844,11 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   }
   function reflectReaderOptions(){
     const body=document.body;
+    for(const key of ['line','block']){
+      const slider=$('#'+key+'-adjust');
+      if(slider)slider.value=preferences[key];
+      setText($('#'+key+'-output'),preferences[key]+'%');
+    }
     for(const [name,key] of questionMarkControls)body.toggleAttribute('data-'+name,preferences[key]);
     if(!paper){
       if(rubiControls.length)displayRubi(preferences.rubi);
@@ -3123,7 +3880,6 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     for(const i of $$('[name=spacing]'))i.checked=i.value===preferences.spacing;
     if($('#visible-paper'))$('#visible-paper').checked=preferences.border;
     $('#remember').checked=remember;
-    for(const [id,key] of [['line-adjust','line'],['block-adjust','block']])if($('#'+id))$('#'+id).value=preferences[key];
     reflectReaderOptions();brightness();sizing();status();practiceUI?.apply();
   }
   for(const name of ['theme','spacing','marking','rubi'])for(const input of $$('input[name="'+name+'"]'))input.addEventListener('change',()=>{
@@ -3166,7 +3922,9 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   const paperRecord=storage.openPractice('paper',data.paper,remember,()=>sessionEpoch);
   const questions=data.questions||[];
   const questionById=new Map(questions.map(q=>[q.id,q]));
-  const bindings=Object.fromEntries(questions.map(q=>[q.id,q.binding]));
+  // Only explicitly reviewed markup changes share storage with the older reader.
+  const bindings=Object.fromEntries(questions.map(q=>[q.id,
+    q.previous?.retain_for_storage&&q.previous.key===q.key?q.previous.binding:q.binding]));
   let observedAnswers='';
   let autoSpoil=preferences.autoSpoil===true;
   function markSpoiledChoice(question,selected){
@@ -3203,7 +3961,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     }
     answers=next;
   }
-  function restoreSelections(session){
+  function restoreSelections(session,initial=false){
     const saved=session?.answers||{},signature=JSON.stringify([saved,session?.bindings||{}]);
     if(signature===observedAnswers)return false;
     observedAnswers=signature;
@@ -3216,11 +3974,14 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
       const input=document.getElementById(id+'-'+record.selected);
       if(!input||input.disabled)continue;
       restored[id]=answer;
-      if(binding!==question.binding||record.firstCorrect!==answer.firstCorrect){
+      // Normalize an interim token on load. Don't trade equivalent tokens back
+      // and forth with a tab that still migrates on every storage event.
+      const migrate=binding!==bindings[id]&&(initial||binding!==question.binding);
+      if(migrate||record.firstCorrect!==answer.firstCorrect){
         // Repair only this answer. Keep other bindings and the saved bookmark.
         repaired??={...session,answers:{...saved},bindings:{...session.bindings}};
         repaired.answers[id]=answer;
-        repaired.bindings[id]=question.binding;
+        repaired.bindings[id]=bindings[id];
       }
     }
     if(repaired&&paperRecord.save(repaired,sessionEpoch))observedAnswers=JSON.stringify([repaired.answers,repaired.bindings]);
@@ -3251,10 +4012,13 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     if(!data.paper)return;
     const counts=AstraPractice.progress(questions,answers),visible=practiceUI?.feedbackVisible??preferences.autoGrade;
     const count=(visible?counts.correct:'?')+' / '+counts.total;
-    const detail=preferences.autoGrade?(counts.firstTotal?'First try '+counts.firstCorrect+'/'+counts.firstTotal:''):'Answered '+counts.answered+'/'+counts.total;
+    const first=preferences.autoGrade&&counts.firstTotal?{correct:counts.firstCorrect,total:counts.firstTotal}:null;
+    const detail=first?t('reader.firstTry',first):preferences.autoGrade?'':t('reader.answered',counts);
     setText(progressCount,count);setText(progressDetail,detail);
+    setText(progressShort,first?t('reader.firstTryShort',first):'');
     progressCorrect.toggleAttribute('hidden',!visible);
-    const label=count+(visible?' correct':' grade hidden')+(detail?' · '+detail:'');
+    const score=t(visible?'reader.progressCorrect':'reader.progressHidden',{score:count});
+    const label=detail?t('reader.progressDetail',{progress:score,detail}):score;
     if(progressRoot.getAttribute('aria-label')!==label)progressRoot.setAttribute('aria-label',label);
     if(progressRoot.title!==label)progressRoot.title=label;
     practiceUI?.setComplete(counts.total>0&&counts.answered===counts.total,now);
@@ -3270,7 +4034,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     delete answers[id];input.checked=false;
     const question=input.closest('.question');
     markSpoiledChoice(question);
-    $('.answer-announcement',question).textContent='Answer cleared.';
+    $('.answer-announcement',question).textContent=t('reader.answerCleared');
     saveAnswers();progress(now);
   }
   paper?.addEventListener('click',event=>clearSelected(event.target));
@@ -3297,17 +4061,17 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     input.checked=true;
     answers[id]=AstraPractice.answer(answers[id],selected,key,visible);
     markSpoiledChoice(q,selected);
-    let announcement=visible?(correct?'Correct.':'Incorrect. Try again.'):'Answer selected.';
+    let announcement=t(visible?(correct?'reader.correctAnnouncement':'reader.wrongAnnouncement'):'reader.selected');
     if(autoSpoil&&!correct){
       const pair=[selected,key];
       if(document.body.dataset.marking!=='margin')pair.sort();
-      announcement=visible?'Incorrect. The correct answer is '+key+'.':'Answer selected. Options '+pair.join(' and ')+' are marked.';
+      announcement=visible?t('reader.reveal',{answer:key}):t('reader.marked',{first:pair[0],second:pair[1]});
     }
     $('.answer-announcement',q).textContent=announcement;
     saveAnswers();progress(now);
   });
   if(remember&&paperRecord){
-    const session=paperRecord.read();restoreSelections(session);
+    const session=paperRecord.read();restoreSelections(session,true);
     const savedPosition=Number(session?.position);
     if(Number.isFinite(savedPosition)&&savedPosition>0&&!location.hash){
       restoring=true;
@@ -3348,9 +4112,24 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   window.addEventListener('storage',e=>{if(e.key===null||e.key===prefix+'preferences')syncPreferences();else if(paperRecord&&e.key===prefix+paperRecord.key)syncPaper();});
   window.addEventListener('focus',()=>syncPreferences());
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPreferences();});
-  function forget(){remember=false;pendingBookmark=null;storage.forget();observedPreferences=JSON.stringify(storage.preferences());$('#remember').checked=false;status();}
+  function forget(){
+    const removed=storage.forget();
+    const current=storage.preferences(),optedOut=storage.readable&&!current.remember;
+    if(optedOut){
+      remember=false;pendingBookmark=null;observedPreferences=JSON.stringify(current);
+      syncLanguage?.(AstraLocale.language);
+    }
+    $('#remember').checked=remember;
+    status();
+    toast(t(removed&&optedOut?'browser.forgotten':'browser.forgetError'));
+  }
   $('#remember').addEventListener('change',e=>{
-    if(!e.target.checked){forget();return;}
+    if(!e.target.checked){
+      // Opting out erases saved answers. Commit it only through the existing dialog.
+      e.target.checked=remember;
+      if(remember)document.getElementById('forget-dialog').showModal();
+      return;
+    }
     const current=storage.preferences();
     if(current.remember&&storage.available){syncPreferences(current);return;}
     // Re-enabling in this tab explicitly saves the visit that is on screen.
@@ -3369,7 +4148,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
       <div class="button-row"><button type="button" class="warning-cancel" data-dialog-close autofocus>cancel</button>
       <button type="button" class="warning-confirm"></button></div></dialog>`);
     const dialog=document.getElementById(id);
-    $('p',dialog).textContent=description;
+    $('p',dialog).textContent=t(description);
     const confirm=$('.warning-confirm',dialog);
     confirm.textContent=trigger.textContent;
     trigger.addEventListener('click',()=>{
@@ -3382,17 +4161,14 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
       dialog.close();
     });
   }
-  confirmBrowserAction($('#reset-preferences'),'This will restore your settings for this site to their defaults on this browser. This action cannot be undone.',()=>{
+  confirmBrowserAction($('#reset-preferences'),'browser.resetConfirm',()=>{
     const current=preferences,baseline=previousPreferences;
     preferences=normalizePreferences({timerDisabledTotal:current.timerDisabledTotal});
     previousPreferences=null;
-    if(persist())apply();
+    if(persist()){syncLanguage?.(preferences.language);apply();}
     else{preferences=current;previousPreferences=baseline;}
   });
-  confirmBrowserAction($('#forget'),'This will turn off saving and delete all saved data for this site on this browser, including your settings, answers, practice counts, timers, and reading positions. This action cannot be undone.',()=>{
-    forget();
-    toast('Saved data removed from this browser and turned off "remember this browser".');
-  });
+  confirmBrowserAction($('#forget'),'browser.forgetConfirm',forget);
   function applyPaperAction(action){
     if(action!=='clear'&&!(action==='spoil'&&preferences.spoilAll))return;
     syncPaper();
@@ -3407,8 +4183,30 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   }
   const practiceContext={$,$$,data,storage,prefix,prefs:()=>preferences,persist,answers:()=>answers,remember:()=>remember,epoch:()=>sessionEpoch,syncPaper};
   exportUI=AstraLlmExport({...practiceContext,syncPreferences,toast,reportAnswers:()=>practiceUI.reportAnswers});
-  practiceUI=AstraPracticeUI({...practiceContext,exportUI,progress,saveAnswers,applyAutoSpoil,applyPaperAction});
-  apply();progress();persist();
+  practiceUI=AstraPracticeUI({...practiceContext,exportUI,progress,saveAnswers,applyAutoSpoil,applyPaperAction,toast});
+  syncLanguage=AstraLocale.mount(data,()=>preferences.language,code=>{
+    if(code==='en')delete preferences.language;else preferences.language=code;
+    persist();
+  },()=>{
+    if(data.review&&$('#review-clear')){reviewText.clear();filterReview();}
+    if(data.paper){
+      displayRubi(preferences.rubi);
+      reflectSizingLabels();
+      progressCorrect.textContent=t('reader.progressWord');
+      if(t('reader.progressCorrect',{score:'@'}).startsWith('@'))progressCount.after(progressCorrect);
+      else progressCount.before(progressCorrect);
+      for(const live of $$('.answer-announcement'))live.textContent='';
+    }
+    brightness();status();sizing();exportUI.localize();practiceUI.localize();progress();
+  });
+  // Only create defaults or migrate old settings if another tab hasn't changed them during startup.
+  const latest=storage.preferences();
+  if(JSON.stringify(latest)!==observedPreferences)syncPreferences(latest);
+  else if(storage.readable&&remember&&JSON.stringify(latest.values)!==JSON.stringify(preferences)){
+    latest.values=preferences;
+    if(storage.write('preferences',latest))observedPreferences=JSON.stringify(latest);
+  }
+  apply();progress();
   if(paper){
     // A scan sized by height has no reliable width until its image arrives.
     // Only observe the installed choices, never the temporary measuring clones.

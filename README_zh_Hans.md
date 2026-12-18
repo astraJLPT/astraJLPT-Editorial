@@ -1,6 +1,6 @@
-# astraJLPT-Editorial
+[English](README.md) · [Bahasa Indonesia](README_id.md) · [Tiếng Việt](README_vi.md) · **简体中文** · [繁體中文](README_zh_Hant.md) · [العربية](README_ar.md) · [请帮忙翻译](astraJLPT/locale/README.md)
 
-[English](README.md) · [Bahasa Indonesia](README_id.md) · [Tiếng Việt](README_vi.md) · **简体中文** · [繁體中文](README_zh_Hant.md) · [请帮忙翻译](astraJLPT/locale/README.md)
+# astraJLPT-Editorial
 
 <!-- AI translation draft. -->
 
@@ -35,8 +35,16 @@ rubi 就是 ふりがな。
 
 ## 概况
 
-目前收录 203 个条目，覆盖词汇、语法和阅读：新制 N1–N5、旧制 1–4 级、官方练习册及样题。部分条目不完整；缺失内容和暂定选择均有记录。
+目前收录 204 个条目，覆盖词汇、语法和阅读：新制 N1–N5、旧制 1–4 级、官方练习册及样题。部分条目不完整；缺失内容和暂定选择均有记录。
 
 错误由 LLM GPT-6 Astra 在最高推理强度下修正。这意味着它比较了现有证据并作出校订，不代表所有错误都已找到，也不代表每一处重建都已确定。公开复核记录说明了暂定修正、备选方案及尚存的缺失。
+
+## 如何阅读校订记录
+
+`unresolved_cases_<unit>.jsonl` 同时收录待审和已定案的问题。待审包括尚有争议或内容缺失的项目（`unresolved`），以及已采用但仍需复核的暂定修正（`provisional_fix`）。已定案（`resolved`）表示练习版已作出决定。可信度单独反映重建证据的强弱。有新证据时可以重审。
+
+记录会说明是项目负责人亲自决定、明确批准 Codex 的具体建议、委托 Codex 核实，还是无法确认由谁定案。负责人复核后仍可保留疑问。批量批准仅授权实施。只要练习版与主要来源不同，即使问题已定案，差异记录也会保留。
+
+[英文术语表和示例](README.md#project-glossary)
 
 [继续阅读英文版](README.md#developers-and-auditors)

@@ -25,6 +25,17 @@ check('a revised key preserves selected options and regrades only recoverable fi
   assert.equal(result.result,'unknown');assert.equal(result.user_answer,null);assert.equal(result.current_answer,unknown.selected);
   assert.equal(P.restoreBoundAnswer({selected:1},'unrelated',question),null);
 });
+check('same-key revisions preserve first feedback under both reviewed bindings',()=>{
+  const q=paperData('N2_12_2026').questions.find(q=>q.id==='vocab-q023');
+  assert.equal(q.key,q.previous.key);
+  for(const binding of [q.binding,q.previous.binding]){
+    for(const firstCorrect of [true,false]){
+      const saved={selected:2,firstCorrect};
+      assert.deepEqual(P.restoreBoundAnswer(saved,binding,q),saved);
+    }
+  }
+  assert.equal(P.restoreBoundAnswer({selected:1},'unrelated',q),null);
+});
 check('the two corrected historical questions count once in the linear website score',()=>{
   for(const [unit,id,key,section,total,maximum,expected] of [
     ['N1_12_2009','reading-q008',1,'reading_grammar',59,200,197],

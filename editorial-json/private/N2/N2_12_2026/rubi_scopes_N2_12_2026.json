@@ -7,7 +7,7 @@
       "pointer": "/sections/8/items/0/content",
       "field_sha256": "fc78bb0502a8edb7e65f98444e1fbd59b3db6b16659d61fbf402e547549d8352",
       "cases": {
-        "N2_12_2026-D022": "cccefdc2701b11862020a13fd3767e70b8f3436c8237aca7068fd6eb1402dd37"
+        "N2_12_2026-D022": "801ca6665a35f07c1a3994cd4febf63a270a090cadf630f71e1b0cba97313d39"
       },
       "review": "The principal difference concerns the native boxes for the four numbered response positions. All four literal parenthetical labels remain masked. The surrounding station-melody words retain their original readings regardless of the visual treatment of those positions.",
       "risk_spans": [
@@ -36,10 +36,10 @@
     {
       "owner": "reading-b007",
       "pointer": "/sections/10/items/3/content",
-      "field_sha256": "e7901913aa06160af9707384efbcb436458502fd62f07f241e888e44b886fe64",
+      "field_sha256": "233e673406ca9a5604d45ab42ae6dc9838df97db776e94886a29c0d62e51d46f",
       "cases": {
-        "N2_12_2026-C002": "30fdb1892ccccba8dd1ca2c10049dfc131255ed3a8ad6f5bd8bc1badf5babcda",
-        "N2_12_2026-D010": "a1da919254d823ee442c8ff623fb86471b858c04c64a16240c4f11fd189198cc"
+        "N2_12_2026-C002": "6096daca778ca0c4b80dee19b7a96beb126a0aa5a00097a0f3f2559263f1f0fb",
+        "N2_12_2026-D010": "4acaeadb1f59467ea4ae32d8e53a303f090bfd5c0e0175e347e07f71ceefba02"
       },
       "review": "The disputed object of 失う is in the first closing-paragraph sentence. Mask the complete contrast, including the following 興味. Earlier preparation and later interview aims are independent; this rule makes no choice between the competing objects.",
       "risk_spans": [
@@ -55,7 +55,7 @@
       "pointer": "/sections/10/items/9/content",
       "field_sha256": "ce29f5dacd919c76640365b20c2357a5dcea009f3208edf5ad7d2857f2cb7a70",
       "cases": {
-        "N2_12_2026-C003": "75a78a673b5d55d02e139cf63edfd58210211c773de9a609f957734b0a957868",
+        "N2_12_2026-C003": "8f81da04bb3c8a770a6c0af0153f4168ebf0ea4c2cef5cdaae776e788a62b3ce",
         "N2_12_2026-D013": "0567caa1fc05c610102689542f31dec0f1d13d43081dc7e7b4801b3869c10480"
       },
       "review": "The provisional 子どもはいる reading and its alternatives occur in the sentence about a child retaining the memory of being scolded. Mask its entire sentence. Other acts of scolding, the closing explanation, and the glossary definition each have their own written context.",
@@ -72,7 +72,7 @@
       "pointer": "/sections/12/items/0/content",
       "field_sha256": "8e055f2938fb5a3fd6362ab1fcb3c1b09938fd5e678d04da7b45d7e2ca4d2d9e",
       "cases": {
-        "N2_12_2026-C007": "970aef6775964af1491f4ee90a049008feb72aab43798e70498901c4f81312e9"
+        "N2_12_2026-C007": "8c44a11056149cc356100be293ac06c33c883b6fb6020121e774ef9c3f712f3f"
       },
       "review": "The unplaced loss suggested by glossary entries 6 and 7 has unknown location and length. Keep both glossary entries and the unenumerated body masked. These explicitly checked phrases are complete in the supplied paper. Each fixes the reading and attachment of its visible word locally, independently of where additional historical prose may have occurred. No missing sentence or glossary anchor is reconstructed.",
       "risk_spans": [
@@ -262,6 +262,57 @@
           899,
           912,
           "数字にはならない教育として"
+        ]
+      ]
+    },
+    {
+      "owner": "vocab-q023",
+      "pointer": "/sections/4/items/2/stem",
+      "field_sha256": "bf8a36b8a81eddd715ffacbe45afedb803e4987300d56a8c8fc313d52d366c61",
+      "cases": {
+        "N2_12_2026-C008": "154fe9e5e01d499c23b1424b4fc50a2786a73fec2d43435e15610814ffc4364e",
+        "N2_12_2026-D026": "01767425d68268f3d793a68bd275abd9b04cd52eccb29543c71e9100bc24cc4e"
+      },
+      "review": "Only the paraphrase target endpoint is disputed. Protect the full predicate. The preceding name remains subject to its own reading guard.",
+      "risk_spans": [
+        [
+          5,
+          9,
+          "会釈した"
+        ]
+      ]
+    },
+    {
+      "owner": "reading-b007",
+      "pointer": "/sections/10/items/3/content",
+      "field_sha256": "233e673406ca9a5604d45ab42ae6dc9838df97db776e94886a29c0d62e51d46f",
+      "cases": {
+        "N2_12_2026-C009": "f66a639cb6d46f25056e34b0f0115fa0b51cd5d65c348f64b2d81260242a0ca1",
+        "N2_12_2026-D024": "68d5aed8e87a120736dc8c6078a2e3d20b7eaa7a318a98f3f8ed27bbe336d9b7"
+      },
+      "review": "The Q59 dispute concerns the quoted clause. Exclude that entire reference while leaving the rest of the paragraph available.",
+      "risk_spans": [
+        [
+          141,
+          162,
+          "自分がワクワクしていないことに気づきました"
+        ]
+      ]
+    },
+    {
+      "owner": "reading-b007",
+      "pointer": "/sections/10/items/3/content",
+      "field_sha256": "233e673406ca9a5604d45ab42ae6dc9838df97db776e94886a29c0d62e51d46f",
+      "cases": {
+        "N2_12_2026-C010": "1af185a50cf2380c947dedeee4005564fa3b65446aa8a3ba0bbfc26ffb418f47",
+        "N2_12_2026-D025": "dd5a8a2fa36078ba9d4bea26e2f8791d8941e214e0a2bcd848c909808c04b931"
+      },
+      "review": "The Q60 alternatives share their start. Cover both possible endpoints through the final punctuation, independently of the earlier C002 wording dispute.",
+      "risk_spans": [
+        [
+          606,
+          636,
+          "そんな準備のほうが自分にあっていると感じるようになりました。"
         ]
       ]
     }

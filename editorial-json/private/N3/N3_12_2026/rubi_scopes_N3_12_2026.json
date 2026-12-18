@@ -1,0 +1,261 @@
+{
+  "unit": "N3_12_2026",
+  "release": "rubi-december-20261217-v1",
+  "method": "All five vocabulary stems are back-translations. Only exact Japanese context attested by an answer row may enter review. The grammar images preserve the wording outside the worked underlines. The scope review matched the surrounding words to the native images and masked the replacement slots including their spacing. These boundaries limit reading review only. No uncertainty is closed and no reading is attested by these scope rules.",
+  "fields": [
+    {
+      "owner": "vocab-q016",
+      "pointer": "/sections/0/items/0/stem",
+      "field_sha256": "3ad36c602ce25a33fddbdbf58f2be9d836b0db471fa50151c9d55a827cc47528",
+      "cases": {
+        "N3_12_2026-C001": "427ba9110a43be9d35126af14a20b7a83859179f2db310dbe6ba5ad1db80960d",
+        "N3_12_2026-PD-003": "95ade52620ee0eaeca92921d95d481a018133fcfafd148ac343edfba6196a961"
+      },
+      "review": "Hujiang gives a Chinese sentence. The Japanese snippet ドアをたたいた confirms no stem kanji. The name, room, frequency and response language remain masked.",
+      "risk_spans": [
+        [
+          0,
+          27,
+          "高橋さんの部屋のドアを何度も（　）が、返事がなかった。"
+        ]
+      ]
+    },
+    {
+      "owner": "vocab-q018",
+      "pointer": "/sections/0/items/1/stem",
+      "field_sha256": "945b682262d60b54cd342ee658453580585a348802f3db347b9ff1258b7d397d",
+      "cases": {
+        "N3_12_2026-C002": "0b90734d820ee0aeca1d1c652b3a9fec378dc6b25e16090341bd5553aa0eb9fc",
+        "N3_12_2026-PD-004": "27a56ec129fa045a8f3799b6004018dd035558ec85d95493e09c3df0b3cb238e"
+      },
+      "review": "Hujiang V18 gives a trip to the post office. The dated Japanese answer row supplies ついでに郵便局に as a contiguous expression. The destination and its particle stand independently of the reconstructed bookshop and request. Mask everything else, including the gap and the verb of the request.",
+      "explicitly_checked_intact_windows": [
+        [
+          11,
+          15,
+          "郵便局に"
+        ]
+      ],
+      "risk_spans": [
+        [
+          0,
+          11,
+          "本屋に行くとき、（　）"
+        ],
+        [
+          15,
+          30,
+          "寄って、手紙を出してくれない？"
+        ]
+      ]
+    },
+    {
+      "owner": "vocab-q020",
+      "pointer": "/sections/0/items/2/stem",
+      "field_sha256": "c5f7073827003f0ac245a8598ccb913ac0bb2f399ee09b60488b5c733ff09057",
+      "cases": {
+        "N3_12_2026-C003": "b6391f93d176e779a4cc93bb4708f8178ef852223102bb728137d7981efea7e8",
+        "N3_12_2026-PD-005": "ec4da5f1c97406d541f90f3f7769f51745fcd2079baaed32674b1e3108b7087e"
+      },
+      "review": "The answer row supplies 穴 and its commentary discusses あく. Neither establishes the actual kanji wording around the pocket and money in Japanese. Keep the complete back-translation masked.",
+      "risk_spans": [
+        [
+          0,
+          35,
+          "ポケットに（　）があいていたので、中に入れていたお金が落ちてしまった。"
+        ]
+      ]
+    },
+    {
+      "owner": "vocab-q022",
+      "pointer": "/sections/0/items/3/stem",
+      "field_sha256": "55459213fd0b78e69ee1589b8808eac954e1c7115a859b552b2c7a527a9dbd20",
+      "cases": {
+        "N3_12_2026-C004": "5cc28e95ce9825c6a25db77adc2da1c3ce343dc59ebee72b5ad934cccfd47e75",
+        "N3_12_2026-PD-006": "ebb08da3fd1d7e1d11ce31aa57ef3cc0c7130c65fbed90f800f98f797454829f"
+      },
+      "review": "The answer row supplies 詳しく. An explanation of the adverb uses 説明する but does not quote the proposed request. Keep the whole back-translation masked, including its closing clause.",
+      "risk_spans": [
+        [
+          0,
+          41,
+          "ここに書いてあることだけではよくわからないので、もう少し（　）説明してほしいです。"
+        ]
+      ]
+    },
+    {
+      "owner": "vocab-q024",
+      "pointer": "/sections/0/items/4/stem",
+      "field_sha256": "72aa2a5d42f04c7c8bbbb783d5d2e8f9ef9559a9915f0fca610e333572e4b572",
+      "cases": {
+        "N3_12_2026-C006": "e041612ee1057f61ab830d32ec1432e6a4b9cc431228cdd0cfc6cf364f55b396",
+        "N3_12_2026-PD-007": "9b0f8104033ec7995203603b9a3e7faeb90e122cc194c59fdcbe3b97c6e28029"
+      },
+      "review": "Both the dated Japanese answer and the Korean review preserve 作り方を工夫. Only the object and its particle are fixed in the stem. Neither their reading nor the attachment of 方 changes with the disputed key. Mask the entire preparation and result around this phrase, including the gap.",
+      "explicitly_checked_intact_windows": [
+        [
+          10,
+          14,
+          "作り方を"
+        ]
+      ],
+      "risk_spans": [
+        [
+          0,
+          10,
+          "安い材料を使っても、"
+        ],
+        [
+          14,
+          32,
+          "（　）すれば、おいしい料理が作れる。"
+        ]
+      ]
+    },
+    {
+      "owner": "reading-q014",
+      "pointer": "/sections/1/items/0/stem",
+      "field_sha256": "308364009870a7748ba30c645899d8a9a344cf0da048e01d7ef753aed2e1097f",
+      "cases": {
+        "N3_12_2026-C008": "7520f69c829d4b46f6753aa7b8511e86d5726be693f8e0dd1fe924d3103daa35",
+        "N3_12_2026-PD-008": "cd6b2cf2adfbf18e74b2dc5275a7016865dd102ba3711aa043072b9c7b5eb55f"
+      },
+      "review": "The 4 wraps before 場合. The closure notice, repeated 火曜日 and 営業します are outside both runs of underlining. Their readings survive any change to the order or position of the symbol.",
+      "risk_spans": [
+        [
+          15,
+          24,
+          " _ _ ★ _ "
+        ]
+      ],
+      "explicitly_checked_intact_windows": [
+        [
+          0,
+          15,
+          "定休日は毎週火曜日です。火曜日"
+        ],
+        [
+          24,
+          31,
+          "は営業します。"
+        ]
+      ]
+    },
+    {
+      "owner": "reading-q015",
+      "pointer": "/sections/1/items/1/stem",
+      "field_sha256": "a4b98018583de07040e7ef24dd476f2c82cb713781e478f1941d7ef5825c6270",
+      "cases": {
+        "N3_12_2026-C009": "8a1488994a30e9cf97d960041e22b8f313138518e7af0e26b75c8c2e305eee7d",
+        "N3_12_2026-PD-009": "5647f13705ef13cfbf6ce70865f73e01fc8f1f5c916b2a92c1b1f54eef128abd"
+      },
+      "review": "The 2 before the line break belongs to のために. Both は in the opening and the entire narrative after the comma are outside the underline. The daughter and watch in the final clause have their own syntax.",
+      "risk_spans": [
+        [
+          9,
+          18,
+          " _ _ ★ _ "
+        ]
+      ],
+      "explicitly_checked_intact_windows": [
+        [
+          0,
+          9,
+          "先週の日曜日は私は"
+        ],
+        [
+          18,
+          41,
+          "、前から娘が欲しがっていた時計を買いに行った。"
+        ]
+      ]
+    },
+    {
+      "owner": "reading-q016",
+      "pointer": "/sections/1/items/2/stem",
+      "field_sha256": "0fa40e8917828f8a8e2baa09800d13990abde9b982f358ab569e82ef77cdf71b",
+      "cases": {
+        "N3_12_2026-C010": "fccdd00d216c53b8385c2ef5c6cf66ab51a080f60a6ea6aa421366b17ab0c13e",
+        "N3_12_2026-PD-010": "78fde378c9a4c262c2a144c8fe1df93c997a2502cbaa2c760bb17b600d2d8c40"
+      },
+      "review": "The rule continues under ぐらい after 30人. Keep 入れる masked as well because its pronunciation depends on the preceding capacity construction. The welcome-party sentence, 全員が and the later search expression retain their own readings.",
+      "risk_spans": [
+        [
+          32,
+          44,
+          " _ _ ★ _ 入れる"
+        ]
+      ],
+      "explicitly_checked_intact_windows": [
+        [
+          0,
+          32,
+          "そろそろ新入社員の歓迎会のお店を予約したほうがいいですね。全員が"
+        ],
+        [
+          44,
+          61,
+          "ところを探さないといけないですね。"
+        ]
+      ]
+    },
+    {
+      "owner": "reading-q017",
+      "pointer": "/sections/1/items/3/stem",
+      "field_sha256": "6f98e8b59eab6f3d5131399f9e28866bf3438e6274280ed66ed4c696f7c52ffa",
+      "cases": {
+        "N3_12_2026-C011": "31b471180d90573d174ea0212c1ba4195a095a5ecd5fbe899480d4f6f5385210",
+        "N3_12_2026-PD-011": "bed57ecc5743fdf6a9b967b5f2a698b9bbba26850a2b0ca5370a390fd384fd23"
+      },
+      "review": "The station phrase wraps after 駅. The opening weather context through 雨が and lateness in 遅くなってしまった are outside the numbered segments. Neither reading depends on the reconstructed position.",
+      "risk_spans": [
+        [
+          9,
+          18,
+          " _ _ ★ _ "
+        ]
+      ],
+      "explicitly_checked_intact_windows": [
+        [
+          0,
+          9,
+          "昨日の夜、突然雨が"
+        ],
+        [
+          18,
+          28,
+          "遅くなってしまった。"
+        ]
+      ]
+    },
+    {
+      "owner": "reading-q018",
+      "pointer": "/sections/1/items/4/stem",
+      "field_sha256": "36a9cf80504b66e3179fd3395bdd23749433ed6b6f30784fb0b262fd7f729ccf",
+      "cases": {
+        "N3_12_2026-C012": "ff80860f98bf56083fa3ba8b8e4b2916a8724ce0363ee4e1d47788985208e6cf",
+        "N3_12_2026-PD-012": "9173292dc012416feb9d9e744ae9da95a809da5bc0bae2f542671f6f747b0569"
+      },
+      "review": "The star labels the first constituent in the worked row. The business trip up to 泊まった。 and lack of time after the comma survive intact outside the rule, even where 時間 spans a line break.",
+      "risk_spans": [
+        [
+          21,
+          30,
+          " ★ _ _ _ "
+        ]
+      ],
+      "explicitly_checked_intact_windows": [
+        [
+          0,
+          21,
+          "先週出張で、有名なお寺のある街に泊まった。"
+        ],
+        [
+          30,
+          46,
+          "、時間がなくて見に行けなかった。"
+        ]
+      ]
+    }
+  ]
+}

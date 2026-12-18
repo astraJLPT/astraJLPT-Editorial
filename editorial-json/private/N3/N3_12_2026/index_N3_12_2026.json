@@ -1,0 +1,2371 @@
+{
+  "unit": "N3_12_2026",
+  "audit_date": "2026-12-17",
+  "scope": "December 2026 N3 written tasks only. No listening reconstruction.",
+  "source_root": "E:/JLPT HUB",
+  "principal": {
+    "path": "editorial-json/private/N3/N3_12_2026/principal_source_set_N3_12_2026.json",
+    "sha256": "97f478f75590224fcd708b6b33d19f5341ec61f6b1a609f4fc27e7161b8788f1",
+    "members": [
+      "hv01",
+      "hv02",
+      "hv03",
+      "hv04",
+      "hv05",
+      "hv06",
+      "hv07",
+      "hv08",
+      "hv09",
+      "hv10",
+      "hg01",
+      "hg02",
+      "hg03",
+      "hg04",
+      "hg05",
+      "hg06",
+      "hg07",
+      "hg08",
+      "hg09",
+      "hg10",
+      "hg11",
+      "hg12",
+      "hg13",
+      "hg14",
+      "hg15"
+    ],
+    "selection": "Single explanatory series across two articles, with complete image sequence and distinct vocabulary and grammar numbering. The four-word gloss lists and worked composition rows support ten reconstructions. Blank rows, Japanese vocabulary sentences and passages are missing. No approved style or custody claimed."
+  },
+  "archive_indices": [
+    "src/CodexDownloads/N3_12_2026/index-2026-12-n3.json",
+    "src/CodexDownloads/N3_12_2026-Poll/index.json"
+  ],
+  "audit": "editorial_audit.md",
+  "coverage": {
+    "vocabulary": 5,
+    "grammar": 5,
+    "reading": 0,
+    "scored": 10,
+    "worked_examples": 0,
+    "missing_questions": 63,
+    "passage_blocks_missing": 9
+  },
+  "families": [
+    "The Facebook, guest practice and nine-sheet versions were excluded. See the separate rejection inventory and migration record.",
+    "Hujiang explanations and grids are one reconstruction.",
+    "Uno, the dated Gokakuya answer article and Korean summaries overlap and can reflect shared recollections. No independence assumed.",
+    "Identical AZ images are aliases. The tentative Trilu list coincides with the union of the poll pluralities and grid."
+  ],
+  "baseline_sha256": "211611a8b8255d68e4ac0f77df58059b66d89efa29c5bc069de96d189f5b0afd",
+  "baseline": "audit_work/principal_baseline_N3_12_2026.json",
+  "fixlog_sha256": "cbd3ca3dec3bef621b901978f024e7cd8b5be5369e47fac810f9894b84c40c57",
+  "blind_key_review": "audit_work/blind_key_review_N3_12_2026.json",
+  "blind_star_review": "audit_work/star_blind_reviews_N3_12_2026.json",
+  "comparison": "audit_work/crosswalk_N3_12_2026.json",
+  "audit_files": {
+    "audit_work/blind_key_review_N3_12_2026.json": "3a2c403f21110d048b13ef756a16ac0f1fa51d1c31b23e9a4cbff20a0959f37d",
+    "audit_work/crosswalk_N3_12_2026.json": "1a081acb4f0b8ad2346bc49389f1e3d7cf63e8e670fac592083d115a6fcb7747",
+    "audit_work/neutral.json": "e48d8d2ea66b57338badf8ae8635d22de971d502038e1727c7e4bbd97ec920d8",
+    "audit_work/principal_baseline_N3_12_2026.json": "211611a8b8255d68e4ac0f77df58059b66d89efa29c5bc069de96d189f5b0afd",
+    "audit_work/questions.json": "39212fcae3b37be7eb5ed406ea558186d11925e9b2fd5dfcbee1450c78368969",
+    "audit_work/source_ruby_inspection_N3_12_2026.json": "0bdfea6105ceb735dbaf6640f75dcb1d9f97270e1f8d25593735166f0dee47f6",
+    "audit_work/star_blind_reviews_N3_12_2026.json": "1115e6ee354900c5cea7d12cf12be6d063b3e111afe4bc94d079aba9f3db2562"
+  },
+  "sources": [
+    {
+      "path": "src/CodexDownloads/N3_12_2026/compare.html",
+      "sha256": "fef99d277a47a409469dcafc960d541c06566dd5e9b0e3d0c23b37b807d69d4d",
+      "bytes": 52975,
+      "role": "Web source comparison",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/comparison.json",
+      "sha256": "1052dabde82cf0c99d9b7b793618f935035f5868be72dca3433e5874d3a824a7",
+      "bytes": 76614,
+      "role": "73-row written comparison",
+      "locator": "Complete comparison"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Dcard/01.jpg",
+      "sha256": "76f69a60ae699c2a5875cf3741e9e6f3f7f1718958caa22a0b15da238f623dd8",
+      "bytes": 88015,
+      "role": "抓尼先生 · Student and web recollections",
+      "locator": "Title",
+      "url": "https://megapx-assets.dcard.tw/images/a6c3f031-c0e9-414f-94eb-a7120443c009/1280.jpeg",
+      "width": 1080,
+      "height": 1080,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Dcard/02.jpg",
+      "sha256": "b56b5098bab8fc35e397f0e38c286a790b054d4fa8264176e1897198ddf84031",
+      "bytes": 102413,
+      "role": "抓尼先生 · Student and web recollections",
+      "locator": "Vocabulary · 右折 and 経営",
+      "url": "https://megapx-assets.dcard.tw/images/1ad0c9b0-6e8d-4af2-af80-e64c735947cf/1280.jpeg",
+      "width": 1080,
+      "height": 1080,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Dcard/03.jpg",
+      "sha256": "fd698c347954cb2fc760a2339958aa91abc8130ea5ee9ddb4042d7fb910f0d52",
+      "bytes": 103220,
+      "role": "抓尼先生 · Student and web recollections",
+      "locator": "Vocabulary · 加熱 and 主に",
+      "url": "https://megapx-assets.dcard.tw/images/071a6f6c-67d9-4c32-8005-851e6a1678c4/1280.jpeg",
+      "width": 1080,
+      "height": 1080,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Dcard/04.jpg",
+      "sha256": "df46e6c5bf274207da9caea61b705b123893568ce83d02e7ff1b3539cc13cc97",
+      "bytes": 110769,
+      "role": "抓尼先生 · Student and web recollections",
+      "locator": "Vocabulary · 守る and 注文",
+      "url": "https://megapx-assets.dcard.tw/images/6559da00-c25e-4de7-b40b-c54dcf75b70e/1280.jpeg",
+      "width": 1080,
+      "height": 1080,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Dcard/05.jpg",
+      "sha256": "9e64037a83355a16f11c741d03c068473c909a51bb83804cfecc13eb3eef2d0b",
+      "bytes": 95987,
+      "role": "抓尼先生 · Student and web recollections",
+      "locator": "Grammar · 数量＋も…ない",
+      "url": "https://megapx-assets.dcard.tw/images/71036303-a301-498f-bcd8-dc967437f7cc/1280.jpeg",
+      "width": 1080,
+      "height": 1080,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Dcard/guide.html",
+      "sha256": "5f95477495ad3a4a7b8e7ba05c2847591bc2425acece417aa24fa5f15f2342d0",
+      "bytes": 7263,
+      "role": "抓尼先生 · Student and web recollections",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/December-2026-N3.html",
+      "sha256": "6d9fa0cae46e6655e75ed599575699d923b5fcd46a8881b9d32b191c8ff8dfca",
+      "bytes": 14291,
+      "role": "Local archive guide",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Gogaku-Education/article.html",
+      "sha256": "b7bd014953105057d1a37afa9c6f707707c8f435b501a38b3196a91804ebfd57",
+      "bytes": 47144,
+      "role": "Gogaku Education · 7 December review",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Gogaku-Education/dec6-update.html",
+      "sha256": "a84b654935056f0f49312f1c647b4234895512ef3779d32900257e94a002fc8f",
+      "bytes": 64815,
+      "role": "Gogaku Education · 6 December update",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Gogaku-Education/dec6.html",
+      "sha256": "3adf115ff2fda55c3e132edd4cd353bfbb16cff7245a5e1f3b8a6b31011f86d4",
+      "bytes": 26583,
+      "role": "Gogaku Education · 6 December first key",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Gogaku-Education/source/article.html",
+      "sha256": "fff93a313189de23bfbe0f7c95e97ca3e6ca74f348cf7a2e948ce9ba3a92d6b7",
+      "bytes": 443258,
+      "role": "Reconstruction and teaching notes",
+      "locator": "Published tables and explanations",
+      "url": "https://gogakueducation.com/2026/12/07/jlpt-n3-december-2026-full-answer-key-all-sections-detailed-review/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Gogaku-Education/source/dec6-update.html",
+      "sha256": "d71b5ef46103b6cfc93973c77d16861709596a62f98f106fd47953c607df38ba",
+      "bytes": 388812,
+      "role": "Reconstruction and teaching notes",
+      "locator": "Published tables and explanations",
+      "url": "https://gogakueducation.com/2026/12/06/jlpt-n3-december-2026-updated-answer-key-explanations/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Gogaku-Education/source/dec6.html",
+      "sha256": "2e804bd44c76c0fdf723da83737e93121dfbd8d061ca15e68331c1d68fd5d110",
+      "bytes": 337880,
+      "role": "Reconstruction and teaching notes",
+      "locator": "Published tables and explanations",
+      "url": "https://gogakueducation.com/2026/12/06/jlpt-n3-december-2026-answer-key-all-sections-exam-review/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Gogaku-Education/source/search.html",
+      "sha256": "e046956a88dc43b88c79f29fcb6b76fc0fd30386a32452bc6cc17b29945a924b",
+      "bytes": 256715,
+      "role": "Navigation",
+      "locator": "N3 December 2026 search hits",
+      "url": "https://gogakueducation.com/?s=N3+December+2026"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Gokakuya/dated-answers.html",
+      "sha256": "c9399227631b514a208eddfcf98a2d413554fd6d9be941fb74683fa41ce343c4",
+      "bytes": 47226,
+      "role": "Gokakuya · Japanese answer article",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Gokakuya/source/dated-answers.html",
+      "sha256": "9bc8e4fef2fb5b5be89eaba2dc627050aa59e3cce1c081457ab91d61b86ea9a8",
+      "bytes": 856252,
+      "role": "Dated answers and explanations",
+      "locator": "Tables 1–12 after the timing overview",
+      "url": "https://gokakuya.com/ja/jlpt-n3-december-2026-answers"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Haru/answers.html",
+      "sha256": "f7f8d87890b38d786e884685e3ac880ac8888cd63788e2840b21411e3d46d59b",
+      "bytes": 7991,
+      "role": "Haru JLPT · Pending",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Haru/source/article.html",
+      "sha256": "4ff3c7545eb9a860687d008f717dfb5f78c22d3a686e72e1d48a7f616bc57038",
+      "bytes": 22538,
+      "role": "Pending article",
+      "locator": "#quick-answers, all sections",
+      "url": "https://harujlpt.com/en/jlpt-answers/2026-12/n3"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444088/01.webp",
+      "sha256": "aeed9d7074cc335879bb5ec4830d6421ccd4f4c4d7cdc7e7a06f5f1089ddeb8b",
+      "bytes": 138730,
+      "role": "Vocabulary key",
+      "locator": "V1–35",
+      "url": "https://n1image.hjfile.cn/qa/2026/12/06/aa5ad484c4601937ef780b7b6111b789.webp",
+      "width": 1242,
+      "height": 1660,
+      "format": "WEBP"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444088/gallery.html",
+      "sha256": "d2acd33b171431e5d687305fe688b06da58f681ed0a9bf195d39b1f1cbb1364c",
+      "bytes": 6564,
+      "role": "Hujiang · Vocabulary key",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444089/01.webp",
+      "sha256": "c15f7bac86dceb488ddcd46884ec0b6331692b52cedf7cca097b79a8e0314f51",
+      "bytes": 126988,
+      "role": "Grammar key",
+      "locator": "G1–22",
+      "url": "https://n1image.hjfile.cn/qa/2026/12/06/de10fba5d3b3073fa3616e3abadf576f.webp",
+      "width": 1242,
+      "height": 1660,
+      "format": "WEBP"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444089/gallery.html",
+      "sha256": "4cd242e6381c1413b0dd4128421020d867412d9928e1d4cd98ead91058820818",
+      "bytes": 6558,
+      "role": "Hujiang · Grammar key",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444090/01.webp",
+      "sha256": "2de34d49100b3483bd49656a9151a26ff6bcc3fed19e4e76bd54233cee1e41b6",
+      "bytes": 129860,
+      "role": "Reading key",
+      "locator": "R23–38",
+      "url": "https://n1image.hjfile.cn/qa/2026/12/06/d259e2b7d21da0eebedff36282e08435.webp",
+      "width": 1242,
+      "height": 1660,
+      "format": "WEBP"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444090/gallery.html",
+      "sha256": "10f9235127833f9eb23f37bf1c534090daa74b0b47f4e0aca207a172a274f208",
+      "bytes": 6562,
+      "role": "Hujiang · Reading key",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444101/01.jpg",
+      "sha256": "57dd272ddf981afce32e8232ce600d3f92bf5022ed75ed5eefda7e1016193f4f",
+      "bytes": 565095,
+      "role": "Vocabulary explanations",
+      "locator": "Vocabulary image 01 · 問題 1 title and Q1–3 through Q3 translation",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/c47448169069fdda588eaa2f029e0862.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hv01",
+      "printed_folio": 1,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444101/02.jpg",
+      "sha256": "dd34a70488d64c72d25780e205c5b3b9f96a486550c0c3b046cc6e78ff74f34c",
+      "bytes": 505126,
+      "role": "Vocabulary explanations",
+      "locator": "Vocabulary image 02 · Q3 headword, Q4–6 and Q7 key",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/42a15391b1aa981ba50fdb3350b3f898.jpg",
+      "width": 3174,
+      "height": 4331,
+      "format": "JPEG",
+      "witness_id": "hv02",
+      "printed_folio": 2,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444101/03.jpg",
+      "sha256": "108854f4c5c91ff56194d5c572abcd4fe99702eda9f72a030ce7a80f7acebd6c",
+      "bytes": 436286,
+      "role": "Vocabulary explanations",
+      "locator": "Vocabulary image 03 · Q7 translation and headword, Q8",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/85532d11789c586e8ed5dae373e6dc4b.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hv03",
+      "printed_folio": 3,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444101/04.jpg",
+      "sha256": "5b0c5e9ce79595940a05c988c3207451de804255681418c25c62e0a4a803f2d6",
+      "bytes": 573446,
+      "role": "Vocabulary explanations",
+      "locator": "Vocabulary image 04 · 問題 2 heading and Q9–11, Q12 key",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/0fd32c3dc2683c42961bdee9fc994e52.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hv04",
+      "printed_folio": 4,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444101/05.jpg",
+      "sha256": "fba981a1d076ae4907bd2d915892c6a24ba48f0438dcdfa151d577bc7848476c",
+      "bytes": 503661,
+      "role": "Vocabulary explanations",
+      "locator": "Vocabulary image 05 · Q12 translation and headword, Q13–14",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/bed84a2d17f8aa1791a5f9a5cb0cdbd6.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hv05",
+      "printed_folio": 5,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444101/06.jpg",
+      "sha256": "075365a91fb5df6bb5023a46682018e353cc4de1bc56ad02607d11f7985ec449",
+      "bytes": 666231,
+      "role": "Vocabulary explanations",
+      "locator": "Vocabulary image 06 · 問題 3 heading, Q15–16 and Q17 translation",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/27e0d51c24a7272efa4c98335f6bfd25.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hv06",
+      "printed_folio": 6,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444101/07.jpg",
+      "sha256": "7affaf6ad6f1f88775b0104283cd8441b4b32cdfd750189b4283188f3883eae8",
+      "bytes": 717051,
+      "role": "Vocabulary explanations",
+      "locator": "Vocabulary image 07 · Q17 headword, Q18–19, Q20 through translation",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/20d607886aaf94c89af588953232ff4f.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hv07",
+      "printed_folio": 7,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444101/08.jpg",
+      "sha256": "6896b2cae5f06f34c7e38e956402615f8b43b81e1965f10d06f5e8da4e6bbe0b",
+      "bytes": 698285,
+      "role": "Vocabulary explanations",
+      "locator": "Vocabulary image 08 · Q20 choices, Q21 and Q22 through choice 3",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/1c170cfd3668e06b52c9c02ff0324142.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hv08",
+      "printed_folio": 8,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444101/09.jpg",
+      "sha256": "9c9ea08ca6d82b3c347014605b3c565c6a6cb701d67a8e5d95da14e1263fa1cc",
+      "bytes": 695137,
+      "role": "Vocabulary explanations",
+      "locator": "Vocabulary image 09 · Q22 choice 4, Q23–24",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/dfcde22da4804ba34e96d2694c3ff16d.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hv09",
+      "printed_folio": 9,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444101/10.jpg",
+      "sha256": "c7a8ddc820774a5436915b2b0dd0198419a8dba38822bf23baf009d36617bc3c",
+      "bytes": 452539,
+      "role": "Vocabulary explanations",
+      "locator": "Vocabulary image 10 · Q25 and end of series",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/7e8353e94d50101725db57024ff96330.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hv10",
+      "printed_folio": 10,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444101/gallery.html",
+      "sha256": "a6da65757bb4fa01cbabb7d61b810ec588d4ac9cc1fcc16d541bafeddcdf3ef8",
+      "bytes": 8718,
+      "role": "Hujiang · Vocabulary explanations",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/01.jpg",
+      "sha256": "c652e247f7cc5bdf102e07c181de747520f00e5be6772336ce6a9123d58a77b2",
+      "bytes": 668794,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 01 · 問題 1 title, Q1 and Q2 key",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/4934a6b1df74aa4a5a9b88afe7f3945d.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg01",
+      "printed_folio": 1,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/02.jpg",
+      "sha256": "473e62fa864aac9e9378a7bec2c4cd7199916351b4a9e6ca91a648907ba55ae3",
+      "bytes": 747794,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 02 · Q2 explanation, Q3 and Q4 translation to 当上",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/3143c0da1a223f7925f96b07a5c771b3.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg02",
+      "printed_folio": 2,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/03.jpg",
+      "sha256": "e60dce8c613d546bf63a9af5be9f5eb224ab0417f3e1d5e51ba8b0c54d0d5208",
+      "bytes": 915448,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 03 · Q4 from 了社长, Q5 dialogue and explanation to 比",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/ec22d3e33cd7423804c80b4a65722ac6.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg03",
+      "printed_folio": 3,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/04.jpg",
+      "sha256": "6ae4cb10681c81dd035f5e4512bf681331c9fd0be2a8bd469db798f57c407a30",
+      "bytes": 718591,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 04 · Q5 explanation end, Q6 and Q7 translation",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/b5db31125e9216b33e0a863b9a864006.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg04",
+      "printed_folio": 4,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/05.jpg",
+      "sha256": "5bf2e89360fb65dc7d4868837c121bd404fa6b316675aef50b3218f8d6555f07",
+      "bytes": 831099,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 05 · Q7 explanation, Q8 dialogue and notes",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/b658ba189e5e57d8f05d9e6713c69cca.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg05",
+      "printed_folio": 5,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/06.jpg",
+      "sha256": "cd6459a6843260debb899b1ecd7c00f3ddf78dad8b70f29b8268c2811c061bac",
+      "bytes": 708158,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 06 · Q9 and Q10 key",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/c8a941ba8e5f4fca8437a393c1a969b2.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg06",
+      "printed_folio": 6,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/07.jpg",
+      "sha256": "56f3cdea6cf18d29bfb39e1a196c6e9a9fb3d2ca0b36ee875a623b55f99df6e9",
+      "bytes": 826415,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 07 · Q10 translation and notes, Q11",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/fcb914d9c78b775e675d73b22074c531.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg07",
+      "printed_folio": 7,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/08.jpg",
+      "sha256": "eb92dcdaac81b287f8fc7a8cffffd0d62540c0e21da7ba5754a24356f198dfcf",
+      "bytes": 800889,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 08 · Q12 phone dialogue and Q13 translation",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/0fb083a36998dc827e2ffaa4c3e430e0.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg08",
+      "printed_folio": 8,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/09.jpg",
+      "sha256": "79cf02b74b7f1ff5c3068610517c58d60f8e430d1f1c948ac4936a8291b5a987",
+      "bytes": 546985,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 09 · Q13 explanation",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/517faecf7c21b540a8a89b2bcb349fca.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg09",
+      "printed_folio": 9,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/10.jpg",
+      "sha256": "cbdc403c5406f73de54b999ca6b2e9b11e3b403bda5894b22230b86b8722e94c",
+      "bytes": 783547,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 10 · 問題 2 title, Q14 and Q15 through solved sentence",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/d6b08bb67a75f94e944ab98406764cb7.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg10",
+      "printed_folio": 1,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/11.jpg",
+      "sha256": "80f66fbf3d783683dffd3740d1e1f37ea71e268ff54d99bf86d3baee082d9629",
+      "bytes": 826097,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 11 · Q15 translation and notes, Q16",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/46c3c071ce3c61ffa24d57c859c80089.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg11",
+      "printed_folio": 2,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/12.jpg",
+      "sha256": "cd9c7a4b56ee044b822acd40c4568b65d366727c0354ed9214b1335345bd0482",
+      "bytes": 735577,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 12 · Q17 and Q18 through solved sentence",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/7581c11dc3263e61b758f0b8a50a29ff.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg12",
+      "printed_folio": 3,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/13.jpg",
+      "sha256": "51afeb18c7343ea44cb02f4c6025b365634696f83be831790a672c8608477d58",
+      "bytes": 513678,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 13 · Q18 translation and notes",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/06/5296946f044e0ab7c6fb1f402238af84.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg13",
+      "printed_folio": 4,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/14.jpg",
+      "sha256": "3cdbb40b356e3558c82376461964f50261654f30fc90fabd6f97142301af2d25",
+      "bytes": 741769,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 14 · 問題 3 title and Q19–20",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/07/288612eb284734a6a052793741bf3284.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg14",
+      "printed_folio": 1,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/15.jpg",
+      "sha256": "e948f8833465f51ce389fe004061bea1cd61a18938c7fc54f41f7b1078da3feb",
+      "bytes": 578851,
+      "role": "Grammar explanations",
+      "locator": "Grammar image 15 · Q21–22 and end of series",
+      "url": "https://n1image.hjfile.cn/hj-mh/2026/12/07/095a6ff5afdbd22f61283632e5598b1e.jpg",
+      "width": 3174,
+      "height": 4490,
+      "format": "JPEG",
+      "witness_id": "hg15",
+      "printed_folio": 2,
+      "selection": "Complete selected native article image",
+      "inspection": "Visual with Japanese OCR navigation"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/1444102/gallery.html",
+      "sha256": "cc901b995fd7050b3bcc07774068878f845dc097ee51ec943a10b790e1df308e",
+      "bytes": 10161,
+      "role": "Hujiang · Grammar explanations",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/source/1444088.html",
+      "sha256": "2a51e960d161da241562c7cc94fe6e54d134b7aaca6772de10a95609f4a944e7",
+      "bytes": 45389,
+      "role": "Vocabulary key",
+      "locator": "Article p1444088",
+      "url": "https://jp.hujiang.com/new/p1444088/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/source/1444089.html",
+      "sha256": "6595b6a4c92bbeb1b57987f47f2711851d3010fc0a4e1bd72efc01ab1e77da97",
+      "bytes": 45386,
+      "role": "Grammar key",
+      "locator": "Article p1444089",
+      "url": "https://jp.hujiang.com/new/p1444089/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/source/1444090.html",
+      "sha256": "f20e2fe2015f1227eacbf3f7dd3cec9537e587f6cced22bcc87a472141dba157",
+      "bytes": 45266,
+      "role": "Reading key",
+      "locator": "Article p1444090",
+      "url": "https://jp.hujiang.com/new/p1444090/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/source/1444101.html",
+      "sha256": "c8c5df41c2c2748909f5cfe95dc4682522d21e8eac688982a57f7581dc74cc9b",
+      "bytes": 46241,
+      "role": "Vocabulary explanations",
+      "locator": "Article p1444101",
+      "url": "https://jp.hujiang.com/new/p1444101/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/source/1444102.html",
+      "sha256": "bf97e8cde00f168c32e82ef5b0219c08e3cf0fecb6ee8a10413f88f34eb4ec65",
+      "bytes": 46749,
+      "role": "Grammar explanations",
+      "locator": "Article p1444102",
+      "url": "https://jp.hujiang.com/new/p1444102/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/source/1444103-mobile.html",
+      "sha256": "9943cb45b6b1aa3fdc18d0dda8391a00ebf1083385afcc87ab7f982a40233e7f",
+      "bytes": 9334,
+      "role": "Reading explanations pending",
+      "locator": "Mobile rendering of p1444103",
+      "url": "https://m.hujiang.com/jp/p1444103/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/source/1444103.html",
+      "sha256": "c34849a56a4d758689ed3d393eaac23a84b95d3ce49f553c1a43decc29c6d9d9",
+      "bytes": 45392,
+      "role": "Reading explanations pending",
+      "locator": "Article p1444103",
+      "url": "https://jp.hujiang.com/new/p1444103/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/source/1444105.html",
+      "sha256": "b4d90aec9d92f8a4bf23c81fb2e60d8ea50db127c753e9b8d65874def1d0a496",
+      "bytes": 50377,
+      "role": "December navigation",
+      "locator": "N3 row in dated index",
+      "url": "https://jp.hujiang.com/new/p1444105/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/source/1444106.html",
+      "sha256": "c961ec6e5d253323f1661bb99bb5db116897827c56eab3ee9ae826d96d603509",
+      "bytes": 49334,
+      "role": "December navigation",
+      "locator": "N3 row in dated index",
+      "url": "https://jp.hujiang.com/new/p1444106/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Hujiang/source/recheck/1444103.html",
+      "sha256": "9925655acb97c6155a8885142d867e3264d8e0995c538d7249d78a2cd33c0058",
+      "bytes": 44751,
+      "role": "Follow-up retrieval",
+      "locator": "Article p1444103",
+      "url": "https://jp.hujiang.com/new/p1444103/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/index-2026-12-n3.json",
+      "sha256": "4e3143178f0d1bc236eeb78772e726d7c83fa5b18f5569801a241ac488d8f508",
+      "bytes": 213781,
+      "role": "Archive receipt",
+      "locator": "index-2026-12-n3.json"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/JapaneseAZ/answers.html",
+      "sha256": "dcfac42496b8c8cd6605a42daaa274e5d20ef893ec03693aead9796e53825b31",
+      "bytes": 10219,
+      "role": "JapaneseAZ · Domestic recollections",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/JapaneseAZ/answers.png",
+      "sha256": "ee69bbe50fbc75966568a32b5019af669cb864aa29a1496ddfad2bccd0b787a6",
+      "bytes": 148756,
+      "role": "Published answer graphic",
+      "locator": "Answer chart",
+      "url": "https://japaneseaz.com/wp-content/uploads/2026/12/jlpt-n3-12-2026.png",
+      "width": 1900,
+      "height": 2046,
+      "format": "PNG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/JapaneseAZ/source/article.html",
+      "sha256": "2a3954ffc3514b478e7f710170183a96006875bc72eb2a07fef3e13d668c6ddf",
+      "bytes": 140095,
+      "role": "Mixed-key article",
+      "locator": "Reference graphic and 日本国内版 text",
+      "url": "https://japaneseaz.com/jlpt-n3-12-2026"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/JCode/answers.html",
+      "sha256": "e0531fa8515ff37fa209f1ebb64d0340a38d68bf4e2843e43dd8e0e2357646e4",
+      "bytes": 10610,
+      "role": "JCode · Vietnamese key",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/JCode/source/article.html",
+      "sha256": "2f5c60ac06f1d7b6f346d973865632ad5e01b01ba9afe2a9f6740ba2b34c4a54",
+      "bytes": 15975,
+      "role": "Provisional numbers",
+      "locator": "Three written tables, followed by the mixed key",
+      "url": "https://jlpt.toolyoyo.com/vi/guides/jlpt-2026-12-n3"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/LearnJP/answers.html",
+      "sha256": "2c2249f7831c08bdc46d70e75f070eab0b6292f839ecc6122ca6139a806447ec",
+      "bytes": 10211,
+      "role": "LearnJP · Domestic recollections",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/LearnJP/answers.png",
+      "sha256": "ee69bbe50fbc75966568a32b5019af669cb864aa29a1496ddfad2bccd0b787a6",
+      "bytes": 148756,
+      "role": "Published answer graphic",
+      "locator": "Answer chart",
+      "url": "https://learnjp.net/wp-content/uploads/2026/12/jlpt-n3-12-2026.png",
+      "width": 1900,
+      "height": 2046,
+      "format": "PNG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/LearnJP/source/article.html",
+      "sha256": "1d0191768c63db6bd7d6e128f329fb1cddf354fb2499d8dca999e11806d569d3",
+      "bytes": 54754,
+      "role": "Mixed-key article",
+      "locator": "Reference graphic and 日本国内版 text",
+      "url": "https://learnjp.net/jlpt-n3-12-2026.html"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/LuyenThi/answers.html",
+      "sha256": "6e4cca8d365a6982d7544dfb8c637b53b74f177d3432a28c328a87c79a9aefdf",
+      "bytes": 16166,
+      "role": "Luyện thi tiếng Nhật · Recollections",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/LuyenThi/source/article.html",
+      "sha256": "bdcdedb3cb874d79e5b8c7141a588af543461c2ce94e1ad87ccda11939eeefab",
+      "bytes": 196552,
+      "role": "Mixed recollections",
+      "locator": "Keywords and numeric lines before empty tables",
+      "url": "https://www.luyenthitiengnhat.edu.vn/mod/page/view.php?id=3634&lang=ja"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/NihongoAZ/answers.html",
+      "sha256": "4aacb0938b24483f6b40a462f125400d9a10b09121634d980bac3d6c90587cb2",
+      "bytes": 10221,
+      "role": "NihongoAZ · Domestic recollections",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/NihongoAZ/answers.png",
+      "sha256": "ee69bbe50fbc75966568a32b5019af669cb864aa29a1496ddfad2bccd0b787a6",
+      "bytes": 148756,
+      "role": "Published answer graphic",
+      "locator": "Answer chart",
+      "url": "https://nihongoaz.com/wp-content/uploads/2026/12/jlpt-n3-12-2026.png",
+      "width": 1900,
+      "height": 2046,
+      "format": "PNG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/NihongoAZ/source/article.html",
+      "sha256": "55ffdd3b2c76087b3c5054d78eeaf0a211643b406daf279e2894b3d3010eca2c",
+      "bytes": 141285,
+      "role": "Mixed-key article",
+      "locator": "Reference graphic and 日本国内版 text",
+      "url": "https://nihongoaz.com/jlpt-n3-12-2026.html"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/NihongoAZ/source/recheck/article.html",
+      "sha256": "c9beb772cffa1412bed28f7e9b36427f9eeab03beb952046820879fcd6989142",
+      "bytes": 141035,
+      "role": "Follow-up retrieval",
+      "locator": "Reference graphic and 日本国内版 text",
+      "url": "https://nihongoaz.com/jlpt-n3-12-2026.html"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/PassJapanese/answers.html",
+      "sha256": "4676bd7d5ff2f0c4ed98d6eec0b799cc439a800de62a2a14934a9afe60a56250",
+      "bytes": 30458,
+      "role": "PassJapanese · Overseas key",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/PassJapanese/answers.png",
+      "sha256": "e5fca13914987cfd238c81f77c6cd6b41d69b8a230df4fe6875ec1c769c799de",
+      "bytes": 221809,
+      "role": "Published answer graphic",
+      "locator": "Answer chart",
+      "url": "https://passjapanese.com/ja/blog/jlpt-n3-december-2026-answers/answers.png?r=os&f=p&v=2026-12-08T02%3A00%3A12.395Z",
+      "width": 1080,
+      "height": 1966,
+      "format": "PNG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/PassJapanese/source/article.html",
+      "sha256": "7586e6e6a7a877b138ffdb1ed85ebb2a08d15feeeffbfd0697b0e78619be535e",
+      "bytes": 532524,
+      "role": "Overseas answer tables",
+      "locator": "海外版, 語彙・文法・読解, including provisional flags",
+      "url": "https://passjapanese.com/ja/blog/jlpt-n3-december-2026-answers"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/guide.html",
+      "sha256": "742fde57e739f9f57e013ddf66a8334c6556556a64ee537188b2b8981dd705ba",
+      "bytes": 45000,
+      "role": "Offline reading view of public lecture previews and provisional key.",
+      "locator": "Lecture sections by author, followed by Trilu."
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/index.json",
+      "sha256": "09d6d22feb139444467805f48ac62b55cbc096664a24841b1fe1bc62feaf72de",
+      "bytes": 72752,
+      "role": "Supplement acquisition manifest",
+      "locator": "Complete subindex"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Niaz/M0.jpg",
+      "sha256": "09e8f1ef800a70813255d52f58206a7605125e011a824d7850a846dacb7c5a5e",
+      "bytes": 31984,
+      "role": "Non-alignable alternative reading list.",
+      "locator": "L3 / M0, frames 0–8, starting near 0:00",
+      "url": "https://i.ytimg.com/sb/n5BT7cpsNmU/storyboard3_L3/M0.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Niaz/M1.jpg",
+      "sha256": "a955d36c73737f4ee576f6dbcfd2df43cf76972041a9dc0d97b5d1000dfc6f98",
+      "bytes": 36378,
+      "role": "Non-alignable alternative reading list.",
+      "locator": "L3 / M1, frames 9–17, starting near 0:09",
+      "url": "https://i.ytimg.com/sb/n5BT7cpsNmU/storyboard3_L3/M1.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Niaz/M2.jpg",
+      "sha256": "5f4596f6022fdd672efe15a82aff12669a467ee9758fd0095414cd4e0a803991",
+      "bytes": 39347,
+      "role": "Non-alignable alternative reading list.",
+      "locator": "L3 / M2, frames 18–26, starting near 0:18",
+      "url": "https://i.ytimg.com/sb/n5BT7cpsNmU/storyboard3_L3/M2.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Niaz/M3.jpg",
+      "sha256": "f68ccab4329749e2d98e021fb936decb70904a7a6074595f0447f9eae95539af",
+      "bytes": 43322,
+      "role": "Non-alignable alternative reading list.",
+      "locator": "L3 / M3, frames 27–35, starting near 0:27",
+      "url": "https://i.ytimg.com/sb/n5BT7cpsNmU/storyboard3_L3/M3.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Niaz/M4.jpg",
+      "sha256": "37fc6409356dfa1fcfa5d020e42ede39cf7d51491013366c4743d4e094bd2a22",
+      "bytes": 37521,
+      "role": "Non-alignable alternative reading list.",
+      "locator": "L3 / M4, frames 36–44, starting near 0:36",
+      "url": "https://i.ytimg.com/sb/n5BT7cpsNmU/storyboard3_L3/M4.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Niaz/M5.jpg",
+      "sha256": "99d503fe1498b496bb483fd6b83e046e37c1139c13a4dddad86c8d8d80631c81",
+      "bytes": 39622,
+      "role": "Non-alignable alternative reading list.",
+      "locator": "L3 / M5, frames 45–53, starting near 0:45",
+      "url": "https://i.ytimg.com/sb/n5BT7cpsNmU/storyboard3_L3/M5.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Niaz/M6.jpg",
+      "sha256": "e013b5f394790169cbbee107fd971e1c4846c41774f5eaa8395307a4a867d5ae",
+      "bytes": 37200,
+      "role": "Non-alignable alternative reading list.",
+      "locator": "L3 / M6, frames 54–62, starting near 0:54",
+      "url": "https://i.ytimg.com/sb/n5BT7cpsNmU/storyboard3_L3/M6.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Niaz/M7.jpg",
+      "sha256": "f4de2fa8ad54fefa84c63637a3c35ee89d245f35ebd36fde9b74e141ab0380f8",
+      "bytes": 2724,
+      "role": "Non-alignable alternative reading list.",
+      "locator": "L3 / M7, frames 63–63, starting near 1:03",
+      "url": "https://i.ytimg.com/sb/n5BT7cpsNmU/storyboard3_L3/M7.jpg",
+      "width": 320,
+      "height": 180,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Niaz/watch.html.txt",
+      "sha256": "e213f3228d1bed703a94f63c22a5c2ae17654e52e147e58526cc9e6fd5adabaf",
+      "bytes": 1325886,
+      "role": "Page identity, description and storyboard manifest.",
+      "locator": "ytInitialPlayerResponse.videoDetails, microformat and storyboards",
+      "url": "https://www.youtube.com/watch?v=n5BT7cpsNmU"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M0.jpg",
+      "sha256": "6b149aa84bf84da16251dd71b2cc849b8803c2fb7b92e97182c399737c293259",
+      "bytes": 45676,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M0, frames 0–8, starting near 0:00",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M0.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M1.jpg",
+      "sha256": "6f131cd2b6296cb2d56f427c522496a18e3b3a9ee027f2e029cfb7f99f332c4a",
+      "bytes": 47359,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M1, frames 9–17, starting near 0:45",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M1.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M10.jpg",
+      "sha256": "42417d2a6ac2c09326c41de8f1eb961168a0b2ca473493f6288d0113cdade16e",
+      "bytes": 39001,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M10, frames 90–98, starting near 7:30",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M10.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M11.jpg",
+      "sha256": "855586a8f227b9375f8a4d61d52cf5574a8a6cd21a1c794235a4732aae396b76",
+      "bytes": 45646,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M11, frames 99–107, starting near 8:15",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M11.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M12.jpg",
+      "sha256": "607f94d843a00cd4d08aeb3cba41300a5508b3963db085ce8da8cfa16a8dcebb",
+      "bytes": 38020,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M12, frames 108–116, starting near 9:00",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M12.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M13.jpg",
+      "sha256": "baa903765e97b4160f0d5934f4cc5a834f4be736826382ec39eec4aef5ea20ef",
+      "bytes": 41019,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M13, frames 117–125, starting near 9:45",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M13.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M14.jpg",
+      "sha256": "e90f9043231690eb9bfa91f36babecf07a69a784fa6ac6a9110a082b94a5fb70",
+      "bytes": 45112,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M14, frames 126–134, starting near 10:30",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M14.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M15.jpg",
+      "sha256": "67b623da5af4a42eefe22f970e5ab8cdd12840f30132a244fe0c29223468d414",
+      "bytes": 36475,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M15, frames 135–143, starting near 11:15",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M15.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M16.jpg",
+      "sha256": "2523d12c28ab358d2fcd3a9cfee449705c8a97407002bf73d7d336d36d8554b1",
+      "bytes": 45281,
+      "role": "Mixed-series continuation only.",
+      "locator": "L3 / M16, frames 144–152, starting near 12:00",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M16.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M17.jpg",
+      "sha256": "eba4c1744df433c9e29ea335d110cf193c59b9335ebd36ae6a766b9a11f625ae",
+      "bytes": 40621,
+      "role": "Mixed-series continuation only.",
+      "locator": "L3 / M17, frames 153–161, starting near 12:45",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M17.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M18.jpg",
+      "sha256": "b50ba3ff9a041fe38e2a6acd184c251e20dfb949e9a197e71cf31a8de9a4c6b9",
+      "bytes": 30130,
+      "role": "Mixed-series continuation only.",
+      "locator": "L3 / M18, frames 162–169, starting near 13:30",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M18.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M2.jpg",
+      "sha256": "12ce2ddaa2e8f8c2e50760201953a9ed041a3483187ce74b6c3c0c66c094f39b",
+      "bytes": 41002,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M2, frames 18–26, starting near 1:30",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M2.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M3.jpg",
+      "sha256": "36780c361d022ba5d684a781c84d1ab58416be91c728060e9a96d1b6c28726e4",
+      "bytes": 38649,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M3, frames 27–35, starting near 2:15",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M3.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M4.jpg",
+      "sha256": "8cec222ad93658fb95032045c534cdd8cd5f701a2dc1098aa3df7c3bfd8fba1b",
+      "bytes": 38738,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M4, frames 36–44, starting near 3:00",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M4.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M5.jpg",
+      "sha256": "8c047e565fddd630b6a8ad103d0ae3a43ec8b185f98c643bc88a0e9740945576",
+      "bytes": 44595,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M5, frames 45–53, starting near 3:45",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M5.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M6.jpg",
+      "sha256": "33d4166b0ea6bb5d3adf1059ebf15726f912d40aaba1064d675305bffe733cb0",
+      "bytes": 44425,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M6, frames 54–62, starting near 4:30",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M6.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M7.jpg",
+      "sha256": "82f454217221d0a28bc063005c3afd81270bf98646b26fb8c968e72304f8a348",
+      "bytes": 41562,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M7, frames 63–71, starting near 5:15",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M7.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M8.jpg",
+      "sha256": "60c9e842735144b17b2b08cffb31d6e92152fee6ce14bd5a8671b1e94c02b471",
+      "bytes": 39741,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M8, frames 72–80, starting near 6:00",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M8.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/M9.jpg",
+      "sha256": "5b0ce4e459751170028e9ca293c09d44d1084571e0a1cfbcb158e6dacbf033fc",
+      "bytes": 37899,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M9, frames 81–89, starting near 6:45",
+      "url": "https://i.ytimg.com/sb/7aTLCsTv0TE/storyboard3_L3/M9.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Shota/watch.html.txt",
+      "sha256": "8c80148d4b6fe70ac554e45a1d47372f8cced94fe98a7a9e7a9b12f93377fa56",
+      "bytes": 1499123,
+      "role": "Page identity, description and storyboard manifest.",
+      "locator": "ytInitialPlayerResponse.videoDetails, microformat and storyboards",
+      "url": "https://www.youtube.com/watch?v=7aTLCsTv0TE"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M0.jpg",
+      "sha256": "04863cd8165325ef6d4e1628a092a644aabc49efc20609d814a166b14b606f2b",
+      "bytes": 44117,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M0, frames 0–8, starting near 0:00",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M0.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M1.jpg",
+      "sha256": "c035b6dc51e6b3f25b761dded37cfad28551c8f472ffd75da297c10fbace4f0f",
+      "bytes": 43341,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M1, frames 9–17, starting near 1:30",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M1.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M10.jpg",
+      "sha256": "0d2e1ef1cf4be48efe2bd566087eb909650b29088a3d2bcc80ebffb62826e188",
+      "bytes": 42234,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M10, frames 90–98, starting near 15:00",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M10.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M11.jpg",
+      "sha256": "ccc4b8823e0dab3d484f8f51ed68e8c8e4de7719ad2e08e1b6c344e01ce7cb22",
+      "bytes": 45170,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M11, frames 99–107, starting near 16:30",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M11.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M12.jpg",
+      "sha256": "768ed08c5f11f918cd8e06f0c29c8d47033d676a9e94be8671e20282de7439e2",
+      "bytes": 43426,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M12, frames 108–116, starting near 18:00",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M12.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M13.jpg",
+      "sha256": "73740b47c6d53ecfd1a13a58f9ed04be4ec94657077f227f11811e3e79d08192",
+      "bytes": 40780,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M13, frames 117–125, starting near 19:30",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M13.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M14.jpg",
+      "sha256": "d7f47d00918acf1f85b512797c6f0653b313bbefc1b146988b9137a02d1ab3a7",
+      "bytes": 46789,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M14, frames 126–134, starting near 21:00",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M14.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M15.jpg",
+      "sha256": "de401653aef3dc505c2d095a4a226d6f5935d67ec7b7340fb3597da9f1a9423b",
+      "bytes": 40803,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M15, frames 135–143, starting near 22:30",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M15.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M16.jpg",
+      "sha256": "6c2f243c8e225ca94a6fbf2dfe6fe7c6b826b4c32d2ecc1f25e5759f8e6e0a5b",
+      "bytes": 40766,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M16, frames 144–152, starting near 24:00",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M16.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M17.jpg",
+      "sha256": "602ffa97a1b2880495064d71dbb87dc5a34f26933dc37053a6afe9ba2001edfd",
+      "bytes": 44929,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M17, frames 153–161, starting near 25:30",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M17.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M18.jpg",
+      "sha256": "51d17d3ab31d29fb8d4a4c7e573f70d11667cbc3b6795ab773be8f50f29ce067",
+      "bytes": 44626,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M18, frames 162–170, starting near 27:00",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M18.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M19.jpg",
+      "sha256": "1cdf7b166cd754fa2d36962f923afef0ef711b587de1468a9507cb0f1df1ccb9",
+      "bytes": 46609,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M19, frames 171–179, starting near 28:30",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M19.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M2.jpg",
+      "sha256": "494c851b082dde9c5b440ea844bafac95fcdb30c78858dd614d08846e5cc5c37",
+      "bytes": 42374,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M2, frames 18–26, starting near 3:00",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M2.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M20.jpg",
+      "sha256": "9e0a208d440b6e48c1c273653a35bf980149a2aa319b4056a91adb61b5791793",
+      "bytes": 45592,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M20, frames 180–188, starting near 30:00",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M20.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M21.jpg",
+      "sha256": "4edac6766bc1191cd9d49ca59e1fc071049d451c9414b052b23cd456b2a58dcb",
+      "bytes": 40539,
+      "role": "Mixed-series continuation only.",
+      "locator": "L3 / M21, frames 189–197, starting near 31:30",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M21.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M22.jpg",
+      "sha256": "6cac8f93013a069df589b703e7f99f64254c093d5d3029da66a28b50abcceda3",
+      "bytes": 39531,
+      "role": "Mixed-series continuation only.",
+      "locator": "L3 / M22, frames 198–206, starting near 33:00",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M22.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M23.jpg",
+      "sha256": "beaa4364c75c77472415185954bd548aa58ddbb8a22feefd556385128963c8dc",
+      "bytes": 36899,
+      "role": "Mixed-series continuation only.",
+      "locator": "L3 / M23, frames 207–215, starting near 34:30",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M23.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M3.jpg",
+      "sha256": "d8c1fe32048ae06b43435cf08d2d55a0b2f11f04754fbb12bcabeee1eab0c4ed",
+      "bytes": 42877,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M3, frames 27–35, starting near 4:30",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M3.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M4.jpg",
+      "sha256": "35aff950877def06a4fbc7fc4688f2da5eb263d1789371694ec2b68a0efc192d",
+      "bytes": 40399,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M4, frames 36–44, starting near 6:00",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M4.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M5.jpg",
+      "sha256": "50855c9861399c1eba87af50abe9f3baf3d3459ae4409fe2a56e857a20e69612",
+      "bytes": 38174,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M5, frames 45–53, starting near 7:30",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M5.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M6.jpg",
+      "sha256": "125ab45aa6a230968be876faec3308296e827b9d962bfe6ae56f43d8d809b66a",
+      "bytes": 37708,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M6, frames 54–62, starting near 9:00",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M6.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M7.jpg",
+      "sha256": "840730dc34e3a3493144ac01626eb153f4a47833d3e8c5be35055ca37fa11275",
+      "bytes": 39490,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M7, frames 63–71, starting near 10:30",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M7.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M8.jpg",
+      "sha256": "dbd9153dd15041dd34e7956c8ee9f69d9557739a29ec49be6bfccf3752168091",
+      "bytes": 40942,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M8, frames 72–80, starting near 12:00",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M8.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/M9.jpg",
+      "sha256": "6cef61ff718f53e44dcc4e0e5fc247cca13eddb101326df4d3d64dabf2f43908",
+      "bytes": 41429,
+      "role": "Teaching preview comparing vocabulary, ordered grammar phrases and reading themes.",
+      "locator": "L3 / M9, frames 81–89, starting near 13:30",
+      "url": "https://i.ytimg.com/sb/gKzhh2ofb_k/storyboard3_L3/M9.jpg",
+      "width": 960,
+      "height": 540,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Siwon/watch.html.txt",
+      "sha256": "95be71e9061b3bc9a785f254212e65bd9adb9fa651c09f99c3be10d94569d0ad",
+      "bytes": 1381814,
+      "role": "Page identity, description and storyboard manifest.",
+      "locator": "ytInitialPlayerResponse.videoDetails, microformat and storyboards",
+      "url": "https://www.youtube.com/watch?v=gKzhh2ofb_k"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Supplement/Trilu/answers.html.txt",
+      "sha256": "38480cd4a399725e37029801df4db54f9fa1403f731f24dc6873cde13ba5676f",
+      "bytes": 83392,
+      "role": "Tentative numeric key with competing numbers.",
+      "locator": "main > section#dap-n3, written groups 1–3",
+      "url": "https://www.trilu.edu.vn/mua-thi/dap-an-jlpt-12-2026?nguon=seo-de-jlpt"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/TiengNhatVui/answers.html",
+      "sha256": "ee66734b8e74bb5f5252c5e2328925d360c8af489440c36f867e3907b9dd1bb4",
+      "bytes": 10216,
+      "role": "TiengNhatVui · Domestic recollections",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/TiengNhatVui/answers.png",
+      "sha256": "ee69bbe50fbc75966568a32b5019af669cb864aa29a1496ddfad2bccd0b787a6",
+      "bytes": 148756,
+      "role": "Published answer graphic",
+      "locator": "Answer chart",
+      "url": "https://tiengnhatvui.com/wp-content/uploads/2026/12/jlpt-n3-12-2026.png",
+      "width": 1900,
+      "height": 2046,
+      "format": "PNG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/TiengNhatVui/source/article.html",
+      "sha256": "b921ed5c81916db5fa7d9526067d952e51b81672359c513e03295674e4ebe764",
+      "bytes": 127327,
+      "role": "Mixed-key article",
+      "locator": "Reference graphic and 日本国内版 text",
+      "url": "https://tiengnhatvui.com/jlpt-n3-12-2026.html"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/TryNihongo/answers.html",
+      "sha256": "8d30520a67a08d40069fff53224b8ce5f3517341f0c65cca1657cf3037709fd8",
+      "bytes": 14891,
+      "role": "Try Nihongo · Empty answer grid",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/TryNihongo/source/article.html",
+      "sha256": "cd2ebb9e814d7b22f91b8a8cff7ed1b7da45f6f19c7739f57c2c2551a52fe377",
+      "bytes": 222464,
+      "role": "Pending article",
+      "locator": "Full grid, including blank rows",
+      "url": "https://trynihongo.com/zh/202612jlpt-n3-p1385"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/TryNihongo/source/recheck/article.html",
+      "sha256": "e7a18b45fa6d0f3b4d8422931ca687f2a39440e7a4a019c84157953aa8b837c9",
+      "bytes": 222464,
+      "role": "Follow-up retrieval",
+      "locator": "Full grid, including blank rows",
+      "url": "https://trynihongo.com/zh/202612jlpt-n3-p1385"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed/01.jpg",
+      "sha256": "6b8d740c73d8895af0eef936d327b6c0bfa69ab74fd0e7437e9c4085c93a6d5e",
+      "bytes": 271515,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Overseas V1–8",
+      "url": "https://unojapano.com/storage/2026/12/1-3-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed/02.jpg",
+      "sha256": "8d197fa0961b558b13f2f5051ce83e2cb70f0127012d8b5aa59ae5cb0b25c902",
+      "bytes": 248629,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Overseas V9–14",
+      "url": "https://unojapano.com/storage/2026/12/2-3-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed/03.jpg",
+      "sha256": "767a7b3dac921ee3315082dc384d14654d1d30189f9b8c04ac66466157859801",
+      "bytes": 273359,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Overseas V15–25",
+      "url": "https://unojapano.com/storage/2026/12/3-3-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed/04.jpg",
+      "sha256": "2819bc074f4551aa82e81c4789e23805a2eae174ecd523082bb2527ff5a18845",
+      "bytes": 262005,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Overseas V26–30",
+      "url": "https://unojapano.com/storage/2026/12/4-3-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed/05.jpg",
+      "sha256": "810a454a38d7e3a5e42da6d4e5ed9d4248d49df80c3de3399823f5c50b33933f",
+      "bytes": 281337,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Overseas V31–35",
+      "url": "https://unojapano.com/storage/2026/12/5-2-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed/06.jpg",
+      "sha256": "b2812666e9f076448f379d3d4d7d85ff371d67e9ca633184e798fb146a2bf578",
+      "bytes": 329539,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Japan V1–18",
+      "url": "https://unojapano.com/storage/2026/12/1-6-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed/07.jpg",
+      "sha256": "b8f68e5bcab632fdf6980657f522708fbeebb3be37a2ebe94705a652fa30cc9f",
+      "bytes": 332911,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Japan V19–35",
+      "url": "https://unojapano.com/storage/2026/12/2-6-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed/08.jpg",
+      "sha256": "574024e982ad7949a7961fba0d90e74b70ed4e05141dd2d6d7510857e9cd541f",
+      "bytes": 347575,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Overseas G1–13",
+      "url": "https://unojapano.com/storage/2026/12/6-1-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed/09.jpg",
+      "sha256": "cd576cf3f7f43beb391781acf1d8cf7f038217a993c4c38f2b16f888322ec63c",
+      "bytes": 341678,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Overseas G14–22",
+      "url": "https://unojapano.com/storage/2026/12/7-1-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed/10.jpg",
+      "sha256": "82d9aaceec48c73d12e92282762aeefbb0d339ca9edd8404712932459388c81c",
+      "bytes": 376159,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Japan R23–32",
+      "url": "https://unojapano.com/storage/2026/12/3-8-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed/11.jpg",
+      "sha256": "abc0c3dcfca143bba82f2a642a7fe97644df75abf8c2e2f18c2553fd2973b8a3",
+      "bytes": 356617,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Japan R33–38",
+      "url": "https://unojapano.com/storage/2026/12/4-8-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed/12.jpg",
+      "sha256": "c3f0d8a1145fcb3dc3ab4bf0145a003e81995b82d7553c932d651adbd898056f",
+      "bytes": 297917,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Japan listening chart · preserved only",
+      "url": "https://unojapano.com/storage/2026/12/5_listening-1-scaled.jpg",
+      "width": 1920,
+      "height": 2560,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/detailed.html",
+      "sha256": "1bd288d26b2b95d57e53a222480467c0f5049c6db681791ba5fe7671d5fed847",
+      "bytes": 11234,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/reference/01.jpg",
+      "sha256": "82d32b593a44e11de29d5fc9cfc2cd3733886151d51a2f83147dcea212817b2a",
+      "bytes": 24500,
+      "role": "Uno Japano · Reference key",
+      "locator": "V1–35",
+      "url": "https://unojapano.com/storage/2026/12/JLPT-N3-122026-2.jpg",
+      "width": 472,
+      "height": 708,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/reference/02.png",
+      "sha256": "bc8e5f000f0b3b0799a731fb02de74f3afab477ffd51664893a4e7929ab4a136",
+      "bytes": 54371,
+      "role": "Uno Japano · Reference key",
+      "locator": "G1–22 · R23–38",
+      "url": "https://unojapano.com/storage/2026/12/2-1.png",
+      "width": 472,
+      "height": 708,
+      "format": "PNG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/reference/03.png",
+      "sha256": "0bc2607930f55fb943389a823e083ba98d874407c5cfcdd4fb030fc14629d7f7",
+      "bytes": 50137,
+      "role": "Uno Japano · Reference key",
+      "locator": "Listening chart · preserved only",
+      "url": "https://unojapano.com/storage/2026/12/3-1.png",
+      "width": 472,
+      "height": 708,
+      "format": "PNG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/reference.html",
+      "sha256": "c1f35d10c7852db747d817aa5b6e2b9470ffd1eee989fa0fac0a446fc9a7991a",
+      "bytes": 8711,
+      "role": "Uno Japano · Reference key",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/source/dashboard-before-664.html",
+      "sha256": "063c996b4a9134a7d5195122e54fded51134a513b12fc541c14ba05872cc0669",
+      "bytes": 112460,
+      "role": "Uno previous messages",
+      "locator": "Earlier posts checked across 6 December. No December N3 paper series.",
+      "url": "https://t.me/s/japanesefreedashboard?before=664"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/source/dashboard.html",
+      "sha256": "91590aa7c5a6fdc8cd1914b876b7c5b135e7b39e17058a1ee886b95f689cbebe",
+      "bytes": 116615,
+      "role": "Uno public channel",
+      "locator": "Posts 665, 669, 675, 676, 683 point to reference or detailed keys.",
+      "url": "https://t.me/s/japanesefreedashboard"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/source/detailed.html",
+      "sha256": "ce38df926e33029538ae3e90201342a2ad1aef812786fd4a668b6bdcde6effb7",
+      "bytes": 228590,
+      "role": "Uno Japano · Detailed keys",
+      "locator": "Article and gallery of 12 images",
+      "url": "https://unojapano.com/detailed-answers-jlpt-n3-12-2026/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/source/jlptn3global-before-2.html",
+      "sha256": "20790da790bd7a98d2a3ca298c51c71ccd811902bda054a99ea4a8caa695e97f",
+      "bytes": 22502,
+      "role": "N3 previous messages",
+      "locator": "First channel entry, July 2026.",
+      "url": "https://t.me/s/jlptn3global?before=2"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/source/jlptn3global.html",
+      "sha256": "19cc06d352ce68da90654d97b32b6985c6173231a5285b954d7d9bb74a64305c",
+      "bytes": 65103,
+      "role": "N3 channel",
+      "locator": "December post 31 links to the reference key. The preceding galleries are July.",
+      "url": "https://t.me/s/jlptn3global"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/source/recheck/jlptn3global.html",
+      "sha256": "ca7f978e5e51346d8087c134eb490fccea657853a1a6b959053ccd0942f10cb4",
+      "bytes": 65103,
+      "role": "Follow-up retrieval",
+      "locator": "December post 31 links to the reference key. The preceding galleries are July.",
+      "url": "https://t.me/s/jlptn3global"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/source/reference.html",
+      "sha256": "79fa53676bc080b8bc7c56b80cd17edde1043c2a0759cc81a40e8d6e7ec4bee9",
+      "bytes": 205987,
+      "role": "Uno Japano · Reference key",
+      "locator": "Article and gallery of 3 images",
+      "url": "https://unojapano.com/answers-jlpt-n3-12-2026/"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Uno-Japano/source/search.html",
+      "sha256": "864edad2b0cf626c2263079d0fa1da2ceeec11c753aef5d21aa8d70f5cfd5077",
+      "bytes": 150318,
+      "role": "Uno search",
+      "locator": "The search results list the two December keys.",
+      "url": "https://unojapano.com/?s=JLPT+N3+12%2F2026"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/verification-2026-12-n3.json",
+      "sha256": "21851e6bc10331772b06449705c656e340edad6307a9f518cc503f2a86f66982",
+      "bytes": 13768,
+      "role": "Archive receipt",
+      "locator": "verification-2026-12-n3.json"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Xgxedu/answers.html",
+      "sha256": "8073b021949c8fa8660fbea3fafd3ba7638069b9cd3b9004ebd7e13fd1dd66a8",
+      "bytes": 7625,
+      "role": "新干线日语 · Chinese key",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Xgxedu/source/article.html",
+      "sha256": "bb9cb07344a0ef8ea190af0cded58b15e2b32e35141e6dc8de1b10e2b22c55b9",
+      "bytes": 33824,
+      "role": "Numbered key",
+      "locator": "N3参考答案, 问题1–12",
+      "url": "https://www.xgxedu.com/html/kszx/7301.html"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Yingri/answers.jpg",
+      "sha256": "54b46af1638d94bd4cac4056aa08b8069f65679be108f3ae304bec995444ffae",
+      "bytes": 789485,
+      "role": "樱日日语 · Teacher key",
+      "locator": "Whole mixed answer chart",
+      "url": "https://img.wanwang.xin/contents/sitefiles2054/10272631/images/177690068.jpg",
+      "width": 1280,
+      "height": 2148,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026/Yingri/guide.html",
+      "sha256": "a4eff251e15a523fd8b6d5400f33f3cd9aa882df45647fb79f46b113124ad189",
+      "bytes": 6624,
+      "role": "樱日日语 · Teacher key",
+      "locator": "Complete offline view"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026-Poll/announcement-table.jpg",
+      "sha256": "7953adabeca8fe91207fe8d8dd65b04b105aab4883b40362d97f303aeb245fcd",
+      "bytes": 36351,
+      "role": "Supplemental aggregate poll and offline evidence",
+      "locator": "announcement-table.jpg",
+      "width": 793,
+      "height": 474,
+      "format": "JPEG"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026-Poll/announcement.html.txt",
+      "sha256": "ad09ff7387044c64816464300035e425790e67719d6b4367c0ede2eae62fb37b",
+      "bytes": 365961,
+      "role": "Supplemental aggregate poll and offline evidence",
+      "locator": "announcement.html.txt"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026-Poll/guide.html",
+      "sha256": "1cd31fa208846671c8538632649bd6f79a442a2ea7188f14212380976449d277",
+      "bytes": 65052,
+      "role": "Supplemental aggregate poll and offline evidence",
+      "locator": "guide.html"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026-Poll/index.json",
+      "sha256": "eb0982050b01beb7ce19b15e60be336fc081b6fe7ffa68ff07da23878827c21a",
+      "bytes": 5253,
+      "role": "Supplemental aggregate poll and offline evidence",
+      "locator": "index.json"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026-Poll/verification.json",
+      "sha256": "f11984f0360eaa17acceedbf2ba6df43726d6b04ce7f5c4ea1af5f88d6434149",
+      "bytes": 4432,
+      "role": "Supplemental aggregate poll and offline evidence",
+      "locator": "verification.json"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026-Poll/viewanalytics.html.txt",
+      "sha256": "9be27b654ebd8dce96290322960a24be5acca4a56091ceba258158e5274b0fbd",
+      "bytes": 420191,
+      "role": "Supplemental aggregate poll and offline evidence",
+      "locator": "viewanalytics.html.txt"
+    },
+    {
+      "path": "src/CodexDownloads/N3_12_2026-Poll/written.json",
+      "sha256": "878755daf30b88f9a17a21d6f92eca18187053506c25e6f903ff03f7e8d1b4ae",
+      "bytes": 20075,
+      "role": "Supplemental aggregate poll and offline evidence",
+      "locator": "written.json"
+    }
+  ],
+  "rejected_sources": {
+    "count": 51,
+    "manual_sequences": {
+      "Digital Era Education Center Pvt.ltd": 19,
+      "Sakura Nihongo Gakko": 11
+    },
+    "migration": {
+      "path": "src_slop_trash/migration.json",
+      "bytes": 21213,
+      "sha256": "b673393587f8e82c6c6492f73308343c5a58078a8d201780fb65ee514828f869"
+    },
+    "files": [
+      {
+        "code": "D1",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 1,
+        "width": 1448,
+        "height": 2048,
+        "region": "Combined cover and instructions, V band, V1 Q1–4. Q4 no. 4 circle cut at foot.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/1.jpg",
+        "sha256": "a41f726762d644542bc0ca9187b11722d3aa26479f594d3f1dedcd0da3e3cdf4",
+        "bytes": 164864
+      },
+      {
+        "code": "D2",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 2,
+        "width": 1448,
+        "height": 2048,
+        "region": "Q4 red arc at top, V1 Q5–8.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/2.jpg",
+        "sha256": "3c753b0ac4d070e8a44c55ae0daae8bb3b871f659de9c23534e8a2021cd21596",
+        "bytes": 67746
+      },
+      {
+        "code": "D3",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 3,
+        "width": 1448,
+        "height": 2048,
+        "region": "V2 Q9–14, V3 Q15–16.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/3.jpg",
+        "sha256": "599275b72595512bd220726305a6446f111eca3993d4b07976755b606aa46295",
+        "bytes": 151870
+      },
+      {
+        "code": "D4",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 4,
+        "width": 1448,
+        "height": 2048,
+        "region": "V3 Q17–23.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/4.jpg",
+        "sha256": "ac7029a4b22332cc9573cfee1448c2c93b732899e05fe5c5b4390527c412cef3",
+        "bytes": 106608
+      },
+      {
+        "code": "D5",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 5,
+        "width": 1448,
+        "height": 2048,
+        "region": "V3 Q24–25, V4 Q26–30, V5 Q31 bold headword only.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/5.jpg",
+        "sha256": "cdfa189436e2807f07fae2705676408011a45697d47ec641f828d835bfefc916",
+        "bytes": 153176
+      },
+      {
+        "code": "D6",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 6,
+        "width": 1448,
+        "height": 2048,
+        "region": "V5 Q31 all options, Q32–33.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/6.jpg",
+        "sha256": "a9b360a8e0d6cd871d6b2d9ba040b08c94825f6f3fc2fcaed38098d3a23077b1",
+        "bytes": 90972
+      },
+      {
+        "code": "D7",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 7,
+        "width": 1448,
+        "height": 2048,
+        "region": "V5 Q34–35, G band and G1 Q36–39.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/7.jpg",
+        "sha256": "c42ab6d74af9ef13fae63c8cd67d15084e5d49f52c6faeee9512c813b12869d2",
+        "bytes": 160718
+      },
+      {
+        "code": "D8",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 8,
+        "width": 1448,
+        "height": 2048,
+        "region": "G1 Q40–43.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/8.jpg",
+        "sha256": "86cfdcb13d31644aa0a251106f5bdb7841a8fc4911dc2d2e87512b84f611fa7a",
+        "bytes": 84238
+      },
+      {
+        "code": "D9",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 9,
+        "width": 1448,
+        "height": 2048,
+        "region": "G1 Q44–48, G2 heading, boxed 49 alone.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/9.jpg",
+        "sha256": "fbb4ae9504aa067c08adb429dd9b83d8763db494e34534091786bae1f5721611",
+        "bytes": 139149
+      },
+      {
+        "code": "D10",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 10,
+        "width": 1448,
+        "height": 2048,
+        "region": "G2 Q49 text and options through Q53. Incomplete slots at Q49–50.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/10.jpg",
+        "sha256": "1bb8023d4da1e71f8847b503ad66f27776647a0cfc430a8b48751305ccfde56c",
+        "bytes": 93421
+      },
+      {
+        "code": "D11",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 11,
+        "width": 1448,
+        "height": 2048,
+        "region": "G3 cloze and Q54–57, R band.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/11.jpg",
+        "sha256": "946af088fa97a5399e52b2f0b3fbd7f527e31228f54f3b049de17768cbdc0d81",
+        "bytes": 167946
+      },
+      {
+        "code": "D12",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 12,
+        "width": 1448,
+        "height": 2048,
+        "region": "R4 (1) Q58.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/12.jpg",
+        "sha256": "fc7910eba210dadfe9dd1dd9e6e2224e6a5890faafdae0e69dba5012119ca4b1",
+        "bytes": 113336
+      },
+      {
+        "code": "D13",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 13,
+        "width": 1448,
+        "height": 2048,
+        "region": "R4 (2) Q59, (3) email Q60.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/13.jpg",
+        "sha256": "fed59e1cbda48709a713bf073a1d138a2f4302bd9be093914e1f67323b666fd0",
+        "bytes": 203781
+      },
+      {
+        "code": "D14",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 14,
+        "width": 1448,
+        "height": 2048,
+        "region": "R4 (4) Q61.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/14.jpg",
+        "sha256": "ad5eac591380109e717c5ff4629b08972bfca8fe7a82c390015de877c168815b",
+        "bytes": 92066
+      },
+      {
+        "code": "D15",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 15,
+        "width": 1448,
+        "height": 2048,
+        "region": "R5 【文章 A】 Q62–64. 【文章 B】 through 見られるという.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/15.jpg",
+        "sha256": "26a1a2cd404d29df543d5aa52cc8a92a528a5ad5d3b73e263ce8f0f8fea19942",
+        "bytes": 223519
+      },
+      {
+        "code": "D16",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 16,
+        "width": 1448,
+        "height": 2048,
+        "region": "R5 【文章 B】 from 利点があったが to end, Q65–67.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/16.jpg",
+        "sha256": "794871e4753aefe5d32b2bba7d5c69f08938fb2dbe2b6061d5db5ccacaeb20c6",
+        "bytes": 180798
+      },
+      {
+        "code": "D17",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 17,
+        "width": 1448,
+        "height": 2048,
+        "region": "R6 置き薬 full text, Q68, Q69 stem only.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/17.jpg",
+        "sha256": "b83119b435652dc26515dd321031f39a7b9c17c8abf8558bdc8f3428d9e90b75",
+        "bytes": 259472
+      },
+      {
+        "code": "D18",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 18,
+        "width": 1448,
+        "height": 2048,
+        "region": "R6 Q69 options only.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/18.jpg",
+        "sha256": "1b672d1e9fc94045cceaf149aa1316d5b3e8cf249a8bfe818fc47f0ca362a6e4",
+        "bytes": 45547
+      },
+      {
+        "code": "D19",
+        "source_set": "Digital Era Education Center Pvt.ltd",
+        "manual_number": 19,
+        "width": 1448,
+        "height": 2048,
+        "region": "R6 Q70–71. End of series.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Digital Era Education Center Pvt.ltd/19.jpg",
+        "sha256": "2bd4a33fba6a69fb4755281060537e7dc3834b183015405c33e238c7b14c2c75",
+        "bytes": 85757
+      },
+      {
+        "code": "S1",
+        "source_set": "Sakura Nihongo Gakko",
+        "manual_number": 1,
+        "width": 1241,
+        "height": 1754,
+        "region": "Combined cover and instructions, V band, V1 Q1–8.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Sakura Nihongo Gakko/1.jpg",
+        "sha256": "feb6873dc2b772c1c96595b2d22a9a5ea16ce80788a2978d17f83187cbf1061c",
+        "bytes": 173919
+      },
+      {
+        "code": "S2",
+        "source_set": "Sakura Nihongo Gakko",
+        "manual_number": 2,
+        "width": 1241,
+        "height": 1754,
+        "region": "V2 Q9–14, V3 Q15–22, Q23 stem.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Sakura Nihongo Gakko/2.jpg",
+        "sha256": "3677c0fca6724078e38e10b8b182a12c4834710c49a457e964d4937c42aac4e3",
+        "bytes": 187045
+      },
+      {
+        "code": "S3",
+        "source_set": "Sakura Nihongo Gakko",
+        "manual_number": 3,
+        "width": 1241,
+        "height": 1754,
+        "region": "V3 Q23 options, Q24–25, V4 Q26–30, V5 Q31–32, Q33 stem + first two options.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Sakura Nihongo Gakko/3.jpg",
+        "sha256": "a03239f541d5f833203a4d78061a0ef8cc8b75c08146c90b3f233022c0d189d2",
+        "bytes": 178685
+      },
+      {
+        "code": "S4",
+        "source_set": "Sakura Nihongo Gakko",
+        "manual_number": 4,
+        "width": 1241,
+        "height": 1754,
+        "region": "V5 Q33 options 3–4, Q34–35, G band and G1 Q36–42, Q43 stem + first two options.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Sakura Nihongo Gakko/4.jpg",
+        "sha256": "d3bf4e85038b5a03104ad7f7b1405e12f5c545aa83ea18b6eb665f735715b215",
+        "bytes": 188508
+      },
+      {
+        "code": "S5",
+        "source_set": "Sakura Nihongo Gakko",
+        "manual_number": 5,
+        "width": 1241,
+        "height": 1754,
+        "region": "G1 Q43 options 3–4, Q44–48, G2 Q49–53.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Sakura Nihongo Gakko/5.jpg",
+        "sha256": "2331503517c32c4041d4d4077a1e1928ee981ab8868fd421bf70b1bbf25b5178",
+        "bytes": 180092
+      },
+      {
+        "code": "S6",
+        "source_set": "Sakura Nihongo Gakko",
+        "manual_number": 6,
+        "width": 1241,
+        "height": 1754,
+        "region": "G3 cloze and Q54–57, R band and R4 (1) Q58.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Sakura Nihongo Gakko/6.jpg",
+        "sha256": "44133cdb3575e8ff8e3da0a91d4b09eea2b745beee399506bff42ff3525f1dde",
+        "bytes": 221716
+      },
+      {
+        "code": "S7",
+        "source_set": "Sakura Nihongo Gakko",
+        "manual_number": 7,
+        "width": 1241,
+        "height": 1754,
+        "region": "R4 (2) Q59, (3) email Q60, (4) Q61.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Sakura Nihongo Gakko/7.jpg",
+        "sha256": "20c1075fbab605ebe8c2e1300e88d7446af9b2e87d0adf347f00318c7e793423",
+        "bytes": 231856
+      },
+      {
+        "code": "S8",
+        "source_set": "Sakura Nihongo Gakko",
+        "manual_number": 8,
+        "width": 1241,
+        "height": 1754,
+        "region": "R5 【文章 A】 Q62–64, 【文章 B】 Q65 and Q66 stem + option 1.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Sakura Nihongo Gakko/8.jpg",
+        "sha256": "2b712beaad0df2540d31762eed562d06381a0abc64121c9eb93c4f8ba66eae5c",
+        "bytes": 260410
+      },
+      {
+        "code": "S9",
+        "source_set": "Sakura Nihongo Gakko",
+        "manual_number": 9,
+        "width": 1241,
+        "height": 1754,
+        "region": "R5 Q66 options 2–4, Q67. R6 置き薬 full text, Q68–69.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Sakura Nihongo Gakko/9.jpg",
+        "sha256": "99728d33813411fa2595e1e07840c1e358c0baaf4f19e63ead5dd8fa88041d99",
+        "bytes": 270425
+      },
+      {
+        "code": "S10",
+        "source_set": "Sakura Nihongo Gakko",
+        "manual_number": 10,
+        "width": 1241,
+        "height": 1754,
+        "region": "R6 Q70–71. End of questions.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Sakura Nihongo Gakko/10.jpg",
+        "sha256": "1de0ed6da51e41555e4ea6058e36a97c47073af41c6f9c6f0135bb3571bc0802",
+        "bytes": 82180
+      },
+      {
+        "code": "S11",
+        "source_set": "Sakura Nihongo Gakko",
+        "manual_number": 11,
+        "width": 1241,
+        "height": 1754,
+        "region": "Answer tables Q1–35, 36–57, 58–71. Header explicitly 完全模擬試験問題集.",
+        "path": "src_slop_trash/2026_12/facebook download/N3/Sakura Nihongo Gakko/11_answers.jpg",
+        "sha256": "5a470505a06328421c4da04d3f0e31ef8da4b7de4360010324a90cdf4e468abf",
+        "bytes": 135573
+      },
+      {
+        "path": "src_slop_trash/migration-receipts/src/CodexDownloads/N3_12_2026/compare.html.original",
+        "sha256": "2fd259b05b9eda7b6a67bc313e38fa450418325ae70d18689692885204cd587d",
+        "bytes": 91103
+      },
+      {
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/comparison.json",
+        "sha256": "e62df1e0c9ffe2851aecb5e6d19b6b95661ba5621ad6272b326538d90eb6b580",
+        "bytes": 117961
+      },
+      {
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gallery/guide.html",
+        "sha256": "83bcf39632160669c3ad809003bad2f31923d863a0c83a942e2d279d98d84358",
+        "bytes": 5321
+      },
+      {
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gallery/index.json",
+        "sha256": "19456bed5671839b5cf3eaf6b5f335979e2968d74945c57db5b74b0aa07f5b6b",
+        "bytes": 14314
+      },
+      {
+        "width": 1080,
+        "height": 1400,
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gallery/post-01-p6.webp",
+        "sha256": "0b617a7762411d0c1e003982d2a6b7b97fde38c91e2aded2f351dfe79fa4c138",
+        "bytes": 164870
+      },
+      {
+        "width": 1080,
+        "height": 1400,
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gallery/post-02-p7.webp",
+        "sha256": "a0b56143c3828e9b49b0c77e2898d3ef38f63da46a2bb304ab18af48f73a5162",
+        "bytes": 171038
+      },
+      {
+        "width": 1080,
+        "height": 1400,
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gallery/post-03-p1.webp",
+        "sha256": "dc155dc3f767b27b0d0da0aa467974a7558a48a933bd24b1386eba72a15786b5",
+        "bytes": 144024
+      },
+      {
+        "width": 1080,
+        "height": 1400,
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gallery/post-04-p5.webp",
+        "sha256": "4a39335257aa274651a0e9dda6cced9b41890c4fe273b946e9715c565cc21686",
+        "bytes": 143348
+      },
+      {
+        "width": 1080,
+        "height": 1400,
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gallery/post-05-p9.webp",
+        "sha256": "9cca1b02848e655096248fb0cf18878822b97b77164b0249df476e9f9242b111",
+        "bytes": 113820
+      },
+      {
+        "width": 1080,
+        "height": 1400,
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gallery/post-06-p2.webp",
+        "sha256": "346a09e6c175eaeeaabd70fa3a6e2212ebced3781cb9eddf580703a26db60761",
+        "bytes": 142506
+      },
+      {
+        "width": 1080,
+        "height": 1400,
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gallery/post-07-p3.webp",
+        "sha256": "918ceb51180e9f15ca6f8be8ae1756c45ba7a6b6c82c5cf05affee4ef9eac511",
+        "bytes": 146672
+      },
+      {
+        "width": 1080,
+        "height": 1400,
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gallery/post-08-p8.webp",
+        "sha256": "02053653e60f62bd76b7d6fc77fccef53b5ffccc43cf1b897b695f966dc6d044",
+        "bytes": 215690
+      },
+      {
+        "width": 1080,
+        "height": 1400,
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gallery/post-09-p4.webp",
+        "sha256": "c589ca9d832abcc4ff1f417c7253aae94fb3e0e1b8442623b3273c54b88891c5",
+        "bytes": 170606
+      },
+      {
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gallery/post.html.txt",
+        "sha256": "11dc0eda9ad4ce15c64ea97ffa0ab6871729e0198e3e1cdb137d0b3218db72a9",
+        "bytes": 364119
+      },
+      {
+        "path": "src_slop_trash/migration-receipts/src/CodexDownloads/N3_12_2026/Gokakuya/paper.html.original",
+        "sha256": "fc16f59f3f89f9a974b02304db7ce5d24460955535947bca416d1f1057208c45",
+        "bytes": 192113
+      },
+      {
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gokakuya/source/exam-ja.html",
+        "sha256": "f2c79d048002444688d0fb49ab796f51842b76c52b857bbfe63efa62442ecf64",
+        "bytes": 824886
+      },
+      {
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gokakuya/source/exam-with-answers-ja.html",
+        "sha256": "695d2929dcf99c24b080d4b4908b9764c35e8a1e40ab3fe394d0c2c3603763d2",
+        "bytes": 1381379
+      },
+      {
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gokakuya/source/exam-with-answers.html",
+        "sha256": "a13f16d76b15c9043cabbe0fcabd568d45cf8e1c9c5e5fb7831c68696997c61f",
+        "bytes": 1629338
+      },
+      {
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gokakuya/source/exam.html",
+        "sha256": "26f7cecf19c1435c44c53593032f5c9d147664928ee9c97911ac94c9db01ab30",
+        "bytes": 800142
+      },
+      {
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gokakuya/source/recheck/exam-with-answers.html",
+        "sha256": "049dfc14378907b75e38c8eb953eb1b047822efb5976056e6741956fe1503f6c",
+        "bytes": 1628063
+      },
+      {
+        "path": "src_slop_trash/CodexDownloads/N3_12_2026/Gokakuya/source/v1-snapshot.json",
+        "sha256": "ba5d3f4bd3d929d715f697514c44cf270fe52bede49b94d3ef1cd14f7781421a",
+        "bytes": 111384
+      }
+    ]
+  }
+}

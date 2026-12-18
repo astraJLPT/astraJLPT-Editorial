@@ -32,7 +32,9 @@ function reader({running=true,enabled=true,seconds=600,fresh=false}={}){
   reset.focus=()=>{document.activeElement=reset;};
   const context={document,window:{addEventListener:(e,f)=>events[e]=f},Date:class extends Date{static now(){return now;}},
     setTimeout(fn,delay){const key=++id;tasks.set(key,{fn,at:now+delay});return key;},clearTimeout(key){tasks.delete(key);}};
+  context.AstraMessages={english:JSON.parse(fs.readFileSync(path.join(__dirname,'../../astraJLPT/locale/en.json'),'utf8')),languages:{en:{}}};
   vm.createContext(context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../web-src/locale.js'),'utf8'),context);
   for(const name of ['browser-memory.js','practice-model.js','practice-ui.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../web-src',name),'utf8'),context);
   const ui=context.AstraPracticeUI({$,$$,data:{paper:{unit:'test',level:'N1',timer:{seconds}},questions:[]},
     storage:{openPractice:context.AstraBrowserMemory.prototype.openPractice,read:key=>records.get(key)??null,savePaper(key,value){records.set(key,JSON.parse(JSON.stringify(value)));}},prefix:'test:',prefs:()=>preferences,

@@ -1,0 +1,96 @@
+{
+  "unit": "N3_12_2026",
+  "reviewer": "examiner",
+  "method": "Fresh context. Only the exact questions.json projection was supplied, with instructions and stars visible. No keys, earlier decisions, sources, commentary, example or solution data.",
+  "input": "questions.json",
+  "input_canonical_sha256": "39212fcae3b37be7eb5ed406ea558186d11925e9b2fd5dfcbee1450c78368969",
+  "results": [
+    {
+      "item_id": "vocab-q016",
+      "choice": 1,
+      "reason": "ドアを何度もたたいた means knocking repeatedly, which explains why the speaker expected a reply."
+    },
+    {
+      "item_id": "vocab-q018",
+      "choice": 1,
+      "reason": "ついでに makes the post office an extra stop on the trip to the bookstore."
+    },
+    {
+      "item_id": "vocab-q020",
+      "choice": 2,
+      "reason": "穴があいていた means there was a hole in the pocket through which the money fell."
+    },
+    {
+      "item_id": "vocab-q022",
+      "choice": 4,
+      "reason": "もう少し詳しく説明してほしい asks for more detail because the written information is insufficient."
+    },
+    {
+      "item_id": "vocab-q024",
+      "choice": 2,
+      "reason": "作り方を工夫する means devising a better way to cook. 活用する would mean making use of an existing method."
+    },
+    {
+      "item_id": "reading-q014",
+      "choice": 1,
+      "reason": "火曜日が祝日の場合は営業します places の between 祝日 and 場合 in the third slot.",
+      "order": [
+        2,
+        3,
+        1,
+        4
+      ]
+    },
+    {
+      "item_id": "reading-q015",
+      "choice": 3,
+      "reason": "もうすぐ二十歳になる modifies 娘, and 娘のために identifies the gift recipient. 娘 occupies the third slot.",
+      "order": [
+        1,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "item_id": "reading-q016",
+      "choice": 2,
+      "reason": "全員が参加するとすると sets the condition. お店は introduces the venue, and 30人ぐらい入れる describes its capacity. お店は occupies the third slot.",
+      "order": [
+        4,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "item_id": "reading-q017",
+      "choice": 4,
+      "reason": "雨が降ってきたので、やむまで駅で待っていたら、家に帰るのが遅くなってしまった puts 駅で待っていたら in the third slot.",
+      "order": [
+        3,
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "item_id": "reading-q018",
+      "choice": 1,
+      "reason": "せっかく近くまできたのだから gives the reason for 見て帰りたいと思ったが. The star marks the first slot, せっかく.",
+      "order": [
+        1,
+        4,
+        3,
+        2
+      ]
+    }
+  ],
+  "questions": 10,
+  "matches": 10,
+  "reviewer_disagreements": [],
+  "star_orders_checked": 5,
+  "star_orders_matching": 0,
+  "worked_orders_matching": 5,
+  "comparison": "All five initial orders reproduce the numbered Hujiang worked rows. The released orders are null for all five. Keys agree independently, including 1 at position one for G18."
+}

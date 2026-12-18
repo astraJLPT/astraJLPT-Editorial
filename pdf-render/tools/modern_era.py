@@ -44,6 +44,22 @@ def validate_style(staged, style):
 
 def finish_model(model, staged):
     if model['coverage'] == 'partial_available_written':
+        if model['unit'] == 'N3_12_2026':
+            sections = staged['sections']
+            expected = [('vocab-s03', 'vocabulary', 'vocabulary', [16, 18, 20, 22, 24]),
+                        ('reading-s02', 'language_knowledge', 'sentence_composition', [14, 15, 16, 17, 18])]
+            if len(sections) != 2 or model['preservation']['question_count'] != 10:
+                raise ValueError('Changed December N3 partial coverage')
+            for section, booklet, (sid, bid, task, numbers) in zip(
+                    sections, staged['layout']['booklets'], expected, strict=True):
+                labels = [f"{sid.split('-')[0]}-q{n:03d}" for n in numbers]
+                if (section['id'] != sid or model['tasks'][sid] != task
+                        or [item['id'] for item in section['items']] != labels
+                        or booklet['booklet_id'] != bid or booklet['section_ids'] != [sid]
+                        or staged['layout']['sections'][sid]['booklet'] != bid):
+                    raise ValueError('Changed December N3 task or booklet')
+            model['partial_warning'] = staged['layout']['booklets'][0]['cover']['partial_warning']
+            return
         if (model['unit'] != 'N3_07_2026' or model['preservation']['question_count'] != 20
                 or set(model['tasks'].values()) - {'reading_test', 'orthography_test', 'vocabulary', 'grammar', 'sentence_composition'}):
             raise ValueError('Outside the exact authorized partial recovery')

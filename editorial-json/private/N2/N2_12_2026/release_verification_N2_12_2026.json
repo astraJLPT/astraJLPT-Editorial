@@ -1,6 +1,6 @@
 {
   "unit": "N2_12_2026",
-  "date": "2026-12-10",
+  "date": "2026-12-17",
   "editorial_schema": "4.1.0",
   "components": {
     "vocabulary": 30,
@@ -39,28 +39,28 @@
   "source_and_editorial_inputs": [
     {
       "path": "editorial-json/N2/N2_12_2026/editorial_N2_12_2026.json",
-      "sha256": "789c1a65bef4b72fa7635b5a43e05fac13f4f602307fdc35a75d3d34b37fe96d",
-      "bytes": 127610
+      "sha256": "97ff3838043102c7d23779d9c1ef6096b121eaad2b7554ddf8dfd5982c62d6b0",
+      "bytes": 127617
     },
     {
       "path": "editorial-json/N2/N2_12_2026/ruby_N2_12_2026.json",
-      "sha256": "e1a25ab95bd28e517070004db1c4bb394ccae218bf3313a0078860faac71d5ed",
+      "sha256": "a202ef8a162ebc0a50d5ba47d70cbcfd984a0cbbc199e6afcb8d328cd80394c4",
       "bytes": 106869
     },
     {
       "path": "editorial-json/N2/N2_12_2026/unresolved_cases_N2_12_2026.jsonl",
-      "sha256": "89f35f153f9533660c4a78501f88d8bb8c245291f839d1a83e7ef4e202116dff",
-      "bytes": 28985
+      "sha256": "9cfebfe9875e445832fdd578a556e16f5dea4920c4d2cc5e0da1b891328f7a2e",
+      "bytes": 56914
     },
     {
       "path": "editorial-json/N2/N2_12_2026/principal_differences_N2_12_2026.jsonl",
-      "sha256": "35ab0b8793af6fc90cce8b47d465429a4b1a60f3d162ffc0f7b0d869316b85ad",
-      "bytes": 46697
+      "sha256": "49d462c3e383d2d406815a6119c213260b4b91d4e615331ff727461da9ce1cac",
+      "bytes": 55106
     },
     {
       "path": "editorial-json/private/N2/N2_12_2026/fixlog_N2_12_2026.jsonl",
-      "sha256": "5aa2461ca9e8b8a2b87803112e5e7963801eea9449399898f7bea4ac66438baa",
-      "bytes": 75206
+      "sha256": "81a8de04313057a67997a630e1c2984e52581dca4eca9ee0a35c31f96b1ed36e",
+      "bytes": 94108
     },
     {
       "path": "editorial-json/private/N2/N2_12_2026/principal_baseline_N2_12_2026.json",
@@ -69,18 +69,18 @@
     },
     {
       "path": "editorial-json/private/N2/N2_12_2026/rubi_review_N2_12_2026.json",
-      "sha256": "a4b7c4de02eece194a8c8e1586afc05e586db561e7201b8c48d86cc91ce2e647",
+      "sha256": "2a757a2a41bc59c764099330e30688ccf6e8f8251063c51fbb985cd038b75fe8",
       "bytes": 126682
     },
     {
       "path": "editorial-json/private/N2/N2_12_2026/rubi_coverage_N2_12_2026.json",
-      "sha256": "04955fe3fdd69ff1426ede30f7c71fe19c2381873ae962be27fde67ea18bcb1e",
-      "bytes": 7755
+      "sha256": "8b38a5eb7860085142c4205d11108f6ef4ab741008392c528527d3e35533b4c1",
+      "bytes": 7798
     },
     {
       "path": "editorial-json/private/N2/N2_12_2026/index_N2_12_2026.json",
-      "sha256": "397619f7899ca90e732269b7b913716cf4a53f3e3b0be65a5cb6ccd60dd58b6d",
-      "bytes": 24994
+      "sha256": "f22b4644922f83a6f03033e3c5eac681a0bf508015a8ef75f777d0309dfe5056",
+      "bytes": 28076
     },
     {
       "path": "editorial-json/private/N2/N2_12_2026/cover_transcription_N2_12_2026.json",
@@ -91,23 +91,48 @@
       "path": "editorial-json/private/N2/N2_12_2026/blind_key_review_N2_12_2026.json",
       "sha256": "eda5f79a95ffcc4bef1ccfa52f26dd2e962152c491a4884b66f4f730d5295341",
       "bytes": 16739
+    },
+    {
+      "path": "editorial-json/private/N2/N2_12_2026/rubi_candidates_N2_12_2026.json.gz",
+      "sha256": "7e73c500809db156fcbfe7d37b73c0eb23432826dc65b80658f94daa15f3a76a",
+      "bytes": 205697
+    },
+    {
+      "path": "editorial-json/private/N2/N2_12_2026/rubi_scopes_N2_12_2026.json",
+      "sha256": "4ed0647dc7c9d456c7e6856917bd44fa27a517bcefc8fab386e2e5f77e61ca12",
+      "bytes": 11249
+    },
+    {
+      "path": "editorial-json/private/N2/N2_12_2026/editorial_audit.md",
+      "sha256": "ca5a4abe99eb24f5a8358dacc6362040335c0635ce430cd5b8a77a73937b4e3e",
+      "bytes": 40170
+    },
+    {
+      "path": "editorial-json/private/N2/N2_12_2026/star_blind_reviews_N2_12_2026.json",
+      "sha256": "a972b60d2432072b4e659fb1749a154a27bf9063347a11f8e57faedbf668603e",
+      "bytes": 3436
+    },
+    {
+      "path": "editorial-json/private/N2/N2_12_2026/source_ruby_inspection_N2_12_2026.json",
+      "sha256": "1af0ce796c8b4d001b4b3e69d4c8c168208f4165642e4f305397e26437011ded",
+      "bytes": 1758
     }
   ],
   "installed_outputs": [
     {
       "path": "astraJLPT/papers/N2_12_2026.html",
-      "sha256": "f9676539f413ce3f3b68cd9e48e55e365f9087f09bc94ac0063b70ac9d84bdb4",
-      "bytes": 360779
+      "sha256": "fafb3c274e770003b82b5f4a47b50ab625c2da01c8a14e81f4d7b66e0e9423fe",
+      "bytes": 361884
     },
     {
       "path": "astraJLPT/reviews/N2_12_2026.html",
-      "sha256": "3e25eacc0e4d7a5494468d4702cebf86f59d267796e7f783f0a60ea95a63af44",
-      "bytes": 202005
+      "sha256": "a714cb8a0263eecfe589a5eb74c2d789f3142a5da1cecd683372dee48e388b9c",
+      "bytes": 277358
     },
     {
       "path": "astraJLPT/assets/questions/N2_12_2026.js",
-      "sha256": "da54c07d1327d00875a787576bf9d210622a4bcca47c7d8dfd0f1ae3f1bf37b0",
-      "bytes": 50620
+      "sha256": "49a9a640a35f68543cbd5a9f1339247e71ab3f66b5dbdd5b86534a5de8352e1f",
+      "bytes": 50628
     },
     {
       "path": "additional-assets/principals/N2_12_2026.pdf",
@@ -116,48 +141,23 @@
     },
     {
       "path": "ai-ready-json/astraJLPT_N2.json",
-      "sha256": "6926e6fa08616fb5c34f7a0f88d43a70c1be7a763d20c9718fdd42a23b0dbbdc",
-      "bytes": 8431511
+      "sha256": "26f3c6e88144ef0e8d961b734845bfda5e44badd53092821e776e55bc35af89e",
+      "bytes": 8431731
+    },
+    {
+      "path": "astraJLPT/levels/N2.html",
+      "sha256": "80dd930f152a8b7615bee3bd1cbac14ed36bca10dd6afb1ee914c82358baa0cb",
+      "bytes": 104893
     }
   ],
   "installed_pdfs": {
     "regular": {
       "path": "astraJLPT/assets/pdfs/N2_12_2026.pdf",
-      "sha256": "5939fc20655c5c5d5d549aa24d615d5f8f8fffb819e1d36827ed8386cc2c3c06",
-      "bytes": 933670,
+      "sha256": "dc3abe6eac2151492d08cdf3c2979ede818c37072611c7b844d5f608027a0e7a",
+      "bytes": 933715,
       "physical_pages_visually_reviewed": [
-        1,
-        2,
-        3,
-        4,
-        5,
         6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32
+        21
       ],
       "extracted_text_within_media_box_on_every_page": true,
       "raster_measurements_100_dpi": [
@@ -178,7 +178,7 @@
             114,
             43,
             751,
-            1076
+            1077
           ]
         },
         {
@@ -188,7 +188,7 @@
             75,
             43,
             697,
-            1076
+            1077
           ]
         },
         {
@@ -198,7 +198,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -208,7 +208,7 @@
             75,
             43,
             711,
-            1076
+            1077
           ]
         },
         {
@@ -218,7 +218,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -227,7 +227,7 @@
           "body_ink_bounds": [
             75,
             43,
-            699,
+            700,
             1077
           ]
         },
@@ -238,7 +238,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -275,10 +275,10 @@
           "physical_page": 12,
           "nonspace_glyphs": 669,
           "body_ink_bounds": [
-            99,
+            98,
             43,
             751,
-            1076
+            1077
           ]
         },
         {
@@ -288,7 +288,7 @@
             75,
             43,
             666,
-            1076
+            1077
           ]
         },
         {
@@ -298,7 +298,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -308,7 +308,7 @@
             75,
             43,
             713,
-            1076
+            1077
           ]
         },
         {
@@ -318,7 +318,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -338,7 +338,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -378,7 +378,7 @@
             114,
             43,
             751,
-            1076
+            1077
           ]
         },
         {
@@ -388,7 +388,7 @@
             75,
             43,
             713,
-            1076
+            1077
           ]
         },
         {
@@ -398,7 +398,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -408,7 +408,7 @@
             75,
             43,
             712,
-            1076
+            1077
           ]
         },
         {
@@ -418,7 +418,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -438,7 +438,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -478,16 +478,11 @@
             114,
             43,
             751,
-            1076
+            1077
           ]
         }
-      ]
-    },
-    "norubi": {
-      "path": "astraJLPT/assets/pdfs-norubi/N2_12_2026.pdf",
-      "sha256": "05bdf2598bffd966b13de7aee767108921ece75c8ed25d7aef8963f3e5174823",
-      "bytes": 928742,
-      "physical_pages_visually_reviewed": [
+      ],
+      "physical_pages_compared_to_previous_rasters": [
         1,
         2,
         3,
@@ -521,6 +516,36 @@
         31,
         32
       ],
+      "previous_sha256": "5939fc20655c5c5d5d549aa24d615d5f8f8fffb819e1d36827ed8386cc2c3c06",
+      "changed_pixels_100_dpi": [
+        {
+          "physical_page": 6,
+          "bounding_box": [
+            258,
+            341,
+            289,
+            343
+          ]
+        },
+        {
+          "physical_page": 21,
+          "bounding_box": [
+            114,
+            286,
+            713,
+            705
+          ]
+        }
+      ]
+    },
+    "norubi": {
+      "path": "astraJLPT/assets/pdfs-norubi/N2_12_2026.pdf",
+      "sha256": "7f4516a56a3bea60c73d98e12a6058b85f70ee10fb1c9c4a23b26cd1652217ca",
+      "bytes": 928788,
+      "physical_pages_visually_reviewed": [
+        6,
+        21
+      ],
       "extracted_text_within_media_box_on_every_page": true,
       "raster_measurements_100_dpi": [
         {
@@ -540,7 +565,7 @@
             114,
             43,
             751,
-            1076
+            1077
           ]
         },
         {
@@ -550,7 +575,7 @@
             75,
             43,
             697,
-            1076
+            1077
           ]
         },
         {
@@ -560,7 +585,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -570,7 +595,7 @@
             75,
             43,
             711,
-            1076
+            1077
           ]
         },
         {
@@ -580,7 +605,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -589,7 +614,7 @@
           "body_ink_bounds": [
             75,
             43,
-            699,
+            700,
             1077
           ]
         },
@@ -600,7 +625,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -637,10 +662,10 @@
           "physical_page": 12,
           "nonspace_glyphs": 662,
           "body_ink_bounds": [
-            99,
+            98,
             43,
             751,
-            1076
+            1077
           ]
         },
         {
@@ -650,7 +675,7 @@
             75,
             43,
             666,
-            1076
+            1077
           ]
         },
         {
@@ -660,7 +685,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -670,7 +695,7 @@
             75,
             43,
             713,
-            1076
+            1077
           ]
         },
         {
@@ -680,7 +705,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -700,7 +725,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -740,7 +765,7 @@
             114,
             43,
             751,
-            1076
+            1077
           ]
         },
         {
@@ -750,7 +775,7 @@
             75,
             43,
             713,
-            1076
+            1077
           ]
         },
         {
@@ -760,7 +785,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -770,7 +795,7 @@
             75,
             43,
             712,
-            1076
+            1077
           ]
         },
         {
@@ -780,7 +805,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -800,7 +825,7 @@
             114,
             43,
             752,
-            1076
+            1077
           ]
         },
         {
@@ -840,19 +865,90 @@
             114,
             43,
             751,
-            1076
+            1077
+          ]
+        }
+      ],
+      "physical_pages_compared_to_previous_rasters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "previous_sha256": "05bdf2598bffd966b13de7aee767108921ece75c8ed25d7aef8963f3e5174823",
+      "changed_pixels_100_dpi": [
+        {
+          "physical_page": 6,
+          "bounding_box": [
+            258,
+            341,
+            289,
+            343
+          ]
+        },
+        {
+          "physical_page": 21,
+          "bounding_box": [
+            114,
+            286,
+            713,
+            705
           ]
         }
       ]
     }
   },
-  "raster_inspection": "The 32-page N2 PDFs were checked again at 100 dpi with all word bounds inside the page. The files match the versions present before the blind review.",
+  "raster_inspection": "Compared all 32 pages of each PDF at 100 dpi with the installed pair at 14220b50af13b771e3f67f8b4aecb11f98ac31e0. All extracted page text is identical. All words are inside the media box. Visual inspection of both changed pages in both editions verified the three underline endpoints, line breaks and reading clearance. Ink bounds use luminance at most 195 on an 8-bit scale and exclusive right and bottom edges.",
   "layout_observations": [
     "Physical p1 carries the native cover and the 31-body-folio instruction. All 14 section labels are unboxed.",
     "Physical p11 carries the five STAR rows, p12 the centered melody title and four cloze markers, and p27 both unframed discussion texts. Six glossary tails retain 26 glosses and 24 surviving inline anchors.",
-    "The four-column contest table, eligibility rules, application details and contact line fit in the framed notice on physical p32. The reader fits the four columns at 390 px."
+    "The four-column contest table, eligibility rules, application details and contact line fit in the framed notice on physical p32. The reader fits the four columns at 390 px.",
+    "Q23 ends at した on physical p6. Q59 starts at 自分 and ends at ました. Q60 ends at 準備 across the line break on physical p21. All three final punctuation marks are outside the rules. The outer frame on p12 is unchanged."
   ],
-  "practice_and_review_reader": {
+  "historical_controls": {
+    "previous_installed_pdf_bytes_matching_pre_release": 402,
+    "existing_authored_release_bindings_unchanged": 201,
+    "july_2026_same_level_regenerated_pdf_variants_matching_pre_release": 2
+  },
+  "reproduction": "See pdf-render/README.md, rubi-restore/README.md and editorial-json/audit-method/verify_transcription.py.",
+  "answer_review_20261212": {
+    "path": "editorial-json/private/N2/N2_12_2026/blind_key_review_N2_12_2026.json",
+    "sha256": "eda5f79a95ffcc4bef1ccfa52f26dd2e962152c491a4884b66f4f730d5295341",
+    "bytes": 16739,
+    "questions": 71,
+    "matching_answers": 71,
+    "matching_star_orders": 5,
+    "changes": []
+  },
+  "original_reader_checks_20261210": {
     "engine": "Chromium",
     "viewports": [
       {
@@ -979,19 +1075,90 @@
       "Expanded review details and checked for missing resources or uncaught runtime errors"
     ]
   },
-  "historical_controls": {
-    "previous_installed_pdf_bytes_matching_pre_release": 402,
-    "existing_authored_release_bindings_unchanged": 201,
-    "july_2026_same_level_regenerated_pdf_variants_matching_pre_release": 2
+  "practice_and_review_reader": {
+    "date": "2026-12-17",
+    "browser": "Chromium",
+    "widths_px": [
+      1280,
+      390
+    ],
+    "previous_revision": "14220b50af13b771e3f67f8b4aecb11f98ac31e0",
+    "saved_answers_restored_after_upgrade_and_reload": 71,
+    "correct_score": 71,
+    "score_after_changing_q23_to_3": 70,
+    "after_reloading_wrong_choice": 70,
+    "after_restoring_q23_to_1": 71,
+    "star_solutions": 5,
+    "visible_readings": {
+      "show": 127,
+      "hide": 0
+    },
+    "ordered_options": 284,
+    "question_export_matches": 71,
+    "ai_export_matches": 71,
+    "published_records_compared": 36,
+    "case_preview": "C002 isolates the object of 失う. Its complete before and current fields remain available.",
+    "paper_and_case_sections_fit": true,
+    "runtime_errors": [],
+    "raw_assessment_panel": "Expanding the separate assessment JSON produces the same horizontal overflow as the previous release. The 1280 and 390 px viewports give document widths of 3491 and 3339 px respectively. All case and difference disclosures fit.",
+    "note_reflow_configurations": {
+      "chromium": 14,
+      "firefox": 14
+    },
+    "shared_font_scan_pages": 423,
+    "shared_faces_checked": 6,
+    "verified_font_supplements": 7
   },
-  "reproduction": "See pdf-render/README.md, rubi-restore/README.md and editorial-json/audit-method/verify_transcription.py.",
-  "answer_review_20261212": {
-    "path": "editorial-json/private/N2/N2_12_2026/blind_key_review_N2_12_2026.json",
-    "sha256": "eda5f79a95ffcc4bef1ccfa52f26dd2e962152c491a4884b66f4f730d5295341",
-    "bytes": 16739,
-    "questions": 71,
-    "matching_answers": 71,
-    "matching_star_orders": 5,
-    "changes": []
+  "practice_reassessment_20261217": {
+    "baseline_git": "14220b50af13b771e3f67f8b4aecb11f98ac31e0",
+    "source_index": {
+      "path": "editorial-json/private/N2/N2_12_2026/index_N2_12_2026.json",
+      "sha256": "f22b4644922f83a6f03033e3c5eac681a0bf508015a8ef75f777d0309dfe5056",
+      "bytes": 28076
+    },
+    "snapshot_sha256": "c4b21e02e57c27b5268f55c682a627fcf2cbafa11196501fa8fc03430f630c50",
+    "solutions_sha256": "4284fb10abfcf234ec8ecb48e831ad6ebcb8a9b380c5c64b93d8a4fa39263a0a",
+    "version": 1,
+    "groups": 60,
+    "groups_with_stimuli": 13,
+    "practice_number_and_choice_mapping": "Identity by content for all 71 items and all four choices per item.",
+    "independence": "Related study reconstructions. The solution page and offline copy belong to the same practice witness.",
+    "grade_changes": [],
+    "star_changes": [],
+    "unchanged_reading_spans": 127,
+    "rebound_readings": 7,
+    "ledger_prefix_entries": 18,
+    "ledger_prefix_sha256": "5aa2461ca9e8b8a2b87803112e5e7963801eea9449399898f7bea4ac66438baa",
+    "ledger_entries": 21,
+    "principal_differences": 26,
+    "open_cases": {
+      "provisional_fix": 7,
+      "unresolved": 3
+    },
+    "new_provisional_fixes": {
+      "N2_12_2026-C008": "Q23",
+      "N2_12_2026-C009": "Q59",
+      "N2_12_2026-C010": "Q60"
+    },
+    "register_correction": {
+      "difference_id": "N2_12_2026-D022",
+      "field": "/editorial_reading",
+      "before": "The four linked task numbers appear in native cloze boxes inside the unframed passage.",
+      "after": "The four linked task numbers appear in native cloze boxes inside the framed passage."
+    },
+    "blind_review_original_projection_sha256": "e606f001b17b81917a5c5f7af90830cb96a80b30915628ed0f8083359c906c55",
+    "current_projection_sha256": "08ca1816048b853b7f4234deeb58944c00c6fef0f1ffd34f51461f663cb50674",
+    "edit_ids": [
+      "N2_12_2026-E019",
+      "N2_12_2026-E020",
+      "N2_12_2026-E021"
+    ],
+    "previous_answer_tokens": {
+      "vocab-q023": {
+        "key": 1,
+        "binding": "29f6fcd98aabd13f671414bb423a1760ed999e7cf25e9ba92ed740fbdab81f30"
+      }
+    },
+    "assessment_index": 1035
   }
 }

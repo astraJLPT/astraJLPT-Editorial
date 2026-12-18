@@ -155,6 +155,84 @@ async function checkCatalogTimers(browser){
     assert.deepEqual(errors,[]);
   }finally{await context.close();}
 }
+async function checkCompatibleAnswers(browser){
+  const context=await browser.newContext();
+  try{
+    const unit='N2_12_2026',file='papers/'+unit+'.html',url=origin+'/'+file;
+    const storageKey='astraJLPT:web:v1:paper3:'+unit,id='vocab-q023';
+    const old=await context.newPage(),current=await context.newPage();
+    for(const tab of [old,current])await routePage(tab,()=>false);
+    // A tab from before the underline edit only knows the original binding.
+    let prior,interim;
+    const cached=fs.readFileSync(path.join(site,file),'utf8').replace(
+      /(<script[^>]*id="page-data"[^>]*>)(.*?)(<\/script>)/s,(_,open,json,close)=>{
+        const data=JSON.parse(json),question=data.questions.find(q=>q.id===id);
+        prior=question.previous.binding;
+        interim=question.binding;
+        question.binding=prior;
+        delete question.previous;
+        return open+JSON.stringify(data)+close;
+      });
+    assert.ok(prior);
+    await old.route(url,route=>route.fulfill({body:cached,contentType:'text/html; charset=utf-8'}));
+    const saved=()=>old.evaluate(key=>JSON.parse(localStorage[key]),storageKey);
+    const choose=(tab,choice)=>tab.locator('#'+choice).evaluate(el=>el.click());
+    await old.goto(url);
+    await choose(old,id+'-2');
+    await current.goto(url);
+    assert.ok(await current.isChecked('#'+id+'-2'));
+    assert.equal((await saved()).bindings[id],prior);
+    await choose(current,id+'-1');
+    assert.equal((await saved()).bindings[id],prior);
+    await choose(old,'vocab-q024-2');
+    const record=await saved();
+    assert.deepEqual(record.answers[id],{selected:1,firstSelected:2,firstCorrect:false});
+    assert.equal(record.answers['vocab-q024'].selected,2);
+    // An intermediate build could save the updated token. Accept its events
+    // without writing back until the next explicit save or initial load.
+    await old.close();
+    await current.evaluate(({storageKey,id,interim})=>{
+      const record=JSON.parse(localStorage[storageKey]);
+      record.bindings[id]=interim;
+      localStorage[storageKey]=JSON.stringify(record);
+      window.dispatchEvent(new StorageEvent('storage',{key:storageKey}));
+    },{storageKey,id,interim});
+    const binding=()=>current.evaluate(({storageKey,id})=>JSON.parse(localStorage[storageKey]).bindings[id],{storageKey,id});
+    assert.equal(await binding(),interim);
+    await current.reload();
+    assert.ok(await current.isChecked('#'+id+'-1'));
+    assert.equal(await binding(),prior);
+  }finally{await context.close();}
+}
+async function checkStartupPreferences(browser){
+  const page=await browser.newPage(),key='astraJLPT:web:v1:preferences',errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  try{
+    await routePage(page,()=>false);
+    await page.goto(origin+'/index.html');
+    await page.addInitScript(key=>{
+      // Another tab saves after the app reads its snapshot, before the storage event arrives.
+      const get=Storage.prototype.getItem;
+      Storage.prototype.getItem=function(name){
+        const snapshot=get.call(this,name);
+        if(name===key&&window.AstraBrowserMemory){
+          Storage.prototype.getItem=get;
+          const latest=JSON.parse(snapshot);
+          Object.assign(latest.values,{theme:'jlpt_paper',language:'vi'});
+          localStorage.setItem(key,JSON.stringify(latest));
+        }
+        return snapshot;
+      };
+    },key);
+    await page.reload();
+    const saved=await page.evaluate(key=>JSON.parse(localStorage[key]).values,key);
+    assert.equal(saved.theme,'jlpt_paper');
+    assert.equal(saved.language,'vi');
+    assert.equal(await page.locator('[name=theme]:checked').inputValue(),saved.theme);
+    await page.waitForFunction(()=>document.documentElement.lang==='vi');
+    assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+}
 async function checkBrowserWarnings(browser){
   const context=await browser.newContext({viewport:{width:390,height:780}});
   const page=await context.newPage(),errors=[];
@@ -221,6 +299,10 @@ async function checkBrowserWarnings(browser){
   const browser=await browsers[engine].launch({headless:true,...(process.env.ASTRA_BROWSER?{executablePath:process.env.ASTRA_BROWSER}:{})});
   let pageCases=0,legacyAnswerCases=0;
   try{
+    await checkStartupPreferences(browser);
+    console.log('PASS newer settings saved by another tab during startup');
+    await checkCompatibleAnswers(browser);
+    console.log('PASS saved choices and first feedback across a markup-only revision');
     await checkCatalogTimers(browser);
     console.log('PASS latest paper timer durations on nine catalogs in every sort order');
     await checkBrowserWarnings(browser);

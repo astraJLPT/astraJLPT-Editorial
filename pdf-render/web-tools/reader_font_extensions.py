@@ -25,7 +25,7 @@ def extension_rules(model,site,source_bindings):
     return rules
 
 
-def unused_han(model):
+def scanned_plan(model):
     """Honor verified omissions only for the unchanged, role-scanned papers.
 
     A new or edited paper keeps the conservative full-document discovery path.
@@ -36,7 +36,11 @@ def unused_han(model):
     if not expected:return {}
     document=json.dumps(model['document'],ensure_ascii=False,sort_keys=True,separators=(',',':'))
     if hashlib.sha256(document.encode()).hexdigest()!=expected:return {}
-    return plan['removed']
+    return plan
+
+
+def unused_han(model):
+    return scanned_plan(model).get('removed',{})
 
 
 def prepare(model,site):
@@ -48,7 +52,7 @@ def prepare(model,site):
     for field in iter_fields(model['document']):
         p=Projection(field['value'])
         characters.update(ord(c) for c in p.text+''.join(r['reading'] for r in p.ruby) if not c.isspace())
-    omissions=unused_han(model)
+    plan=scanned_plan(model)
     styles=model['style'];records={};outputs={};seen=set()
     for spec in role_specs(model).values():
         path=resource(spec.get('path',styles['fonts'].get(spec.get('source',''),'')))
@@ -56,7 +60,8 @@ def prepare(model,site):
         if logical in seen:continue
         seen.add(logical)
         asset=Path(installed_asset(logical,site))
-        required=characters-set(map(ord,omissions.get(asset.name,'')))
+        omitted=''.join(plan.get(field,{}).get(asset.name,'') for field in ('removed','other_removed'))
+        required=characters-set(map(ord,omitted))
         with TTFont(site/asset) as installed, TTFont(path,fontNumber=index,recalcTimestamp=False) as original:
             missing=sorted((required & original.getBestCmap().keys())-installed.getBestCmap().keys())
             if not missing:continue

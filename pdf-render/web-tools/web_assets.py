@@ -20,6 +20,9 @@ CSS_URL = re.compile(r'url\([\"\']?([^\"\')]+)[\"\']?\)')
 def version_resources(markup, site=SITE):
     """Keep shared filenames while invalidating stale browser CSS/JS caches."""
     import hashlib
+    if site == SITE:
+        from locale_assets import prime
+        markup = prime(markup)
     def version(match):
         name=match[2];path=Path(site)/name
         digest=hashlib.sha256(path.read_bytes()).hexdigest()[:12]
@@ -191,6 +194,9 @@ def inline_resources(markup, page):
                 raise ValueError('Alternate/disabled stylesheet export is not supported')
             path = local_resource(page, attrs.get('href',''))
             css = path.read_text(encoding='utf-8')
+            if path.name == 'site.css':
+                # Standalone readers retain their original local serif stacks.
+                css = re.sub(r'@font-face\s*\{\s*font-family:\s*AstraUI\w+;[^}]*\}\s*', '', css)
             def embed_url(found):
                 url = found[1]
                 if url.startswith(('data:', '#')):
