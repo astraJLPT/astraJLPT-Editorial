@@ -14,7 +14,18 @@
   const {t}=AstraLocale;
   let syncLanguage;
   const data = JSON.parse($('#page-data').textContent);
-  const themeData = globalThis.AstraThemes;
+  // PR links pointed into written papers. Only a matched paper has this link.
+  // Leave before initializing written progress or starting its timer.
+  if(data.paper && /^#(?:listening|listen-[1-5](?:-\d+)?)$/.test(location.hash)){
+    const destination=$('.paper-nav a.listening-link');
+    if(destination){
+      location.replace(destination.href+(location.hash==='#listening'?'':location.hash));
+      return;
+    }
+  }
+  // Keep practice and the three native themes usable when the optional
+  // palette/editor data is unavailable. Preserve saved colors for a retry.
+  const themeData = globalThis.AstraThemes ?? {originals:[],monkeytype:[],colorRoles:[],fillControls:[],editorMarkup:''};
   const themes = [...themeData.originals, ...themeData.monkeytype];
   if(data.paper&&!data.questions){
     const shared=globalThis.AstraQuestions;
@@ -41,8 +52,11 @@
   progressDetail?.after(progressShort);
   const catalog=$('.theme-catalog');
   const catalogInputs=catalog?$$('input[name=theme]',catalog):[];
-  // Keep parser-created radios: inserting 187 of them into a finished reader
-  // is expensive in Firefox. Rebuild only empty/outdated cached shells.
+  // Commit a single detached fragment before preferences, locale and events
+  // bind. Retain matching parser-created radios in older cached shells.
+  if(!globalThis.AstraThemes){
+    for(const node of $$('.theme-picker > .js-only'))node.hidden=true;
+  }
   if(catalog&&(catalogInputs.length!==themeData.monkeytype.length||catalogInputs.some((input,i)=>input.value!==themeData.monkeytype[i].id))){
     const cards=document.createDocumentFragment();
     for(const theme of themeData.monkeytype){
@@ -66,7 +80,7 @@
   const questionMarkControls=[['circle-correct','circleCorrect','circle'],['cross-wrong','crossWrong','cross']];
   const defaults = {theme:'astraJLPT_dark', rubi:'show', spacing:'standard', marking:'cell', circleCorrect:false, crossWrong:true, star:true, border:false, text:'auto', textSource:'auto', zoom:'auto', line:90, block:75, spacingVersion:2,autoGrade:true,allowUnclick:true,timerEnabled:true,timerDirection:'down',catalogSort:'recommended',
     llmEnabled:true,llmScope:'wrong',llmPosition:'beginning'};
-  let practiceUI=null,exportUI=null;
+  let practiceUI=null,exportUI=null,listeningUI=null;
   const storage = new AstraBrowserMemory(()=>localStorage,prefix);
   // Earlier readers saved a prompt for each unit, including units a user might never reopen.
   storage.removeKeys(key=>key.startsWith('llm-prompt:'));
@@ -97,8 +111,10 @@
       next.block=Math.round(preset.block*(Number(values.block)||100)/100);
       next.spacingVersion=2;
     }
-    next.customColors=colorMath.sanitize(next.customColors,themes,colorRoles);
-    next.fillOpacity=colorMath.sanitizeFills(next.fillOpacity,themes,fillControls);
+    if(globalThis.AstraThemes){
+      next.customColors=colorMath.sanitize(next.customColors,themes,colorRoles);
+      next.fillOpacity=colorMath.sanitizeFills(next.fillOpacity,themes,fillControls);
+    }
     return next;
   }
   const saved = storage.preferences();
@@ -122,7 +138,7 @@
   }
   if(rubiControls.length)displayRubi(preferences.rubi);
   function status() {
-    setText($('#save-status'),t(remember&&paperRecord?.unsaved?'browser.progressError':!storage.available?'browser.storageUnavailable':remember?'browser.saved':'browser.saveOff'));
+    setText($('#save-status'),t(remember&&(paperRecord?.unsaved||listeningUI?.unsaved)?'browser.progressError':!storage.available?'browser.storageUnavailable':remember?'browser.saved':'browser.saveOff'));
   }
   function persist(enable=false) {
     if(!remember&&!enable)return true;
@@ -155,6 +171,7 @@
         observedAnswers='';
         if(paperRecord)restoreSelections(paperRecord.read());
         practiceUI?.restoreTimer();
+        listeningUI?.restore();
       }
       apply();
     }else{syncLanguage?.(AstraLocale.language);$('#remember').checked=false;status();}
@@ -204,7 +221,7 @@
   }
   function brightness() {
     const id=$('input[name="theme"]:checked')?.value;
-    if(id)document.body.dataset.theme=id;
+    if(id)document.body.dataset.theme=globalThis.AstraThemes?id:preferences.theme;
     for(const button of $$('#quick-picks button'))button.setAttribute('aria-pressed',String(button.dataset.theme===id));
     updateThemeTextColor(themes.find(t=>t.id===id));
   }
@@ -302,7 +319,7 @@
   $('#boar')?.addEventListener('click',()=>{setDev(!document.body.classList.contains('developer'));const target=$('#historical');if(target&&!target.hidden)target.scrollIntoView({behavior:'instant',block:'nearest'});});
   // Suggestions vary, selected theme does not. Never shuffle paper or option order.
   const quick=$('#quick-picks');
-  if(quick){
+  if(quick&&themeData.monkeytype.length>=3){
     const pool=[...themeData.monkeytype];
     for(let n=0;n<3;n++){
       const random=crypto.getRandomValues(new Uint32Array(1))[0];
@@ -385,7 +402,8 @@
     filterReview();
     revealReview();
   }
-  const paper=$('.paper'), stage=$('.paper-stage');
+  const paper=$('.paper'), stage=$('.paper-stage'), sheet=paper||$('.listen-paper');
+  const zoomKey=data.listening?'listenZoom':'zoom';
   // Cached readers put the gutter before the stem. Its native grid alignment
   // and the printed anchors both use the mark after the four choices.
   for(const mark of paper?$$('.question > .margin-answer',paper):[]){
@@ -499,7 +517,7 @@
   for(const [id,key,outputId,label]of[['text-size','text','text-output','Text size'],['paper-zoom','zoom','zoom-output','Paper zoom']]){
     const slider=$('#'+id);if(!slider)continue;
     // Older cached non-reader pages may still include these rows.
-    if(!paper){slider.closest('.setting-row')?.remove();continue;}
+    if(!paper&&!data.listening){slider.closest('.setting-row')?.remove();continue;}
     const wrapper=document.createElement('div'),caption=document.createElement('label'),readout=document.createElement('span');
     const mode=document.createElement('span'),field=document.createElement('input');
     wrapper.className='range-label sizing-control';caption.htmlFor=id;caption.textContent=label.toLowerCase();
@@ -529,17 +547,28 @@
     control.value=String(value);if(!control.dirty)control.field.value=control.value;
   }
   function sizing(){
+    if(data.listening)listeningUI?.sizePaper();
     if(paper&&!sizingFrame)sizingFrame=requestAnimationFrame(()=>applySizing());
   }
   let headingMetricsKey='';
-  if(paper){
+  if(sheet){
     paperFrame=document.createElement('div');paperFrame.className='paper-frame';
-    paper.before(paperFrame);paperFrame.append(paper);
+    sheet.before(paperFrame);paperFrame.append(sheet);
+  }
+  function availableWidth(){
+    const style=getComputedStyle(stage);
+    return Math.max(1,stage.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight));
+  }
+  function setSheetLayout({width,zoom,margins}){
+    sheet.style.width=width+'px';sheet.style.maxWidth='none';
+    sheet.style.transform=zoom===1?'none':'scale('+zoom+')';
+    ['Right','Bottom','Left'].forEach((side,i)=>{sheet.style['padding'+side]=margins[i+1]+'px';});
+    sheet.style.setProperty('--reader-left',margins[3]+'px');sheet.style.setProperty('--reader-right',margins[1]+'px');
   }
   function sizePaperFrame(){
     // A transform scales text and hitboxes together without CSS zoom's
     // browser-dependent font sizing. Reserve exactly the painted page size.
-    const rect=paper.getBoundingClientRect();
+    const rect=sheet.getBoundingClientRect();
     const width=rect.width+'px',height=rect.height+'px';
     if(paperFrame.style.width!==width)paperFrame.style.width=width;
     if(paperFrame.style.height!==height)paperFrame.style.height=height;
@@ -1784,15 +1813,15 @@
     }
   }
   // A language switch can reuse the layout and must leave in-progress edits alone.
-  function reflectSizingLabels(){
+  function reflectSizingLabels(zoomMode=preferences.zoom){
     if(!currentLayout)return;
     const {responsive}=currentLayout,zoom=percentageControls.get('zoom');
     const mode=responsive?t('reader.screen')+' · ':'A4 · ';
     setText(percentageControls.get('text').mode,preferences.text==='auto'?t('settings.reading.auto')+' · ':'');
-    setText(zoom.mode,(preferences.zoom==='auto'?t('settings.reading.auto')+' · ':preferences.zoom==='fit'?t('reader.fit')+' · ':'')+mode);
-    zoom.slider.setAttribute('aria-valuetext',t(preferences.zoom==='auto'?'reader.zoomValueAuto':preferences.zoom==='fit'?'reader.zoomValueFit':'reader.zoomValue',{percent:zoom.value,layout:responsive?t('reader.screenLayout'):'A4'}));
+    setText(zoom.mode,(zoomMode==='auto'?t('settings.reading.auto')+' · ':zoomMode==='fit'?t('reader.fit')+' · ':'')+mode);
+    zoom.slider.setAttribute('aria-valuetext',t(zoomMode==='auto'?'reader.zoomValueAuto':zoomMode==='fit'?'reader.zoomValueFit':'reader.zoomValue',{percent:zoom.value,layout:responsive?t('reader.screenLayout'):'A4'}));
   }
-  function reflectSizing(available,scale,{width:layout,zoom,responsive}){
+  function reflectSizing(available,scale,{width:layout,zoom,responsive,mode=preferences.zoom}){
     const zoomControl=$('#paper-zoom');
     const width=sizingPolicy.A4,auto=preferences.text==='auto';
     const text=auto?Math.round(scale*100):preferences.text;
@@ -1804,14 +1833,14 @@
     zoomControl.max=Math.max(500,Math.ceil(available/width*100),percent);
     zoomControl.value=percent||100;
     percentage('zoom',percent);
-    reflectSizingLabels();
-    for(const button of $$('[data-zoom]'))button.setAttribute('aria-pressed',String(button.dataset.zoom===preferences.zoom||(button.dataset.zoom==='reference'&&!responsive&&Math.abs(layout-width)<.01&&Number(preferences.zoom)===100)));
+    reflectSizingLabels(mode);
+    for(const button of $$('[data-zoom]'))button.setAttribute('aria-pressed',String(button.dataset.zoom===mode||(button.dataset.zoom==='reference'&&!responsive&&Math.abs(layout-width)<.01&&Number(mode)===100)));
     $('#auto-text').setAttribute('aria-pressed',String(preferences.text==='auto'));
     $('#source-text').setAttribute('aria-pressed',String(Number(preferences.text)===100));
   }
   function applySizing(layoutOnly=false){
     cancelAnimationFrame(sizingFrame);sizingFrame=0;
-    const width=sizingPolicy.A4,available=Math.max(1,stage.clientWidth-parseFloat(getComputedStyle(stage).paddingLeft)-parseFloat(getComputedStyle(stage).paddingRight));
+    const available=availableWidth();
     const mobile=window.innerWidth<=650;
     const marginLayout=preferences.marking==='margin'?(preferences.autoSpoil?'pair':'single'):null;
     const key=JSON.stringify([available,mobile,window.devicePixelRatio,preferences.rubi,marginLayout,preferences.text,preferences.zoom,preferences.zoomWidth,preferences.zoomMargins,preferences.line,preferences.block,metricGeneration]);
@@ -1836,10 +1865,8 @@
     // Intrinsic text widths survive a container resize or magnification change.
     // Font completion, text size, spacing and responsive CSS invalidate them.
     const metricsKey=JSON.stringify([scale,preferences.line,preferences.block,mobile,paper.dataset.narrow,metricGeneration]);
-    paper.style.width=layout+'px';paper.style.maxWidth='none';paper.style.transform=zoom===1?'none':'scale('+zoom+')';
+    setSheetLayout(currentLayout);
     const margins=currentLayout.margins;
-    ['Right','Bottom','Left'].forEach((side,i)=>{paper.style['padding'+side]=margins[i+1]+'px';});
-    paper.style.setProperty('--reader-left',margins[3]+'px');paper.style.setProperty('--reader-right',margins[1]+'px');
     reflectSizing(available,scale,currentLayout);
     if(layoutOnly)return;
     const marks=resetAnnotationClearance();
@@ -1890,7 +1917,14 @@
       setText($('#'+key+'-output'),preferences[key]+'%');
     }
     for(const [name,key] of questionMarkControls)body.toggleAttribute('data-'+name,preferences[key]);
+    const marking=$('[name=marking]:checked')?.value||'cell';
+    if(paper||data.listening)body.toggleAttribute('data-visible-paper',Boolean(preferences.border));
+    if((paper||data.listening)&&body.dataset.marking!==marking){
+      body.dataset.marking=marking;
+      if(paper)prepareAnswerMarks(paper,marking);
+    }
     if(!paper){
+      listeningUI?.refresh();
       if(rubiControls.length)displayRubi(preferences.rubi);
       return;
     }
@@ -1902,14 +1936,8 @@
       }
       displayRubi(mode);
     }
-    const marking=$('[name=marking]:checked')?.value||'cell';
-    if(body.dataset.marking!==marking){
-      body.dataset.marking=marking;
-      prepareAnswerMarks(paper,marking);
-    }
     body.dataset.spacing=preferences.spacing;
     body.toggleAttribute('data-show-star-order',Boolean(preferences.star));
-    body.toggleAttribute('data-visible-paper',Boolean(preferences.border));
   }
   function apply(){
     for(const input of rubiControls)input.checked=input.value===preferences.rubi;
@@ -1943,21 +1971,26 @@
   function changeSizing(key,value){
     // Detach Auto from the layout already on screen. Never make the first
     // slider movement replace a narrow page with a full A4 sheet.
-    if(paper&&key==='zoom'&&preferences.zoom==='auto'){
+    if(sheet&&key==='zoom'&&(preferences[zoomKey]??'auto')==='auto'){
       // Resolve a pending Auto layout before detaching, but measure text only
       // once, at the final magnification, to retain identical glyph placement.
-      if(!currentLayout||sizingFrame)applySizing(true);
-      preferences.zoomWidth=currentLayout.baseWidth;
-      preferences.zoomMargins=[...currentLayout.baseMargins];
+      if(data.listening)listeningUI.sizePaper();
+      else if(!currentLayout||sizingFrame)applySizing(true);
+      preferences[zoomKey+'Width']=currentLayout.baseWidth;
+      preferences[zoomKey+'Margins']=[...currentLayout.baseMargins];
     }
-    preferences[key]=value;
+    preferences[key==='zoom'?zoomKey:key]=value;
     if(key==='line'||key==='block'){preferences.spacing=Object.keys(spacingPresets).find(k=>spacingPresets[k].line===preferences.line&&spacingPresets[k].block===preferences.block)||'custom';for(const i of $$('[name=spacing]'))i.checked=i.value===preferences.spacing;reflectReaderOptions();}
     sizing();persist();
   }
   for(const [id,key]of[['text-size','text'],['paper-zoom','zoom'],['line-adjust','line'],['block-adjust','block']])$('#'+id)?.addEventListener('input',e=>changeSizing(key,Number(e.target.value)));
   $('#auto-text')?.addEventListener('click',()=>{preferences.text='auto';apply();persist();});
   $('#source-text')?.addEventListener('click',()=>{preferences.text=100;apply();persist();});
-  for(const b of $$('[data-zoom]'))b.addEventListener('click',()=>{preferences.zoom=b.dataset.zoom;delete preferences.zoomWidth;delete preferences.zoomMargins;apply();persist();});
+  for(const b of $$('[data-zoom]'))b.addEventListener('click',()=>{
+    preferences[zoomKey]=b.dataset.zoom;
+    delete preferences[zoomKey+'Width'];delete preferences[zoomKey+'Margins'];
+    apply();persist();
+  });
   let lastScrollY=window.scrollY,pendingBookmark=null,scrollSaveTimer;
   const paperRecord=storage.openPractice('paper',data.paper,remember,()=>sessionEpoch);
   const questions=data.questions||[];
@@ -1967,10 +2000,9 @@
     q.previous?.retain_for_storage&&q.previous.key===q.key?q.previous.binding:q.binding]));
   let observedAnswers='';
   let autoSpoil=preferences.autoSpoil===true;
-  function markSpoiledChoice(question,selected){
-    const key=questionById.get(question.id).key;
+  function markSpoiledChoice(question,selected,key=questionById.get(question.id).key,spoil=autoSpoil){
     const correct=document.getElementById(question.id+'-'+key);
-    const show=autoSpoil&&selected!==undefined&&selected!==key;
+    const show=spoil&&selected!==undefined&&selected!==key;
     if(correct&&correct.hasAttribute('data-spoiled')!==show){
       correct.toggleAttribute('data-spoiled',show);
       if(show){
@@ -2049,7 +2081,7 @@
     status();
   }
   function progress(now=Date.now()){
-    if(!data.paper)return;
+    if(!data.paper)return listeningUI?.refresh();
     const counts=AstraPractice.progress(questions,answers),visible=practiceUI?.feedbackVisible??preferences.autoGrade;
     const count=(visible?counts.correct:'?')+' / '+counts.total;
     const first=preferences.autoGrade&&counts.firstTotal?{correct:counts.firstCorrect,total:counts.firstTotal}:null;
@@ -2149,6 +2181,36 @@
     clearTimeout(scrollSaveTimer);scrollSaveTimer=setTimeout(savePosition,250);
   },{passive:true});
   window.addEventListener('pagehide',savePosition);
+  function switchReader(event){
+    if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    if(paperRecord)syncPaper();else syncPreferences();
+    // Without storage the originating document is the only copy of this visit.
+    const separate=!remember||!storage.readable;
+    const link=event.currentTarget;
+    if(separate){
+      link.target='_blank';
+      link.rel='noopener';
+    }else link.removeAttribute('target');
+    if(paperRecord){
+      if(!separate){
+        savePosition();
+        if(paperRecord.unsaved){
+          // read() merges our pending edits with changes from other tabs.
+          const saved=paperRecord.save(paperRecord.read(),sessionEpoch);
+          status();
+          if(!saved){
+            event.preventDefault();
+            toast(t('browser.progressError'));
+            return;
+          }
+        }
+      }
+      if(!practiceUI.pauseForListening(separate))event.preventDefault();
+    }else if(!listeningUI.pauseForWritten(separate)){
+      event.preventDefault();
+      toast(t('browser.progressError'));
+    }
+  }
   window.addEventListener('storage',e=>{if(e.key===null||e.key===prefix+'preferences')syncPreferences();else if(paperRecord&&e.key===prefix+paperRecord.key)syncPaper();});
   window.addEventListener('focus',()=>syncPreferences());
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPreferences();});
@@ -2174,6 +2236,7 @@
     if(current.remember&&storage.available){syncPreferences(current);return;}
     // Re-enabling in this tab explicitly saves the visit that is on screen.
     sessionEpoch=current.epoch;remember=true;persist(true);
+    listeningUI?.saveVisit();
     saveAnswers();
     if(paperRecord){
       pendingBookmark={position:window.scrollY,positionUpdatedAt:Date.now()};savePosition();
@@ -2222,8 +2285,14 @@
     progress(now);
   }
   const practiceContext={$,$$,data,storage,prefix,prefs:()=>preferences,persist,answers:()=>answers,remember:()=>remember,epoch:()=>sessionEpoch,syncPaper};
-  exportUI=AstraLlmExport({...practiceContext,syncPreferences,toast,reportAnswers:()=>practiceUI.reportAnswers});
+  if(data.listening)listeningUI=AstraListening({...practiceContext,toast,status,setText,markSpoiledChoice,availableWidth,setSheetLayout,sizePaperFrame,
+    reflectSizing(available,layout){currentLayout=layout;reflectSizing(available,layout.scale,layout);}
+  });
+  exportUI=AstraLlmExport({...practiceContext,syncPreferences,toast,reportAnswers:()=>practiceUI.reportAnswers,provider:listeningUI?.exportProvider});
   practiceUI=AstraPracticeUI({...practiceContext,exportUI,progress,saveAnswers,applyAutoSpoil,applyPaperAction,toast});
+  if(data.paper||data.listening){
+    for(const link of $$('a.listening-link,a.listen-written'))link.addEventListener('click',switchReader);
+  }
   syncLanguage=AstraLocale.mount(data,()=>preferences.language,code=>{
     if(code==='en')delete preferences.language;else preferences.language=code;
     persist();

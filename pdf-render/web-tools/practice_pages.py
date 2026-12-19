@@ -122,8 +122,12 @@ def replace_settings(markup,fresh):
 
 TIMER='''<span id="timer-banner" class="timer-banner js-only"><span id="timer-display" role="timer" aria-live="off">0:00:00</span><span id="timer-banner-controls" hidden><button type="button" data-timer-action="pause" aria-label="Pause timer"><span class="timer-action-icon" aria-hidden="true">Ⅱ</span><span class="timer-action-label">pause</span></button><button type="button" data-timer-action="reset" aria-label="Reset timer"><span class="timer-action-icon" aria-hidden="true">↺</span><span class="timer-action-label">reset timer</span></button></span></span>'''
 
-def grade_bar(position):
-    return f'<div class="grade-toolbar js-only" data-practice="{position}"><button type="button" class="grade-button" data-grade aria-pressed="false" hidden>Grade now</button></div>'
+def grade_bar(position,unit=None):
+    from listening_catalog import listening_link
+    link=listening_link(unit,button=True) if position=='bottom' and unit else ''
+    return (f'<div class="grade-toolbar js-only" data-practice="{position}">'
+            '<button type="button" class="grade-button" data-grade aria-pressed="false" hidden>Grade now</button>'
+            f'{link}</div>')
 
 DIALOGS='''<dialog id="time-up-dialog" class="practice-dialog" aria-labelledby="time-up-title" data-practice="time-up"><h2 id="time-up-title">Time’s up</h2><p>Your countdown has finished. You can keep answering or adjust the timer.</p><button type="button" data-dialog-close autofocus>Close</button></dialog>
 <dialog id="score-dialog" class="practice-dialog" aria-labelledby="score-title" data-practice="score"><h2 id="score-title">Your practice score</h2><div class="score-table-wrap"><table><caption class="sr-only">Scores for the available written sections</caption><thead><tr><th scope="col">Section</th><th scope="col">Score</th><th scope="col">Answers</th><th scope="col">Method</th></tr></thead><tbody id="score-sections"></tbody></table></div><p id="score-total"></p><p id="score-explanation" class="score-note"></p><p id="score-coverage" class="score-note"></p><p id="score-source"></p><button type="button" data-dialog-close autofocus>Close</button></dialog>'''
@@ -143,6 +147,7 @@ def dialogs(unit):
     return DIALOGS.replace('Your practice score',heading)
 
 def reader(markup,data,timing,registry,export_version):
+    from listening_catalog import listening_link
     paper=data['paper'];paper['timer']=timing
     refresh_set_identity(paper)
     markup=install_rubi_controls(markup)
@@ -158,7 +163,9 @@ def reader(markup,data,timing,registry,export_version):
         markup=re.sub(r'(<a\b[^>]*class="return-top"[^>]*>.*?</a>)',lambda m:'<div class="reader-start">'+m[1]+TIMER+'</div>',markup,count=1,flags=re.S)
     markup=re.sub(r'<div class="grade-toolbar js-only" data-practice="[^"]+">.*?</div>','',markup,flags=re.S)
     markup=re.sub(r'(<main\b[^>]*class="paper-stage"[^>]*>)',lambda m:m[1]+grade_bar('top'),markup,count=1)
-    markup=markup.replace('<div class="paper-end">',grade_bar('bottom')+'<div class="paper-end">',1)
+    end='<div class="paper-end">'
+    link=listening_link(paper['unit'])
+    markup=markup.replace(end+link,end,1).replace(end,grade_bar('bottom',paper['unit'])+end,1)
     markup=markup.replace('<span>End of available questions</span>','',1)
     markup=re.sub(r'\s*<dialog\b[^>]*data-practice="[^"]+"[^>]*>.*?</dialog>\s*','',markup,flags=re.S)
     markup=markup.replace('</body>',dialogs(paper['unit'])+'</body>')
@@ -212,8 +219,9 @@ def settings_templates(themes):
     sheet=SITE/ASSET
     classes={value:key for key,value in RULE.findall(sheet.read_text('utf8'))} if sheet.exists() else {}
     templates={}
-    for initial in ('reading','behavior','appearance'):
-        fresh=settings(themes,reader=initial=='reading',initial=initial)
+    for initial in ('reading','behavior','appearance','listening'):
+        listening=json.loads((SITE/'locale/en.json').read_bytes()) if initial=='listening' else None
+        fresh=settings(themes,reader=initial=='reading',initial='behavior' if listening else initial,listening=listening)
         templates[initial]=replace_styles(fresh,Tags(fresh).rows,classes)[0]
     return templates
 
@@ -299,7 +307,7 @@ def workbook_pages():
 def page_controls(path, markup, templates):
     """Refresh navigation and controls while leaving questions, saved IDs and evidence alone."""
     kind=path.parent.name
-    initial={'papers':'reading','levels':'behavior'}.get(kind,'appearance')
+    initial={'papers':'reading','levels':'behavior','listening':'listening'}.get(kind,'appearance')
     prefix='' if path.parent==SITE else '../'
     markup=replace_settings(markup,templates[initial])
     markup=re.sub(r'<footer class="site-footer">.*?</footer>',site_footer(prefix),markup,count=1,flags=re.S)

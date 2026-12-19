@@ -144,7 +144,7 @@ class FontSubsets(unittest.TestCase):
         from interface_fonts import FACES
         from locale_review import registry
 
-        keys = ('catalog.choose', 'catalog.older', 'catalog.empty', 'catalog.oldLevel',
+        keys = ('catalog.choose', 'catalog.older', 'catalog.empty', 'catalog.oldLevel', 'listen.only',
                 'paper.calendarSitting', 'paper.displayTitle', 'paper.monthDecember', 'paper.monthJuly',
                 'paper.officialSample', 'paper.practiceSet', 'paper.publicationSitting',
                 'paper.workbook', 'paper.workbookFirst')
@@ -155,6 +155,10 @@ class FontSubsets(unittest.TestCase):
                 text = language['name'] + ''.join(messages[k] for k in keys) + 'astraJLPT 0123456789/·\u00a0'
                 # Han and CJK punctuation retain the browser's existing serif fallback.
                 text = re.sub(r'[\u3000-\u303f\u3400-\u9fff]', '', text)
+                if code == 'ar':
+                    # The platform shapes Arabic. LRI and PDI are invisible bidi controls.
+                    # Keep testing all Latin text and dates against the packaged face.
+                    text = re.sub(r'[\u0600-\u06ff\u2066\u2069]', '', text)
                 family = 'TimesNewRoman' if code == 'vi' else 'Georgia'
                 self.assertFalse(set(text) - set(FACES[family + '-Regular.woff2'][2]))
 

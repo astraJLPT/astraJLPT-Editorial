@@ -10,9 +10,9 @@ nếu mới ghé qua, xem thử trang web nhé.
 
 ![Chọn trình độ và cài đặt trang đọc astraJLPT](additional-assets/readme/site-overview.webp)
 
-repo này có các phần thi viết của JLPT (không có nghe) ở dạng HTML, PDF và JSON. Bạn có thể luyện trên trình duyệt có lưu tiến độ, tải PDF nhẹ mà trình bày đẹp, hoặc đưa JSON cho LLM agent để hỏi hay nhờ làm bất cứ gì bạn muốn.
+repo này có các phần thi viết của JLPT ở dạng HTML, PDF và JSON. Bạn có thể luyện trên trình duyệt có lưu tiến độ, tải PDF nhẹ mà trình bày đẹp, hoặc đưa JSON cho LLM agent để hỏi hay nhờ làm bất cứ gì bạn muốn.
 
-Để luyện nghe, xem [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook).
+Chọn **Nghe hiểu** trên trang N1–N3. Khi bạn chuyển sang phần nghe từ đề thi viết, đồng hồ đang chạy sẽ tạm dừng. Câu trả lời và vị trí phát được lưu riêng. Bạn cần kết nối Internet để nghe âm thanh từ [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook).
 
 ## Muốn in PDF?
 

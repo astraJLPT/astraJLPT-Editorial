@@ -27,7 +27,13 @@ function collect({markup,roles,layout}){
   function record(family,text){
     if(!text)return;
     if(!cache.has(family))cache.set(family,family.split(',').map(s=>names.get(s.trim().replace(/["']/g,''))).filter(Boolean));
-    for(const file of cache.get(family))out[file]=(out[file]||'')+text;
+    for(const file of cache.get(family)){
+      // A listening-only fallback extends the effective repertoire here only.
+      const extra=family.includes('ListeningSupplement')&&file===names.get('Body')||
+        family.includes('ListeningHeading')&&file===names.get('Heading');
+      const key=extra?'listening/'+file:file;
+      out[key]=(out[key]||'')+text;
+    }
   }
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while(w.nextNode()){

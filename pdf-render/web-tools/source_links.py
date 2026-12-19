@@ -126,16 +126,19 @@ def document_links(row, assets, *, catalog):
 
 
 def launch_links(row, assets):
+    from listening_catalog import listening_link
     return ('<div class="paper-launch-links">'
             f'<a class="start-link" href="../{html_path(row["unit"])}">Start paper →</a>'
+            + listening_link(row['unit'], catalog=True)
             + document_links(row, assets, catalog=True) + '</div>')
 
 
 def paper_navigation(unit, date):
+    from listening_catalog import listening_link
     label = '<span class="rendition-label" data-rubi-only="hide"> · no rubi</span>'
     return ('<div class="paper-nav"><a href="../levels/'+date['catalog_level']+'.html">← '+date['level']+' papers</a><span>'
             + date['level']+' <span class="muted">/</span> '+date['sitting']+label+'</span>'
-            + document_links(source_row(unit), installed_principals(), catalog=False)
+            + listening_link(unit) + document_links(source_row(unit), installed_principals(), catalog=False)
             + f'<a class="developer-only" href="../reviews/{unit}.html">Review</a></div>')
 
 

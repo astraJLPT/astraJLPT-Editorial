@@ -211,7 +211,7 @@ body[data-marking=margin] .option-feedback {
 body[data-spacing=original]{--line-preset:1;--block-preset:1}
 body[data-spacing=standard]{--line-preset:.9;--block-preset:.75}
 body[data-spacing=compact]{--line-preset:.8;--block-preset:.5}
-body[data-visible-paper] .paper{outline:1px solid var(--edge);outline-offset:-1px}
+body[data-visible-paper] :is(.paper,.listen-paper){outline:1px solid var(--edge);outline-offset:-1px}
 body[data-marking=cell] .answer-radio:is(:checked,[data-spoiled]) + .option,
 body[data-marking=rounded-cell] .answer-radio:is(:checked,[data-spoiled]) + .option,
 body[data-marking=hollow-cell] .answer-radio:is(:checked,[data-spoiled]) + .option,

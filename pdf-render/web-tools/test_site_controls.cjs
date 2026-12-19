@@ -44,7 +44,7 @@ function installed(){
   const links=new Map();
   let pages=0,official=0,partial=0,samples=0;
   const destinations=html=>[...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>(PDF|Official Download|Open (?:GitHub )?principal source) ↗<\/a>/g)].map(m=>m.slice(1));
-  for(const kind of ['levels','papers','reviews','sources','']){
+  for(const kind of ['levels','papers','listening','reviews','sources','']){
     const files=kind?fs.readdirSync(path.join(site,kind)).filter(x=>x.endsWith('.html')):['index.html'];
     for(const file of files){
       const name=path.join(kind,file),html=read(name);
@@ -54,11 +54,13 @@ function installed(){
         assert.equal(html.split('id="'+id+'"').length,2,name+' '+id);
       }
       for(const id of ['paper-zoom','text-size','auto-text','source-text']){
-        assert.equal(html.split('id="'+id+'"').length-1,kind==='papers'?1:0,name+' '+id);
+        assert.equal(html.split('id="'+id+'"').length-1,['papers','listening'].includes(kind)?1:0,name+' '+id);
       }
+      assert.equal(html.split('name="theme"').length-1,3,name+' native themes');
+      assert.ok(html.includes('<div class="theme-grid theme-catalog"></div>'),name+' shared catalog');
       assert.match(html,/class="settings-label-text">settings<\/span>/,name);
       const checked=html.match(/<input\b(?=[^>]*name="settings-view")(?=[^>]*checked)[^>]*value="(\w+)"/);
-      assert.equal(checked?.[1],kind==='levels'?'behavior':kind==='papers'?'reading':'appearance',name);
+      assert.equal(checked?.[1],['levels','listening'].includes(kind)?'behavior':kind==='papers'?'reading':'appearance',name);
       if(kind==='levels'){
         assert.doesNotMatch(html,/>(?:Old written paper|Written paper|Modern official sample)</);
         for(const [card] of html.matchAll(/<article class="paper-card".*?<\/article>/gs)){
@@ -127,7 +129,7 @@ async function check(browser,width){
     assert.equal(await page.locator('[name=settings-view]:checked').inputValue(),initial,name);
     assert.deepEqual(await page.locator('[name=settings-view]+span').allTextContents(),['paper','behavior','marking','theme','timer','LLM','browser']);
     assert.equal(await page.locator('#boar img').evaluate(el=>el.naturalWidth>0&&el.clientWidth===66&&el.clientHeight===44),true,name);
-    if(initial!=='reading'){
+    if(initial!=='reading'&&!name.startsWith('listening/')){
       assert.equal(await page.locator('.settings-label-text').isVisible(),width>400,name);
       assert.equal(await page.locator('#settings>summary').getAttribute('aria-label'),'Open settings',name);
       assert.equal(await page.locator('#timer-limit-form').count(),0);

@@ -50,7 +50,7 @@ async function host(){
       const key=current?current+'/'+pathname:pathname;
       const [version,...parts]=key.split('/'),file=parts.join('/');
       assert.ok(req.method==='GET'&&variants.includes(version)&&!file.includes('..')&&
-        /^(?:index\.html|(?:levels|papers|reviews|sources)\/[\w.-]+\.html|(?:assets|locale)\/[\w./-]+)$/.test(file),key);
+        /^(?:index\.html|(?:levels|papers|listening|reviews|sources)\/[\w.-]+\.html|(?:assets|locale)\/[\w./-]+)$/.test(file),key);
       if(!cache.has(key)){
         assert.ok(!measuring,'Unprimed resource '+key);
         cache.set(key,payload(version,file));

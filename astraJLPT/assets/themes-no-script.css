@@ -401,7 +401,7 @@ body:has(input[name=marking][value=margin]:checked) .option-feedback {
 body:has(input[name=spacing][value=original]:checked){--line-preset:1;--block-preset:1}
 body:has(input[name=spacing][value=standard]:checked){--line-preset:.9;--block-preset:.75}
 body:has(input[name=spacing][value=compact]:checked){--line-preset:.8;--block-preset:.5}
-body:has(#visible-paper:checked) .paper{outline:1px solid var(--edge);outline-offset:-1px}
+body:has(#visible-paper:checked) :is(.paper,.listen-paper){outline:1px solid var(--edge);outline-offset:-1px}
 body:has(input[name=marking][value=cell]:checked) .answer-radio:is(:checked,[data-spoiled]) + .option,
 body:has(input[name=marking][value=rounded-cell]:checked) .answer-radio:is(:checked,[data-spoiled]) + .option,
 body:has(input[name=marking][value=hollow-cell]:checked) .answer-radio:is(:checked,[data-spoiled]) + .option,

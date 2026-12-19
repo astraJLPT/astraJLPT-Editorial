@@ -78,7 +78,10 @@ def site_footer(prefix):
             '<span class="developer-only">Developer mode</span></footer>')
 
 
-def settings(themes,reader=False,labelled=True,*,initial=None):
+def settings(themes,reader=False,labelled=True,*,initial=None,listening=None):
+    def reading_help(key, default):
+        return escape(listening['listen.'+key]) if listening else default
+
     # The release-pinned first_reader still passes labelled=True.
     initial = initial or ('reading' if reader else 'appearance')
     def cards(ts):
@@ -87,27 +90,28 @@ def settings(themes,reader=False,labelled=True,*,initial=None):
             c=t['colors']; accent=c.get('main',c.get('accent'))
             result.append(f'<label class="theme-card" style="--preview-bg:{c["bg"]};--preview-text:{accent}"><input type="radio" name="theme" id="theme-{t["id"]}" value="{t["id"]}"'+(' checked'if t['id']=='astraJLPT_dark'else '')+f'><span>{escape(t["name"])}</span></label>')
         return ''.join(result)
-    # Parse palette radios with the page; late insertion is costly in Firefox.
+    # Keep the original themes available without scripts. app.js mounts the
+    # script-only catalog from the palette data already needed by the editor.
     tabs=[('reading','paper'),('behavior','behavior'),('marking','marking'),
           ('appearance','theme'),('timer','timer'),('browser','browser')]
     content='<div class="settings-tabs" role="group" aria-label="Settings categories">'+''.join(f'<label><input type="radio" name="settings-view" value="{v}"'+(' checked'if v==initial else '')+f'><span>{label}</span></label>' for v,label in tabs)+'</div>'
-    content+='<section data-settings="appearance"><div class="setting-heading"><h3>theme</h3></div><div class="theme-grid originals">'+cards(themes['originals'])+'</div><div class="js-only"><p class="settings-label">three random picks</p><div class="theme-grid" id="quick-picks"></div></div><details class="js-only"><summary>all 187 Monkeytype palettes</summary><label class="theme-search">find a palette<input id="theme-search" type="search" placeholder="search themes" autocomplete="off"></label><div class="theme-grid theme-catalog">'+cards(themes['monkeytype'])+'</div></details></section>'
+    content+='<section data-settings="appearance"><div class="setting-heading"><h3>theme</h3></div><div class="theme-grid originals">'+cards(themes['originals'])+'</div><div class="js-only"><p class="settings-label">three random picks</p><div class="theme-grid" id="quick-picks"></div></div><details class="js-only"><summary>all 187 Monkeytype palettes</summary><label class="theme-search">find a palette<input id="theme-search" type="search" placeholder="search themes" autocomplete="off"></label><div class="theme-grid theme-catalog"></div></details></section>'
     # Palette text source is separate from paper text sizing.
     content=content[:-len('</section>')]+'<div class="js-only" id="monkeytype-text-source">\n<h3>reading text color</h3>\n<p class="control-help">Auto chooses the more readable palette color. Choose sub or text to set it yourself; answer colors adapt.</p>\n<div aria-label="Monkeytype reading text color" class="segmented" role="group">\n<label><input checked="" name="text-source" type="radio" value="auto"/><span>auto</span></label>\n<label><input name="text-source" type="radio" value="sub"/><span>sub</span></label>\n<label><input name="text-source" type="radio" value="text"/><span>text</span></label>\n</div>\n<p aria-live="polite" class="control-help" id="monkeytype-text-status" role="status" style="margin-top:8px"></p>\n</div></section>'
     content=content.replace('<section data-settings="appearance">', '<section data-settings="appearance"><div class="theme-workspace"><div class="theme-picker">', 1)
     content=content[:-len('</section>')]+'</div><template id="theme-editor-template"></template></div></section>'
     spacing='''<div class="setting-row spacing-setting"><div><h3>spacing</h3><p>Adjust line spacing and gaps between blocks.</p></div><div class="segmented">'''
-    for value,label,ratio in [('original','original PDF','100% line · 100% gap'),('standard','standard','90% line · 75% gap'),('compact','compact','80% line · 50% gap')]:
+    for value,label,ratio in [('original',reading_help('original','original PDF'),'100% line · 100% gap'),('standard','standard','90% line · 75% gap'),('compact','compact','80% line · 50% gap')]:
         spacing+=f'<label><input type="radio" name="spacing" value="{value}"'+(' checked'if value=='standard'else '')+f'><span>{label}<small>{ratio}</small></span></label>'
     spacing+='''</div></div>
 '''
     content+='<section data-settings="reading">'+RUBI_ROW
-    if reader:
-        content+='''<div class="setting-row"><div><h3>text size</h3><p>100% uses the PDF’s type size. Auto uses larger text on narrow screens and returns to 100% as space allows. Changing text size reflows words, independently of paper zoom.</p></div><div><label class="range-label">text size <output id="text-output">auto</output><input id="text-size" type="range" min="25" max="500" value="100"></label><div class="button-row"><button type="button" id="auto-text">auto</button><button type="button" id="source-text">100%</button></div></div></div>
-<div class="setting-row"><div><h3>paper zoom</h3><p>Auto adapts to your screen, enlarging up to 140%. Adjusting its slider uses spare side margins before scrolling becomes necessary. Choose 100% for the PDF’s fixed A4 size, or fit width to fit A4 to your screen.</p></div><div><label class="range-label">paper zoom <output id="zoom-output">auto</output><input id="paper-zoom" type="range" min="25" max="500" value="100"></label><div class="button-row"><button type="button" data-zoom="auto">auto</button><button type="button" data-zoom="fit">fit width</button><button type="button" data-zoom="reference">100%</button></div></div></div>
+    if reader or listening:
+        content+='''<div class="setting-row"><div><h3>text size</h3><p>'''+reading_help('textHelp','100% uses the PDF’s type size. Auto uses larger text on narrow screens and returns to 100% as space allows. Changing text size reflows words, independently of paper zoom.')+'''</p></div><div><label class="range-label">text size <output id="text-output">auto</output><input id="text-size" type="range" min="25" max="500" value="100"></label><div class="button-row"><button type="button" id="auto-text">auto</button><button type="button" id="source-text">100%</button></div></div></div>
+<div class="setting-row"><div><h3>paper zoom</h3><p>'''+reading_help('zoomHelp','Auto adapts to your screen, enlarging up to 140%. Adjusting its slider uses spare side margins before scrolling becomes necessary. Choose 100% for the PDF’s fixed A4 size, or fit width to fit A4 to your screen.')+'''</p></div><div><label class="range-label">paper zoom <output id="zoom-output">auto</output><input id="paper-zoom" type="range" min="25" max="500" value="100"></label><div class="button-row"><button type="button" data-zoom="auto">auto</button><button type="button" data-zoom="fit">fit width</button><button type="button" data-zoom="reference">100%</button></div></div></div>
 '''
     content+='''<div class="setting-row"><div><h3>paper border</h3><p>Show an outline around the paper.</p></div><label class="switch"><input id="visible-paper" type="checkbox">show paper border</label></div>
-'''+spacing+'''<details class="fine-adjustment"><summary>fine spacing adjustments</summary><p class="control-help">100% matches the PDF spacing. Adjusting either slider creates custom spacing.</p><label class="range-label">line spacing <output id="line-output">90%</output><input id="line-adjust" type="range" min="10" max="200" value="90"></label><label class="range-label">block gaps <output id="block-output">75%</output><input id="block-adjust" type="range" min="10" max="200" value="75"></label></details></section>
+'''+spacing+'''<details class="fine-adjustment"><summary>fine spacing adjustments</summary><p class="control-help">'''+reading_help('spacingHelp','100% matches the PDF spacing. Adjusting either slider creates custom spacing.')+'''</p><label class="range-label">line spacing <output id="line-output">90%</output><input id="line-adjust" type="range" min="10" max="200" value="90"></label><label class="range-label">block gaps <output id="block-output">75%</output><input id="block-adjust" type="range" min="10" max="200" value="75"></label></details></section>
 <section data-settings="behavior">'''+ANSWER_MODE_ROW+'''<div class="setting-row"><div><h3>STAR behavior</h3><p>Show the full order when you choose the correct answer or auto-spoil reveals it.</p></div><div class="segmented star-behavior"><label><input id="show-star-order" type="radio" name="star-behavior" value="show" checked><span>show<small class="star-sample">4 → 3 → 2 → 1</small></span></label><label><input type="radio" name="star-behavior" value="hide"><span>hide<small>keep the order hidden</small></span></label></div></div></section>'''
     content+='<section data-settings="marking">'
     content+=question_mark_row('circle','correct',1,'hide')+question_mark_row('cross','wrong',3,'cross')

@@ -1,0 +1,417 @@
+@font-face {
+  font-family: ListeningSupplement;
+  src: url("listening.woff2?v=ea0c25cda51b") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: ListeningHeading;
+  src: url("listening-heading.woff2?v=00a4d7578ad0") format("woff2");
+  font-display: swap;
+}
+#listening {
+  --jp: Body, ListeningSupplement, serif;
+  --listen-heading: Heading, ListeningHeading, var(--jp);
+  --listen-controls: 136px;
+  --passage-body-pt: 11.3;
+}
+#listening[data-level=N1] { --passage-body-pt: 11.75 }
+.listening-page .listen-stage { padding-top: 0; overflow-anchor: none; direction: ltr }
+.listen-paper {
+  container-type: inline-size;
+  --listen-scale: 1;
+  --listen-point: calc(1.328352px * var(--listen-scale));
+  --glyph-point: calc(var(--listen-point) * .96221962);
+  --listen-offset: calc(var(--listen-controls) + 16px);
+  max-width: 210mm;
+  padding-inline: clamp(14px, 50% - 76mm, 29mm);
+  margin-inline: auto;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  font: 14px/1.5 var(--font-ui, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+}
+.paper-frame > .listen-paper { margin: 0; transform-origin: top left }
+.listen-paper { padding-block: 28px 52px }
+.listen-paper :is(h1,h2,h3,p,fieldset,legend) { margin: 0; padding: 0 }
+html[dir=rtl] .listen-paper { direction: rtl }
+.listen-paper,.listen-paper :is(h2,article,[data-cue],summary,label,.answer-radio) { scroll-margin-top: var(--listen-offset) }
+.listen-heading,.listen-transport,.listen-timeline,.listen-end,.listen-nav,.listen-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.listen-heading { flex-wrap: wrap; margin-bottom: 10px; justify-content: space-between }
+.listen-heading h1 { font: calc(1.65rem * var(--listen-scale)) var(--listen-heading) }
+.listen-note,.listen-end,.listen-toolbar { color: var(--muted); font-size: 13px }
+.listen-note { font-size: calc(13px * var(--listen-scale)) }
+.listen-paper a:hover,.listen-paper summary:hover,.listen-nav a[aria-current],.listen-nav a:hover { color: var(--accent) }
+.listen-end a.listen-written {
+  background: var(--raised);
+  border-color: var(--edge-strong);
+  color: var(--text);
+  text-decoration: none;
+  text-align: center;
+}
+.listen-paper .listen-note + .listen-note { margin-top: 5px }
+.listen-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  color: var(--text);
+  background: var(--bg);
+  border-bottom: 1px solid var(--edge-soft);
+}
+/* A pending or failed translation raises the page header to layer 31. */
+.listen-bar:has(#settings[open]) { z-index: 32 }
+.listen-toolbar {
+  padding: 4px clamp(6px, 2.8vw, 60px);
+  min-height: 44px;
+  gap: clamp(10px,1.5vw,28px);
+  white-space: nowrap;
+}
+.listen-nav { gap: clamp(4px, .8vw, 14px); font: 15px/1.25 TaskLabelJapanese, Heading, serif }
+.listen-number {
+  display: inline-block;
+  font-family: AdministrativeNumerals, Heading, serif;
+  transform: scaleX(.865);
+  transform-origin: left;
+  margin-right: -.065em;
+}
+.listen-number.after-label { margin-left: .25em }
+.listen-number.before-ban { margin-right: .055em }
+.listen-nav,#listen-current,.listen-choices legend,#listen-breakdown bdi { unicode-bidi: isolate; direction: ltr }
+.listen-nav a,#listen-top {
+  padding: 8px 4px;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--muted);
+}
+#listen-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  height: 36px;
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 3px;
+  font: clamp(11px,1.8vw,13px)/1.4 "Roboto Mono",ui-monospace,monospace;
+}
+#listen-top:hover { background: var(--raised); color: var(--text) }
+.listen-nav a[aria-current] { box-shadow: inset 0 -2px var(--accent) }
+.listen-toolbar .settings { margin: 0; white-space: normal }
+.listen-toolbar .settings > summary { min-height: 36px; height: 36px; padding-inline: 4px }
+.listening-page .paper-nav > span { flex: 0 1 auto }
+.listening-page .listen-written { margin-inline-start: auto }
+.listen-item h3 { direction: ltr }
+#listen-count { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 12px }
+.js .listen-player {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(8px, 1vw, 20px);
+  font-size: 13px;
+  color: var(--text);
+}
+.listen-transport { gap: 6px }
+.listen-player :is(button,select),#listen-jump,.listen-paper :is(.listen-play,#listen-clear) {
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--edge-strong);
+  border-radius: 5px;
+  padding: 4px 9px;
+  min-height: 34px;
+  cursor: pointer;
+}
+.listen-paper button:disabled { cursor: default; opacity: .55 }
+.listen-player :is(button,select):hover,#listen-jump:hover,.listen-paper button:enabled:hover { border-color: var(--accent) }
+#listen-toggle { display: grid; align-items: center; gap: 5px; color: var(--accent) }
+#listen-toggle span:first-child { grid-area: 1/1; width: 1em }
+#listen-toggle :last-child,#listen-toggle::before,#listen-toggle::after { grid-area: 1/2 }
+#listen-toggle::before { content: attr(data-play); visibility: hidden }
+#listen-toggle::after { content: attr(data-pause); visibility: hidden }
+#listen-replay { display: grid; place-content: center; min-width: 34px }
+#listen-current { font: 15px TaskLabelJapanese, Heading, serif; text-decoration: none; min-width: 6.3em; margin-inline-start: 4px }
+.listen-continuous { display: flex; align-items: center; gap: 5px; cursor: pointer; min-height: 32px }
+.listen-player input { accent-color: var(--accent); margin: 0 }
+.listen-timeline { flex: 1; min-width: 0; gap: 6px; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px }
+#listen-time,#listen-duration { min-width: 5.6ch }
+#listen-time { text-align: right }
+#listen-seek { flex: 1; min-width: 0; cursor: pointer; height: 30px }
+/* Loading and playback errors must not add a third row. */
+#listen-message { pointer-events: none; width: max-content; z-index: 1 }
+#listen-message :is(a,button) { pointer-events: auto; white-space: nowrap; color: var(--accent) }
+#listen-message button { background: none; border: 0; font-size: 18px; cursor: pointer }
+#listen-message:empty { display: none }
+#listen-jump { display: none; height: 36px; padding-block: 0 }
+.listen-bar:not([data-layout=wide]) .listen-toolbar { gap: 6px; padding-inline: 8px }
+.listen-bar:not([data-layout=wide]) :is(.settings-label-text,.return-top-label) { display: none }
+.listen-bar:not([data-layout=wide]) #listen-count { font-size: 0 }
+.listen-bar:not([data-layout=wide]) #listen-count::after { content: attr(data-short); font-size: 12px; direction: ltr; unicode-bidi: isolate }
+.listen-bar:not([data-layout=wide]) .listen-nav { gap: 3px; font-size: 14px }
+.listen-bar[data-layout=stack] .listen-toolbar { flex-wrap: wrap; row-gap: 2px }
+.listen-bar[data-layout=stack] .listen-player { order: 1; flex: 1 0 100%; gap: 6px; font-size: 12px }
+.listen-bar[data-layout=stack] .listen-nav { margin-inline-end: auto }
+/* At phone widths the timeline shares the navigation row. Keep the current
+   question, playback controls and speed together on the second row. */
+.listen-bar:is([data-layout=split],[data-layout=icons]) .listen-toolbar {
+  display: grid;
+  grid-template-columns: 24px 54px minmax(0,1fr) auto auto 36px;
+  grid-template-areas: "top jump time time count settings" "transport transport transport continuous speed speed";
+  gap: 2px 5px;
+}
+.listen-bar:is([data-layout=split],[data-layout=icons]) .listen-nav { display: none }
+.listen-bar:is([data-layout=split],[data-layout=icons]) #listen-jump { display: block; width: 100%; padding-inline: 4px; font: 14px TaskLabelJapanese, Heading, serif }
+.listen-bar:is([data-layout=split],[data-layout=icons]) .listen-player { display: contents; font-size: 12px }
+.listen-bar:is([data-layout=split],[data-layout=icons]) .listen-timeline { gap: 4px }
+.listen-bar:is([data-layout=split],[data-layout=icons]) #listen-time { min-width: 4.5ch }
+.listen-bar:is([data-layout=split],[data-layout=icons]) #listen-count { padding-inline-start: 5px; border-inline-start: 1px solid var(--edge-strong) }
+.listen-bar:is([data-layout=split],[data-layout=icons]) .listen-transport { gap: 4px }
+#listen-top { grid-area: top }
+#listen-jump { grid-area: jump }
+.listen-timeline { grid-area: time }
+#listen-count { grid-area: count }
+.listen-toolbar .settings { grid-area: settings }
+.listen-transport { grid-area: transport }
+.listen-continuous { grid-area: continuous }
+#listen-speed { grid-area: speed; justify-self: end }
+.listen-bar:is([data-layout=split],[data-layout=icons]) .listen-player :is(button,select) { padding-inline: 5px }
+.listen-bar:is([data-layout=split],[data-layout=icons]) #listen-current { font-size: 14px; margin-inline-start: 0 }
+.listen-bar[data-layout=icons] #listen-toggle { min-width: 34px; justify-content: center }
+.listen-bar[data-layout=icons] #listen-toggle::before,.listen-bar[data-layout=icons] #listen-toggle::after,
+.listen-bar[data-layout=icons] #listen-toggle :last-child,.listen-bar[data-layout=icons] .listen-continuous span { display: none }
+.listen-bar[data-layout=icons] .listen-continuous::after { content: "↻"; font: 18px system-ui }
+.listen-paper h2 { font: min(calc(1.17rem * var(--listen-scale)), 20cqi)/1.5 var(--listen-heading); margin: 2em 0 1em }
+.listen-item {
+  font: calc(var(--glyph-point) * 11.3)/max(1.55em, calc(2em * var(--line-adjust, 1))) var(--jp);
+  container-type: inline-size;
+  margin: 0 0 calc(2.2em * var(--block-adjust, 1));
+}
+.listen-paper h3 { display: flex; flex-wrap: wrap; align-items: center; gap: min(1em,16px); margin-bottom: .5em; font: inherit }
+.listen-item h3 span {
+  border: 1px solid currentColor;
+  min-width: 2.2em;
+  line-height: 1.45;
+  font-family: Label, var(--jp);
+  text-align: center;
+}
+/* Match framed question numbers on written papers, including the sprite's transparent edges. */
+.listen-item .inline-question-no::after { width: 155% }
+.listen-item[aria-current] h3 span { color: var(--accent) }
+.listen-paper .listen-play { font: 13px var(--font-ui,system-ui); background: transparent; white-space: nowrap }
+.listen-item img { display: block; max-width: 100%; height: auto; margin: 1em auto; background: white }
+.listen-diagram { margin: 1em auto; color: #111; background: white }
+.listen-diagram table { width: 100%; border-collapse: collapse; table-layout: fixed; white-space: nowrap; font: inherit }
+/* The form uses seven equal 2.5em rows. Its rules and numbered callouts
+   scale with the type, including when the paper is narrower than 22em. */
+.listen-ticket {
+  position: relative;
+  width: 22em;
+  margin: auto;
+  padding: .6em .3em 1em 1.2em;
+  font: min(1.3em, 4.5cqi)/1.35 var(--jp);
+}
+.listen-ticket svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.listen-ticket col:nth-child(1) { width: 4em }
+.listen-ticket col:nth-child(2) { width: 4.45em }
+.listen-ticket col:nth-child(3) { width: 4.05em }
+.listen-ticket col:nth-child(4) { width: 5.2em }
+.listen-ticket :is(td,th) {
+  padding: var(--listen-rubi-pad, .48em) 0 0;
+  height: 2.5em;
+  font-weight: normal;
+  text-align: center;
+  vertical-align: middle;
+}
+.listen-ticket thead tr:nth-child(2) th { padding-top: min(.24em, var(--listen-rubi-pad, .48em)) }
+.listen-ticket thead tr:last-child th { padding-top: var(--listen-rubi-pad, .6em) }
+.listen-ticket th[colspan="5"] { text-align: left }
+.listen-ticket tbody td:last-child { position: relative; text-align: right; padding: 0 .2em 0 0; font-family: system-ui, sans-serif }
+.listen-ticket tbody tr:first-child td:last-child { top: -.35em }
+.listen-ticket tbody tr:last-child td:last-child { top: .7em }
+.listen-diagram .listen-menu { background: #cee8d1; font-size: min(1em, 3.95cqi); line-height: 2.1 }
+.listen-menu td { padding: .44em .4em .16em; border: 1px solid; text-align: left }
+.listen-menu td:first-child { width: 37% }
+.listen-menu td:nth-child(2) { width: 34% }
+.listen-menu td span { float: right }
+@container (width < 36em) {
+  .listen-menu td { text-align: center; line-height: 1.6 }
+  .listen-menu td span { float: none; display: block; line-height: 2.1 }
+}
+.listen-paper .listen-choices { border: none; min-width: 0; margin: .25em 0 .45em 1em }
+.listen-choices .option { grid-template-columns: 1em minmax(0,1fr) 1em; margin: 0; padding-left: .45em }
+.listen-choices .option-item { display: block }
+.listen-choices .option-text { margin-inline: .55em 1em }
+/* Only standalone notes and self-check text need extra leading. */
+.listen-item :is(p,.listen-self-check div):has(ruby) {
+  line-height: max(var(--listen-rubi-pitch, 2em), calc(2em * var(--line-adjust, 1)));
+  padding-block-start: var(--listen-rubi-pad, .16em);
+}
+.listen-item > p:has(ruby), .listen-self-check div { font-size: min(1em, 14cqi) }
+@supports (-moz-appearance: none) {
+  /* Gecko places more of the reading above the first line box. */
+  .listen-paper { --listen-rubi-pad: .36em }
+  /* In a vertically centered table cell Gecko already includes the kana. */
+  .listen-ticket { --listen-rubi-pad: 0px }
+}
+.listen-item ruby { ruby-position: over; white-space: nowrap }
+.listen-item rt { font-size: .48em; line-height: 1 }
+body[data-rubi=hide] .listen-paper,
+#rubi-hide:checked ~ #listening .listen-paper { --listen-rubi-pitch: 1.55em; --listen-rubi-pad: 0 }
+body[data-rubi=hide] .listen-item :is(rt,wbr),
+#rubi-hide:checked ~ #listening .listen-item :is(rt,wbr) { display: none }
+body[data-rubi=hide] .listen-item ruby,
+#rubi-hide:checked ~ #listening .listen-item ruby { display: contents; white-space: inherit }
+#rubi-show:checked ~ #listening label[for=rubi-show],
+#rubi-hide:checked ~ #listening label[for=rubi-hide] { color: var(--accent); box-shadow: inset 0 -2px var(--accent) }
+#rubi-show:focus ~ #listening label[for=rubi-show],
+#rubi-hide:focus ~ #listening label[for=rubi-hide] { outline: 2px solid var(--accent) }
+.listen-choices .option-number { text-align: center; transform: none; font-feature-settings: normal }
+.listen-choices .answer-radio { margin: 0 }
+/* Use the written .options-grid rules for line height and row gap. Keep
+   six em between the answer tracks for the longest unbreakable reading. */
+.listen-choices.printed {
+  --point: min(var(--listen-point), calc(9.8cqi / 11.3 / .96221962));
+  --nominal-em: calc(var(--point) * 11.3);
+  --option-baseline-pt: 23.2;
+  --option-row-gap-pt: 0;
+  --option-columns: 1;
+  --line-preset: 1;
+  --block-preset: 1;
+  display: grid;
+  font-size: calc(var(--nominal-em) * .96221962);
+}
+[data-level=N3] .listen-choices.printed { --option-baseline-pt: 21; --option-row-gap-pt: 3 }
+/* Let adjacent labels meet halfway across the written grid's row gap.
+   Equal padding and negative margins keep the text and grid tracks in place. */
+.listen-choices.printed .option {
+  --half-row-gap: calc(var(--point) * var(--option-row-gap-pt) * var(--block-preset) * var(--block-adjust) / 2);
+  margin-block: calc(-1 * var(--half-row-gap));
+  padding-block: var(--half-row-gap);
+  /* Give WebKit a local coordinate system for hit testing each row at
+     fractional paper zoom. Otherwise the next label can steal the last pixel. */
+  translate: 0 0;
+}
+/* Center the text with its ruby. Keep feedback on the written first-line baseline. */
+:where(body[data-rubi=show], #rubi-show:checked ~ #listening) .listen-choices.printed:has(ruby) .option > :not(.option-feedback) {
+  translate: 0 calc(.23 * var(--nominal-em));
+}
+/* Keep the base on the text baseline. Both runs size the word horizontally,
+   but the reading sits immediately above the base in the existing leading. */
+.listen-choices .option-text ruby {
+  display: inline-grid;
+  grid-template-rows: 1em 0;
+  justify-items: center;
+  line-height: 1;
+}
+.listen-choices .option-text rt { align-self: end; margin-block-end: calc(1em / .48) }
+.listen-choices .answer-radio:focus-visible + .option { outline: 2px solid var(--accent); outline-offset: 1px }
+.listen-choices .answer-radio:not([data-correct]):checked + .option {
+  --state: var(--neutral);
+  --state-ink: var(--neutral);
+  --state-cell-fill:var(--neutral-cell-fill);--state-fill:var(--neutral-fill);--state-review-fill:var(--neutral-review-fill);--state-flame-core:var(--neutral-flame-core);--state-neon-glow-70:var(--neutral-neon-glow-70);--state-neon-glow-38:var(--neutral-neon-glow-38);--state-neon-glow-58:var(--neutral-neon-glow-58);--state-neon-glow-28:var(--neutral-neon-glow-28);--state-flame-glow-70:var(--neutral-flame-glow-70);--state-flame-glow-35:var(--neutral-flame-glow-35);--state-flame-glow-67:var(--neutral-flame-glow-67);--state-flame-glow-32:var(--neutral-flame-glow-32);--state-flame-glow-75:var(--neutral-flame-glow-75);--state-flame-glow-38:var(--neutral-flame-glow-38);--state-great-glow-90:var(--neutral-great-glow-90);--state-great-glow-80:var(--neutral-great-glow-80);--state-great-glow-60:var(--neutral-great-glow-60);--state-great-glow-40:var(--neutral-great-glow-40);--state-great-glow-65:var(--neutral-great-glow-65);--state-great-glow-50:var(--neutral-great-glow-50);--state-great-glow-95:var(--neutral-great-glow-95);--state-great-glow-85:var(--neutral-great-glow-85);--state-great-glow-67:var(--neutral-great-glow-67);--state-great-glow-42:var(--neutral-great-glow-42);--state-great-glow-72:var(--neutral-great-glow-72);--state-great-glow-83:var(--neutral-great-glow-83);--state-great-glow-63:var(--neutral-great-glow-63);--state-great-glow-38:var(--neutral-great-glow-38);--state-great-glow-68:var(--neutral-great-glow-68);
+}
+.listen-choices .answer-radio:not([data-correct]):checked + .option .option-number::before {
+  --number-size: 1.65em;
+  mask: none;
+  transform: none;
+  border: 1px solid var(--neutral);
+  border-radius: 50%;
+  background: transparent;
+}
+.listen-choices:has(:checked:not([data-correct])) { --margin-state: var(--neutral) }
+.listen-choices.numbers {
+  display: flex;
+  gap: min(.4em, 2vw);
+  flex-wrap: nowrap;
+  font-size: min(1em, 7.7cqi);
+  line-height: max(1.55em, calc(2em * var(--line-adjust, 1)));
+}
+.listen-choices.numbers .option-item { flex: 0 1 max(40px,2.7em) }
+.listen-choices.numbers .option {
+  display: flex;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  min-height: max(40px,2.35em);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  border-radius: .2em;
+}
+.numbers .option-feedback { position: absolute; inset: 0 0 auto auto; font-size: min(.7em,12px) }
+body[data-marking=margin] .listen-choices .margin-answer { top: 50%; translate: -100% -50% }
+body[data-marking=margin] .listen-choices .option-feedback { visibility: visible }
+body[data-circle-correct]:not([data-grades-hidden=true]) .listen-item:not(:has([data-correct=false]:checked)):has([data-correct=true]:checked) h3 {
+  --question-mark: "";
+  --question-mark-color: var(--correct);
+  --question-mark-row: 0%;
+}
+body[data-cross-wrong]:not([data-grades-hidden=true]) .listen-item:has([data-correct=false]:checked) h3 {
+  --question-mark: "";
+  --question-mark-color: var(--wrong);
+  --question-mark-row: 100%;
+}
+.listen-paper summary { cursor: pointer; color: var(--muted); font: 13px/2.4 var(--font-ui,system-ui) }
+.listen-self-check div { padding: .4em 0 .4em .7em; border-left: 2px solid var(--edge) }
+/* Keep questions and their summaries together. Only the open transcript
+   reaches both edges of the written passage column. */
+@container (min-width: 540px) {
+  .listen-paper > :is(.listen-heading,.listen-note,h2,.listen-item,.listen-end) {
+    --question-inset: 20px;
+    margin-inline: var(--question-inset);
+  }
+}
+.listen-transcript > div {
+  position: relative;
+  margin-inline: calc(-1 * var(--question-inset, 0px));
+  padding-block: .4em;
+  font-size: calc(var(--glyph-point) * var(--passage-body-pt));
+  line-height: max(1.5em, calc(var(--listen-point) * 23.2 * var(--line-adjust, 1)));
+}
+.listen-transcript > div::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: clamp(-1em, 3px - var(--reader-left, 14px), -2px);
+  border-left: 2px solid var(--edge);
+}
+.listen-paper [data-cue] {
+  display: block;
+  width: 100%;
+  font: inherit;
+  background: transparent;
+  text-align: left;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.listen-paper [data-cue]:is(:hover,[aria-current]) { color: var(--accent); background: var(--raised) }
+.listen-end { flex-wrap: wrap; margin-top: 12px }
+.listen-end { border-top: 1px solid var(--edge-soft); padding-top: 18px }
+.listen-feedback { font: 14px/1.6 var(--font-ui,system-ui) }
+.listen-feedback:not(.sr-only) { color: var(--muted) }
+.listen-choices:not([data-answer]) { flex-wrap: wrap }
+.listen-choices:not([data-answer]) .listen-feedback { flex-basis: 100% }
+#listen-first:empty { display: none }
+#listen-breakdown p { display: flex; justify-content: space-between; gap: 24px; margin: 6px 0 }
+#listen-breakdown bdi { font-family: Heading, Body, serif }
+#listen-excluded:empty,#listen-history-note:empty { display: none }
+.listen-paper .llm-paper-editor { overflow-wrap: anywhere }
+.listen-paper .llm-paper-editor p { margin-block: 8px }
+.listening-page .settings-tabs label:has(input[value=timer]),
+.listening-page .setting-row:has([name=star-behavior],[name=clear-spoil-warning],[name=spoil-all]) { display: none }
+@media (max-width: 650px) {
+  .listen-paper .listen-choices { margin-left: 0 }
+  .listen-heading h1 { font-size: calc(1.4rem * var(--listen-scale)) }
+}
+@media (max-width: 370px) {
+  .listen-nav a { padding-inline: 2px }
+  .listen-bar:is([data-layout=split],[data-layout=icons]) .listen-toolbar { gap: 2px 3px; padding-inline: 5px }
+  .listen-bar:is([data-layout=split],[data-layout=icons]) .listen-timeline { grid-column-end: 6 }
+  .listen-bar:is([data-layout=split],[data-layout=icons]) #listen-count { display: none }
+  #listen-top { width: 24px }
+}
+@media (max-height: 440px) {
+  .listen-bar { position: static }
+  #listening { --listen-controls: 0px !important }
+}

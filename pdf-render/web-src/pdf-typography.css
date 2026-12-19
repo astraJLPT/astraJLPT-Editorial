@@ -14,6 +14,12 @@
 .heading-word-space,.section-heading .authored-word-gap::after{font-size:0;line-height:0;word-spacing:var(--heading-space-width,calc(var(--local-em) * var(--word-space-em,0)))}
 .heading-wide-space{font-size:var(--local-em);line-height:0}
 .wakachi{white-space:nowrap}
+/* After a rubi toggle Gecko can break just after the base even inside
+   nowrap. Limit keep-all to the ruby so breaks between words still work. */
+@supports (-moz-appearance:none){
+  :is(.wakachi,[data-bounded-word]):not(.wakachi-wrap) ruby,
+  .inline-note:not(.annotation-breakable) ruby{word-break:keep-all}
+}
 :is(.example-options,.example-native-options,.example-source-options)>span:has(.wakachi){min-width:0}
 .wakachi-wrap,.wakachi-wrap .heading-no-break{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:650px){
