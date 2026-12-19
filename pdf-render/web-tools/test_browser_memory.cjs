@@ -59,6 +59,33 @@ check('timers import the latest existing clock and keep review time when a previ
   m.savePaper('timer2:test',{...previous,revision:999999},0);
   assert.deepEqual(m.openPractice('timer',unit,true,()=>0).read(),graded);
 });
+check('only the matching frozen review survives an old tab dropping the departure flag',()=>{
+  const store=new Store(),m=new Memory(()=>store,prefix),unit={unit:'test'};
+  const timer=m.openPractice('timer',unit,true,()=>0);
+  const paused={version:2,limit:60000,frozen:true,running:false,elapsed:10000,realElapsed:13000,revision:4};
+  const departure={...paused,listeningAway:true};
+  const write=store.setItem.bind(store);
+  store.setItem=(k,v)=>{
+    if(k===prefix+timer.key)throw new DOMException('Full','QuotaExceededError');
+    write(k,v);
+  };
+  assert.equal(timer.save(departure,0),false);
+  assert.equal(store.length,0);
+  store.setItem=write;
+  assert.equal(timer.save(departure,0),true);
+  const rewritten={...paused,revision:5,startedAt:90000};
+  for(const change of [{elapsed:0},{realElapsed:0},{running:true},{frozen:false},{limit:1000},{revision:3}]){
+    m.savePaper(timer.key,{...rewritten,...change},0);
+    assert.equal(timer.read().listeningAway,undefined);
+  }
+  m.savePaper(timer.key,rewritten,0);
+  assert.equal(m.openPractice('timer',unit,true,()=>1).read().listeningAway,undefined);
+  assert.equal(m.openPractice('timer',unit,true,()=>0).read().listeningAway,true);
+  assert.ok(timer.save({...rewritten,running:true,revision:6},0));
+  assert.equal(store.length,1);
+  m.savePaper(timer.key,{...rewritten,revision:7},0);
+  assert.equal(timer.read().listeningAway,undefined);
+});
 check('a failed in-place save or stale import preserves the last good paper',()=>{
   const store=new Store(),m=new Memory(()=>store,prefix),unit={unit:'test'},key=prefix+'paper:test';
   m.savePaper('paper:test',paper,0);

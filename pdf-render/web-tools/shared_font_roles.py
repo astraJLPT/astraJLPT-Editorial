@@ -43,10 +43,12 @@ def demand(site,scan):
 
 def scan_pages(site):
     from release_contract import contract
+    from listening_catalog import sessions_by_id
     from public_paths import html_path
     script=Path(__file__).with_name('font_roles.cjs')
     result=json.loads(subprocess.check_output(['node',str(script),str(site)]))
     expected={'index.html'}
+    expected.update('listening/'+unit+'.html' for unit in sessions_by_id())
     for unit in contract()['owners']:
         expected.update((html_path(unit),'reviews/'+unit+'.html'))
     for directory in ('levels','sources'):
@@ -63,6 +65,19 @@ def verify_faces(site,scan,plan,baseline=None):
     from paper_font_profiles import FACE, PROFILE
     inputs=sources()
     required=requirements(scan)
+    from listening import FONTS
+    for supplement,face in FONTS.items():
+        text=scan['characters']['listening/'+face]
+        row,index=inputs[face][0]
+        with TTFont(BytesIO(native(row)),fontNumber=index) as original, TTFont(site/'assets/fonts'/face) as installed:
+            missing=(set(map(ord,text))&set(original.getBestCmap()))-set(installed.getBestCmap())
+        path=site/'assets'/supplement
+        with TTFont(path) as font:
+            points=set(font.getBestCmap())
+        if missing-points:
+            raise ValueError(supplement+' lacks '+''.join(map(chr,sorted(missing-points))))
+        if generate(inputs[face],points)!=path.read_bytes():
+            raise ValueError('Different listening font rebuild '+supplement)
     if set(plan['faces'])!=set(inputs):
         raise ValueError('Unregistered paper font payloads')
     for name,rows in inputs.items():

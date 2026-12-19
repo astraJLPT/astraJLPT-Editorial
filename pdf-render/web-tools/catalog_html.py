@@ -7,8 +7,8 @@ from public_paths import html_path
 from settings_ui import preview_font_stylesheet
 from source_links import launch_links
 
-COLLECTION_NOTE=('Written components only, check '
-                 '<a href="https://github.com/astraJLPT/astraJLPT-Editorial">GitHub README</a> for Listening.')
+COLLECTION_NOTE=('Listening practice is available on selected N1–N3 papers. See the '
+                 '<a href="https://github.com/astraJLPT/astraJLPT-Editorial">GitHub README</a> for details.')
 QUALITY_NOTE='Ordered with higher quality papers presented first.'
 OLD_NOTE='The old 級-level system, different from the modern N-levels.'
 
@@ -34,7 +34,7 @@ def homepage(catalog):
                 f'--card-{theme}-size:{1983/w*100:.8f}% {793/h*100:.8f}%',
                 f'--card-{theme}-position:{x/(1983-w)*100:.8f}% {y/(793-h)*100:.8f}%'])
         art.append(f'<a class="level-card level-n{n}" href="levels/N{n}.html" aria-label="Choose N{n}"><span class="card-art" style="'+ ';'.join(variables)+f'" role="img" aria-label="N{n} hanafuda">'+card_fallback(n)+f'</span><span class="level-card-caption">Explore N{n} <span aria-hidden="true">↗</span></span></a>')
-    return ('<main id="content" class="entrance"><div class="entrance-title"><span class="ornament" aria-hidden="true">✧</span><h1>Choose your level.</h1></div><div class="level-grid">'+''.join(art)+'</div><div class="entrance-foot"><span>WRITTEN COLLECTION</span><p>'+COLLECTION_NOTE+'</p></div>'+historical_section(catalog)+'</main>')
+    return ('<main id="content" class="entrance"><div class="entrance-title"><span class="ornament" aria-hidden="true">✧</span><h1>Choose your level.</h1></div><div class="level-grid">'+''.join(art)+'</div><div class="entrance-foot"><span>PRACTICE PAPERS</span><p>'+COLLECTION_NOTE+'</p></div>'+historical_section(catalog)+'</main>')
 
 
 def historical_section(catalog, prefix=''):
@@ -79,6 +79,7 @@ def cards(rows, level, principal_assets):
 
 
 def level_pages(catalog, themes, shell, write, principal_assets):
+    from listening_catalog import unmatched_links
     from practice_pages import SORT,catalog_timer_example
     for group, level, scope in [(f'N{n}', f'N{n}', f'{CONFIG["first_year"]}–{CONFIG["last_year"]} collection') for n in range(1, 6)] + [
             (f'old-{n}', f'Old {n}級', '1990–2009 historical collection') for n in range(1, 5)]:
@@ -89,6 +90,6 @@ def level_pages(catalog, themes, shell, write, principal_assets):
         historical_note = '<br>' + html.escape(OLD_NOTE) if group.startswith('old-') else ''
         body = (f'<main id="content" class="catalog"><div class="catalog-navigation"><a class="back-link" href="../index.html">← All levels</a>'+SORT+f'</div><div class="catalog-heading"><div><h1>{level}</h1></div><p>{scope}</p></div>'
                 + f'<p class="collection-note"><span id="catalog-order-note">{QUALITY_NOTE}</span>{historical_note}</p>'
-                + f'<div class="paper-grid">{content}</div>' + historical_section(catalog, '../') + '</main>')
+                + f'<div class="paper-grid">{content}</div>' + unmatched_links(group) + historical_section(catalog, '../') + '</main>')
         write(f'levels/{group}.html', shell(level + ' papers', body, themes, '../', initial='behavior',
               data=catalog_timer_example(rows), font_stylesheet=preview_font_stylesheet(group)))

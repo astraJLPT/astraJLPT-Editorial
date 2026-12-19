@@ -16,6 +16,7 @@ SCRIPTS = ('locale.js', 'theme-colors.js', 'reader-sizing.js', 'browser-memory.j
            'practice-model.js', 'llm-export.js', 'practice-ui.js', 'question-version.js', 'app.js')
 STYLES = ('interface-fonts.css', 'site.css', 'reader-options.css', 'practice.css', 'locale.css')
 START = re.compile(r'<script id="locale-startup">.*?</script>', re.S)
+CATALOG = re.compile(r'(<div class="theme-grid theme-catalog">)((?:<label class="theme-card [^>]+><input [^>]+><span>[^<]+</span></label>)+)(</div>)')
 
 
 @lru_cache(maxsize=1)
@@ -53,6 +54,8 @@ def prime(markup):
     """Request in parallel with CSS/JS. Never depend on storage or fetch to read a paper."""
     if 'assets/app.js' not in markup or ('</title>' not in markup and not START.search(markup)):
         return markup
+    # Upgrade existing shells without reserializing settings or paper content.
+    markup = CATALOG.sub(r'\1\3', markup, count=1)
     prefix = '../' if '../assets/app.js' in markup else ''
     versions = {code: entry['version'] for code, entry in languages().items() if code != 'en'}
     startup = ('<script id="locale-startup">try{'

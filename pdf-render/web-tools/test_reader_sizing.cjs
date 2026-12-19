@@ -7,11 +7,27 @@ function check(value){assert.ok(value);checks++;}
 function near(a,b){check(Math.abs(a-b)<.001);}
 const opening=46.4*96/72.27*.75;
 const layout=(p,w,m=margins,top=opening)=>S.layout(p,w,m,top);
+near(layout({zoom:'auto'},1588).zoom,1.4);
 const column=p=>p.width-p.margins[1]-p.margins[3];
 const frozen=p=>({zoom:p.zoom*100,zoomWidth:p.baseWidth,zoomMargins:p.baseMargins});
 let previousColumn=0;
 for(const available of [280,320,375,393,480,600,650,730,750,S.A4,850,900,1000,S.A4*1.4,1280,2560]){
   const page=layout({zoom:'auto'},available),text=S.autoText(available,source);
+  // A different written zoom or saved column must never leak into Listening.
+  const prefs={zoom:350,zoomWidth:500,zoomMargins:margins,text:'auto'};
+  const listening=S.listening(prefs,available);
+  near(listening.scale,text);near(listening.width,page.width);near(listening.zoom,page.zoom);
+  near(column(listening),column(page));
+  for(const zoom of ['fit','reference',25,100,500]){
+    const actual=S.listening({...prefs,listenZoom:zoom,text:150},available);
+    const expected=layout({zoom},available);
+    near(actual.width,expected.width);near(actual.zoom,expected.zoom);
+    near(column(actual),column(expected));near(actual.scale,1.5);
+  }
+  const detached=S.listening({...prefs,listenZoom:175,listenZoomWidth:listening.baseWidth,
+    listenZoomMargins:listening.baseMargins},available);
+  near(detached.width,layout({...frozen(page),zoom:175},available).width);
+  near(column(detached),column(page));
   check(page.width*page.zoom<=available+.001);
   check(page.zoom>=1&&page.zoom<=1.4);
   check(text>=1&&text<=17/source);

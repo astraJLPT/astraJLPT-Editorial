@@ -10,7 +10,11 @@ const shared={};vm.runInNewContext(fs.readFileSync(path.join(site,'assets/theme-
 const themes=JSON.parse(JSON.stringify(shared.AstraThemes.monkeytype));
 function cachedShell(markup,kind){
   const catalog=/<div class="theme-grid theme-catalog">.*?<\/div>/s;
-  assert.ok(catalog.test(markup),'Expected the parser-created theme catalog');
+  assert.ok(catalog.test(markup),'Expected the theme catalog mount');
+  if(kind==='inline'){
+    const cards=themes.map(t=>`<label class="theme-card" style="--preview-bg:${t.colors.bg};--preview-text:${t.colors.main}"><input type="radio" name="theme" id="theme-${t.id}" value="${t.id}"><span>${t.name}</span></label>`).join('');
+    markup=markup.replace(catalog,'<div class="theme-grid theme-catalog">'+cards+'</div>');
+  }
   if(kind==='empty')markup=markup.replace(catalog,'<div class="theme-grid theme-catalog"></div>')
     .replace(/\{"catalog_timer_seconds":\d+\}/,'{}');
   return markup.replace('<template id="theme-editor-template"></template>',shared.AstraThemes.editorMarkup)
@@ -55,7 +59,7 @@ async function checkPalette(page,kind){
     return {parsed:window.parsedPaletteInputs.length,retained:window.parsedPaletteInputs.every((input,i)=>input===inputs[i]),
       palettes:inputs.map(input=>{const css=getComputedStyle(input.closest('.theme-card'));return {id:input.value,bg:css.getPropertyValue('--preview-bg').trim(),text:css.getPropertyValue('--preview-text').trim()};})};
   });
-  assert.equal(state.parsed,kind==='empty'?0:187);assert.ok(state.retained,'Parsed palette radios must not be rebuilt');
+  assert.equal(state.parsed,kind==='inline'?187:0);assert.ok(state.retained,'Parsed palette radios must not be rebuilt');
   assert.deepEqual(state.palettes,themes.map(t=>({id:t.id,bg:t.colors.bg,text:t.colors.main})));
   const picks=page.locator('#quick-picks button'),ids=await picks.evaluateAll(nodes=>nodes.map(n=>n.dataset.theme));
   assert.equal(new Set(ids).size,3);

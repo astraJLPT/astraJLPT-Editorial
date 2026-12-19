@@ -8,9 +8,13 @@ if you're new here, check out the website.
 
 ![astraJLPT level selection and reader settings](additional-assets/readme/site-overview.webp)
 
-this repo gives you JLPT written components (no listening) in HTML, PDF and JSON. You can practice in your browser which saves your progress, download efficient and nicely typeset PDF, or give the JSON to your LLM agent to ask anything or do whatever you want.
+this repo gives you JLPT written components in HTML, PDF and JSON. You can practice in your browser which saves your progress, download efficient and nicely typeset PDF, or give the JSON to your LLM agent to ask anything or do whatever you want.
 
-For listening practice, see the [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook).
+Choose **Listening** on an N1–N3 level page, or use **Listening →** at the top or bottom of a matching written paper. The link pauses a running written timer. Resume it when you return. On a completed paper, review time resumes automatically unless you paused it yourself. Listening opens on its own page and uses the recording timeline. Use **問1–問5** to move between sections. Play a question, turn on **Continuous** for the rest of the recording, or open **Transcript** to replay a line.
+
+Listening answers, playback position and reading position are saved separately from written practice. **Listening score** shows the number correct. In exam mode, use **Grade now** to see the results. The [listening review](pdf-render/web-src/listening-review.md) explains the one ungraded item and the corrected keys.
+
+The six sessions without a matching written paper appear under **Listening only**. Audio streams on demand from [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook) and requires an internet connection. If your browser rejects the stream, the player downloads the full recording for a second attempt. If playback still fails, use **Open audio** and jump to the time shown beside the link.
 
 ## I want to print the PDFs
 

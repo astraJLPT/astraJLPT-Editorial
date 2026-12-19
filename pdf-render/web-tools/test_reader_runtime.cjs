@@ -1251,14 +1251,17 @@ async function checkCachedGrading(browser){
     }finally{await context.close();}
   }
 }
-async function checkLocalUpgrade(browser){
+// Pin the last written-only main so this still exercises the upgrade after merge.
+const writtenMain='7e812698a0e2199cc8719c1e1e3b7fc30bef7eac';
+async function checkLocalUpgrade(browser,previous='c9e92944'){
   // Use the same origin, real saved records and a fixed wall clock across the update.
-  const previous='c9e92944',start=Date.UTC(2026,11,15),away=73000;
+  const fromMain=previous===writtenMain,start=Date.UTC(2026,11,15),away=73000;
   const scenarios=[
     ['N1_sample_2009','paused'],['N2_sample_2009','running'],['N2_sample_2009','custom'],['N3_sample_2009','custom'],
     ['N4_sample_2009','completed'],['N5_sample_2009','hidden'],
     ['N1_set_2011_2012','running'],['N3_set_2011_2012','paused'],['N1_12_2026','corrected']
   ];
+  if(fromMain)scenarios.push(['N1_12_2023','running'],['N2_07_2021','paused'],['N3_07_2012','custom'],['N1_1999','running']);
   for(const [unit,mode] of scenarios){
     const context=await browser.newContext();
     try{
@@ -1303,7 +1306,8 @@ async function checkLocalUpgrade(browser){
       await next.clock.setFixedTime(new Date(start+17000+away));
       await next.goto(url);await settle(next);
       const updated=await data(next);
-      const revisedMinutes={N1_sample_2009:63,N2_sample_2009:56}[unit];
+      if(fromMain)assert.deepEqual(updated.questions,questions);
+      const revisedMinutes=!fromMain&&{N1_sample_2009:63,N2_sample_2009:56}[unit];
       if(revisedMinutes){
         assert.equal(paper.timer.seconds,(revisedMinutes-1)*60);
         const {ratios}=updated.paper.timer;
@@ -1319,7 +1323,8 @@ async function checkLocalUpgrade(browser){
       await next.goto(origin+'/levels/'+unit.slice(0,2)+'.html');
       const after=await read(next);
       assert.deepEqual(after.paper.answers,before.paper.answers);
-      for(const q of updated.questions){
+      if(fromMain)assert.deepEqual(after.paper.bindings,before.paper.bindings);
+      else for(const q of updated.questions){
         if(before.paper.answers[q.id])assert.equal(after.paper.bindings[q.id],q.binding);
       }
       assert.equal(after.paper.position,before.paper.position);
@@ -1359,6 +1364,56 @@ async function checkLocalUpgrade(browser){
       console.log('PASS local upgrade',unit,mode);
     }finally{await context.close();}
   }
+}
+async function checkMixedReview(browser){
+  const unit='N1_12_2023',url=origin+'/papers/'+unit+'.html',start=Date.UTC(2026,11,19);
+  const context=await browser.newContext(),errors=[];
+  const setTime=(tab,ms)=>tab.clock.setFixedTime(new Date(start+ms));
+  const open=async(ref,ms)=>{
+    const tab=await context.newPage();
+    errors.push(await route(tab,ref));
+    await setTime(tab,ms);await tab.goto(url);await settle(tab);
+    return tab;
+  };
+  const read=(tab,kind)=>tab.evaluate(k=>JSON.parse(localStorage[k]),prefix+kind+'3:'+unit);
+  try{
+    const old=await open(writtenMain,0);
+    await setTime(old,20000);
+    await old.evaluate(()=>{
+      document.querySelector('[name=auto-grade][value=hide]').click();
+      for(const radio of document.querySelectorAll('.paper .answer-radio[value="1"]'))radio.click();
+      // Headless engines can keep both tabs visible. Simulate backgrounding main.
+      Object.defineProperty(document,'hidden',{value:true});
+      document.dispatchEvent(new Event('visibilitychange'));
+      window.addEventListener('storage',e=>{
+        if(e.key?.includes(':timer3:')&&JSON.parse(e.newValue)?.listeningAway)window.sawDeparture=true;
+      });
+    });
+    const {answers}=await read(old,'paper');
+    assert.equal(Object.keys(answers).length,66);
+    const current=await open(false,20000);
+    await setTime(old,30000);await setTime(current,30000);
+    await current.locator('.listening-link').first().click();
+    await current.waitForURL('**/listening/'+unit+'.html');
+    await old.waitForFunction(()=>window.sawDeparture,null,{polling:50});
+    const away=await read(current,'timer');
+    assert.equal(away.listeningAway,true);
+    await setTime(old,51000);await old.goto(origin+'/levels/N1.html');
+    const overwritten=await read(current,'timer');
+    assert.ok(overwritten.revision>away.revision);
+    assert.equal(overwritten.listeningAway,undefined);
+    await setTime(current,70000);
+    await current.locator('.listen-written').first().click();await current.waitForURL(url);await settle(current);
+    assert.deepEqual((await read(current,'paper')).answers,answers);
+    assert.equal(await current.locator('.paper .answer-radio:checked').count(),66);
+    await setTime(current,100000);
+    await current.locator('[data-grade]').first().evaluate(b=>b.click());
+    const end=await read(current,'timer');
+    assert.deepEqual([end.frozen,end.running,end.elapsed,end.realElapsed],[true,true,20000,60000]);
+    assert.match(await current.locator('#score-real-time').textContent(),/^0:01:00 /);
+    assert.deepEqual(errors.flat(),[]);
+    console.log('PASS hidden main tab closing during listening preserves all answers and both written clocks');
+  }finally{await context.close();}
 }
 async function checkTimerPreferences(browser){
   const preferenceKey=prefix+'preferences',saved={remember:true,values:{timerControls:false,allowUnclick:false,spacingVersion:2}};
@@ -1559,6 +1614,32 @@ async function assertCopyExceedsQuota(page,source,target){
     catch(error){return error.name;}
   },{source,target});
   assert.equal(result,'QuotaExceededError','Fixture must exceed real browser quota when copying the record');
+}
+async function checkBlockedSwitch(browser){
+  const page=await browser.newPage(),errors=await route(page);
+  const start=Date.UTC(2026,11,19),unit='N1_12_2023',url=origin+'/papers/'+unit+'.html';
+  try{
+    await page.clock.setFixedTime(new Date(start));
+    await page.goto(url);await settle(page);
+    await page.clock.setFixedTime(new Date(start+30000));
+    await fillStorage(page,0);
+    await page.locator('.paper-nav .listening-link').click();
+    assert.equal(page.url(),url);
+    assert.match(await page.locator('#toast').textContent(),/save the timer/);
+    assert.equal(await page.locator('#timer-banner').getAttribute('data-paused'),'false');
+    await page.clock.setFixedTime(new Date(start+65000));
+    await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+    const before=await page.locator('#timer-display').textContent();
+    await page.reload();await settle(page);
+    assert.equal(await page.locator('#timer-display').textContent(),before);
+    await page.evaluate(()=>localStorage.removeItem('quota-test-filler'));
+    await page.locator('.paper-nav .listening-link').click();
+    await page.waitForURL('**/listening/'+unit+'.html');
+    const saved=await page.evaluate(k=>JSON.parse(localStorage[k]),prefix+'timer3:'+unit);
+    assert.deepEqual([saved.elapsed,saved.realElapsed,saved.running],[65000,65000,false]);
+    assert.deepEqual(errors,[]);
+    console.log('PASS full storage blocks listening without a false pause or a time jump on reload');
+  }finally{await page.close();}
 }
 async function checkNearQuotaSave(browser){
   const unit='N1_1999',rows=questions(unit).slice(0,81);
@@ -2739,6 +2820,11 @@ async function checkLlmExport(browser){
   const browser=await browsers[engine].launch({headless:true,...(process.env.ASTRA_BROWSER?{executablePath:process.env.ASTRA_BROWSER}:{})});let checks=0;
   try{
     if(process.argv.includes('--upgrade'))return await checkLocalUpgrade(browser);
+    if(process.argv.includes('--upgrade-main')){
+      await checkMixedReview(browser);
+      await checkBlockedSwitch(browser);
+      return await checkLocalUpgrade(browser,writtenMain);
+    }
     if(process.argv.includes('--banner')){
       for(const rubi of ['show','hide']){
         await checkBanner(browser,rubi);console.log('PASS responsive banner '+rubi);
@@ -2756,6 +2842,7 @@ async function checkLlmExport(browser){
       return await require('./test_reader_components.cjs').checkSettling(browser,{origin,route,passageLayout,setRubi,settle});
     }
     if(process.argv.includes('--quota')){
+      await checkBlockedSwitch(browser);
       await checkNearQuotaTimer(browser);await checkNearQuotaTimer(browser,54000,16);
       await checkNearQuotaTimer(browser,0,16,2);return await checkNearQuotaTimer(browser,0,0,2,true);
     }

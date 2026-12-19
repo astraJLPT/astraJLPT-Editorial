@@ -29,6 +29,10 @@ globalThis.AstraPractice = (() => {
       this.state={version:2,limit,elapsed,realElapsed,startedAt:now,direction:direction(mode),frozen,
         running:!saved||saved.running===true||stoppedAtDeadline,
         notified:saved?.notified===true,revision:finite(saved?.revision)};
+      if(saved?.listeningAway===true&&saved.frozen&&!this.state.running){
+        if(frozen)this.state.listeningAway=true;
+        else this.state.running=true;
+      }
     }
     legacyRecord(offset=0,version=1){
       const record={...this.state,version};
@@ -66,7 +70,21 @@ globalThis.AstraPractice = (() => {
       const s=this.state;
       return s.direction==='up'?Math.floor(s.elapsed/1000):Math.max(0,Math.ceil((s.limit-s.elapsed)/1000));
     }
-    setFrozen(frozen,now){this.tick(now);this.state.frozen=frozen;}
+    // A trip is a durable pause. Only a running, completed review resumes
+    // automatically, since its frozen clock has no manual resume control.
+    leaveForListening(now){
+      this.tick(now);
+      if(this.state.frozen&&this.state.running)this.state.listeningAway=true;
+      this.state.running=false;
+    }
+    returnFromListening(now){
+      if(!this.state.listeningAway)return false;
+      this.tick(now);
+      delete this.state.listeningAway;
+      this.state.running=true;
+      return true;
+    }
+    setFrozen(frozen,now){this.returnFromListening(now);this.tick(now);this.state.frozen=frozen;}
     pause(now){if(!this.state.frozen){this.tick(now);this.state.running=false;}}
     resume(now){if(!this.state.frozen){this.tick(now);this.state.running=true;}}
     reset(now){const s=this.state;s.elapsed=0;s.realElapsed=0;s.startedAt=now;s.notified=false;}
@@ -94,6 +112,24 @@ globalThis.AstraPractice = (() => {
     if(option(saved.firstSelected))next.firstSelected=saved.firstSelected;
     if(saved.firstUnknown===true)next.firstUnknown=true;
     return next;
+  }
+  // Keep the string map usable by older tabs. Their writes can change an
+  // answer without updating its history, so bind metadata to the saved choice.
+  function listeningAnswers(questions,saved){
+    const result={},history=saved.history?.version===1?saved.history.fields:null;
+    for(const {id,key,count} of questions){
+      const value=saved.answers?.[id];
+      if(typeof value!=='string'||!(/^[1-4]$/).test(value)||Number(value)>count)continue;
+      const selected=Number(value),prior=history?.[id];
+      const record=result[id]={selected};
+      if(!key)continue;
+      if(prior?.selected!==selected||prior.firstUnknown)record.firstUnknown=true;
+      else if(option(prior.firstSelected)&&prior.firstSelected<=count){
+        record.firstSelected=prior.firstSelected;
+        record.firstCorrect=prior.firstSelected===key;
+      }else if(typeof prior.firstCorrect==='boolean')record.firstCorrect=prior.firstCorrect;
+    }
+    return result;
   }
   function restoreBoundAnswer(saved, binding, question) {
     if(!question||!option(saved?.selected))return null;
@@ -177,6 +213,32 @@ globalThis.AstraPractice = (() => {
     return {unit,title,export_scope:scope,option_numbering:'1-based',answer_basis:firstTry?'first_graded_choice':'grade_now_snapshot',
       correct_answers:correctAnswers,total_questions:totalQuestions,sections:exported};
   }
+  function exportListening(unit,title,sections,answers,firstTry,scope) {
+    const exported=[];
+    let correct=0,total=0;
+    for(const section of sections){
+      const groups=[];
+      for(const group of section.groups){
+        const questions=[];
+        for(const question of group.questions){
+          const record=answers[question.id];
+          if(!option(question.key)){
+            if(scope==='full')questions.push({...question,user_answer:record?.selected??null,result:'ungraded'});
+            continue;
+          }
+          total++;
+          const row=exportAnswer(question,record,firstTry,'first_choice_not_recorded');
+          if(row.result==='correct')correct++;
+          if(scope==='full'||row.result==='wrong')questions.push(row);
+        }
+        if(questions.length)groups.push({...group,questions});
+      }
+      if(groups.length)exported.push({...section,groups});
+    }
+    return {unit,title,component:'listening',export_scope:scope,option_numbering:'1-based',
+      answer_basis:firstTry?'first_graded_choice':'grade_now_snapshot',
+      correct_answers:correct,total_questions:total,sections:exported};
+  }
   function score(questions, answers, paper) {
     const old=paper.generation?.startsWith('historical');
     const combined=!old&&['N4','N5'].includes(paper.level);
@@ -227,5 +289,5 @@ globalThis.AstraPractice = (() => {
     }
     return Number(a.rank)-Number(b.rank);
   }
-  return {Timer,format,parse,answer,restoreAnswer,restoreBoundAnswer,recordFirstFeedback,progress,score,exportPaper,compare};
+  return {Timer,format,parse,answer,restoreAnswer,restoreBoundAnswer,listeningAnswers,recordFirstFeedback,progress,score,exportPaper,exportListening,compare};
 })();

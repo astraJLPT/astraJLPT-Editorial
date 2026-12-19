@@ -163,13 +163,15 @@ class PracticePages(unittest.TestCase):
             self.assertNotIn('id="timer-limit"',markup,page.name)
             self.assertNotIn('id="timer-display"',markup,page.name)
             self.assertIn('id="theme-editor-template"',markup,page.name)
-    def test_palettes_are_parsed_with_shared_previews_and_editor_stays_shared(self):
+    def test_native_theme_previews_and_shared_catalog_and_editor(self):
         pages=cards=0
         for page in (ROOT/'astraJLPT').rglob('*.html'):
             markup=page.read_text('utf8')
             if not PAGE_DATA.search(markup):continue
             pages+=1
             self.assertEqual(markup.count('id="theme-editor-template"'),1,page.name)
+            self.assertEqual(markup.count('<div class="theme-grid theme-catalog"></div>'),1,page.name)
+            self.assertEqual(markup.count('name="theme"'),3,page.name)
             self.assertNotIn('data-color-row=',markup,page.name)
             for label in re.findall(r'<label\b[^>]*class="[^"]*\btheme-card\b[^"]*"[^>]*>',markup):
                 self.assertNotIn('style=',label,page.name)
@@ -178,8 +180,8 @@ class PracticePages(unittest.TestCase):
         sources = {page.name for page in (ROOT/'astraJLPT/sources').glob('*.html')}
         self.assertEqual(sources, {'N1_2018.workbook.html', 'N2_2012.workbook.html', 'N2_2018.workbook.html',
                                    'N3_2018.workbook.html', 'N4_2018.workbook.html'})
-        self.assertEqual(pages, 1 + 9 + 2 * len(RELEASE_OWNERS) + len(sources))
-        self.assertEqual(cards,pages*(3+187))
+        self.assertEqual(pages, 1 + 9 + 2 * len(RELEASE_OWNERS) + len(sources) + 94)
+        self.assertEqual(cards,pages*3)
         themes=json.loads((ROOT/'astraJLPT/assets/theme-data.js').read_text('utf8').removeprefix('globalThis.AstraThemes = ').rstrip().removesuffix(';'))
         self.assertEqual(len(themes['monkeytype']),187)
         self.assertIn('data-color-row="neutral"',themes['editorMarkup'])

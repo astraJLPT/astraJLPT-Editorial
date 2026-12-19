@@ -8,9 +8,9 @@ pertama kalinya disini? nih coba lihat websitenya.
 
 ![Pilihan level dan pengaturan pembaca astraJLPT](additional-assets/readme/site-overview.webp)
 
-repo ini berisi bagian tertulis JLPT (tanpa listening) dalam HTML, PDF, dan JSON. Kamu bisa latihan di browser yang menyimpan jawabanmu, mengunduh PDF yang tertata rapi, atau kasih aja JSON ke LLM kamu buat ditanyain apa aja yang kamu mau.
+repo ini berisi bagian tertulis JLPT dalam HTML, PDF, dan JSON. Kamu bisa latihan di browser yang menyimpan jawabanmu, mengunduh PDF yang tertata rapi, atau kasih aja JSON ke LLM kamu buat ditanyain apa aja yang kamu mau.
 
-Untuk latihan Listening (聴解), lihat [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook).
+Pilih **Menyimak** di halaman N1–N3. Jika kamu membukanya dari soal tertulis, pengatur waktu yang sedang berjalan akan dijeda. Jawaban dan posisi pemutaran disimpan terpisah. Audio dari [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook) memerlukan koneksi internet.
 
 ## Aku mau mencetak PDF-nya
 

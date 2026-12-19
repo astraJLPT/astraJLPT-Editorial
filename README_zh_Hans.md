@@ -10,9 +10,9 @@
 
 ![astraJLPT 级别选择与阅读设置](additional-assets/readme/site-overview.webp)
 
-这个 repo 提供 HTML、PDF 和 JSON 格式的 JLPT 笔试部分（没有听力）。你可以在浏览器里做题，进度会保存；下载轻巧、排版好看的 PDF；或者把 JSON 丢给你的 LLM 智能体，想问什么、想拿来做什么都行。
+这个 repo 提供 HTML、PDF 和 JSON 格式的 JLPT 笔试部分。你可以在浏览器里做题，进度会保存；下载轻巧、排版好看的 PDF；或者把 JSON 丢给你的 LLM 智能体，想问什么、想拿来做什么都行。
 
-听力练习请看 [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook)。
+在 N1–N3 页面选择**听力**。从笔试页进入听力页时，正在运行的笔试计时器会暂停。听力答案和播放进度单独保存。音频来自 [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook)，需要联网播放。
 
 ## 我想打印 PDF
 

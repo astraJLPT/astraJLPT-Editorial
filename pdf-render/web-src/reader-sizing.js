@@ -60,5 +60,14 @@
     const responsive=baseWidth<A4-.01||Math.abs(baseMargins[1]-source[1])>.01||Math.abs(baseMargins[3]-source[3])>.01;
     return {width,baseWidth,zoom,margins:padding,baseMargins,responsive};
   }
-  globalThis.AstraReaderSizing=Object.freeze({A4,AUTO_MAX,GUTTER,autoText,layout,margins});
+  // Modern N1 through N3 papers use 29 mm side margins and an 11.3 pt body.
+  // Keep the two readers' detached Auto layouts independent.
+  function listening(preferences,available){
+    const {listenZoom:mode='auto',listenZoomWidth:zoomWidth,listenZoomMargins:zoomMargins,text}=preferences;
+    const side=29*96/25.4;
+    const page=layout({zoom:mode,zoomWidth,zoomMargins},available,[28,side,52,side]);
+    const scale=text==='auto'?autoText(available,11.3*96/72.27*.96221962):clamp(Number(text)/100||1,.25,5);
+    return {...page,scale,mode};
+  }
+  globalThis.AstraReaderSizing=Object.freeze({A4,AUTO_MAX,GUTTER,autoText,layout,margins,listening});
 })();

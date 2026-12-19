@@ -4,7 +4,8 @@ globalThis.AstraLlmExport = function(context) {
   const {$,$$,data,prefs,persist,syncPreferences,storage,answers,syncPaper,reportAnswers,toast}=context;
   const {t}=AstraLocale;
   const defaultPrompt=()=>t('export.defaultPrompt');
-  const paper=data.paper, title=()=>$('#score-title')?.textContent || '';
+  const paper=data.paper, provider=context.provider, reader=paper||provider;
+  const title=()=>provider?.title || $('#score-title')?.textContent || '';
   const source=paper && ($('#rubi-startup[data-src]') || $('#llm-data'));
   let sections,loading;
   async function readPayload() {
@@ -141,7 +142,7 @@ globalThis.AstraLlmExport = function(context) {
   save.addEventListener('click',()=>saveTemplate(field.value));
   function confirmWebsiteReset(event) {
     const fromPaper=event.currentTarget.id==='llm-reset-paper-website';
-    confirm(paper?'export.confirmWebsitePaper':'export.confirmWebsite','export.resetWebsite',()=>{
+    confirm(reader?'export.confirmWebsitePaper':'export.confirmWebsite','export.resetWebsite',()=>{
       if(saveTemplate(defaultPrompt(),fromPaper)){paperDraft=null;displayPrompt();}
     });
   }
@@ -170,8 +171,8 @@ globalThis.AstraLlmExport = function(context) {
       $('[name='+name+'][value='+value+']').checked=true;
     }
     $('#llm-settings').hidden=!prefs().llmEnabled;
-    if(!paper)return;
-    if(prefs().llmEnabled && !exportEnabled)loadSections();
+    if(!reader)return;
+    if(paper && prefs().llmEnabled && !exportEnabled)loadSections();
     exportEnabled=prefs().llmEnabled;
     const auto=prefs().autoGrade;
     const host=auto?bottom:reportButtons;
@@ -184,8 +185,8 @@ globalThis.AstraLlmExport = function(context) {
     if(disclosure.hidden)disclosure.open=false;
     displayPrompt();
   }
-  if(paper){
-    bottom=$('[data-practice=bottom]');
+  if(reader){
+    bottom=provider?.bottom || $('[data-practice=bottom]');
     bottom.insertAdjacentHTML('afterend',`<div class="llm-paper-editor">
       <label for="llm-paper-prompt">Prompt</label><textarea id="llm-paper-prompt" class="llm-prompt" rows="6" autocomplete="off" aria-describedby="llm-paper-help"></textarea>
       <p id="llm-paper-help" class="control-help">Edits last until you reload or leave this paper. To change the starting prompt for future visits, use Settings → LLM.</p>
@@ -195,10 +196,12 @@ globalThis.AstraLlmExport = function(context) {
     editor=bottom.nextElementSibling;
     paperField=$('#llm-paper-prompt');
     paperResetError=$('#llm-paper-reset-error');
-    $('#score-explanation').insertAdjacentHTML('afterend','<details id="llm-disclosure"><summary>Show Export to LLM prompt</summary></details>');
+    const dialog=provider?.dialog || $('#score-dialog');
+    const explanation=provider?.explanation || $('#score-explanation');
+    explanation.insertAdjacentHTML('afterend','<details id="llm-disclosure"><summary>Show Export to LLM prompt</summary></details>');
     disclosure=$('#llm-disclosure');
-    $('#score-dialog').addEventListener('close',()=>{disclosure.open=false;});
-    const close=$('#score-dialog [data-dialog-close]');
+    dialog.addEventListener('close',()=>{disclosure.open=false;});
+    const close=provider?.close || $('#score-dialog [data-dialog-close]');
     reportButtons=document.createElement('div');
     reportButtons.className='llm-report-buttons';
     close.before(reportButtons);reportButtons.append(close);
@@ -233,6 +236,11 @@ globalThis.AstraLlmExport = function(context) {
     // A slow export download can finish after the learner edits the prompt or answers.
     const {autoGrade:auto,llmScope:scope,llmPosition:position}=prefs();
     const prompt=expand(paperField.value);
+    if(provider){
+      const payload=provider.payload(auto,scope);
+      if(payload)return copyPayload(payload,prompt,position);
+      return;
+    }
     const records=auto?answers():reportAnswers();
     const snapshot=sections?records:Object.fromEntries(
       Object.entries(records).map(([id,record])=>[id,{...record}])
@@ -241,6 +249,9 @@ globalThis.AstraLlmExport = function(context) {
     if(!prefs().llmEnabled)return;
     if(!material){toast(t('export.loadError'),exportButton.closest('dialog'));return;}
     const payload=AstraPractice.exportPaper(paper.unit,title(),material,snapshot,auto,scope,t('export.firstTryNotRecorded'));
+    return copyPayload(payload,prompt,position);
+  }
+  async function copyPayload(payload,prompt,position){
     const json=JSON.stringify(payload,null,2);
     let text=json;
     if(prompt.trim()){
