@@ -68,9 +68,9 @@ function inventory() {
       assert.equal((main.match(/<ruby/g)||[]).length,readings-previous,unit+' readings outside printed tasks');
       assert.doesNotMatch(main,/<img [^>]*alt="[^"]*<|<details class="listen-self-check" open/);
       for (const [block] of main.matchAll(/<details class="listen-transcript">.*?<\/details>/gs)) {
-        assert.doesNotMatch(block,/<ruby|<rt|<rp/);
-        for (const [button] of block.matchAll(/<button type="button" data-cue="\d+" data-end="\d+" lang="ja" dir="ltr">[^<]*<\/button>/g))
-          transcript.update(button+'\n');
+        assert.doesNotMatch(block,/<ruby|<rt|<rp|<button/);
+        for (const [,cue] of block.matchAll(/<div role="button" tabindex="0" (data-cue="\d+" data-end="\d+" lang="ja" dir="ltr">[^<]*)<\/div>/g))
+          transcript.update(cue+'\n');
       }
       assert.doesNotMatch(page,/id="timer-banner"|class="section-nav"|id="score-dialog"/);
       assert.equal((page.match(/class="listen-nav"/g)||[]).length,1);
@@ -80,7 +80,8 @@ function inventory() {
       const source = page.match(/href="([^"]+)" id="listen-source"/)[1];
       const url = new URL(source);
       assert.equal(url.origin, 'https://media.githubusercontent.com');
-      assert.ok(url.pathname.endsWith('/exams/' + level + '/' + year + '-' + month + '/' + name + '.m4b'));
+      assert.match(url.pathname,/^\/media\/astraJLPT\/JLPT-Choukai-audiobook\/[0-9a-f]{40}\/exams\//);
+      assert.ok(url.pathname.endsWith('/exams/' + level + '/' + year + '-' + month + '/' + name + '.m4a'));
       assert.equal((page.match(/<audio\b/g)||[]).length, 1);
       assert.match(page, /<audio preload="none" id="listen-audio"><\/audio>/);
       assert.equal((page.match(/<h2 lang="ja" dir="ltr" id="listen-\d"/g)||[]).length, 5);
@@ -115,8 +116,8 @@ function inventory() {
     }
   }
   assert.deepEqual([units.size, matched, groups, cues, answers], [94,88,2861,40941,2924]);
-  assert.match(read('listening/N1_07_2021.html'), /data-cue="24100" data-end="24720"[^>]*>はい。<\/button>/);
-  assert.match(read('listening/N3_12_2023.html'), /data-cue="388855" data-end="391280"[^>]*>今からチケットをお配りします。<\/button>/);
+  assert.match(read('listening/N1_07_2021.html'), /data-cue="24100" data-end="24720"[^>]*>はい。<\/div>/);
+  assert.match(read('listening/N3_12_2023.html'), /data-cue="388855" data-end="391280"[^>]*>今からチケットをお配りします。<\/div>/);
   assert.equal(verified, 2923);
   assert.deepEqual([printed,options,annotated,notes,checks],[1206,4824,4287,7,1]);
   assert.deepEqual(diagrams,{
@@ -148,7 +149,7 @@ function inventory() {
   // includes the eleven reviewed choice corrections in listening-review.md.
   assert.equal(identity.digest('hex'),'7957608ff6b045657f8c88e13ab9fcb1718aa1bdfbaa9ca552872c2adc768455','IDs, keys, replay bounds and radios');
   assert.equal(base.digest('hex'),'8d83664c6ca3200b816de5f83bc59169af951baa3bc51aec14081b85af31bf0a','printed base text');
-  assert.equal(transcript.digest('hex'),'f50903db7217cb3bf11bfa133fd82d77ec4312a2cf4eb802e910dbc680000287','cue text and timestamps');
+  assert.equal(transcript.digest('hex'),'6c9eba6fdfb918cb4d63df6179e1d6036f5556e0256afdfe9075302de971d461','cue text and timestamps');
   console.log('PASS',readings,'readings in',annotated,'choices,',notes,'notes, one self-check and two diagrams');
   assert.equal(keys.N3_07_2026[0][0], '?');
   assert.match(read('listening/N3_12_2012.html'), /id="listen-1-1".*?data-answer="4".*?option-number">4<\/span><span class="option-text">イエ/s);
@@ -217,6 +218,77 @@ async function serve(context, requests) {
     return live && url.startsWith('https://media.githubusercontent.com/media/astraJLPT/JLPT-Choukai-audiobook/')
       ? route.continue() : route.abort();
   });
+}
+
+async function checkTranscriptLookup(browser) {
+  const page = await browser.newPage();
+  try {
+    await serve(page.context(),[]);
+    await page.goto(origin+'listening/N1_12_2025.html');
+    await page.locator('.listen-transcript summary').first().click();
+    const cue = page.getByRole('button',{name:'今日取材した寿司屋、いい記事になりそうだね。'});
+    await cue.scrollIntoViewIfNeeded();
+    const {left,right,y,start} = await cue.evaluate(async line => {
+      await document.fonts.ready;
+      const audio = document.querySelector('audio');
+      Object.defineProperties(audio,{src:{writable:true},readyState:{value:1},currentTime:{writable:true}});
+      window.plays = [];
+      audio.play = async () => window.plays.push(audio.currentTime);
+      const range = document.createRange(), offset = line.textContent.indexOf('寿司屋');
+      range.setStart(line.firstChild,offset);
+      range.setEnd(line.firstChild,offset+3);
+      const {left,right,top,height} = range.getBoundingClientRect();
+      return {left:left+2,right:right-2,y:top+height/2,start:Number(line.dataset.cue)/1000};
+    });
+    await cue.click();
+    await cue.press('Enter');
+    await cue.press('Space');
+    assert.deepEqual(await page.evaluate(()=>window.plays),[start,start,start]);
+    // A lookup or a drag across a word must leave playback alone.
+    await page.mouse.move(left,y);
+    await page.mouse.down();
+    await page.mouse.move(right,y,{steps:8});
+    await page.mouse.up();
+    assert.equal(await page.evaluate(()=>getSelection().toString()),'寿司屋');
+    await cue.click({modifiers:['Shift']});
+    assert.deepEqual(await page.evaluate(()=>window.plays),[start,start,start]);
+    console.log('PASS selectable transcript text and pointer/keyboard replay');
+  } finally { await page.close(); }
+}
+
+async function checkTranscriptSetting(browser) {
+  const context = await browser.newContext();
+  try {
+    await serve(context,[]);
+    const page = await context.newPage();
+    await page.goto(origin+'listening/N2_12_2023.html');
+    const options = page.locator('[data-settings=behavior] [name=listen-transcripts]+span:visible');
+    const summaries = page.locator('.listen-transcript summary:visible');
+    const total = await page.locator('.listen-item').count();
+    assert.equal(await summaries.count(),total);
+    await page.locator('#listen-1-3 label').first().click();
+    await page.locator('#listen-1-3 .listen-transcript summary').click();
+    await page.locator('#settings > summary').click();
+    assert.equal(await options.count(),2);
+    assert.ok(await page.locator('[name=listen-transcripts][value=show]').isChecked());
+    await page.locator('[name=listen-transcripts][value=hide]+span').click();
+    assert.equal(await summaries.count(),0);
+    assert.equal(await page.locator('.listen-transcript[open],#listen-hint:visible').count(),0);
+    assert.ok(await page.locator('#listen-1-3 .answer-radio').first().isChecked());
+    assert.ok(await page.locator('#listen-1-3 .listen-play').isVisible());
+
+    const other = await context.newPage();
+    await other.goto(origin+'listening/N3_07_2026.html');
+    assert.ok(await other.locator('[name=listen-transcripts][value=hide]').isChecked());
+    assert.equal(await other.locator('.listen-transcript:visible').count(),0);
+    assert.ok(await other.locator('.listen-self-check').isVisible());
+    await other.locator('#settings > summary').click();
+    await other.locator('[name=listen-transcripts][value=show]+span').click();
+    await page.locator('#listen-hint').waitFor({state:'visible'});
+    assert.equal(await summaries.count(),total);
+    assert.equal(await page.locator('.listen-transcript[open]').count(),0);
+    console.log('PASS transcript visibility, independent question controls and cross-paper preference');
+  } finally { await context.close(); }
 }
 
 async function checkAudioRecovery(browser) {
@@ -1324,6 +1396,9 @@ async function check(browser, name, width) {
       assert.equal(await current('.listen-choices').evaluate(n=>getComputedStyle(n).direction),'ltr');
       const language = JSON.parse(read('locale/' + code + '.json'));
       assert.equal(await current('.listen-transcript summary').textContent(),language['listen.transcript']);
+      assert.equal(await current('#listen-transcript-heading').textContent(),language['listen.transcript']);
+      for (const value of ['show','hide'])
+        assert.equal(await current('[name=listen-transcripts][value='+value+']+span').textContent(),language['settings.behavior.'+value]);
     }
   }
   if (unit === 'N2_12_2017') {
@@ -1417,6 +1492,8 @@ async function check(browser, name, width) {
   const engine = require('playwright')[process.env.ASTRA_ENGINE || 'chromium'];
   const browser = await engine.launch({executablePath:process.env.ASTRA_BROWSER, args:['--disk-cache-size=1']});
   try {
+    await checkTranscriptLookup(browser);
+    await checkTranscriptSetting(browser);
     await checkAudioRecovery(browser);
     if (process.argv.includes('--recovery')) return;
     await checkReaderParity(browser);

@@ -352,6 +352,7 @@ body[data-cross-wrong]:not([data-grades-hidden=true]) .listen-item:has([data-cor
   --question-mark-row: 100%;
 }
 .listen-paper summary { cursor: pointer; color: var(--muted); font: 13px/2.4 var(--font-ui,system-ui) }
+.listen-paper[data-hide-transcripts] :is(#listen-hint,.listen-transcript) { display: none }
 .listen-self-check div { padding: .4em 0 .4em .7em; border-left: 2px solid var(--edge) }
 /* Keep questions and their summaries together. Only the open transcript
    reaches both edges of the written passage column. */
@@ -376,15 +377,12 @@ body[data-cross-wrong]:not([data-grades-hidden=true]) .listen-item:has([data-cor
   border-left: 2px solid var(--edge);
 }
 .listen-paper [data-cue] {
-  display: block;
-  width: 100%;
-  font: inherit;
-  background: transparent;
+  cursor: pointer;
+  -webkit-user-select: text;
+  user-select: text;
   text-align: left;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
 }
+.listen-paper [data-cue]:focus-visible { outline: 2px solid var(--accent) }
 .listen-paper [data-cue]:is(:hover,[aria-current]) { color: var(--accent); background: var(--raised) }
 .listen-end { flex-wrap: wrap; margin-top: 12px }
 .listen-end { border-top: 1px solid var(--edge-soft); padding-top: 18px }

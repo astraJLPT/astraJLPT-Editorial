@@ -90,9 +90,11 @@ def choices(group, key, label, answers, readings, unit):
 
 
 def transcript(cues):
+    # Dictionary scanners skip native buttons or read their entire label.
+    # Keep the text directly scannable and handle keyboard replay in listening.js.
     lines = []
     for start, end, words in cues:
-        lines.append(f'<button type="button" data-cue="{start}" data-end="{end}" lang="ja" dir="ltr">{escape(words)}</button>')
+        lines.append(f'<div role="button" tabindex="0" data-cue="{start}" data-end="{end}" lang="ja" dir="ltr">{escape(words)}</div>')
     return ('<details class="listen-transcript"><summary>Transcript</summary>'
             '<div>' + ''.join(lines) + '</div></details>')
 

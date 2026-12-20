@@ -42,6 +42,24 @@ globalThis.AstraListening = function(context) {
   let changes = {}, edits = {}, clearing = false, unsaved = false, bookmarkTimer, attempt;
   const copy = name => t('listen.' + name);
 
+  const transcriptSetting = document.createElement('div');
+  transcriptSetting.className = 'setting-row';
+  transcriptSetting.innerHTML = `
+    <div><h3 id="listen-transcript-heading"></h3><p></p></div>
+    <div class="segmented" role="group" aria-labelledby="listen-transcript-heading">
+      <label><input type="radio" name="listen-transcripts" value="show"><span></span></label>
+      <label><input type="radio" name="listen-transcripts" value="hide"><span></span></label>
+    </div>`;
+  // The shared practice UI adds auto-spoil later in the same startup task.
+  queueMicrotask(() => $('[data-settings=behavior]').append(transcriptSetting));
+  const transcriptOptions = $$('input',transcriptSetting);
+  for (const input of transcriptOptions) input.addEventListener('change', () => {
+    if (input.value === 'hide') prefs().listenTranscripts = false;
+    else delete prefs().listenTranscripts;
+    sizePaper();
+    context.persist();
+  });
+
   // Merge edits with the last saved visit. A player tick must never replace another
   // tab's answers. Keep failed writes in memory, bounded by the current opt-in epoch.
   function record() {
@@ -336,14 +354,13 @@ globalThis.AstraListening = function(context) {
     audioMessage = state;
     message.textContent = state === 'loading' ? copy(state) : '';
     if (state === 'failed') {
-      // Keep the recording accessible even in embedded players that cannot
-      // decode blob URLs. The M4B contains an M4A audio track.
+      // Offer the original M4A even if the player cannot decode blob URLs.
       const link = source.cloneNode(false);
       link.removeAttribute('id');
       link.textContent = copy('source') + ' · ' + clock(position);
       if (localAudio) {
         link.href = localAudio;
-        link.download = source.pathname.split('/').pop().replace(/\.m4b$/,'.m4a');
+        link.download = source.pathname.split('/').pop();
       } else link.hash = 't=' + position;
       const close = document.createElement('button');
       close.type = 'button';
@@ -377,9 +394,8 @@ globalThis.AstraListening = function(context) {
   }
   async function playbackError(error) {
     if (!playRequest) return;
-    // GitHub serves the pinned M4B as application/octet-stream. Keep native
-    // range streaming whenever possible. Only retry a rejected media source,
-    // once, with an explicit MP4 type. Share the download across clip clicks.
+    // Prefer native M4A range streaming. Retry a rejected source once as
+    // a local audio/mp4 blob and share the download across clip clicks.
     if (localAudio || (audio.error?.code !== 4 && error.name !== 'NotSupportedError')) return failed();
     const controller = recovery = new AbortController();
     playRequest = null;
@@ -502,9 +518,25 @@ globalThis.AstraListening = function(context) {
     save({continuous: continuous.checked});
   });
   root.addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (button?.matches('.listen-play')) playItem(button.closest('article'));
-    if (button?.matches('[data-cue]')) play(start(button), end(button));
+    const button = event.target.closest('.listen-play');
+    if (button) return playItem(button.closest('article'));
+    const cue = event.target.closest('[data-cue]');
+    if (!cue || event.defaultPrevented) return;
+    // Leave modified clicks and drag selections to dictionary lookups.
+    if (event.detail) {
+      if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+      const selection = window.getSelection();
+      if (selection && !selection.isCollapsed && selection.containsNode(cue, true)) return;
+    }
+    play(start(cue), end(cue));
+  });
+  root.addEventListener('keydown', event => {
+    if (!event.target.matches('[data-cue]') || event.defaultPrevented) return;
+    if (event.key === ' ') event.preventDefault();
+    if (event.key === 'Enter' && !event.repeat) event.target.click();
+  });
+  root.addEventListener('keyup', event => {
+    if (event.key === ' ' && event.target.matches('[data-cue]') && !event.defaultPrevented) event.target.click();
   });
 
   // The page bookmark follows the reader, independently of the recording.
@@ -564,18 +596,24 @@ globalThis.AstraListening = function(context) {
     const available = context.availableWidth();
     const layout = AstraReaderSizing.listening(prefs(),available);
     context.reflectSizing(available,layout);
-    const key = [available,layout.width,layout.margins,layout.zoom,layout.scale,prefs().line,prefs().block,prefs().rubi].join('/');
+    const hideTranscripts = prefs().listenTranscripts === false;
+    const key = [available,layout.width,layout.margins,layout.zoom,layout.scale,prefs().line,prefs().block,prefs().rubi,hideTranscripts].join('/');
     if (sizingKey === key) return;
     // Follow the question (or the line in an open transcript) while changing
     // the reading surface. The player has its own entirely independent cursor.
     const active = sizingKey && document.getElementById(anchor());
     const edge = readingEdge();
-    const node = active && ($$('details[open] [data-cue]',active).findLast(n=>n.getBoundingClientRect().top<=edge) || active);
-    const top = node && node.getBoundingClientRect().top;
+    const cue = active && $$('details[open] [data-cue]',active).findLast(n=>n.getBoundingClientRect().top<=edge);
+    const node = cue && !hideTranscripts ? cue : active;
+    // If the line we're reading disappears, bring its question back into view.
+    const top = cue && hideTranscripts ? edge : node?.getBoundingClientRect().top;
     sizingKey = key;
     // Apply the shared preference between the two measurements so the same
     // question stays in view even when the rows above it shrink.
     document.body.dataset.rubi = prefs().rubi;
+    for (const input of transcriptOptions) input.checked = input.value === (hideTranscripts ? 'hide' : 'show');
+    paper.toggleAttribute('data-hide-transcripts',hideTranscripts);
+    if (hideTranscripts) for (const details of $$('.listen-transcript[open]',paper)) details.open = false;
     context.setSheetLayout(layout);
     paper.style.setProperty('--listen-scale',layout.scale);
     for (const key of ['line','block']) paper.style.setProperty('--'+key+'-adjust',prefs()[key]/100);
@@ -617,6 +655,9 @@ globalThis.AstraListening = function(context) {
   function refresh() {
     if (language !== AstraLocale.language) {
       language = AstraLocale.language;
+      setText($('h3',transcriptSetting),copy('transcript'));
+      setText($('p',transcriptSetting),copy('hint'));
+      for (const input of transcriptOptions) setText(input.nextElementSibling,t('settings.behavior.' + input.value));
       for (const [selector, key] of [
         ['#listen-hint','hint'], ['#listen-source','source'], ['#listen-book','book'],
         ['.listen-transcript summary','transcript'], ['.listen-self-check summary','tasks'],

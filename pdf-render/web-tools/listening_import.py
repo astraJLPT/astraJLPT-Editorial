@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.request import urlopen
 from zipfile import ZipFile
 
-REV = 'a9f40fd13b6c19327e83c3647c5aa238764465e3'
+REV = 'ac16ed405639c8ad13e31937de233a052ca01877'
 REPO = 'astraJLPT/JLPT-Choukai-audiobook'
 RAW = f'https://raw.githubusercontent.com/{REPO}/{REV}/'
 MEDIA = f'https://media.githubusercontent.com/media/{REPO}/'
@@ -440,7 +440,7 @@ def sessions(cache=None):
     def load(path):
         _, level, date, name = path.split('/')
         require(level in ('N1', 'N2', 'N3') and re.fullmatch(r'20\d\d-(07|12)', date)
-                and name == f'JLPT-{level}-{date}.m4b', f'Invalid track: {path}')
+                and name == f'JLPT-{level}-{date}.m4a', f'Invalid track: {path}')
         require(files[path] == MEDIA + 'main/' + path, f'Wrong media URL: {path}')
         for extension in ('epub', 'srt'):
             require(path[:-3] + extension in files, f'Missing {extension}: {path}')
@@ -449,4 +449,4 @@ def sessions(cache=None):
         except Exception as error:
             raise ValueError(f'{path}: {error}') from error
     with ThreadPoolExecutor(6) as pool:
-        return list(pool.map(load, sorted(p for p in files if p.endswith('.m4b'))))
+        return list(pool.map(load, sorted(p for p in files if p.endswith('.m4a'))))
