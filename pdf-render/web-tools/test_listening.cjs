@@ -599,6 +599,8 @@ async function checkExport(browser) {
   assert.equal(ungraded.total_questions,await page.locator('.listen-choices[data-answer]').count());
   assert.equal(missing.result,'ungraded');assert.equal('key' in missing,false);
   assert.deepEqual(ungraded.sections[0].groups[0].notes,['図がないため、採点の対象外です。']);
+  assert.deepEqual(ungraded.sections[3].groups[0].figures,
+    [{path:'assets/listening-figures/54ee45de6166cb2c.png',alt:'問題4　1番の図'}]);
   await click('#rubi-hide');
   assert.deepEqual(await copy(),ungraded);
   await click('#rubi-show');
@@ -942,6 +944,69 @@ async function checkReaderParity(browser) {
   assert.deepEqual(requests,[]);
   await Promise.all(readers.map(p=>p.close()));
   console.log('PASS N1–N3 paper edges, transcript columns, question alignment, typography and detached zoom');
+}
+
+async function checkFigureFrames(browser) {
+  const {host,settle} = require('./test_font_performance.cjs');
+  const server = await host(), page = await browser.newPage();
+  server.select('candidate');
+  // Source pixels that must remain visible. These include labels, arrows,
+  // borders and the relevant half of the two December 2020 double scans.
+  const artwork = {
+    'N2_12_2018/1-1':[51,21,930,156], 'N2_12_2021/1-5':[11,30,312,261],
+    'N3_07_2014/4-1':[95,50,803,596], 'N3_07_2014/4-2':[87,58,784,596],
+    'N3_07_2014/4-3':[91,52,790,592], 'N3_07_2014/4-4':[87,58,781,593],
+    'N3_07_2017/1-2':[84,29,404,348], 'N3_12_2021/1-6':[80,56,392,376],
+    'N3_12_2020/4-2':[255,6,458,163], 'N3_12_2020/4-4':[260,6,468,167],
+    'N3_07_2023/1-3':[8,6,298,236], 'N3_07_2023/1-4':[7,7,295,236],
+    'N3_07_2025/4-2':[8,7,535,417], 'N3_07_2025/4-4':[8,6,532,415],
+    'N3_07_2026/4-1':[55,52,899,747], 'N3_07_2026/4-2':[125,316,950,957],
+    'N3_07_2026/4-3':[13,64,865,575], 'N3_07_2026/4-4':[14,44,846,582]
+  };
+  const totals = {N1:0,N2:0,N3:0}, checked = new Set();
+  try {
+    for (const unit of Object.keys(keys)) {
+      const file = 'listening/'+unit+'.html';
+      if (!read(file).includes('assets/listening-figures/')) continue;
+      await page.goto(server.url+file);
+      await page.locator('.listen-item img').evaluateAll(images=>Promise.all(images.map(img=>{
+        img.loading='eager';
+        return img.decode();
+      })));
+      const figures = page.locator('.listen-item > img,.listen-item > figure');
+      totals[unit.slice(0,2)] += await figures.count();
+      for (const width of [1280,320]) {
+        await page.setViewportSize({width,height:844});
+        await settle(page);
+        const sizes = await figures.evaluateAll(nodes=>nodes.map(node=>{
+          const box=node.getBoundingClientRect(), item=node.parentElement, col=item.getBoundingClientRect();
+          const gap=node.nextElementSibling.getBoundingClientRect().top-box.bottom;
+          const crop=node.classList.contains('listen-crop'), img=crop?node.querySelector('img'):node;
+          const scan=img.getBoundingClientRect(), sx=scan.width/img.naturalWidth, sy=scan.height/img.naturalHeight;
+          return {id:item.id.slice(7),gap,height:box.height,alt:node.getAttribute('aria-label')||node.alt,
+            fits:box.width>0 && box.left>=col.left-1 && box.right<=col.right+1,
+            table:node.classList.contains('listen-diagram'),
+            clipped:crop && ['clip','hidden'].includes(getComputedStyle(node).overflow),
+            rect:crop && [(box.left-scan.left)/sx,(box.top-scan.top)/sy,
+              (box.right-scan.left)/sx,(box.bottom-scan.top)/sy]};
+        }));
+        for (const {id,gap,height,alt,fits,table,clipped,rect} of sizes) {
+          const key=unit+'/'+id, label=key+' at '+width;
+          assert.ok(alt && fits && height>0 && (table || height<500) && gap>=0 && gap<32,label);
+          if (rect) assert.ok(clipped,label);
+          if (!artwork[key]) continue;
+          assert.ok(rect,label+' missing frame');
+          const margins=artwork[key].map((edge,i)=>i<2?edge-rect[i]:rect[i]-edge);
+          assert.ok(margins.every(n=>n>0 && n<28),label+' artwork margins '+margins);
+          checked.add(key);
+        }
+      }
+    }
+    assert.equal(checked.size,Object.keys(artwork).length);
+    assert.deepEqual(totals,{N1:7,N2:13,N3:163});
+    assert.deepEqual(server.errors,[]);
+    console.log('PASS all 183 N1–N3 listening figures on desktop and mobile');
+  } finally { await page.close();server.server.close(); }
 }
 
 async function checkSizing(browser) {
@@ -1490,8 +1555,10 @@ async function check(browser, name, width) {
   inventory();
   if (process.argv.includes('--inventory')) return;
   const engine = require('playwright')[process.env.ASTRA_ENGINE || 'chromium'];
-  const browser = await engine.launch({executablePath:process.env.ASTRA_BROWSER, args:['--disk-cache-size=1']});
+  const args = engine.name() === 'chromium' ? ['--disk-cache-size=1'] : [];
+  const browser = await engine.launch({executablePath:process.env.ASTRA_BROWSER, args});
   try {
+    if (process.argv.includes('--figures')) return await checkFigureFrames(browser);
     await checkTranscriptLookup(browser);
     await checkTranscriptSetting(browser);
     await checkAudioRecovery(browser);
@@ -1504,6 +1571,7 @@ async function check(browser, name, width) {
     if (process.argv.includes('--rubi')) return;
     await checkPaperBorder(browser);
     await checkSizing(browser);
+    await checkFigureFrames(browser);
     if (process.argv.includes('--sizing')) return;
     await checkToolbar(browser);
     if (process.argv.includes('--toolbar')) return;

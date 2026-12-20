@@ -144,6 +144,24 @@ Plain exports retain the original image paths and descriptions.
   All six prices include 円（えん）. The July 2012 N3 compilation, PDF p. 9,
   confirms that the pizza costs 1,300円.
 
+### Listening illustrations
+
+The listening papers use 183 figures across 49 of the 94 sessions. The
+review covered the seven N1 figures, thirteen N2 figures and 163 N3 figures,
+including the two typeset tables above.
+
+At reference zoom, scans fit within 350 pixels of height. The single scenes
+in 問題4 also fit within 420 pixels of width. Wide rows of choices can use
+the full column. Paper zoom scales the illustrations with the text.
+
+The [builder](../web-tools/listening.py) trims solid white margins with a
+small gutter. For scans containing printed material outside the relevant
+picture, `FIGURE_FRAMES` records the visible edges in original pixels, keyed
+by the file digest. For example, N3 December 2020 問題4 2番 and 4番 each
+include the previous scene on the left. The right panels match the prompts
+about returning to the office and moving a machine. Exports keep the original
+scans and descriptions.
+
 ## Rebuild and test
 
 Run from the repository root. The builder reads the pinned map, EPUBs and
@@ -153,10 +171,12 @@ read those metadata files locally. Omit `--write` to check for stale output.
 ```sh
 python pdf-render/web-tools/listening.py --write
 node pdf-render/web-tools/test_listening.cjs --inventory
+node pdf-render/web-tools/test_listening.cjs --figures
 ```
 
 Run the test without `--inventory` for browser checks with Playwright and
 Chromium. Set `ASTRA_ENGINE=firefox` or `ASTRA_ENGINE=webkit` to change engines.
+Use `--figures` to check every figure at phone and desktop widths.
 The default tests simulate an unavailable recording and a rejected media type.
 Use `--recovery` for the media type, cancellation and clip boundary checks alone.
 
