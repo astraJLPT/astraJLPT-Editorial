@@ -8,7 +8,7 @@ import re
 from html import escape, unescape
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 from listening_catalog import STANDALONE, listening_link, sessions_by_id, unmatched_links
 from listening_import import REPO, REV, replay_cues, require, sessions
 
@@ -21,18 +21,75 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()[:16]
 
 
-# Visible rectangles in source pixels (left, top, width, height). Bind them to
-# the exact scans so a replacement image never inherits an old crop.
+# Non-white margins or extra printed material require a reviewed rectangle.
+# Use the scan digest and Pillow's (left, top, right, bottom) coordinates.
 FIGURE_FRAMES = {
-    # N3 July 2026, 問題4. The first two scans repeat the question number
-    # outside the illustration. Keep the complete picture borders and arrows.
-    '54ee45de6166cb2c': (46, 41, 866, 716),
-    'af4ca8d2acd8c358': (115, 302, 850, 667),
-    '46960693e3c85dc6': (5, 53, 871, 534),
-    'eafe4ff5031ddb53': (5, 33, 852, 559),
-    # N3 December 2021, 問題1 6番. Include all three kana labels.
-    'a4a18806b8672e2e': (65, 45, 338, 343),
+    # N3 July 2014 問題4 repeats the question number above each border.
+    '46992efaa39cf3b4': (85, 43, 813, 605),
+    '98160e74f2f289ab': (78, 51, 793, 605),
+    '7df626574dd29aeb': (81, 48, 798, 601),
+    '9232f93706b59924': (77, 53, 791, 601),
+    # N3 July 2017 問題1 2番 has gray margins around the four callouts.
+    '4b296df413dca82c': (71, 16, 417, 360),
+    # N3 December 2020 問題4 2番 and 4番 share scans with the previous
+    # question. The office return and the factory are the right panels.
+    '35c6882f3f2a1a68': (249, 0, 465, 169),
+    '90a469cb8182fed4': (254, 0, 475, 173),
+    # N3 July 2023 問題1 3–4番 include a repeated row of printed answers.
+    # 問題4 3番 includes a fragment of text above the frame.
+    '3a24e229ca3e6e70': (0, 0, 305, 243),
+    'efbcafc73e937c1f': (0, 0, 302, 243),
+    'f4b46a24deac3852': (0, 7, 369, 296),
+    # N3 July 2025 問題4 2番 and 4番 include page numbers and footers.
+    '7a2a553db407766a': (0, 0, 544, 424),
+    'e11c786db9a97f63': (0, 0, 541, 423),
+    # N3 July 2026 問題4. Keep the complete picture borders and arrows.
+    '54ee45de6166cb2c': (46, 41, 912, 757),
+    'af4ca8d2acd8c358': (115, 302, 965, 969),
+    '46960693e3c85dc6': (5, 53, 876, 587),
+    'eafe4ff5031ddb53': (5, 33, 857, 592),
 }
+
+
+def figure_frame(image, image_id):
+    """Trim only solid white outer margins unless this exact scan was reviewed."""
+    if image_id in FIGURE_FRAMES:
+        return FIGURE_FRAMES[image_id]
+    width, height = image.size
+    full = (0, 0, width, height)
+    bounds = ImageChops.invert(image.convert('RGB')).getbbox()
+    if not bounds:
+        return full
+    left, top, right, bottom = bounds
+    pad = max(8, round(min(width, height) / 40))
+    left, top = max(0, left - pad), max(0, top - pad)
+    right, bottom = min(width, right + pad), min(height, bottom + pad)
+    # Leave modest margins intact when the padded crop would save less than 7%.
+    if (right - left) * (bottom - top) > .93 * width * height:
+        return full
+    return left, top, right, bottom
+
+
+def illustration(path, data, alt, *, scene):
+    """Reserve the visible size before lazy loading and keep the source for exports."""
+    with Image.open(io.BytesIO(data)) as image:
+        image.load()
+        width, height = image.size
+        left, top, right, bottom = figure_frame(image, Path(path).stem)
+    require(0 <= left < right <= width and 0 <= top < bottom <= height, f'Invalid frame: {path}')
+    w, h = right - left, bottom - top
+    # Cap height at the paper's reference zoom. Single-scene questions also
+    # share a width limit. Wide rows of answer choices can use the full column.
+    scale = min(1, 350 / h, 420 / w if scene else 1)
+    display_width = round(w * scale)
+    img = f'<img src="../{path}" loading="lazy"'
+    if (w, h) == (width, height):
+        return (f'{img} width="{display_width}" height="{round(h * scale)}" '
+                f'lang="ja" dir="ltr" alt="{escape(alt)}">')
+    return (f'<figure class="listen-crop" data-src="../{path}" lang="ja" dir="ltr" '
+            f'aria-label="{escape(alt)}" style="width:{display_width}px;aspect-ratio:{w}/{h}">'
+            f'{img} width="{width}" height="{height}" alt="" style="width:{100*width/w:.5f}%;'
+            f'left:{-100*left/w:.5f}%;top:{-100*top/h:.5f}%"></figure>')
 
 
 def japanese_label(label):
@@ -193,8 +250,7 @@ def render(session, outputs, keys, settings, readings):
                     require(len(group['pictures']) == 1, 'Ambiguous figure replacement')
                     data = replacement.read_bytes()
                     filename = replacement.name
-                image_id = digest(data)
-                path = 'assets/listening-figures/' + image_id + Path(filename).suffix
+                path = 'assets/listening-figures/' + digest(data) + Path(filename).suffix
                 outputs[path] = data
                 # Typeset the two tables without printed readings so their kana
                 # follow the rubi setting. Exports keep the original figure.
@@ -205,20 +261,7 @@ def render(session, outputs, keys, settings, readings):
                     parts.append(f'<figure class="listen-diagram" data-src="../{path}" lang="ja" dir="ltr" '
                                  f'aria-label="{escape(alt)}">{body}</figure>')
                     continue
-                with Image.open(io.BytesIO(data)) as image:
-                    image.load()
-                    width, height = image.size
-                img = f'<img src="../{path}" loading="lazy" width="{width}" height="{height}"'
-                if image_id in FIGURE_FRAMES:
-                    x, y, w, h = FIGURE_FRAMES[image_id]
-                    require(0 <= x < x+w <= width and 0 <= y < y+h <= height, f'Invalid frame: {path}')
-                    # Reserve the cropped height before lazy loading. As with
-                    # typeset figures, exports still reference the original.
-                    parts.append(f'<figure class="listen-crop" data-src="../{path}" lang="ja" dir="ltr" '
-                                 f'aria-label="{escape(alt)}" style="width:{w}px;aspect-ratio:{w}/{h}">'
-                                 f'{img} alt="" style="width:{100*width/w:.5f}%;left:{-100*x/w:.5f}%;top:{-100*y/h:.5f}%"></figure>')
-                else:
-                    parts.append(f'{img} lang="ja" dir="ltr" alt="{escape(alt)}">')
+                parts.append(illustration(path, data, alt, scene=i == 4))
             for n, note in enumerate(group['notes'], 1):
                 value = printed(readings, unit, f'{key}-n{n}', note)
                 parts.append(f'<p lang="ja" dir="ltr">{value}</p>')

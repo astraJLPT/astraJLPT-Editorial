@@ -200,13 +200,9 @@ html[dir=rtl] .listen-paper { direction: rtl }
 .listen-item .inline-question-no::after { width: 155% }
 .listen-item[aria-current] h3 span { color: var(--accent) }
 .listen-paper .listen-play { font: 13px var(--font-ui,system-ui); background: transparent; white-space: nowrap }
-.listen-item img { display: block; max-width: 100%; height: auto; margin: 1em auto; background: white }
-.listen-crop {
-  position: relative;
-  overflow: clip;
-  max-width: min(100%, 420px);
-  margin: 1em auto;
-}
+.listen-item img { display: block; height: auto }
+.listen-item > img, .listen-crop { max-width: 100%; margin: 1em auto; background: white }
+.listen-crop { position: relative; overflow: clip }
 .listen-crop img { position: absolute; max-width: none; margin: 0 }
 .listen-diagram { margin: 1em auto; color: #111; background: white }
 .listen-diagram table { width: 100%; border-collapse: collapse; table-layout: fixed; white-space: nowrap; font: inherit }
