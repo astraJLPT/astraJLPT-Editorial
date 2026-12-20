@@ -154,6 +154,19 @@ def check_rubi_sources(files):
     return failures
 
 
+def check_listening_pdfs(files):
+    """Check both editions against sitting IDs, including the workbook aliases."""
+    from listening_catalog import PDF_FOLDERS, PDF_ONLY, sessions_by_id
+    failures = []
+    for folder in PDF_FOLDERS.values():
+        expected = {f'{unit}.pdf' for unit in sessions_by_id().keys() | PDF_ONLY}
+        present = {p.name for p in (SITE / folder).glob('*.pdf')}
+        recorded = {Path(name).name for name in files if name.startswith(f'astraJLPT/{folder}/')}
+        if expected != present or expected != recorded:
+            failures.append(f'Listening PDF roster differs in {folder}')
+    return failures
+
+
 class Links(HTMLParser):
     def __init__(self):super().__init__(convert_charrefs=True);self.targets=[];self.ids=set()
     def handle_starttag(self,tag,attrs):
@@ -171,6 +184,7 @@ def main():
     failures = ranking_failures + export_failures
     failures.extend(check_workbook_downloads(manifest['files']))
     failures.extend(check_principal_locations(manifest['files']))
+    failures.extend(check_listening_pdfs(manifest['files']))
     failures.extend(check_rubi_sources(manifest['files']))
     if (SITE/'papers-norubi').exists():failures.append('Retired papers-norubi HTML directory is present')
     for name,record in manifest['files'].items():
@@ -227,6 +241,7 @@ def main():
         'ai_ready_json': 'fail' if export_failures else 'pass',
         'packaged_files': len(manifest['files']),
         'paired_pdf_files': len(installed),
+        'listening_pdf_files': sum(1 for _ in (SITE/'assets').glob('listening-pdfs*/*.pdf')),
         'local_html_links': links,
         'website_bytes': size,
         'failures': failures[:30],

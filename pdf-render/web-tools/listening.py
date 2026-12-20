@@ -9,7 +9,7 @@ from html import escape, unescape
 from pathlib import Path
 
 from PIL import Image, ImageChops
-from listening_catalog import STANDALONE, listening_link, sessions_by_id, unmatched_links
+from listening_catalog import PDF_ONLY, STANDALONE, listening_link, pdf_link, sessions_by_id, unmatched_links
 from listening_import import REPO, REV, replay_cues, require, sessions
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -215,7 +215,8 @@ def render(session, outputs, keys, settings, readings):
     check = '<button type="button" class="listen-check grade-button js-only">Grade now</button>'
     nav = (f'<div class="paper-nav"><a href="../levels/{level}.html">← {level} papers</a>'
            f'<span><bdi>{level}</bdi> <span class="muted">/</span> '
-           f'<span id="listen-date">{calendar.month_name[int(month)]} {year}</span></span>{written_link(unit)}</div>')
+           f'<span id="listen-date">{calendar.month_name[int(month)]} {year}</span></span>'
+           f'{pdf_link(unit)}{written_link(unit)}</div>')
     parts = [f'<div id="listening" data-level="{level}"><div class="listen-bar"><div class="listen-toolbar">',
              '<a href="#page-top" class="return-top" id="listen-top" aria-label="Return to top" title="Return to top">↑<span class="return-top-label">top</span></a>',
              '<nav class="listen-nav" lang="ja" dir="ltr" aria-label="Listening sections">']
@@ -363,7 +364,7 @@ def build(cache):
     for level in ('N1', 'N2', 'N3'):
         catalog = f'levels/{level}.html'
         shell = (SITE / catalog).read_text('utf8')
-        for unit in pages:
+        for unit in sorted(pages.keys() | PDF_ONLY):
             if not unit.startswith(level) or unit in STANDALONE:
                 continue
             _, month, year = unit.split('_')
@@ -373,10 +374,11 @@ def build(cache):
             start = f'<a class="start-link" href="../{path}">Start paper →</a>'
             require(shell.count(start) == 1, f'Missing catalog card: {unit}')
             link = listening_link(unit, catalog=True)
-            shell = shell.replace(link, '').replace(start, start + link)
+            audio = f'<a class="start-link listening-link" href="../listening/{unit}.html">Listening →</a>'
+            shell = shell.replace(link, '').replace(audio, '').replace(start, start + link)
         links = unmatched_links(level)
         marker = '<section class="historical"'
-        shell = shell.replace(links, '')
+        shell = re.sub(r'<section class="historical listening-only">.*?</section>', '', shell, flags=re.S)
         require(shell.count(marker) == 1, 'Unexpected level page')
         outputs[catalog] = shell.replace(marker, links + marker).encode()
     return outputs

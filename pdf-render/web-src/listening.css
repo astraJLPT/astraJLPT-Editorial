@@ -308,7 +308,8 @@ body[data-rubi=hide] .listen-item ruby,
   justify-items: center;
   line-height: 1;
 }
-.listen-choices .option-text rt { align-self: end; margin-block-end: calc(1em / .48) }
+/* Leave room for fractional glyph rounding at non-integer paper zoom. */
+.listen-choices .option-text rt { align-self: end; margin-block-end: calc(1em / .48 + .5px) }
 .listen-choices .answer-radio:focus-visible + .option { outline: 2px solid var(--accent); outline-offset: 1px }
 .listen-choices .answer-radio:not([data-correct]):checked + .option {
   --state: var(--neutral);
