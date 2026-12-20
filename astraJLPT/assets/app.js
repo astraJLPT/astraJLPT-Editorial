@@ -1,4 +1,4 @@
-globalThis.AstraMessages = {"languages":{"en":{"name":"English"},"id":{"name":"Bahasa Indonesia","version":"bcc88c6ddc0d"},"vi":{"name":"Tiếng Việt","version":"ba3212182e45"},"zh-Hans":{"name":"简体中文","version":"7446a98d506a"},"zh-Hant":{"name":"繁體中文","version":"0bc75471c174"},"ar":{"name":"العربية","dir":"rtl","version":"6e1e60ce3e8e"}},"english":{"browser.developerEnabled":"Developer mode and older chapters enabled.\nSHIFT+CLICK the top-left astraJLPT logo or\nALT+SHIFT+D to toggle Developer mode.","browser.developerHidden":"Developer mode and older chapters hidden.","browser.forgetConfirm":"This will turn off saving and delete all saved data for this site on this browser, including your settings, answers, practice counts, timers, and reading positions. This action cannot be undone.","browser.forgetError":"Couldn’t confirm that all saved data was deleted. Check browser storage and try again.","browser.forgotten":"Saved data removed from this browser and turned off \"remember this browser\".","browser.progressError":"Current paper progress couldn't be saved. Free up some browser storage and try again.","browser.resetConfirm":"This will reset your settings for this site to their defaults on this browser. This action cannot be undone.","browser.saveOff":"Saving is off. This visit stays in memory and your progress will reset when you reload the page.","browser.saved":"Saved on this browser. Settings are shared across pages. Your answers and position are saved in each paper.","browser.storageUnavailable":"Browser storage is unavailable. You can still read and answer though.","browser.timerError":"Couldn’t save the timer. Check browser storage and try again.","caseReview.all":"All records","caseReview.alternative":"Alternative","caseReview.authority":"Decision authority","caseReview.batch":"Batch implementation approved","caseReview.before":"Before","caseReview.clear":"Clear filters","caseReview.comparison":"Comparison confidence","caseReview.confidence":"Reconstruction confidence","caseReview.context":"Current editorial context","caseReview.count":"{shown} of {total} records","caseReview.delegated_verification":"Delegated verification by Codex","caseReview.difference":"Principal differences","caseReview.editorial":"Editorial","caseReview.endorsed":"Existing choice endorsed","caseReview.find":"Find","caseReview.guide":"Open includes unresolved questions and provisional fixes. A practice decision can be settled even when the original wording is uncertain. Batch approval covers implementation only.","caseReview.high":"High","caseReview.history":"Decision history","caseReview.individual":"Individual decision","caseReview.kept_open":"Owner-reviewed, still open","caseReview.linked":"Linked cases","caseReview.low":"Low","caseReview.medium":"Medium","caseReview.open":"Open","caseReview.owner":"Owner review","caseReview.owner_approved":"Owner-approved","caseReview.owner_decided":"Owner-decided","caseReview.paper":"Open in paper →","caseReview.principal":"Principal","caseReview.proposed":"Proposed by Codex","caseReview.provisional_fix":"Provisional fix","caseReview.related":"Linked differences","caseReview.remaining":"Remaining uncertainty","caseReview.resolved":"Resolved for practice","caseReview.reviewed":"Reviewed in part","caseReview.status":"Status","caseReview.support":"Confidence","caseReview.total":"Cases","caseReview.undocumented":"Authority undocumented","caseReview.unknown":"Individual review undocumented","caseReview.unresolved":"Unresolved","catalog.allLevels":"← All levels","catalog.back":"← {level} papers","catalog.cases":"Cases & principal differences →","catalog.choose":"Choose your level.","catalog.chooseAnother":"Choose another level →","catalog.chooseLevel":"Choose {level}","catalog.collectionNote":"Written components only, check {readme} for Listening.","catalog.coverAlt":"{level} {sitting} PDF cover","catalog.empty":"No available written papers.","catalog.explore":"Explore {level} ↗","catalog.githubPrincipal":"Open GitHub principal source ↗","catalog.homeTitle":"Choose your level · astraJLPT","catalog.kanjiHint":"Authored kanji occurrences covered by original or restored ruby / all authored kanji occurrences × 100 (report coverage definition). Image text and generated examples are excluded.","catalog.newest":"Newest first","catalog.newestNote":"Ordered from newest to oldest.","catalog.noPapers":"No available written papers","catalog.official":"Official Download ↗","catalog.officialMirrorHint":"The JLPT website is PWNED lol, when they're back up this will hyperlink them","catalog.oldLevel":"Old {level}","catalog.oldNote":"The old 級-level system, different from the modern N-levels.","catalog.oldScope":"{years} historical collection","catalog.older":"The older chapters","catalog.olderDescription":"Written papers from the old test, with separate 1級, 2級, 3級 and 4級 collections. These levels are distinct from modern N1–N5.","catalog.oldest":"Oldest first","catalog.oldestNote":"Ordered from oldest to newest.","catalog.paperCount":"{count} written papers","catalog.partPdf":"{section} PDF ↗","catalog.partial":"Partial paper","catalog.principal":"Open principal source ↗","catalog.principalPdfs":"Principal source PDFs","catalog.principalSection":"Principal source","catalog.readme":"GitHub README","catalog.recommended":"Recommended first","catalog.recommendedNote":"Ordered with higher quality papers presented first.","catalog.restored":"restored rubi: {count}","catalog.restoredHint":"Added ruby groups in the selected release","catalog.rubiHint":"Original source/editorial ruby groups","catalog.sample":"Official sample","catalog.scope":"{years} collection","catalog.sort":"Sort by:","catalog.sourceTitle":"Principal sources · {paper} · astraJLPT","catalog.start":"Start paper →","catalog.tabTitle":"{level} papers · astraJLPT","catalog.unassessed":"Unassessed","catalog.uncertainty":"Uncertainty index: {value}","catalog.workbookParts":"This workbook has separate written-section PDFs.","catalog.written":"WRITTEN COLLECTION","coverage.grammarReading":"Grammar/Reading","coverage.grammarReadingLower":"grammar/reading","coverage.missingBySection":"{section} ({count} missing) — {questions}.","coverage.missingOne":"WARNING: {count} {section} question missing ({questions}).","coverage.missingOther":"WARNING: {count} {section} questions missing ({questions}).","coverage.missingTotal":"WARNING: {count} questions missing.","coverage.noReading":"No playable cloze or reading-comprehension questions.","coverage.number":"Q{number}","coverage.officialOmission":"WARNING: Official Download does not have {references}.","coverage.partialSummary":"{count} of {total} questions available · {domains}","coverage.questions":"Q{numbers}","coverage.range":"Q{first}–{last}","coverage.sectionQuestions":"{section} {questions}","coverage.showMissing":"Show missing question numbers","coverage.summary":"{count} questions · {domains}","coverage.vocabulary":"Vocabulary","coverage.vocabularyLower":"vocabulary","export.action":"Export to LLM","export.afterPreview":"{ … } → Prompt","export.beforePreview":"Prompt → { … }","export.beginning":"beginning","export.confirmPaper":"Replace this paper’s prompt with the one saved in Settings? Your saved prompt stays the same.","export.confirmWebsite":"Reset the prompt for all papers with the default prompt supplied by this website? This will replace your prompt in settings. This action cannot be undone.","export.confirmWebsitePaper":"Reset the prompt for all papers with the default prompt supplied by this website? This will replace your prompt in settings and in this paper. This action cannot be undone.","export.copied":"Copied to clipboard","export.copyArea":"Export text","export.copyHelp":"Clipboard access is unavailable. Copy the selected text.","export.copyTitle":"Copy your export","export.defaultPrompt":"I’ve finished {unit_name}. For each question marked wrong, give the question number, my choice, and the correct answer. In one or two sentences, point to the Japanese word, grammar pattern, or passage detail that explains why the correct answer fits and what rules out my choice.","export.discard":"close without saving","export.end":"end","export.firstTryNotRecorded":"The original first-try choice was not recorded.","export.full":"full","export.globalHelp":"Save a starting prompt for all papers. {unit_name} inserts the paper title. Leave the prompt blank to copy JSON only.","export.loadError":"Could not load this paper’s export text. Try Export to LLM again.","export.paperHelp":"Edits last until you reload or leave this paper. To change the starting prompt for future visits, use Settings → LLM.","export.paperPrompt":"Prompt","export.position":"insert location","export.positionHelp":"Choose where the prompt appears in the copied text.","export.prompt":"prompt","export.resetError":"Could not reset the website prompt. Check browser storage and try again.","export.resetFromSettings":"restore settings prompt","export.resetWebsite":"reset website prompt","export.save":"save settings prompt","export.saveError":"Could not save this prompt. Check browser storage and try again.","export.scope":"export behavior","export.scopeHelp":"use wrong only to save your tokens. full includes correct and unanswered questions.","export.showHelp":"Show an “Export to LLM” button at the bottom of the paper, or in the \"Grade now\" screen if you use exam mode.","export.showPrompt":"Show Export to LLM prompt","export.tab":"LLM","export.unanswered":"unanswered","export.unsaved":"Your prompt has unsaved changes. Close without saving them?","export.wrong":"wrong only","grade.answers":"Answers","grade.close":"Close","grade.gradeNow":"Grade now","grade.method":"Method","grade.paperTitle":"{level} {sitting}","grade.pauseTimer":"Pause timer","grade.resetTimer":"Reset timer","grade.score":"Score","grade.section":"Section","grade.tableCaption":"Scores for the available written sections","grade.timeUp":"Time’s up","grade.timeUpBody":"Your countdown has finished. You can keep answering or adjust the timer.","language.label":"Language","language.loadError":"Could not load this translation. Try again.","language.loading":"Loading translation…","language.useCurrent":"Use {language}","paper.calendarSitting":"{month} {year}","paper.displayTitle":"{level} · {sitting}","paper.grammar":"Grammar","paper.monthDecember":"December","paper.monthJuly":"July","paper.officialSample":"{year} official sample","paper.practiceSet":"Exam {years} · Workbook","paper.publicationSitting":"{year} · {publication}","paper.reading":"Reading","paper.workbook":"Official Practice Workbook Vol. {volume}","paper.workbookFirst":"Official Practice Workbook","paperNote.N3_07_2026":"Partial practice: six vocabulary and fourteen grammar questions, plus one recovered worked example. No recovered reading passages. Original numbering gaps and uncertainty retained.","paperNote.N3_12_2026":"Partial practice. Five vocabulary prompts reconstructed from Chinese explanations and five grammar items from worked rows. No reading passages or worked example recovered. Numbering gaps preserved.","paperNote.N3_2000":"You can answer 100 questions, including all 50 in the reading/grammar section. Vocabulary questions 21, 22, 23, 25 and 31 are missing.","paperNote.N3_2002":"Partial practice paper: 98 available scored questions. Original vocabulary questions 22, 24, 26, 28, 30, 33, 35 are omitted because their original answer distinctions are unrecovered. Original numbering and all recovered contexts are retained. Separately, 6 original worked examples are missing; they are not scored-question omissions. Original covers are unavailable.","paperNote.N3_2006":"Partial practice paper: 102 available questions (52 vocabulary, 50 reading/grammar) of 105 expected. Vocabulary original 21, 26, 27 omitted because the correct kanji form repeats identically and original choice distinctions are unrecovered. No renumbering. Reading 48–50 are provisionally recovered secondary text.","paperNote.N4_12_2009":"Partial practice: 30 vocabulary and 47 reading/grammar questions, with three surviving worked examples. Vocabulary questions 11–15, 33–35 and 39–40 are missing. Two opening instructions are provisional; the original opening examples are unrecovered. Original numbering is retained.","paperNote.N4_2000":"Partial practice paper: 86 available scored questions. Original vocabulary question 21 is omitted because its original answer distinctions are unrecovered. Original numbering and all recovered contexts are retained. All five recovered worked examples are retained. Original covers are unavailable.","paperNote.N4_2002":"Partial practice paper: 83 available scored questions. Original vocabulary questions 19, 22, 23, 24 are omitted because their original answer distinctions are unrecovered. Original numbering and all recovered contexts are retained. Separately, 5 original worked examples are missing; they are not scored-question omissions. Original covers are unavailable.","paperNote.N4_2006":"Partial practice paper: 86 usable questions (39 vocabulary, 47 reading/grammar) of 87 expected. Original vocabulary 24 omitted because choices 3 and 4 both read 来年; no original choice distinctions/order recovered. All retained question numbers are unchanged.","practice.adjusted":"Adjusted practice estimate","practice.allow":"allow","practice.allowPreview":"click again to unclick","practice.autoSpoil":"auto-spoil","practice.autoSpoilHelp":"(Not recommended) shows the correct answer even when you choose the wrong answer. you shouldn't use this; just try again if you get a question wrong.","practice.cancel":"Cancel","practice.cancelLower":"cancel","practice.clear":"Clear","practice.clearAnswers":"Clear answers","practice.clearConfirm":"Clear this paper's answers and practice counts?","practice.clearImmediately":"clear or spoil immediately","practice.confirm":"are you sure?","practice.correct":"{count} correct","practice.countFrom":"from {time}","practice.countUp":"The timer is still counting up.","practice.countdown":"The timer is still running down.","practice.disable":"disable","practice.disablePreview":"don't allow unclick","practice.dont":"don't","practice.elapsed":"Elapsed time: {time}","practice.frozen":"Timer frozen","practice.frozenDescription":"You have attempted every question in the paper, your timer has been frozen.","practice.frozenExam":"Real time is still running until the moment you click Grade now.","practice.frozenLabel":"{timeDescription} (frozen)","practice.hideGrade":"Hide grade","practice.historical":"Historical scores use vocabulary /100 and reading + grammar /200.","practice.invalidLimit":"Enter hours:minutes:seconds with a time limit greater than zero.","practice.invalidTime":"Enter hours:minutes:seconds.","practice.limitRestored":"Exam time limit restored.","practice.limitUpdated":"Time limit updated.","practice.linear":"Simple linear","practice.linearHelp":"Simple linear: correct answers ÷ scored questions × the section maximum.","practice.notRecorded":"Not recorded","practice.overtime":"Time used is still being recorded in overtime.","practice.paperLimit":"paper limit","practice.partial":"This paper is partial. Only available questions are scored.","practice.pauseLabel":"pause timer","practice.paused":"The timer is paused.","practice.pausedLabel":"{timeDescription} (paused)","practice.realTime":"Real time: {time}","practice.realTimeHelp":"Real time: snapshots when you click Grade now.","practice.remaining":"Time remaining: {time}","practice.resetCountDown":"this will reset the timer back to the time limit for this paper. your elapsed time will reset to 0.","practice.resetCountUp":"this will reset your elapsed time to 0.","practice.resetImmediately":"immediately ↺ reset","practice.resetPreview":"reset","practice.resume":"resume","practice.resumeLabel":"resume timer","practice.showWarning":"display warning first","practice.skipWarning":"Don't show warning again","practice.spoil":"spoil","practice.spoilAll":"spoil all","practice.spoilAllHelp":"(Not recommended) crRAshiNg oUT? no problem! why solve the exam if you can get it to automatically fill in all the correct answers for you!","practice.spoilConfirm":"this will automatically fill all the correct answers for you!","practice.subtotal":"Subtotal: {subtotal}","practice.subtotalWithGrades":"Subtotal: {subtotal}  ( {grades} )","practice.tables":"Original point-allocation tables ↗","practice.timeUpdated":"Current time updated.","practice.timeUsed":"Time used: {time}","practice.timeUsedHelp":"Time used: stops when you attempted the last question.","practice.timerReset":"Timer reset.","practice.tryAgain":"⟶ try again","practice.unanswered":"{count} unanswered","practice.unavailable":"Unavailable","practice.unclick":"unclick answer","practice.unclickHelp":"Clear an answer to leave the question unanswered and reset its first try.","practice.verified":"Verified historical weights","practice.warnClear":"clear/spoil warning","practice.warnClearHelp":"Shows the \"are you sure?\" screen when you click Clear answers or spoil all.","practice.warnReset":"↺ reset warning","practice.warnResetHelp":"Shows the \"are you sure?\" screen when you click ↺ reset timer","practice.warnResetName":"reset warning","practice.warnUnansweredOne":"Warning: {count} unanswered question. {status}","practice.warnUnansweredOther":"Warning: {count} unanswered questions. {status}","practice.weightedHelp":"Weighted sections use the original question weights for the scored questions, normalized to the section maximum and rounded to the nearest whole number.","practice.wrong":"{count} wrong","practice.zero":"The countdown has reached zero.","reader.answerCleared":"Answer cleared.","reader.answered":"Answered {answered}/{total}","reader.colorOverride":"Custom colors override the selected text color source.","reader.correct":"Correct","reader.correctAnnouncement":"Correct.","reader.customColorOne":"{theme} · {count} custom setting","reader.customColorOther":"{theme} · {count} custom settings","reader.decisionDiagram":"Decision diagram","reader.developerMode":"Developer mode","reader.firstTry":"First try {correct}/{total}","reader.fit":"fit","reader.hideFurigana":"Hide furigana","reader.incorrect":"Incorrect; try again","reader.marked":"Answer selected. Options {first} and {second} are marked.","reader.noRubi":"no rubi","reader.originalColors":"{theme} · Original colors","reader.originalSpellingForWord":"Unaltered original spelling choice {option} for {word}","reader.pdf":"PDF ↗","reader.percentHint":"Enter a percentage; press Enter or leave the field to apply.","reader.printedKanjiGlyph":"printed kanji glyph, question {question}, choice {option}","reader.printedOrthographicGlyph":"{item} option {option} printed orthographic glyph","reader.printedSpelling":"Printed spelling choice {question}-{option}","reader.progressCorrect":"{score} correct","reader.progressDetail":"{progress} · {detail}","reader.progressHidden":"{score} grade hidden","reader.progressWord":"correct","reader.reload":"Reload paper","reader.reveal":"Incorrect. The correct answer is {answer}.","reader.review":"Review","reader.ruledVerticalLetter":"Ruled vertical letter","reader.screen":"screen","reader.screenLayout":"screen layout","reader.selected":"Answer selected.","reader.showFurigana":"Show furigana","reader.skip":"Skip to content","reader.sourceOrthographyGlyph":"source orthography glyph Q{question} option {option}","reader.starOrder":"STAR answer order","reader.starUnderReview":"Full STAR order under review.","reader.subjects":"Jump to subject","reader.tabTitle":"{level} · {sitting} · astraJLPT","reader.tabTitleNoRubi":"{level} · {sitting} · no rubi · astraJLPT","reader.table":"Table","reader.textPercent":"Text size percentage","reader.toggleDeveloper":"Toggle developer mode and older chapters","reader.top":"top","reader.topHint":"Return to top","reader.versionMismatch":"This paper and its answer data are from different versions. Reload before answering.","reader.verticalPassage":"Vertical passage","reader.verticalPassageWithDiagram":"Vertical passage with diagram","reader.workedExample":"Worked answer example","reader.wrongAnnouncement":"Incorrect. Try again.","reader.zoomPercent":"Paper zoom percentage","reader.zoomValue":"{percent}% of {layout}","reader.zoomValueAuto":"Auto, {percent}% of {layout}","reader.zoomValueFit":"{percent}% of {layout}, fit to screen width","redirect.continue":"Continue to the current unit","redirect.message":"This reader or review has moved.","redirect.title":"Moved · astraJLPT","settings.appearance.allPalettes":"all {count} Monkeytype palettes","settings.appearance.auto":"auto","settings.appearance.autoChoosesTheMoreReadablePalette":"Auto chooses the more readable palette color. Choose sub or text to set it yourself; answer colors adapt.","settings.appearance.findAPalette":"find a palette","settings.appearance.monkeytypeReadingTextColor":"Monkeytype reading text color","settings.appearance.readingTextColor":"reading text color","settings.appearance.searchThemes":"search themes","settings.appearance.sub":"sub","settings.appearance.text":"text","settings.appearance.theme":"theme","settings.appearance.threeRandomPicks":"three random picks","settings.behavior.answerMode":"answer mode","settings.behavior.autoGrade":"auto-grade","settings.behavior.autoGradeImmediatelyShowsWhetherYour":"auto-grade immediately shows whether your answer is correct or wrong. exam mode hides them and you can check your answers with “Grade now”.","settings.behavior.examMode":"exam mode","settings.behavior.hide":"hide","settings.behavior.keepTheOrderHidden":"keep the order hidden","settings.behavior.show":"show","settings.behavior.showTheFullOrderWhenYou":"Show the full order when you choose the correct answer or auto-spoil reveals it.","settings.behavior.starBehavior":"STAR behavior","settings.browser.dangerZoneRememberThisBrowser":"(danger zone) remember this browser","settings.browser.developerMode":"developer mode","settings.browser.forgetAllSavedData":"forget all saved data","settings.browser.hideDeveloperTools":"hide developer tools","settings.browser.resetSettings":"reset settings","settings.browser.saveSettingsAnswersTimersAndPosition":"save settings, answers, timers and position","settings.browser.savingIsOnByDefaultNo":"Saving is on by default. No account required.","settings.marking.answerMarking":"answer marking","settings.marking.bold":"bold","settings.marking.cell":"cell","settings.marking.circle":"circle","settings.marking.circleCorrectQuestions":"circle correct questions","settings.marking.cross":"cross","settings.marking.crossWrongQuestions":"cross wrong questions","settings.marking.fill":"fill","settings.marking.flame":"flame","settings.marking.greatFlame":"great flame","settings.marking.hide":"hide","settings.marking.hollowCell":"hollow cell","settings.marking.hollowRoundedCell":"hollow rounded cell","settings.marking.margin":"margin","settings.marking.neon":"neon","settings.marking.number":"number","settings.marking.putACircleOnTheQuestion":"Put a circle on the question number boxes for questions with a correct answer.","settings.marking.putACrossOnTheQuestion":"Put a cross on the question number boxes for questions with a wrong answer.","settings.marking.roundedCell":"rounded cell","settings.marking.roundedFill":"rounded fill","settings.panel.behavior":"behavior","settings.panel.browser":"browser","settings.panel.closeSettings":"Close settings","settings.panel.marking":"marking","settings.panel.openSettings":"Open settings","settings.panel.panelHeading":"settings","settings.panel.paper":"paper","settings.panel.settings":"Settings","settings.panel.settingsCategories":"Settings categories","settings.panel.theme":"theme","settings.panel.timer":"timer","settings.reading.100MatchesThePdfSpacingAdjusting":"100% matches the PDF spacing. Adjusting either slider creates custom spacing.","settings.reading.100UsesThePdfSType":"100% uses the PDF’s type size. Auto uses larger text on narrow screens and returns to 100% as space allows. Changing text size reflows words, independently of paper zoom.","settings.reading.adjustLineSpacingAndGapsBetween":"Adjust line spacing and gaps between blocks.","settings.reading.auto":"auto","settings.reading.autoAdaptsToYourScreenEnlarging":"Auto adapts to your screen, enlarging up to 140%. Adjusting its slider uses spare side margins before scrolling becomes necessary. Choose 100% for the PDF’s fixed A4 size, or fit width to fit A4 to your screen.","settings.reading.autoValue":"Auto","settings.reading.blockGaps":"block gaps","settings.reading.compact":"compact","settings.reading.displayFurigana":"display furigana","settings.reading.fineSpacingAdjustments":"fine spacing adjustments","settings.reading.fitWidth":"fit width","settings.reading.fitWidthValue":"Fit width","settings.reading.hide":"hide","settings.reading.lineSpacing":"line spacing","settings.reading.originalPdf":"original PDF","settings.reading.paperBorder":"paper border","settings.reading.paperZoom":"paper zoom","settings.reading.setFuriganaWithTheArrowKeys":"Set furigana with the arrow keys","settings.reading.show":"show","settings.reading.showAnOutlineAroundThePaper":"Show an outline around the paper.","settings.reading.showPaperBorder":"show paper border","settings.reading.spacing":"spacing","settings.reading.spacingPreview":"{line}% line · {gap}% gap","settings.reading.standard":"standard","settings.reading.textSize":"text size","settings.timer.adjustTimer":"adjust timer","settings.timer.applyLimit":"apply limit","settings.timer.applyTime":"apply time","settings.timer.bannerControls":"banner controls","settings.timer.countDown":"count down","settings.timer.countDownFromTheTimeLimit":"Count down from the time limit or count up from zero. Switching preserves your elapsed time.","settings.timer.countUp":"count up","settings.timer.currentTime":"current time","settings.timer.disabled":"disabled","settings.timer.enabled":"enabled","settings.timer.enterHoursMinutesSeconds":"Enter hours:minutes:seconds.","settings.timer.hide":"hide","settings.timer.pause":"pause","settings.timer.resetTimer":"reset timer","settings.timer.setAShorterChallengeOrAdjust":"Set a shorter challenge or adjust your current time.","settings.timer.show":"show","settings.timer.showPauseResumeAndResetBeside":"Show pause/resume and reset beside the timer.","settings.timer.showThePaperTimerTimeUsed":"Show the paper timer. Time used is recorded even when the timer is hidden.","settings.timer.timeLimit":"time limit","settings.timer.timer":"timer","settings.timer.timerBehavior":"timer behavior","settings.timer.useExamLimit":"use exam limit","theme.appliesToCorrectWrongAndGradeless":"Applies to correct, wrong and gradeless answers.","theme.background":"background","theme.buttonsControls":"buttons & controls","theme.cellFill":"cell fill","theme.chooseASwatchOrEnterHex":"Choose a swatch or enter hex. Transparent borders accept #RRGGBBAA. Reset restores the theme color.","theme.colors":"colors","theme.correct":"correct","theme.correctTextNumbers":"correct text & numbers","theme.customize":"Customize theme colors","theme.fillOpacity":"fill opacity","theme.fillStyle":"fill style","theme.gradelessAnswer":"gradeless answer","theme.hex":"{color} hex","theme.interfaceAccent":"interface accent","theme.moreColors":"more colors","theme.opacity":"opacity","theme.opacityName":"{color} opacity","theme.paperOutline":"paper outline","theme.readingText":"reading text","theme.reset":"reset","theme.resetColor":"Reset {color}","theme.resetOpacity":"Reset {color} opacity","theme.resetThis":"Reset this theme","theme.secondaryText":"secondary text","theme.softDividers":"soft dividers","theme.strongBorders":"strong borders","theme.swatch":"{color} swatch","theme.wordmarkJlpt":"wordmark · JLPT","theme.wrong":"wrong"},"optional":{"reader.firstTryShort":"reader.firstTry"}};
+globalThis.AstraMessages = {"languages":{"en":{"name":"English"},"id":{"name":"Bahasa Indonesia","version":"cb82429b3dd4"},"vi":{"name":"Tiếng Việt","version":"9b8d973fe328"},"zh-Hans":{"name":"简体中文","version":"65701b136f09"},"zh-Hant":{"name":"繁體中文","version":"15d119a1bf51"},"ar":{"name":"العربية","dir":"rtl","version":"28f1509fbcb0"}},"english":{"browser.developerEnabled":"Developer mode and older chapters enabled.\nSHIFT+CLICK the top-left astraJLPT logo or\nALT+SHIFT+D to toggle Developer mode.","browser.developerHidden":"Developer mode and older chapters hidden.","browser.forgetConfirm":"This will turn off saving and delete all saved data for this site on this browser, including your settings, answers, practice counts, timers, and reading positions. This action cannot be undone.","browser.forgetError":"Couldn’t confirm that all saved data was deleted. Check browser storage and try again.","browser.forgotten":"Saved data removed from this browser and turned off \"remember this browser\".","browser.progressError":"Current paper progress couldn't be saved. Free up some browser storage and try again.","browser.resetConfirm":"This will reset your settings for this site to their defaults on this browser. This action cannot be undone.","browser.saveOff":"Saving is off. This visit stays in memory and your progress will reset when you reload the page.","browser.saved":"Saved on this browser. Settings are shared across pages. Your answers and position are saved in each paper.","browser.storageUnavailable":"Browser storage is unavailable. You can still read and answer though.","browser.timerError":"Couldn’t save the timer. Check browser storage and try again.","caseReview.all":"All records","caseReview.alternative":"Alternative","caseReview.authority":"Decision authority","caseReview.batch":"Batch implementation approved","caseReview.before":"Before","caseReview.clear":"Clear filters","caseReview.comparison":"Comparison confidence","caseReview.confidence":"Reconstruction confidence","caseReview.context":"Current editorial context","caseReview.count":"{shown} of {total} records","caseReview.delegated_verification":"Delegated verification by Codex","caseReview.difference":"Principal differences","caseReview.editorial":"Editorial","caseReview.endorsed":"Existing choice endorsed","caseReview.find":"Find","caseReview.guide":"Open includes unresolved questions and provisional fixes. A practice decision can be settled even when the original wording is uncertain. Batch approval covers implementation only.","caseReview.high":"High","caseReview.history":"Decision history","caseReview.individual":"Individual decision","caseReview.kept_open":"Owner-reviewed, still open","caseReview.linked":"Linked cases","caseReview.low":"Low","caseReview.medium":"Medium","caseReview.open":"Open","caseReview.owner":"Owner review","caseReview.owner_approved":"Owner-approved","caseReview.owner_decided":"Owner-decided","caseReview.paper":"Open in paper →","caseReview.principal":"Principal","caseReview.proposed":"Proposed by Codex","caseReview.provisional_fix":"Provisional fix","caseReview.related":"Linked differences","caseReview.remaining":"Remaining uncertainty","caseReview.resolved":"Resolved for practice","caseReview.reviewed":"Reviewed in part","caseReview.status":"Status","caseReview.support":"Confidence","caseReview.total":"Cases","caseReview.undocumented":"Authority undocumented","caseReview.unknown":"Individual review undocumented","caseReview.unresolved":"Unresolved","catalog.allLevels":"← All levels","catalog.back":"← {level} papers","catalog.cases":"Cases & principal differences →","catalog.choose":"Choose your level.","catalog.chooseAnother":"Choose another level →","catalog.chooseLevel":"Choose {level}","catalog.collectionNote":"Listening practice is available on selected N1–N3 papers. See the {readme} for details.","catalog.coverAlt":"{level} {sitting} PDF cover","catalog.empty":"No available written papers.","catalog.explore":"Explore {level} ↗","catalog.githubPrincipal":"Open GitHub principal source ↗","catalog.homeTitle":"Choose your level · astraJLPT","catalog.kanjiHint":"Authored kanji occurrences covered by original or restored ruby / all authored kanji occurrences × 100 (report coverage definition). Image text and generated examples are excluded.","catalog.newest":"Newest first","catalog.newestNote":"Ordered from newest to oldest.","catalog.noPapers":"No available written papers","catalog.official":"Official Download ↗","catalog.officialMirrorHint":"The JLPT website is PWNED lol, when they're back up this will hyperlink them","catalog.oldLevel":"Old {level}","catalog.oldNote":"The old 級-level system, different from the modern N-levels.","catalog.oldScope":"{years} historical collection","catalog.older":"The older chapters","catalog.olderDescription":"Written papers from the old test, with separate 1級, 2級, 3級 and 4級 collections. These levels are distinct from modern N1–N5.","catalog.oldest":"Oldest first","catalog.oldestNote":"Ordered from oldest to newest.","catalog.paperCount":"{count} written papers","catalog.partPdf":"{section} PDF ↗","catalog.partial":"Partial paper","catalog.principal":"Open principal source ↗","catalog.principalPdfs":"Principal source PDFs","catalog.principalSection":"Principal source","catalog.readme":"GitHub README","catalog.recommended":"Recommended first","catalog.recommendedNote":"Ordered with higher quality papers presented first.","catalog.restored":"restored rubi: {count}","catalog.restoredHint":"Added ruby groups in the selected release","catalog.rubiHint":"Original source/editorial ruby groups","catalog.sample":"Official sample","catalog.scope":"{years} collection","catalog.sort":"Sort by:","catalog.sourceTitle":"Principal sources · {paper} · astraJLPT","catalog.start":"Start paper →","catalog.tabTitle":"{level} papers · astraJLPT","catalog.unassessed":"Unassessed","catalog.uncertainty":"Uncertainty index: {value}","catalog.workbookParts":"This workbook has separate written-section PDFs.","catalog.written":"PRACTICE PAPERS","coverage.grammarReading":"Grammar/Reading","coverage.grammarReadingLower":"grammar/reading","coverage.missingBySection":"{section} ({count} missing) — {questions}.","coverage.missingOne":"WARNING: {count} {section} question missing ({questions}).","coverage.missingOther":"WARNING: {count} {section} questions missing ({questions}).","coverage.missingTotal":"WARNING: {count} questions missing.","coverage.noReading":"No playable cloze or reading-comprehension questions.","coverage.number":"Q{number}","coverage.officialOmission":"WARNING: Official Download does not have {references}.","coverage.partialSummary":"{count} of {total} questions available · {domains}","coverage.questions":"Q{numbers}","coverage.range":"Q{first}–{last}","coverage.sectionQuestions":"{section} {questions}","coverage.showMissing":"Show missing question numbers","coverage.summary":"{count} questions · {domains}","coverage.vocabulary":"Vocabulary","coverage.vocabularyLower":"vocabulary","export.action":"Export to LLM","export.afterPreview":"{ … } → Prompt","export.beforePreview":"Prompt → { … }","export.beginning":"beginning","export.confirmPaper":"Replace this paper’s prompt with the one saved in Settings? Your saved prompt stays the same.","export.confirmWebsite":"Reset the prompt for all papers with the default prompt supplied by this website? This will replace your prompt in settings. This action cannot be undone.","export.confirmWebsitePaper":"Reset the prompt for all papers with the default prompt supplied by this website? This will replace your prompt in settings and in this paper. This action cannot be undone.","export.copied":"Copied to clipboard","export.copyArea":"Export text","export.copyHelp":"Clipboard access is unavailable. Copy the selected text.","export.copyTitle":"Copy your export","export.defaultPrompt":"I’ve finished {unit_name}. For each question marked wrong, give the question number, my choice, and the correct answer. In one or two sentences, point to the Japanese word, grammar pattern, or passage detail that explains why the correct answer fits and what rules out my choice.","export.discard":"close without saving","export.end":"end","export.firstTryNotRecorded":"The original first-try choice was not recorded.","export.full":"full","export.globalHelp":"Save a starting prompt for all papers. {unit_name} inserts the paper title. Leave the prompt blank to copy JSON only.","export.loadError":"Could not load this paper’s export text. Try Export to LLM again.","export.paperHelp":"Edits last until you reload or leave this paper. To change the starting prompt for future visits, use Settings → LLM.","export.paperPrompt":"Prompt","export.position":"insert location","export.positionHelp":"Choose where the prompt appears in the copied text.","export.prompt":"prompt","export.resetError":"Could not reset the website prompt. Check browser storage and try again.","export.resetFromSettings":"restore settings prompt","export.resetWebsite":"reset website prompt","export.save":"save settings prompt","export.saveError":"Could not save this prompt. Check browser storage and try again.","export.scope":"export behavior","export.scopeHelp":"use wrong only to save your tokens. full includes correct and unanswered questions.","export.showHelp":"Show an “Export to LLM” button at the bottom of the paper, or in the \"Grade now\" screen if you use exam mode.","export.showPrompt":"Show Export to LLM prompt","export.tab":"LLM","export.unanswered":"unanswered","export.unsaved":"Your prompt has unsaved changes. Close without saving them?","export.wrong":"wrong only","grade.answers":"Answers","grade.close":"Close","grade.gradeNow":"Grade now","grade.method":"Method","grade.paperTitle":"{level} {sitting}","grade.pauseTimer":"Pause timer","grade.resetTimer":"Reset timer","grade.score":"Score","grade.section":"Section","grade.tableCaption":"Scores for the available written sections","grade.timeUp":"Time’s up","grade.timeUpBody":"Your countdown has finished. You can keep answering or adjust the timer.","language.label":"Language","language.loadError":"Could not load this translation. Try again.","language.loading":"Loading translation…","language.useCurrent":"Use {language}","listen.book":"Audiobook source ↗","listen.confirm":"Clear listening answers for this exam?","listen.continuous":"Continuous","listen.original":"Original","listen.spacingHelp":"100% uses the original spacing. Either slider lets you customize it.","listen.textHelp":"100% uses the original listening text size. Auto keeps text readable on narrow screens. Text reflows independently of paper zoom.","listen.zoomHelp":"Zoom scales the entire listening paper, including figures. Auto keeps the original size (100%) on smaller screens and enlarges the paper up to 140% on wider screens.","listen.continuousHelp":"Play through later questions. Selecting a transcript line always plays just that line.","listen.correct":"{correct}/{total} correct","listen.failed":"Audio unavailable. Retry or use “Open audio”.","listen.hint":"Select any transcript line to replay it.","listen.link":"Listening →","listen.loading":"Loading audio…","listen.only":"Listening only","listen.partial":"Only {graded} of {total} answers have verified keys and count toward your score.","listen.pause":"Pause","listen.play":"Play","listen.replay":"Replay current question","listen.score":"Listening score","listen.sections":"Listening sections","listen.seek":"Recording position","listen.source":"Open audio ↗","listen.speed":"Playback speed","listen.tasks":"Check the two tasks","listen.transcript":"Transcript","listen.ungraded":"Ungraded","listen.written":"Written paper →","paper.calendarSitting":"{month} {year}","paper.displayTitle":"{level} · {sitting}","paper.grammar":"Grammar","paper.monthDecember":"December","paper.monthJuly":"July","paper.officialSample":"{year} official sample","paper.practiceSet":"Exam {years} · Workbook","paper.publicationSitting":"{year} · {publication}","paper.reading":"Reading","paper.workbook":"Official Practice Workbook Vol. {volume}","paper.workbookFirst":"Official Practice Workbook","paperNote.N3_07_2026":"Partial practice: six vocabulary and fourteen grammar questions, plus one recovered worked example. No recovered reading passages. Original numbering gaps and uncertainty retained.","paperNote.N3_12_2026":"Partial practice. Five vocabulary prompts reconstructed from Chinese explanations and five grammar items from worked rows. No reading passages or worked example recovered. Numbering gaps preserved.","paperNote.N3_2000":"You can answer 100 questions, including all 50 in the reading/grammar section. Vocabulary questions 21, 22, 23, 25 and 31 are missing.","paperNote.N3_2002":"Partial practice paper: 98 available scored questions. Original vocabulary questions 22, 24, 26, 28, 30, 33, 35 are omitted because their original answer distinctions are unrecovered. Original numbering and all recovered contexts are retained. Separately, 6 original worked examples are missing; they are not scored-question omissions. Original covers are unavailable.","paperNote.N3_2006":"Partial practice paper: 102 available questions (52 vocabulary, 50 reading/grammar) of 105 expected. Vocabulary original 21, 26, 27 omitted because the correct kanji form repeats identically and original choice distinctions are unrecovered. No renumbering. Reading 48–50 are provisionally recovered secondary text.","paperNote.N4_12_2009":"Partial practice: 30 vocabulary and 47 reading/grammar questions, with three surviving worked examples. Vocabulary questions 11–15, 33–35 and 39–40 are missing. Two opening instructions are provisional; the original opening examples are unrecovered. Original numbering is retained.","paperNote.N4_2000":"Partial practice paper: 86 available scored questions. Original vocabulary question 21 is omitted because its original answer distinctions are unrecovered. Original numbering and all recovered contexts are retained. All five recovered worked examples are retained. Original covers are unavailable.","paperNote.N4_2002":"Partial practice paper: 83 available scored questions. Original vocabulary questions 19, 22, 23, 24 are omitted because their original answer distinctions are unrecovered. Original numbering and all recovered contexts are retained. Separately, 5 original worked examples are missing; they are not scored-question omissions. Original covers are unavailable.","paperNote.N4_2006":"Partial practice paper: 86 usable questions (39 vocabulary, 47 reading/grammar) of 87 expected. Original vocabulary 24 omitted because choices 3 and 4 both read 来年; no original choice distinctions/order recovered. All retained question numbers are unchanged.","practice.adjusted":"Adjusted practice estimate","practice.allow":"allow","practice.allowPreview":"click again to unclick","practice.autoSpoil":"auto-spoil","practice.autoSpoilHelp":"(Not recommended) shows the correct answer even when you choose the wrong answer. you shouldn't use this; just try again if you get a question wrong.","practice.cancel":"Cancel","practice.cancelLower":"cancel","practice.clear":"Clear","practice.clearAnswers":"Clear answers","practice.clearConfirm":"Clear this paper's answers and practice counts?","practice.clearImmediately":"clear or spoil immediately","practice.confirm":"are you sure?","practice.correct":"{count} correct","practice.countFrom":"from {time}","practice.countUp":"The timer is still counting up.","practice.countdown":"The timer is still running down.","practice.disable":"disable","practice.disablePreview":"don't allow unclick","practice.dont":"don't","practice.elapsed":"Elapsed time: {time}","practice.frozen":"Timer frozen","practice.frozenDescription":"You have attempted every question in the paper, your timer has been frozen.","practice.frozenExam":"Real time is still running until the moment you click Grade now.","practice.frozenLabel":"{timeDescription} (frozen)","practice.hideGrade":"Hide grade","practice.historical":"Historical scores use vocabulary /100 and reading + grammar /200.","practice.invalidLimit":"Enter hours:minutes:seconds with a time limit greater than zero.","practice.invalidTime":"Enter hours:minutes:seconds.","practice.limitRestored":"Exam time limit restored.","practice.limitUpdated":"Time limit updated.","practice.linear":"Simple linear","practice.linearHelp":"Simple linear: correct answers ÷ scored questions × the section maximum.","practice.notRecorded":"Not recorded","practice.overtime":"Time used is still being recorded in overtime.","practice.paperLimit":"paper limit","practice.partial":"This paper is partial. Only available questions are scored.","practice.pauseLabel":"pause timer","practice.paused":"The timer is paused.","practice.pausedLabel":"{timeDescription} (paused)","practice.realTime":"Real time: {time}","practice.realTimeHelp":"Real time: snapshots when you click Grade now.","practice.remaining":"Time remaining: {time}","practice.resetCountDown":"this will reset the timer back to the time limit for this paper. your elapsed time will reset to 0.","practice.resetCountUp":"this will reset your elapsed time to 0.","practice.resetImmediately":"immediately ↺ reset","practice.resetPreview":"reset","practice.resume":"resume","practice.resumeLabel":"resume timer","practice.showWarning":"display warning first","practice.skipWarning":"Don't show warning again","practice.spoil":"spoil","practice.spoilAll":"spoil all","practice.spoilAllHelp":"(Not recommended) crRAshiNg oUT? no problem! why solve the exam if you can get it to automatically fill in all the correct answers for you!","practice.spoilConfirm":"this will automatically fill all the correct answers for you!","practice.subtotal":"Subtotal: {subtotal}","practice.subtotalWithGrades":"Subtotal: {subtotal}  ( {grades} )","practice.tables":"Original point-allocation tables ↗","practice.timeUpdated":"Current time updated.","practice.timeUsed":"Time used: {time}","practice.timeUsedHelp":"Time used: stops when you attempted the last question.","practice.timerReset":"Timer reset.","practice.tryAgain":"⟶ try again","practice.unanswered":"{count} unanswered","practice.unavailable":"Unavailable","practice.unclick":"unclick answer","practice.unclickHelp":"Clear an answer to leave the question unanswered and reset its first try.","practice.verified":"Verified historical weights","practice.warnClear":"clear/spoil warning","practice.warnClearHelp":"Shows the \"are you sure?\" screen when you click Clear answers or spoil all.","practice.warnReset":"↺ reset warning","practice.warnResetHelp":"Shows the \"are you sure?\" screen when you click ↺ reset timer","practice.warnResetName":"reset warning","practice.warnUnansweredOne":"Warning: {count} unanswered question. {status}","practice.warnUnansweredOther":"Warning: {count} unanswered questions. {status}","practice.weightedHelp":"Weighted sections use the original question weights for the scored questions, normalized to the section maximum and rounded to the nearest whole number.","practice.wrong":"{count} wrong","practice.zero":"The countdown has reached zero.","reader.answerCleared":"Answer cleared.","reader.answered":"Answered {answered}/{total}","reader.colorOverride":"Custom colors override the selected text color source.","reader.correct":"Correct","reader.correctAnnouncement":"Correct.","reader.customColorOne":"{theme} · {count} custom setting","reader.customColorOther":"{theme} · {count} custom settings","reader.decisionDiagram":"Decision diagram","reader.developerMode":"Developer mode","reader.firstTry":"First try {correct}/{total}","reader.fit":"fit","reader.hideFurigana":"Hide furigana","reader.incorrect":"Incorrect; try again","reader.marked":"Answer selected. Options {first} and {second} are marked.","reader.noRubi":"no rubi","reader.originalColors":"{theme} · Original colors","reader.originalSpellingForWord":"Unaltered original spelling choice {option} for {word}","reader.pdf":"PDF ↗","reader.percentHint":"Enter a percentage; press Enter or leave the field to apply.","reader.printedKanjiGlyph":"printed kanji glyph, question {question}, choice {option}","reader.printedOrthographicGlyph":"{item} option {option} printed orthographic glyph","reader.printedSpelling":"Printed spelling choice {question}-{option}","reader.progressCorrect":"{score} correct","reader.progressDetail":"{progress} · {detail}","reader.progressHidden":"{score} grade hidden","reader.progressWord":"correct","reader.reload":"Reload paper","reader.reveal":"Incorrect. The correct answer is {answer}.","reader.review":"Review","reader.ruledVerticalLetter":"Ruled vertical letter","reader.screen":"screen","reader.screenLayout":"screen layout","reader.selected":"Answer selected.","reader.showFurigana":"Show furigana","reader.skip":"Skip to content","reader.sourceOrthographyGlyph":"source orthography glyph Q{question} option {option}","reader.starOrder":"STAR answer order","reader.starUnderReview":"Full STAR order under review.","reader.subjects":"Jump to subject","reader.tabTitle":"{level} · {sitting} · astraJLPT","reader.tabTitleNoRubi":"{level} · {sitting} · no rubi · astraJLPT","reader.table":"Table","reader.textPercent":"Text size percentage","reader.toggleDeveloper":"Toggle developer mode and older chapters","reader.top":"top","reader.topHint":"Return to top","reader.versionMismatch":"This paper and its answer data are from different versions. Reload before answering.","reader.verticalPassage":"Vertical passage","reader.verticalPassageWithDiagram":"Vertical passage with diagram","reader.workedExample":"Worked answer example","reader.wrongAnnouncement":"Incorrect. Try again.","reader.zoomPercent":"Paper zoom percentage","reader.zoomValue":"{percent}% of {layout}","reader.zoomValueAuto":"Auto, {percent}% of {layout}","reader.zoomValueFit":"{percent}% of {layout}, fit to screen width","redirect.continue":"Continue to the current unit","redirect.message":"This reader or review has moved.","redirect.title":"Moved · astraJLPT","settings.appearance.allPalettes":"all {count} Monkeytype palettes","settings.appearance.auto":"auto","settings.appearance.autoChoosesTheMoreReadablePalette":"Auto chooses the more readable palette color. Choose sub or text to set it yourself; answer colors adapt.","settings.appearance.findAPalette":"find a palette","settings.appearance.monkeytypeReadingTextColor":"Monkeytype reading text color","settings.appearance.readingTextColor":"reading text color","settings.appearance.searchThemes":"search themes","settings.appearance.sub":"sub","settings.appearance.text":"text","settings.appearance.theme":"theme","settings.appearance.threeRandomPicks":"three random picks","settings.behavior.answerMode":"answer mode","settings.behavior.autoGrade":"auto-grade","settings.behavior.autoGradeImmediatelyShowsWhetherYour":"auto-grade immediately shows whether your answer is correct or wrong. exam mode hides them and you can check your answers with “Grade now”.","settings.behavior.examMode":"exam mode","settings.behavior.hide":"hide","settings.behavior.keepTheOrderHidden":"keep the order hidden","settings.behavior.show":"show","settings.behavior.showTheFullOrderWhenYou":"Show the full order when you choose the correct answer or auto-spoil reveals it.","settings.behavior.starBehavior":"STAR behavior","settings.browser.dangerZoneRememberThisBrowser":"(danger zone) remember this browser","settings.browser.developerMode":"developer mode","settings.browser.forgetAllSavedData":"forget all saved data","settings.browser.hideDeveloperTools":"hide developer tools","settings.browser.resetSettings":"reset settings","settings.browser.saveSettingsAnswersTimersAndPosition":"save settings, answers, timers and position","settings.browser.savingIsOnByDefaultNo":"Saving is on by default. No account required.","settings.marking.answerMarking":"answer marking","settings.marking.bold":"bold","settings.marking.cell":"cell","settings.marking.circle":"circle","settings.marking.circleCorrectQuestions":"circle correct questions","settings.marking.cross":"cross","settings.marking.crossWrongQuestions":"cross wrong questions","settings.marking.fill":"fill","settings.marking.flame":"flame","settings.marking.greatFlame":"great flame","settings.marking.hide":"hide","settings.marking.hollowCell":"hollow cell","settings.marking.hollowRoundedCell":"hollow rounded cell","settings.marking.margin":"margin","settings.marking.neon":"neon","settings.marking.number":"number","settings.marking.putACircleOnTheQuestion":"Put a circle on the question number boxes for questions with a correct answer.","settings.marking.putACrossOnTheQuestion":"Put a cross on the question number boxes for questions with a wrong answer.","settings.marking.roundedCell":"rounded cell","settings.marking.roundedFill":"rounded fill","settings.panel.behavior":"behavior","settings.panel.browser":"browser","settings.panel.closeSettings":"Close settings","settings.panel.marking":"marking","settings.panel.openSettings":"Open settings","settings.panel.panelHeading":"settings","settings.panel.paper":"paper","settings.panel.settings":"Settings","settings.panel.settingsCategories":"Settings categories","settings.panel.theme":"theme","settings.panel.timer":"timer","settings.reading.100MatchesThePdfSpacingAdjusting":"100% matches the PDF spacing. Adjusting either slider creates custom spacing.","settings.reading.100UsesThePdfSType":"100% uses the PDF’s type size. Auto uses larger text on narrow screens and returns to 100% as space allows. Changing text size reflows words, independently of paper zoom.","settings.reading.adjustLineSpacingAndGapsBetween":"Adjust line spacing and gaps between blocks.","settings.reading.auto":"auto","settings.reading.autoAdaptsToYourScreenEnlarging":"Auto adapts to your screen, enlarging up to 140%. Adjusting its slider uses spare side margins before scrolling becomes necessary. Choose 100% for the PDF’s fixed A4 size, or fit width to fit A4 to your screen.","settings.reading.autoValue":"Auto","settings.reading.blockGaps":"block gaps","settings.reading.compact":"compact","settings.reading.displayFurigana":"display furigana","settings.reading.fineSpacingAdjustments":"fine spacing adjustments","settings.reading.fitWidth":"fit width","settings.reading.fitWidthValue":"Fit width","settings.reading.hide":"hide","settings.reading.lineSpacing":"line spacing","settings.reading.originalPdf":"original PDF","settings.reading.paperBorder":"paper border","settings.reading.paperZoom":"paper zoom","settings.reading.setFuriganaWithTheArrowKeys":"Set furigana with the arrow keys","settings.reading.show":"show","settings.reading.showAnOutlineAroundThePaper":"Show an outline around the paper.","settings.reading.showPaperBorder":"show paper border","settings.reading.spacing":"spacing","settings.reading.spacingPreview":"{line}% line · {gap}% gap","settings.reading.standard":"standard","settings.reading.textSize":"text size","settings.timer.adjustTimer":"adjust timer","settings.timer.applyLimit":"apply limit","settings.timer.applyTime":"apply time","settings.timer.bannerControls":"banner controls","settings.timer.countDown":"count down","settings.timer.countDownFromTheTimeLimit":"Count down from the time limit or count up from zero. Switching preserves your elapsed time.","settings.timer.countUp":"count up","settings.timer.currentTime":"current time","settings.timer.disabled":"disabled","settings.timer.enabled":"enabled","settings.timer.enterHoursMinutesSeconds":"Enter hours:minutes:seconds.","settings.timer.hide":"hide","settings.timer.pause":"pause","settings.timer.resetTimer":"reset timer","settings.timer.setAShorterChallengeOrAdjust":"Set a shorter challenge or adjust your current time.","settings.timer.show":"show","settings.timer.showPauseResumeAndResetBeside":"Show pause/resume and reset beside the timer.","settings.timer.showThePaperTimerTimeUsed":"Show the paper timer. Time used is recorded even when the timer is hidden.","settings.timer.timeLimit":"time limit","settings.timer.timer":"timer","settings.timer.timerBehavior":"timer behavior","settings.timer.useExamLimit":"use exam limit","theme.appliesToCorrectWrongAndGradeless":"Applies to correct, wrong and gradeless answers.","theme.background":"background","theme.buttonsControls":"buttons & controls","theme.cellFill":"cell fill","theme.chooseASwatchOrEnterHex":"Choose a swatch or enter hex. Transparent borders accept #RRGGBBAA. Reset restores the theme color.","theme.colors":"colors","theme.correct":"correct","theme.correctTextNumbers":"correct text & numbers","theme.customize":"Customize theme colors","theme.fillOpacity":"fill opacity","theme.fillStyle":"fill style","theme.gradelessAnswer":"gradeless answer","theme.hex":"{color} hex","theme.interfaceAccent":"interface accent","theme.moreColors":"more colors","theme.opacity":"opacity","theme.opacityName":"{color} opacity","theme.paperOutline":"paper outline","theme.readingText":"reading text","theme.reset":"reset","theme.resetColor":"Reset {color}","theme.resetOpacity":"Reset {color} opacity","theme.resetThis":"Reset this theme","theme.secondaryText":"secondary text","theme.softDividers":"soft dividers","theme.strongBorders":"strong borders","theme.swatch":"{color} swatch","theme.wordmarkJlpt":"wordmark · JLPT","theme.wrong":"wrong"},"optional":{"reader.firstTryShort":"reader.firstTry"}};
 /* Shared interface language. Only the registry and English are part of the bundle. */
 globalThis.AstraLocale = (() => {
   'use strict';
@@ -119,7 +119,7 @@ globalThis.AstraLocale = (() => {
       theme:'.theme-picker .setting-heading h3',threeRandomPicks:'.settings-label',findAPalette:'.theme-search',
       readingTextColor:'#monkeytype-text-source h3',autoChoosesTheMoreReadablePalette:'#monkeytype-text-source p:first-of-type'
     });
-    all('.theme-picker details>summary',()=>t('settings.appearance.allPalettes',{count:AstraThemes.monkeytype.length}));
+    all('.theme-picker details>summary',()=>t('settings.appearance.allPalettes',{count:globalThis.AstraThemes?.monkeytype.length??0}));
     all('#theme-search','settings.appearance.searchThemes','placeholder');
     all('#monkeytype-text-source .segmented','settings.appearance.monkeytypeReadingTextColor','aria-label');
     for(const input of panel.querySelectorAll('[name=text-source]'))bind(input.nextElementSibling,'settings.appearance.'+input.value);
@@ -147,15 +147,17 @@ globalThis.AstraLocale = (() => {
       }
     }
     const reading='settings.reading';
+    const listening=!!document.querySelector('#listening');
     row('#rubi-heading',reading,null,'displayFurigana');
-    row('#text-size',reading,'textSize','100UsesThePdfSType');
-    row('#paper-zoom',reading,'paperZoom','autoAdaptsToYourScreenEnlarging');
+    row('#text-size',reading,'textSize',listening?'listen.textHelp':'100UsesThePdfSType');
+    row('#paper-zoom',reading,'paperZoom',listening?'listen.zoomHelp':'autoAdaptsToYourScreenEnlarging');
     row('#visible-paper',reading,'paperBorder','showAnOutlineAroundThePaper');
-    row('[name=spacing]',reading,'spacing','adjustLineSpacingAndGapsBetween',{original:'originalPdf'});
+    row('[name=spacing]',reading,'spacing','adjustLineSpacingAndGapsBetween',{original:listening?'listen.original':'originalPdf'});
+    all('.fine-adjustment>p',listening?'listen.spacingHelp':reading+'.100MatchesThePdfSpacingAdjusting');
     group(section('reading'),reading,{
       textSize:'label[for=text-size]',paperZoom:'label[for=paper-zoom]',auto:'#auto-text,[data-zoom=auto]',
       fitWidth:'[data-zoom=fit]',showPaperBorder:'label:has(#visible-paper)',fineSpacingAdjustments:'.fine-adjustment>summary',
-      '100MatchesThePdfSpacingAdjusting':'.fine-adjustment>p',lineSpacing:'label:has(#line-adjust)',blockGaps:'label:has(#block-adjust)'
+      lineSpacing:'label:has(#line-adjust)',blockGaps:'label:has(#block-adjust)'
     });
     for(const input of panel.querySelectorAll('[name=spacing]')){
       const sample=input.nextElementSibling.querySelector('small');
@@ -308,6 +310,13 @@ globalThis.AstraLocale = (() => {
     }
   }
   function bindCatalog(){
+    all('.listening-link','listen.link');
+    all('.listening-only h2','listen.only');
+    all('.listen-written','listen.written');
+    for(const node of document.querySelectorAll('.listening-only a,#listen-date')){
+      const date=node.textContent.replace(/ →$/,'');
+      bind(node,()=>sitting(date)+(node.matches('a')?' →':''));
+    }
     group(document,'catalog',{
       choose:'.entrance h1',written:'.entrance-foot>span',
       older:'#historical h2',olderDescription:'#historical p',allLevels:'.catalog .back-link',
@@ -744,7 +753,16 @@ globalThis.AstraThemeColors = (() => {
     const responsive=baseWidth<A4-.01||Math.abs(baseMargins[1]-source[1])>.01||Math.abs(baseMargins[3]-source[3])>.01;
     return {width,baseWidth,zoom,margins:padding,baseMargins,responsive};
   }
-  globalThis.AstraReaderSizing=Object.freeze({A4,AUTO_MAX,GUTTER,autoText,layout,margins});
+  // Modern N1 through N3 papers use 29 mm side margins and an 11.3 pt body.
+  // Keep the two readers' detached Auto layouts independent.
+  function listening(preferences,available){
+    const {listenZoom:mode='auto',listenZoomWidth:zoomWidth,listenZoomMargins:zoomMargins,text}=preferences;
+    const side=29*96/25.4;
+    const page=layout({zoom:mode,zoomWidth,zoomMargins},available,[28,side,52,side]);
+    const scale=text==='auto'?autoText(available,11.3*96/72.27*.96221962):clamp(Number(text)/100||1,.25,5);
+    return {...page,scale,mode};
+  }
+  globalThis.AstraReaderSizing=Object.freeze({A4,AUTO_MAX,GUTTER,autoText,layout,margins,listening});
 })();
 
 /* Origin-wide preferences and per-paper progress. */
@@ -836,9 +854,25 @@ globalThis.AstraBrowserMemory = class {
       }
       return true;
     };
+    // A tab running the previous reader can write a fresh timer on pagehide
+    // without preserving listeningAway. Remember which frozen pause belongs
+    // to a listening visit, independently of that tab's revision and timestamp.
+    const reviewKey='listeningReview'+suffix;
     const save=(value,expectedEpoch,legacyValue)=>{
       wroteLegacy=false;
+      const leaving=kind==='timer'&&value.listeningAway===true;
+      if(leaving){
+        const {limit,elapsed,realElapsed,revision}=value;
+        if(!this.savePaper(reviewKey,{epoch:expectedEpoch,limit,elapsed,realElapsed,revision},expectedEpoch))return false;
+      }
       const stored=this.savePaper(key,value,expectedEpoch,(store,encoded)=>recoverQuota(store,encoded,legacyValue));
+      // Discard a failed departure or retire the marker after a successful return.
+      if(kind==='timer'&&leaving!==stored){
+        const review=this.read(reviewKey);
+        if(review?.epoch===expectedEpoch&&review.revision<=value.revision){
+          try{this.getStorage().removeItem(this.prefix+reviewKey);}catch{this.available=false;}
+        }
+      }
       if(kind==='paper'){
         pending=!stored&&!this.available?{
           value:JSON.stringify(value),epoch:expectedEpoch,base:this.read(key)??legacy
@@ -854,6 +888,13 @@ globalThis.AstraBrowserMemory = class {
     else if(kind==='paper'&&(existing?.answers||Number.isFinite(existing?.position)))retirePaper();
     const read=()=>{
       const current=this.read(key)??(epoch()===openedEpoch?legacy:null);
+      if(kind==='timer'&&current?.frozen&&!current.running&&!current.listeningAway){
+        const review=this.read(reviewKey);
+        if(review?.epoch===epoch()&&review.revision<current.revision&&review.limit===current.limit&&
+            review.elapsed===current.elapsed&&review.realElapsed===current.realElapsed){
+          return {...current,listeningAway:true};
+        }
+      }
       if(pending?.epoch!==epoch())return current;
       const draft=JSON.parse(pending.value),base=pending.base;
       if(!current||JSON.stringify(current)===JSON.stringify(base))return draft;
@@ -929,6 +970,10 @@ globalThis.AstraPractice = (() => {
       this.state={version:2,limit,elapsed,realElapsed,startedAt:now,direction:direction(mode),frozen,
         running:!saved||saved.running===true||stoppedAtDeadline,
         notified:saved?.notified===true,revision:finite(saved?.revision)};
+      if(saved?.listeningAway===true&&saved.frozen&&!this.state.running){
+        if(frozen)this.state.listeningAway=true;
+        else this.state.running=true;
+      }
     }
     legacyRecord(offset=0,version=1){
       const record={...this.state,version};
@@ -966,7 +1011,21 @@ globalThis.AstraPractice = (() => {
       const s=this.state;
       return s.direction==='up'?Math.floor(s.elapsed/1000):Math.max(0,Math.ceil((s.limit-s.elapsed)/1000));
     }
-    setFrozen(frozen,now){this.tick(now);this.state.frozen=frozen;}
+    // A trip is a durable pause. Only a running, completed review resumes
+    // automatically, since its frozen clock has no manual resume control.
+    leaveForListening(now){
+      this.tick(now);
+      if(this.state.frozen&&this.state.running)this.state.listeningAway=true;
+      this.state.running=false;
+    }
+    returnFromListening(now){
+      if(!this.state.listeningAway)return false;
+      this.tick(now);
+      delete this.state.listeningAway;
+      this.state.running=true;
+      return true;
+    }
+    setFrozen(frozen,now){this.returnFromListening(now);this.tick(now);this.state.frozen=frozen;}
     pause(now){if(!this.state.frozen){this.tick(now);this.state.running=false;}}
     resume(now){if(!this.state.frozen){this.tick(now);this.state.running=true;}}
     reset(now){const s=this.state;s.elapsed=0;s.realElapsed=0;s.startedAt=now;s.notified=false;}
@@ -994,6 +1053,24 @@ globalThis.AstraPractice = (() => {
     if(option(saved.firstSelected))next.firstSelected=saved.firstSelected;
     if(saved.firstUnknown===true)next.firstUnknown=true;
     return next;
+  }
+  // Keep the string map usable by older tabs. Their writes can change an
+  // answer without updating its history, so bind metadata to the saved choice.
+  function listeningAnswers(questions,saved){
+    const result={},history=saved.history?.version===1?saved.history.fields:null;
+    for(const {id,key,count} of questions){
+      const value=saved.answers?.[id];
+      if(typeof value!=='string'||!(/^[1-4]$/).test(value)||Number(value)>count)continue;
+      const selected=Number(value),prior=history?.[id];
+      const record=result[id]={selected};
+      if(!key)continue;
+      if(prior?.selected!==selected||prior.firstUnknown)record.firstUnknown=true;
+      else if(option(prior.firstSelected)&&prior.firstSelected<=count){
+        record.firstSelected=prior.firstSelected;
+        record.firstCorrect=prior.firstSelected===key;
+      }else if(typeof prior.firstCorrect==='boolean')record.firstCorrect=prior.firstCorrect;
+    }
+    return result;
   }
   function restoreBoundAnswer(saved, binding, question) {
     if(!question||!option(saved?.selected))return null;
@@ -1077,6 +1154,32 @@ globalThis.AstraPractice = (() => {
     return {unit,title,export_scope:scope,option_numbering:'1-based',answer_basis:firstTry?'first_graded_choice':'grade_now_snapshot',
       correct_answers:correctAnswers,total_questions:totalQuestions,sections:exported};
   }
+  function exportListening(unit,title,sections,answers,firstTry,scope) {
+    const exported=[];
+    let correct=0,total=0;
+    for(const section of sections){
+      const groups=[];
+      for(const group of section.groups){
+        const questions=[];
+        for(const question of group.questions){
+          const record=answers[question.id];
+          if(!option(question.key)){
+            if(scope==='full')questions.push({...question,user_answer:record?.selected??null,result:'ungraded'});
+            continue;
+          }
+          total++;
+          const row=exportAnswer(question,record,firstTry,'first_choice_not_recorded');
+          if(row.result==='correct')correct++;
+          if(scope==='full'||row.result==='wrong')questions.push(row);
+        }
+        if(questions.length)groups.push({...group,questions});
+      }
+      if(groups.length)exported.push({...section,groups});
+    }
+    return {unit,title,component:'listening',export_scope:scope,option_numbering:'1-based',
+      answer_basis:firstTry?'first_graded_choice':'grade_now_snapshot',
+      correct_answers:correct,total_questions:total,sections:exported};
+  }
   function score(questions, answers, paper) {
     const old=paper.generation?.startsWith('historical');
     const combined=!old&&['N4','N5'].includes(paper.level);
@@ -1127,7 +1230,7 @@ globalThis.AstraPractice = (() => {
     }
     return Number(a.rank)-Number(b.rank);
   }
-  return {Timer,format,parse,answer,restoreAnswer,restoreBoundAnswer,recordFirstFeedback,progress,score,exportPaper,compare};
+  return {Timer,format,parse,answer,restoreAnswer,restoreBoundAnswer,listeningAnswers,recordFirstFeedback,progress,score,exportPaper,exportListening,compare};
 })();
 
 /* Clipboard export is built from the current paper. All prompt editing stays in the reader. */
@@ -1136,7 +1239,8 @@ globalThis.AstraLlmExport = function(context) {
   const {$,$$,data,prefs,persist,syncPreferences,storage,answers,syncPaper,reportAnswers,toast}=context;
   const {t}=AstraLocale;
   const defaultPrompt=()=>t('export.defaultPrompt');
-  const paper=data.paper, title=()=>$('#score-title')?.textContent || '';
+  const paper=data.paper, provider=context.provider, reader=paper||provider;
+  const title=()=>provider?.title || $('#score-title')?.textContent || '';
   const source=paper && ($('#rubi-startup[data-src]') || $('#llm-data'));
   let sections,loading;
   async function readPayload() {
@@ -1273,7 +1377,7 @@ globalThis.AstraLlmExport = function(context) {
   save.addEventListener('click',()=>saveTemplate(field.value));
   function confirmWebsiteReset(event) {
     const fromPaper=event.currentTarget.id==='llm-reset-paper-website';
-    confirm(paper?'export.confirmWebsitePaper':'export.confirmWebsite','export.resetWebsite',()=>{
+    confirm(reader?'export.confirmWebsitePaper':'export.confirmWebsite','export.resetWebsite',()=>{
       if(saveTemplate(defaultPrompt(),fromPaper)){paperDraft=null;displayPrompt();}
     });
   }
@@ -1302,8 +1406,8 @@ globalThis.AstraLlmExport = function(context) {
       $('[name='+name+'][value='+value+']').checked=true;
     }
     $('#llm-settings').hidden=!prefs().llmEnabled;
-    if(!paper)return;
-    if(prefs().llmEnabled && !exportEnabled)loadSections();
+    if(!reader)return;
+    if(paper && prefs().llmEnabled && !exportEnabled)loadSections();
     exportEnabled=prefs().llmEnabled;
     const auto=prefs().autoGrade;
     const host=auto?bottom:reportButtons;
@@ -1316,8 +1420,8 @@ globalThis.AstraLlmExport = function(context) {
     if(disclosure.hidden)disclosure.open=false;
     displayPrompt();
   }
-  if(paper){
-    bottom=$('[data-practice=bottom]');
+  if(reader){
+    bottom=provider?.bottom || $('[data-practice=bottom]');
     bottom.insertAdjacentHTML('afterend',`<div class="llm-paper-editor">
       <label for="llm-paper-prompt">Prompt</label><textarea id="llm-paper-prompt" class="llm-prompt" rows="6" autocomplete="off" aria-describedby="llm-paper-help"></textarea>
       <p id="llm-paper-help" class="control-help">Edits last until you reload or leave this paper. To change the starting prompt for future visits, use Settings → LLM.</p>
@@ -1327,10 +1431,12 @@ globalThis.AstraLlmExport = function(context) {
     editor=bottom.nextElementSibling;
     paperField=$('#llm-paper-prompt');
     paperResetError=$('#llm-paper-reset-error');
-    $('#score-explanation').insertAdjacentHTML('afterend','<details id="llm-disclosure"><summary>Show Export to LLM prompt</summary></details>');
+    const dialog=provider?.dialog || $('#score-dialog');
+    const explanation=provider?.explanation || $('#score-explanation');
+    explanation.insertAdjacentHTML('afterend','<details id="llm-disclosure"><summary>Show Export to LLM prompt</summary></details>');
     disclosure=$('#llm-disclosure');
-    $('#score-dialog').addEventListener('close',()=>{disclosure.open=false;});
-    const close=$('#score-dialog [data-dialog-close]');
+    dialog.addEventListener('close',()=>{disclosure.open=false;});
+    const close=provider?.close || $('#score-dialog [data-dialog-close]');
     reportButtons=document.createElement('div');
     reportButtons.className='llm-report-buttons';
     close.before(reportButtons);reportButtons.append(close);
@@ -1365,6 +1471,11 @@ globalThis.AstraLlmExport = function(context) {
     // A slow export download can finish after the learner edits the prompt or answers.
     const {autoGrade:auto,llmScope:scope,llmPosition:position}=prefs();
     const prompt=expand(paperField.value);
+    if(provider){
+      const payload=provider.payload(auto,scope);
+      if(payload)return copyPayload(payload,prompt,position);
+      return;
+    }
     const records=auto?answers():reportAnswers();
     const snapshot=sections?records:Object.fromEntries(
       Object.entries(records).map(([id,record])=>[id,{...record}])
@@ -1373,6 +1484,9 @@ globalThis.AstraLlmExport = function(context) {
     if(!prefs().llmEnabled)return;
     if(!material){toast(t('export.loadError'),exportButton.closest('dialog'));return;}
     const payload=AstraPractice.exportPaper(paper.unit,title(),material,snapshot,auto,scope,t('export.firstTryNotRecorded'));
+    return copyPayload(payload,prompt,position);
+  }
+  async function copyPayload(payload,prompt,position){
     const json=JSON.stringify(payload,null,2);
     let text=json;
     if(prompt.trim()){
@@ -1697,6 +1811,7 @@ globalThis.AstraPracticeUI = function(context) {
     if(revealed){
       const now=Date.now();
       if(remember())adoptTimer(timerRecord.read(),now);
+      timer.returnFromListening(now);
       timer.tick(now,prefs().timerDirection);
       // Only this click sets the report's Real time and limit. Live refreshes update Time used.
       renderElapsed($('#score-real-time'),timer.state.realElapsed);
@@ -1730,9 +1845,12 @@ globalThis.AstraPracticeUI = function(context) {
     const existing=timerRecord.read();
     const revision=Number.isFinite(existing?.revision)?existing.revision:0;
     if(existing?.version===2&&revision>timerRevision&&!edited){adoptTimer(existing);return;}
-    timer.state.revision=timerRevision=Math.max(Date.now(),timerRevision+1,revision+1);
+    timer.state.revision=Math.max(Date.now(),timerRevision+1,revision+1);
     const saved=timerRecord.save(timer.state,epoch(),version=>timer.legacyRecord(prefs().timerDisabledTotal||0,version));
+    if(saved===false)timer.state.revision=timerRevision;
+    else timerRevision=timer.state.revision;
     if(saved===false&&!storage.available)queueMicrotask(()=>context.toast(t('browser.timerError'),$('dialog[open]')));
+    return saved;
   }
   function adoptTimer(record,now=Date.now()){
     if(record?.version!==2||!Number.isFinite(record.revision)||record.revision<=timerRevision)return;
@@ -1742,6 +1860,7 @@ globalThis.AstraPracticeUI = function(context) {
     if(!paper)return;
     timer=readTimer(timerRecord.read(),paperComplete());
     timerRevision=timer.state.revision;
+    resumeReview();
     renderTimer();
   }
   function setComplete(frozen,now=Date.now()){
@@ -1776,6 +1895,24 @@ globalThis.AstraPracticeUI = function(context) {
     if(timer.expired&&!timer.state.notified&&!timer.state.frozen&&!confirmations.some(dialog=>dialog.open)){
       timer.state.notified=true;saveTimer();showDialog('#time-up-dialog');
     }
+  }
+  function pauseForListening(separate){
+    if(!separate)adoptTimer(timerRecord.read());
+    const now=Date.now();
+    timer.tick(now,prefs().timerDirection);
+    const departing=timer,previous={...timer.state};
+    timer.leaveForListening(now);
+    // A previous pause may still be in memory after a failed write. Retry it
+    // even if the on-screen timer is already paused.
+    const saved=separate||saveTimer();
+    // Roll back a failed pause, unless saveTimer adopted a newer tab's clock.
+    if(!saved&&timer===departing)timer.state=previous;
+    renderTimer();
+    if(!saved&&storage.available)context.toast(t('browser.timerError'));
+    return saved;
+  }
+  function resumeReview(){
+    if(!document.hidden&&timer.returnFromListening(Date.now()))saveTimer();
   }
   function renderTimer(){
     clearTimeout(timerWake);timerWake=0;
@@ -1909,15 +2046,28 @@ globalThis.AstraPracticeUI = function(context) {
   if(timer){
     scoreDialog.addEventListener('close',renderTimer);
     for(const dialog of confirmations)dialog.addEventListener('close',renderTimer);
-    window.addEventListener('storage',e=>{if(e.key===prefix+timerRecord.key&&remember()){adoptTimer(timerRecord.read());renderTimer();}});
-    window.addEventListener('pagehide',()=>{clearTimeout(timerWake);timer.tick(Date.now(),prefs().timerDirection);saveTimer();});
+    // A second visible copy is an active written review. A hidden copy waits
+    // for its own return. Never re-save a departure over another tab's work.
+    window.addEventListener('storage',e=>{
+      if(e.key===prefix+timerRecord.key&&remember()){
+        adoptTimer(timerRecord.read());
+        resumeReview();
+        renderTimer();
+      }
+    });
+    window.addEventListener('pagehide',()=>{
+      clearTimeout(timerWake);
+      if(!timer.state.listeningAway){timer.tick(Date.now(),prefs().timerDirection);saveTimer();}
+    });
     const wakeTimer=()=>{
       if(remember()){adoptTimer(timerRecord.read());context.syncPaper();}
+      resumeReview();
       renderTimer();
     };
     window.addEventListener('focus',wakeTimer);
     window.addEventListener('pageshow',wakeTimer);
     document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timerWake);timerWake=0;}else wakeTimer();});
+    resumeReview();
     if(![1,2].includes(savedTimer?.version)||savedTimer.realElapsed===undefined||savedTimer.frozen!==timer.state.frozen)saveTimer();
   }
   function localize(){
@@ -1932,7 +2082,7 @@ globalThis.AstraPracticeUI = function(context) {
     for(const button of $$('[data-grade]'))button.textContent=t(revealed?'practice.hideGrade':'grade.gradeNow');
     renderTimer();fitBanner?.();
   }
-  return {apply,localize,refreshScore,setComplete,restoreTimer,get reportAnswers(){return reportAnswers;},get revealed(){return revealed;},get feedbackVisible(){return feedbackVisible();},save:()=>saveTimer(true)};
+  return {apply,localize,refreshScore,setComplete,restoreTimer,pauseForListening,get reportAnswers(){return reportAnswers;},get revealed(){return revealed;},get feedbackVisible(){return feedbackVisible();},save:()=>saveTimer(true)};
 };
 
 // Cached readers still load grading keys from an external script.
@@ -1974,7 +2124,18 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   const {t}=AstraLocale;
   let syncLanguage;
   const data = JSON.parse($('#page-data').textContent);
-  const themeData = globalThis.AstraThemes;
+  // PR links pointed into written papers. Only a matched paper has this link.
+  // Leave before initializing written progress or starting its timer.
+  if(data.paper && /^#(?:listening|listen-[1-5](?:-\d+)?)$/.test(location.hash)){
+    const destination=$('.paper-nav a.listening-link');
+    if(destination){
+      location.replace(destination.href+(location.hash==='#listening'?'':location.hash));
+      return;
+    }
+  }
+  // Keep practice and the three native themes usable when the optional
+  // palette/editor data is unavailable. Preserve saved colors for a retry.
+  const themeData = globalThis.AstraThemes ?? {originals:[],monkeytype:[],colorRoles:[],fillControls:[],editorMarkup:''};
   const themes = [...themeData.originals, ...themeData.monkeytype];
   if(data.paper&&!data.questions){
     const shared=globalThis.AstraQuestions;
@@ -2001,8 +2162,11 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   progressDetail?.after(progressShort);
   const catalog=$('.theme-catalog');
   const catalogInputs=catalog?$$('input[name=theme]',catalog):[];
-  // Keep parser-created radios: inserting 187 of them into a finished reader
-  // is expensive in Firefox. Rebuild only empty/outdated cached shells.
+  // Commit a single detached fragment before preferences, locale and events
+  // bind. Retain matching parser-created radios in older cached shells.
+  if(!globalThis.AstraThemes){
+    for(const node of $$('.theme-picker > .js-only'))node.hidden=true;
+  }
   if(catalog&&(catalogInputs.length!==themeData.monkeytype.length||catalogInputs.some((input,i)=>input.value!==themeData.monkeytype[i].id))){
     const cards=document.createDocumentFragment();
     for(const theme of themeData.monkeytype){
@@ -2026,7 +2190,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   const questionMarkControls=[['circle-correct','circleCorrect','circle'],['cross-wrong','crossWrong','cross']];
   const defaults = {theme:'astraJLPT_dark', rubi:'show', spacing:'standard', marking:'cell', circleCorrect:false, crossWrong:true, star:true, border:false, text:'auto', textSource:'auto', zoom:'auto', line:90, block:75, spacingVersion:2,autoGrade:true,allowUnclick:true,timerEnabled:true,timerDirection:'down',catalogSort:'recommended',
     llmEnabled:true,llmScope:'wrong',llmPosition:'beginning'};
-  let practiceUI=null,exportUI=null;
+  let practiceUI=null,exportUI=null,listeningUI=null;
   const storage = new AstraBrowserMemory(()=>localStorage,prefix);
   // Earlier readers saved a prompt for each unit, including units a user might never reopen.
   storage.removeKeys(key=>key.startsWith('llm-prompt:'));
@@ -2057,8 +2221,10 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
       next.block=Math.round(preset.block*(Number(values.block)||100)/100);
       next.spacingVersion=2;
     }
-    next.customColors=colorMath.sanitize(next.customColors,themes,colorRoles);
-    next.fillOpacity=colorMath.sanitizeFills(next.fillOpacity,themes,fillControls);
+    if(globalThis.AstraThemes){
+      next.customColors=colorMath.sanitize(next.customColors,themes,colorRoles);
+      next.fillOpacity=colorMath.sanitizeFills(next.fillOpacity,themes,fillControls);
+    }
     return next;
   }
   const saved = storage.preferences();
@@ -2082,7 +2248,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   }
   if(rubiControls.length)displayRubi(preferences.rubi);
   function status() {
-    setText($('#save-status'),t(remember&&paperRecord?.unsaved?'browser.progressError':!storage.available?'browser.storageUnavailable':remember?'browser.saved':'browser.saveOff'));
+    setText($('#save-status'),t(remember&&(paperRecord?.unsaved||listeningUI?.unsaved)?'browser.progressError':!storage.available?'browser.storageUnavailable':remember?'browser.saved':'browser.saveOff'));
   }
   function persist(enable=false) {
     if(!remember&&!enable)return true;
@@ -2115,6 +2281,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
         observedAnswers='';
         if(paperRecord)restoreSelections(paperRecord.read());
         practiceUI?.restoreTimer();
+        listeningUI?.restore();
       }
       apply();
     }else{syncLanguage?.(AstraLocale.language);$('#remember').checked=false;status();}
@@ -2164,7 +2331,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   }
   function brightness() {
     const id=$('input[name="theme"]:checked')?.value;
-    if(id)document.body.dataset.theme=id;
+    if(id)document.body.dataset.theme=globalThis.AstraThemes?id:preferences.theme;
     for(const button of $$('#quick-picks button'))button.setAttribute('aria-pressed',String(button.dataset.theme===id));
     updateThemeTextColor(themes.find(t=>t.id===id));
   }
@@ -2262,7 +2429,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   $('#boar')?.addEventListener('click',()=>{setDev(!document.body.classList.contains('developer'));const target=$('#historical');if(target&&!target.hidden)target.scrollIntoView({behavior:'instant',block:'nearest'});});
   // Suggestions vary, selected theme does not. Never shuffle paper or option order.
   const quick=$('#quick-picks');
-  if(quick){
+  if(quick&&themeData.monkeytype.length>=3){
     const pool=[...themeData.monkeytype];
     for(let n=0;n<3;n++){
       const random=crypto.getRandomValues(new Uint32Array(1))[0];
@@ -2345,7 +2512,8 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     filterReview();
     revealReview();
   }
-  const paper=$('.paper'), stage=$('.paper-stage');
+  const paper=$('.paper'), stage=$('.paper-stage'), sheet=paper||$('.listen-paper');
+  const zoomKey=data.listening?'listenZoom':'zoom';
   // Cached readers put the gutter before the stem. Its native grid alignment
   // and the printed anchors both use the mark after the four choices.
   for(const mark of paper?$$('.question > .margin-answer',paper):[]){
@@ -2459,7 +2627,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   for(const [id,key,outputId,label]of[['text-size','text','text-output','Text size'],['paper-zoom','zoom','zoom-output','Paper zoom']]){
     const slider=$('#'+id);if(!slider)continue;
     // Older cached non-reader pages may still include these rows.
-    if(!paper){slider.closest('.setting-row')?.remove();continue;}
+    if(!paper&&!data.listening){slider.closest('.setting-row')?.remove();continue;}
     const wrapper=document.createElement('div'),caption=document.createElement('label'),readout=document.createElement('span');
     const mode=document.createElement('span'),field=document.createElement('input');
     wrapper.className='range-label sizing-control';caption.htmlFor=id;caption.textContent=label.toLowerCase();
@@ -2489,17 +2657,28 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     control.value=String(value);if(!control.dirty)control.field.value=control.value;
   }
   function sizing(){
+    if(data.listening)listeningUI?.sizePaper();
     if(paper&&!sizingFrame)sizingFrame=requestAnimationFrame(()=>applySizing());
   }
   let headingMetricsKey='';
-  if(paper){
+  if(sheet){
     paperFrame=document.createElement('div');paperFrame.className='paper-frame';
-    paper.before(paperFrame);paperFrame.append(paper);
+    sheet.before(paperFrame);paperFrame.append(sheet);
+  }
+  function availableWidth(){
+    const style=getComputedStyle(stage);
+    return Math.max(1,stage.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight));
+  }
+  function setSheetLayout({width,zoom,margins}){
+    sheet.style.width=width+'px';sheet.style.maxWidth='none';
+    sheet.style.transform=zoom===1?'none':'scale('+zoom+')';
+    ['Right','Bottom','Left'].forEach((side,i)=>{sheet.style['padding'+side]=margins[i+1]+'px';});
+    sheet.style.setProperty('--reader-left',margins[3]+'px');sheet.style.setProperty('--reader-right',margins[1]+'px');
   }
   function sizePaperFrame(){
     // A transform scales text and hitboxes together without CSS zoom's
     // browser-dependent font sizing. Reserve exactly the painted page size.
-    const rect=paper.getBoundingClientRect();
+    const rect=sheet.getBoundingClientRect();
     const width=rect.width+'px',height=rect.height+'px';
     if(paperFrame.style.width!==width)paperFrame.style.width=width;
     if(paperFrame.style.height!==height)paperFrame.style.height=height;
@@ -3744,15 +3923,15 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     }
   }
   // A language switch can reuse the layout and must leave in-progress edits alone.
-  function reflectSizingLabels(){
+  function reflectSizingLabels(zoomMode=preferences.zoom){
     if(!currentLayout)return;
     const {responsive}=currentLayout,zoom=percentageControls.get('zoom');
     const mode=responsive?t('reader.screen')+' · ':'A4 · ';
     setText(percentageControls.get('text').mode,preferences.text==='auto'?t('settings.reading.auto')+' · ':'');
-    setText(zoom.mode,(preferences.zoom==='auto'?t('settings.reading.auto')+' · ':preferences.zoom==='fit'?t('reader.fit')+' · ':'')+mode);
-    zoom.slider.setAttribute('aria-valuetext',t(preferences.zoom==='auto'?'reader.zoomValueAuto':preferences.zoom==='fit'?'reader.zoomValueFit':'reader.zoomValue',{percent:zoom.value,layout:responsive?t('reader.screenLayout'):'A4'}));
+    setText(zoom.mode,(zoomMode==='auto'?t('settings.reading.auto')+' · ':zoomMode==='fit'?t('reader.fit')+' · ':'')+mode);
+    zoom.slider.setAttribute('aria-valuetext',t(zoomMode==='auto'?'reader.zoomValueAuto':zoomMode==='fit'?'reader.zoomValueFit':'reader.zoomValue',{percent:zoom.value,layout:responsive?t('reader.screenLayout'):'A4'}));
   }
-  function reflectSizing(available,scale,{width:layout,zoom,responsive}){
+  function reflectSizing(available,scale,{width:layout,zoom,responsive,mode=preferences.zoom}){
     const zoomControl=$('#paper-zoom');
     const width=sizingPolicy.A4,auto=preferences.text==='auto';
     const text=auto?Math.round(scale*100):preferences.text;
@@ -3764,14 +3943,14 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     zoomControl.max=Math.max(500,Math.ceil(available/width*100),percent);
     zoomControl.value=percent||100;
     percentage('zoom',percent);
-    reflectSizingLabels();
-    for(const button of $$('[data-zoom]'))button.setAttribute('aria-pressed',String(button.dataset.zoom===preferences.zoom||(button.dataset.zoom==='reference'&&!responsive&&Math.abs(layout-width)<.01&&Number(preferences.zoom)===100)));
+    reflectSizingLabels(mode);
+    for(const button of $$('[data-zoom]'))button.setAttribute('aria-pressed',String(button.dataset.zoom===mode||(button.dataset.zoom==='reference'&&!responsive&&Math.abs(layout-width)<.01&&Number(mode)===100)));
     $('#auto-text').setAttribute('aria-pressed',String(preferences.text==='auto'));
     $('#source-text').setAttribute('aria-pressed',String(Number(preferences.text)===100));
   }
   function applySizing(layoutOnly=false){
     cancelAnimationFrame(sizingFrame);sizingFrame=0;
-    const width=sizingPolicy.A4,available=Math.max(1,stage.clientWidth-parseFloat(getComputedStyle(stage).paddingLeft)-parseFloat(getComputedStyle(stage).paddingRight));
+    const available=availableWidth();
     const mobile=window.innerWidth<=650;
     const marginLayout=preferences.marking==='margin'?(preferences.autoSpoil?'pair':'single'):null;
     const key=JSON.stringify([available,mobile,window.devicePixelRatio,preferences.rubi,marginLayout,preferences.text,preferences.zoom,preferences.zoomWidth,preferences.zoomMargins,preferences.line,preferences.block,metricGeneration]);
@@ -3796,10 +3975,8 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     // Intrinsic text widths survive a container resize or magnification change.
     // Font completion, text size, spacing and responsive CSS invalidate them.
     const metricsKey=JSON.stringify([scale,preferences.line,preferences.block,mobile,paper.dataset.narrow,metricGeneration]);
-    paper.style.width=layout+'px';paper.style.maxWidth='none';paper.style.transform=zoom===1?'none':'scale('+zoom+')';
+    setSheetLayout(currentLayout);
     const margins=currentLayout.margins;
-    ['Right','Bottom','Left'].forEach((side,i)=>{paper.style['padding'+side]=margins[i+1]+'px';});
-    paper.style.setProperty('--reader-left',margins[3]+'px');paper.style.setProperty('--reader-right',margins[1]+'px');
     reflectSizing(available,scale,currentLayout);
     if(layoutOnly)return;
     const marks=resetAnnotationClearance();
@@ -3850,7 +4027,14 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
       setText($('#'+key+'-output'),preferences[key]+'%');
     }
     for(const [name,key] of questionMarkControls)body.toggleAttribute('data-'+name,preferences[key]);
+    const marking=$('[name=marking]:checked')?.value||'cell';
+    if(paper||data.listening)body.toggleAttribute('data-visible-paper',Boolean(preferences.border));
+    if((paper||data.listening)&&body.dataset.marking!==marking){
+      body.dataset.marking=marking;
+      if(paper)prepareAnswerMarks(paper,marking);
+    }
     if(!paper){
+      listeningUI?.refresh();
       if(rubiControls.length)displayRubi(preferences.rubi);
       return;
     }
@@ -3862,14 +4046,8 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
       }
       displayRubi(mode);
     }
-    const marking=$('[name=marking]:checked')?.value||'cell';
-    if(body.dataset.marking!==marking){
-      body.dataset.marking=marking;
-      prepareAnswerMarks(paper,marking);
-    }
     body.dataset.spacing=preferences.spacing;
     body.toggleAttribute('data-show-star-order',Boolean(preferences.star));
-    body.toggleAttribute('data-visible-paper',Boolean(preferences.border));
   }
   function apply(){
     for(const input of rubiControls)input.checked=input.value===preferences.rubi;
@@ -3903,21 +4081,26 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
   function changeSizing(key,value){
     // Detach Auto from the layout already on screen. Never make the first
     // slider movement replace a narrow page with a full A4 sheet.
-    if(paper&&key==='zoom'&&preferences.zoom==='auto'){
+    if(sheet&&key==='zoom'&&(preferences[zoomKey]??'auto')==='auto'){
       // Resolve a pending Auto layout before detaching, but measure text only
       // once, at the final magnification, to retain identical glyph placement.
-      if(!currentLayout||sizingFrame)applySizing(true);
-      preferences.zoomWidth=currentLayout.baseWidth;
-      preferences.zoomMargins=[...currentLayout.baseMargins];
+      if(data.listening)listeningUI.sizePaper();
+      else if(!currentLayout||sizingFrame)applySizing(true);
+      preferences[zoomKey+'Width']=currentLayout.baseWidth;
+      preferences[zoomKey+'Margins']=[...currentLayout.baseMargins];
     }
-    preferences[key]=value;
+    preferences[key==='zoom'?zoomKey:key]=value;
     if(key==='line'||key==='block'){preferences.spacing=Object.keys(spacingPresets).find(k=>spacingPresets[k].line===preferences.line&&spacingPresets[k].block===preferences.block)||'custom';for(const i of $$('[name=spacing]'))i.checked=i.value===preferences.spacing;reflectReaderOptions();}
     sizing();persist();
   }
   for(const [id,key]of[['text-size','text'],['paper-zoom','zoom'],['line-adjust','line'],['block-adjust','block']])$('#'+id)?.addEventListener('input',e=>changeSizing(key,Number(e.target.value)));
   $('#auto-text')?.addEventListener('click',()=>{preferences.text='auto';apply();persist();});
   $('#source-text')?.addEventListener('click',()=>{preferences.text=100;apply();persist();});
-  for(const b of $$('[data-zoom]'))b.addEventListener('click',()=>{preferences.zoom=b.dataset.zoom;delete preferences.zoomWidth;delete preferences.zoomMargins;apply();persist();});
+  for(const b of $$('[data-zoom]'))b.addEventListener('click',()=>{
+    preferences[zoomKey]=b.dataset.zoom;
+    delete preferences[zoomKey+'Width'];delete preferences[zoomKey+'Margins'];
+    apply();persist();
+  });
   let lastScrollY=window.scrollY,pendingBookmark=null,scrollSaveTimer;
   const paperRecord=storage.openPractice('paper',data.paper,remember,()=>sessionEpoch);
   const questions=data.questions||[];
@@ -3927,10 +4110,9 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     q.previous?.retain_for_storage&&q.previous.key===q.key?q.previous.binding:q.binding]));
   let observedAnswers='';
   let autoSpoil=preferences.autoSpoil===true;
-  function markSpoiledChoice(question,selected){
-    const key=questionById.get(question.id).key;
+  function markSpoiledChoice(question,selected,key=questionById.get(question.id).key,spoil=autoSpoil){
     const correct=document.getElementById(question.id+'-'+key);
-    const show=autoSpoil&&selected!==undefined&&selected!==key;
+    const show=spoil&&selected!==undefined&&selected!==key;
     if(correct&&correct.hasAttribute('data-spoiled')!==show){
       correct.toggleAttribute('data-spoiled',show);
       if(show){
@@ -4009,7 +4191,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     status();
   }
   function progress(now=Date.now()){
-    if(!data.paper)return;
+    if(!data.paper)return listeningUI?.refresh();
     const counts=AstraPractice.progress(questions,answers),visible=practiceUI?.feedbackVisible??preferences.autoGrade;
     const count=(visible?counts.correct:'?')+' / '+counts.total;
     const first=preferences.autoGrade&&counts.firstTotal?{correct:counts.firstCorrect,total:counts.firstTotal}:null;
@@ -4109,6 +4291,36 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     clearTimeout(scrollSaveTimer);scrollSaveTimer=setTimeout(savePosition,250);
   },{passive:true});
   window.addEventListener('pagehide',savePosition);
+  function switchReader(event){
+    if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    if(paperRecord)syncPaper();else syncPreferences();
+    // Without storage the originating document is the only copy of this visit.
+    const separate=!remember||!storage.readable;
+    const link=event.currentTarget;
+    if(separate){
+      link.target='_blank';
+      link.rel='noopener';
+    }else link.removeAttribute('target');
+    if(paperRecord){
+      if(!separate){
+        savePosition();
+        if(paperRecord.unsaved){
+          // read() merges our pending edits with changes from other tabs.
+          const saved=paperRecord.save(paperRecord.read(),sessionEpoch);
+          status();
+          if(!saved){
+            event.preventDefault();
+            toast(t('browser.progressError'));
+            return;
+          }
+        }
+      }
+      if(!practiceUI.pauseForListening(separate))event.preventDefault();
+    }else if(!listeningUI.pauseForWritten(separate)){
+      event.preventDefault();
+      toast(t('browser.progressError'));
+    }
+  }
   window.addEventListener('storage',e=>{if(e.key===null||e.key===prefix+'preferences')syncPreferences();else if(paperRecord&&e.key===prefix+paperRecord.key)syncPaper();});
   window.addEventListener('focus',()=>syncPreferences());
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPreferences();});
@@ -4134,6 +4346,7 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     if(current.remember&&storage.available){syncPreferences(current);return;}
     // Re-enabling in this tab explicitly saves the visit that is on screen.
     sessionEpoch=current.epoch;remember=true;persist(true);
+    listeningUI?.saveVisit();
     saveAnswers();
     if(paperRecord){
       pendingBookmark={position:window.scrollY,positionUpdatedAt:Date.now()};savePosition();
@@ -4182,8 +4395,14 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     progress(now);
   }
   const practiceContext={$,$$,data,storage,prefix,prefs:()=>preferences,persist,answers:()=>answers,remember:()=>remember,epoch:()=>sessionEpoch,syncPaper};
-  exportUI=AstraLlmExport({...practiceContext,syncPreferences,toast,reportAnswers:()=>practiceUI.reportAnswers});
+  if(data.listening)listeningUI=AstraListening({...practiceContext,toast,status,setText,markSpoiledChoice,availableWidth,setSheetLayout,sizePaperFrame,
+    reflectSizing(available,layout){currentLayout=layout;reflectSizing(available,layout.scale,layout);}
+  });
+  exportUI=AstraLlmExport({...practiceContext,syncPreferences,toast,reportAnswers:()=>practiceUI.reportAnswers,provider:listeningUI?.exportProvider});
   practiceUI=AstraPracticeUI({...practiceContext,exportUI,progress,saveAnswers,applyAutoSpoil,applyPaperAction,toast});
+  if(data.paper||data.listening){
+    for(const link of $$('a.listening-link,a.listen-written'))link.addEventListener('click',switchReader);
+  }
   syncLanguage=AstraLocale.mount(data,()=>preferences.language,code=>{
     if(code==='en')delete preferences.language;else preferences.language=code;
     persist();

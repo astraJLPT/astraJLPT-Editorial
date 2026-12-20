@@ -271,6 +271,7 @@ globalThis.AstraPracticeUI = function(context) {
     if(revealed){
       const now=Date.now();
       if(remember())adoptTimer(timerRecord.read(),now);
+      timer.returnFromListening(now);
       timer.tick(now,prefs().timerDirection);
       // Only this click sets the report's Real time and limit. Live refreshes update Time used.
       renderElapsed($('#score-real-time'),timer.state.realElapsed);
@@ -304,9 +305,12 @@ globalThis.AstraPracticeUI = function(context) {
     const existing=timerRecord.read();
     const revision=Number.isFinite(existing?.revision)?existing.revision:0;
     if(existing?.version===2&&revision>timerRevision&&!edited){adoptTimer(existing);return;}
-    timer.state.revision=timerRevision=Math.max(Date.now(),timerRevision+1,revision+1);
+    timer.state.revision=Math.max(Date.now(),timerRevision+1,revision+1);
     const saved=timerRecord.save(timer.state,epoch(),version=>timer.legacyRecord(prefs().timerDisabledTotal||0,version));
+    if(saved===false)timer.state.revision=timerRevision;
+    else timerRevision=timer.state.revision;
     if(saved===false&&!storage.available)queueMicrotask(()=>context.toast(t('browser.timerError'),$('dialog[open]')));
+    return saved;
   }
   function adoptTimer(record,now=Date.now()){
     if(record?.version!==2||!Number.isFinite(record.revision)||record.revision<=timerRevision)return;
@@ -316,6 +320,7 @@ globalThis.AstraPracticeUI = function(context) {
     if(!paper)return;
     timer=readTimer(timerRecord.read(),paperComplete());
     timerRevision=timer.state.revision;
+    resumeReview();
     renderTimer();
   }
   function setComplete(frozen,now=Date.now()){
@@ -350,6 +355,24 @@ globalThis.AstraPracticeUI = function(context) {
     if(timer.expired&&!timer.state.notified&&!timer.state.frozen&&!confirmations.some(dialog=>dialog.open)){
       timer.state.notified=true;saveTimer();showDialog('#time-up-dialog');
     }
+  }
+  function pauseForListening(separate){
+    if(!separate)adoptTimer(timerRecord.read());
+    const now=Date.now();
+    timer.tick(now,prefs().timerDirection);
+    const departing=timer,previous={...timer.state};
+    timer.leaveForListening(now);
+    // A previous pause may still be in memory after a failed write. Retry it
+    // even if the on-screen timer is already paused.
+    const saved=separate||saveTimer();
+    // Roll back a failed pause, unless saveTimer adopted a newer tab's clock.
+    if(!saved&&timer===departing)timer.state=previous;
+    renderTimer();
+    if(!saved&&storage.available)context.toast(t('browser.timerError'));
+    return saved;
+  }
+  function resumeReview(){
+    if(!document.hidden&&timer.returnFromListening(Date.now()))saveTimer();
   }
   function renderTimer(){
     clearTimeout(timerWake);timerWake=0;
@@ -483,15 +506,28 @@ globalThis.AstraPracticeUI = function(context) {
   if(timer){
     scoreDialog.addEventListener('close',renderTimer);
     for(const dialog of confirmations)dialog.addEventListener('close',renderTimer);
-    window.addEventListener('storage',e=>{if(e.key===prefix+timerRecord.key&&remember()){adoptTimer(timerRecord.read());renderTimer();}});
-    window.addEventListener('pagehide',()=>{clearTimeout(timerWake);timer.tick(Date.now(),prefs().timerDirection);saveTimer();});
+    // A second visible copy is an active written review. A hidden copy waits
+    // for its own return. Never re-save a departure over another tab's work.
+    window.addEventListener('storage',e=>{
+      if(e.key===prefix+timerRecord.key&&remember()){
+        adoptTimer(timerRecord.read());
+        resumeReview();
+        renderTimer();
+      }
+    });
+    window.addEventListener('pagehide',()=>{
+      clearTimeout(timerWake);
+      if(!timer.state.listeningAway){timer.tick(Date.now(),prefs().timerDirection);saveTimer();}
+    });
     const wakeTimer=()=>{
       if(remember()){adoptTimer(timerRecord.read());context.syncPaper();}
+      resumeReview();
       renderTimer();
     };
     window.addEventListener('focus',wakeTimer);
     window.addEventListener('pageshow',wakeTimer);
     document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timerWake);timerWake=0;}else wakeTimer();});
+    resumeReview();
     if(![1,2].includes(savedTimer?.version)||savedTimer.realElapsed===undefined||savedTimer.frozen!==timer.state.frozen)saveTimer();
   }
   function localize(){
@@ -506,5 +542,5 @@ globalThis.AstraPracticeUI = function(context) {
     for(const button of $$('[data-grade]'))button.textContent=t(revealed?'practice.hideGrade':'grade.gradeNow');
     renderTimer();fitBanner?.();
   }
-  return {apply,localize,refreshScore,setComplete,restoreTimer,get reportAnswers(){return reportAnswers;},get revealed(){return revealed;},get feedbackVisible(){return feedbackVisible();},save:()=>saveTimer(true)};
+  return {apply,localize,refreshScore,setComplete,restoreTimer,pauseForListening,get reportAnswers(){return reportAnswers;},get revealed(){return revealed;},get feedbackVisible(){return feedbackVisible();},save:()=>saveTimer(true)};
 };

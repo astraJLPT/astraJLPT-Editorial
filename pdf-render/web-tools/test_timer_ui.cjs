@@ -37,7 +37,11 @@ function reader({running=true,enabled=true,seconds=600,fresh=false}={}){
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web-src/locale.js'),'utf8'),context);
   for(const name of ['browser-memory.js','practice-model.js','practice-ui.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../web-src',name),'utf8'),context);
   const ui=context.AstraPracticeUI({$,$$,data:{paper:{unit:'test',level:'N1',timer:{seconds}},questions:[]},
-    storage:{openPractice:context.AstraBrowserMemory.prototype.openPractice,read:key=>records.get(key)??null,savePaper(key,value){records.set(key,JSON.parse(JSON.stringify(value)));}},prefix:'test:',prefs:()=>preferences,
+    storage:{available:true,prefix:'',getStorage:()=>({removeItem:key=>records.delete(key)}),
+      openPractice:context.AstraBrowserMemory.prototype.openPractice,read:key=>records.get(key)??null,savePaper(key,value){
+      if(preferences.fail)return false;
+      records.set(key,JSON.parse(JSON.stringify(value)));return true;
+    }},toast(){},prefix:'test:',prefs:()=>preferences,
     persist(){},progress(){},syncPaper(){},applyAutoSpoil(){},remember:()=>true,epoch:()=>0,answers:()=>({}),saveAnswers(){}});
   ui.apply();
   return {ui,preferences,document,events,records,tasks,node,model:context.AstraPractice,
@@ -81,6 +85,44 @@ check('another current reader can reopen a completed paper without changing its 
   r.records.set('timer3:test',{...reopened.state,revision:frozen.revision+1});
   r.events.storage({key:'test:timer3:test'});r.ui.setComplete(false);r.advance(1000);
   assert.equal(r.time(),'0:09:59');
+});
+check('a blocked switch keeps the prior running or paused state and elapsed time',()=>{
+  for(const running of [true,false]){
+    const r=reader({running});r.advance(7000);
+    r.preferences.fail=true;
+    assert.equal(r.ui.pauseForListening(false),false);
+    assert.equal(r.tasks.size,Number(running));
+    r.advance(35000);r.preferences.fail=false;r.events.pagehide();
+    const saved=r.records.get('timer3:test');
+    assert.deepEqual([saved.running,saved.elapsed,saved.realElapsed],[running,running?42000:0,running?42000:0]);
+    assert.equal(r.ui.pauseForListening(false),true);
+    assert.equal(r.records.get('timer3:test').running,false);
+  }
+});
+check('failed departures and separate visits cannot strand a frozen review',()=>{
+  const r=reader({enabled:false});r.advance(2000);r.ui.setComplete(true);
+  r.preferences.fail=true;assert.equal(r.ui.pauseForListening(false),false);
+  r.advance(3000);r.preferences.fail=false;r.ui.save();
+  assert.equal(r.ui.pauseForListening(true),true);
+  r.visibility(true);r.advance(60000);r.visibility(false);r.advance(1000);
+  r.ui.setComplete(false);
+  const saved=r.records.get('timer3:test');
+  assert.deepEqual([saved.elapsed,saved.realElapsed,saved.running],[2000,6000,true]);
+});
+check('only a visible written tab resumes review, and a newer reset wins on Back',()=>{
+  for(const hidden of [true,false]){
+    const r=reader();r.advance(2000);r.ui.setComplete(true);
+    if(hidden)r.visibility(true);
+    const key='timer3:test',saved=r.records.get(key);
+    r.records.set(key,{...saved,running:false,listeningAway:true,revision:saved.revision+1});
+    r.events.storage({key:'test:'+key});r.advance(3000);
+    r.visibility(false);r.advance(4000);r.events.pagehide();
+    assert.equal(r.records.get(key).realElapsed,hidden?6000:9000);
+    r.ui.pauseForListening(false);r.events.pagehide();r.advance(60000);
+    r.records.set(key,{...saved,running:false,elapsed:0,realElapsed:0,revision:r.now()});
+    r.events.pageshow();r.advance(2000);r.ui.setComplete(false);
+    assert.equal(r.records.get(key).running,false);assert.equal(r.records.get(key).realElapsed,0);
+  }
 });
 check('hidden pages do no recurring work and catch up on return',()=>{
   const r=reader();r.visibility(true);const before=r.node('#timer-display').mutations;

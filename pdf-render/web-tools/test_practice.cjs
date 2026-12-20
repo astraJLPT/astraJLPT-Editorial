@@ -7,6 +7,30 @@ function paperData(unit){
   const html=fs.readFileSync(path.join(__dirname,'../../astraJLPT/papers',unit+'.html'),'utf8');
   return JSON.parse(/<script[^>]*id="page-data"[^>]*>(.*?)<\/script>/s.exec(html)[1]);
 }
+check('legacy listening selections, old-tab edits and paired first attempts are independent',()=>{
+  const questions=[{id:'a',key:1,count:3},{id:'b',key:2,count:4},{id:'c',key:null,count:4}];
+  const read=(answers,fields)=>P.listeningAnswers(questions,{answers,history:fields&&{version:1,fields}});
+  assert.deepEqual(read({a:'4',b:'2',x:'1',c:'1'}),{b:{selected:2,firstUnknown:true},c:{selected:1}});
+  const saved=read({a:'1',b:'3'},{a:{selected:1,firstCorrect:false},b:{selected:3}});
+  assert.equal(P.recordFirstFeedback(questions.slice(0,2),saved),true);
+  assert.deepEqual(saved.a,{selected:1,firstCorrect:false});
+  assert.deepEqual(saved.b,{selected:3,firstCorrect:false,firstSelected:3});
+  assert.deepEqual(read({a:'2',b:'3'},saved).a,{selected:2,firstUnknown:true});
+  assert.deepEqual(P.progress(questions.slice(0,2),saved),{total:2,correct:1,answered:2,firstCorrect:0,firstTotal:2});
+});
+check('listening exports distinguish unknown history, an old miss, blanks and an ungraded field',()=>{
+  const sections=[{number:5,groups:[{number:2,questions:[{id:'a',key:1},{id:'b',key:3}]},
+    {number:3,questions:[{id:'c',key:3},{id:'d'}]}]}];
+  const answers={a:{selected:1,firstCorrect:false},b:{selected:1,firstUnknown:true},d:{selected:2}};
+  const payload=(first,scope)=>P.exportListening('unit','title',sections,answers,first,scope);
+  const all=payload(true,'full');
+  assert.deepEqual([all.total_questions,all.correct_answers],[3,0]);
+  assert.deepEqual(all.sections[0].groups.flatMap(g=>g.questions.map(q=>[q.result,q.user_answer])),
+    [['wrong',null],['unknown',null],['unanswered',null],['ungraded',2]]);
+  assert.equal(payload(true,'wrong').sections[0].groups[0].questions.length,1);
+  assert.equal(payload(false,'wrong').sections[0].groups[0].questions[0].id,'b');
+  assert.equal(payload(false,'full').correct_answers,1);
+});
 check('a revised key preserves selected options and regrades only recoverable first choices',()=>{
   const question={id:'q',key:1,binding:'new',previous:{key:2,binding:'old'}};
   const restore=saved=>P.restoreBoundAnswer(saved,'old',question);
@@ -74,6 +98,29 @@ check('Real time follows manual pause through completion, unclick, reset and cur
   assert.deepEqual([t.state.elapsed,t.state.realElapsed],[20000,21000]);
   t.reset(69000);t.tick(71000);
   assert.deepEqual([t.state.elapsed,t.state.realElapsed],[0,2000]);
+});
+check('listening suspends only running reviews and excludes both clocks while away',()=>{
+  for(const direction of ['up','down'])for(const frozen of [false,true])for(const paused of [false,true]){
+    const t=new P.Timer(null,2,0,direction);
+    if(paused)t.pause(3000);
+    t.setFrozen(frozen,3000);
+    t.leaveForListening(5000);
+    const before=[t.state.elapsed,t.state.realElapsed];
+    assert.deepEqual(before,[frozen||paused?3000:5000,paused?3000:5000]);
+    for(const saved of [{...t.state},t.legacyRecord(500)]){
+      const restored=new P.Timer(saved,2,40000,direction,frozen);
+      restored.tick(42000);
+      assert.deepEqual([restored.state.elapsed,restored.state.realElapsed],before);
+      assert.equal(restored.returnFromListening(43000),frozen&&!paused);
+      restored.setFrozen(false,44000);
+      restored.tick(45000);
+      assert.equal(restored.state.elapsed,before[0]+(frozen&&!paused?1000:0));
+      assert.equal(restored.state.realElapsed,before[1]+(frozen&&!paused?2000:0));
+    }
+  }
+  const old=new P.Timer({version:2,frozen:true,running:true,elapsed:12},10,0);
+  old.leaveForListening(500);old.returnFromListening(9000);old.tick(9800);
+  assert.equal(old.state.realElapsed,null);
 });
 check('v1-compatible saves retain overtime and the manual choice while frozen',()=>{
   const saved={version:1,limit:10000,elapsed:15000,startedAt:23000,running:false,expired:true,

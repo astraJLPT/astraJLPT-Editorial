@@ -118,7 +118,7 @@ globalThis.AstraLocale = (() => {
       theme:'.theme-picker .setting-heading h3',threeRandomPicks:'.settings-label',findAPalette:'.theme-search',
       readingTextColor:'#monkeytype-text-source h3',autoChoosesTheMoreReadablePalette:'#monkeytype-text-source p:first-of-type'
     });
-    all('.theme-picker details>summary',()=>t('settings.appearance.allPalettes',{count:AstraThemes.monkeytype.length}));
+    all('.theme-picker details>summary',()=>t('settings.appearance.allPalettes',{count:globalThis.AstraThemes?.monkeytype.length??0}));
     all('#theme-search','settings.appearance.searchThemes','placeholder');
     all('#monkeytype-text-source .segmented','settings.appearance.monkeytypeReadingTextColor','aria-label');
     for(const input of panel.querySelectorAll('[name=text-source]'))bind(input.nextElementSibling,'settings.appearance.'+input.value);
@@ -146,15 +146,17 @@ globalThis.AstraLocale = (() => {
       }
     }
     const reading='settings.reading';
+    const listening=!!document.querySelector('#listening');
     row('#rubi-heading',reading,null,'displayFurigana');
-    row('#text-size',reading,'textSize','100UsesThePdfSType');
-    row('#paper-zoom',reading,'paperZoom','autoAdaptsToYourScreenEnlarging');
+    row('#text-size',reading,'textSize',listening?'listen.textHelp':'100UsesThePdfSType');
+    row('#paper-zoom',reading,'paperZoom',listening?'listen.zoomHelp':'autoAdaptsToYourScreenEnlarging');
     row('#visible-paper',reading,'paperBorder','showAnOutlineAroundThePaper');
-    row('[name=spacing]',reading,'spacing','adjustLineSpacingAndGapsBetween',{original:'originalPdf'});
+    row('[name=spacing]',reading,'spacing','adjustLineSpacingAndGapsBetween',{original:listening?'listen.original':'originalPdf'});
+    all('.fine-adjustment>p',listening?'listen.spacingHelp':reading+'.100MatchesThePdfSpacingAdjusting');
     group(section('reading'),reading,{
       textSize:'label[for=text-size]',paperZoom:'label[for=paper-zoom]',auto:'#auto-text,[data-zoom=auto]',
       fitWidth:'[data-zoom=fit]',showPaperBorder:'label:has(#visible-paper)',fineSpacingAdjustments:'.fine-adjustment>summary',
-      '100MatchesThePdfSpacingAdjusting':'.fine-adjustment>p',lineSpacing:'label:has(#line-adjust)',blockGaps:'label:has(#block-adjust)'
+      lineSpacing:'label:has(#line-adjust)',blockGaps:'label:has(#block-adjust)'
     });
     for(const input of panel.querySelectorAll('[name=spacing]')){
       const sample=input.nextElementSibling.querySelector('small');
@@ -307,6 +309,13 @@ globalThis.AstraLocale = (() => {
     }
   }
   function bindCatalog(){
+    all('.listening-link','listen.link');
+    all('.listening-only h2','listen.only');
+    all('.listen-written','listen.written');
+    for(const node of document.querySelectorAll('.listening-only a,#listen-date')){
+      const date=node.textContent.replace(/ →$/,'');
+      bind(node,()=>sitting(date)+(node.matches('a')?' →':''));
+    }
     group(document,'catalog',{
       choose:'.entrance h1',written:'.entrance-foot>span',
       older:'#historical h2',olderDescription:'#historical p',allLevels:'.catalog .back-link',

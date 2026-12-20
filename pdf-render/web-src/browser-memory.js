@@ -87,9 +87,25 @@ globalThis.AstraBrowserMemory = class {
       }
       return true;
     };
+    // A tab running the previous reader can write a fresh timer on pagehide
+    // without preserving listeningAway. Remember which frozen pause belongs
+    // to a listening visit, independently of that tab's revision and timestamp.
+    const reviewKey='listeningReview'+suffix;
     const save=(value,expectedEpoch,legacyValue)=>{
       wroteLegacy=false;
+      const leaving=kind==='timer'&&value.listeningAway===true;
+      if(leaving){
+        const {limit,elapsed,realElapsed,revision}=value;
+        if(!this.savePaper(reviewKey,{epoch:expectedEpoch,limit,elapsed,realElapsed,revision},expectedEpoch))return false;
+      }
       const stored=this.savePaper(key,value,expectedEpoch,(store,encoded)=>recoverQuota(store,encoded,legacyValue));
+      // Discard a failed departure or retire the marker after a successful return.
+      if(kind==='timer'&&leaving!==stored){
+        const review=this.read(reviewKey);
+        if(review?.epoch===expectedEpoch&&review.revision<=value.revision){
+          try{this.getStorage().removeItem(this.prefix+reviewKey);}catch{this.available=false;}
+        }
+      }
       if(kind==='paper'){
         pending=!stored&&!this.available?{
           value:JSON.stringify(value),epoch:expectedEpoch,base:this.read(key)??legacy
@@ -105,6 +121,13 @@ globalThis.AstraBrowserMemory = class {
     else if(kind==='paper'&&(existing?.answers||Number.isFinite(existing?.position)))retirePaper();
     const read=()=>{
       const current=this.read(key)??(epoch()===openedEpoch?legacy:null);
+      if(kind==='timer'&&current?.frozen&&!current.running&&!current.listeningAway){
+        const review=this.read(reviewKey);
+        if(review?.epoch===epoch()&&review.revision<current.revision&&review.limit===current.limit&&
+            review.elapsed===current.elapsed&&review.realElapsed===current.realElapsed){
+          return {...current,listeningAway:true};
+        }
+      }
       if(pending?.epoch!==epoch())return current;
       const draft=JSON.parse(pending.value),base=pending.base;
       if(!current||JSON.stringify(current)===JSON.stringify(base))return draft;

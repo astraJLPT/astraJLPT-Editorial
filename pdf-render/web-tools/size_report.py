@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'pdf-render/tools'))
 from public_paths import html_path,site_pdf
 
-ROOTS = ('assets', 'data', 'levels', 'papers', 'reviews', 'sources')
+ROOTS = ('assets', 'data', 'levels', 'listening', 'papers', 'reviews', 'sources')
 EXCLUDED = {'data/size-report.json', 'build-manifest.json'}
 
 
@@ -16,7 +16,7 @@ def category(name):
     for prefix, label in [('assets/fonts/', 'fonts'), ('assets/pdfs/', 'released_pdfs'),('assets/pdfs-norubi/','norubi_pdfs'),
                           ('assets/principals/', 'principal_sources'), ('assets/covers/', 'covers'),
                           ('assets/', 'other_shared_assets'), ('papers/', 'paper_html'),
-                          ('reviews/', 'review_html'), ('data/', 'metadata')]:
+                          ('listening/', 'listening_html'), ('reviews/', 'review_html'), ('data/', 'metadata')]:
         if name.startswith(prefix):
             return label
     return 'catalog_html'

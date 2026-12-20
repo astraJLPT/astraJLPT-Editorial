@@ -2,6 +2,8 @@
  * ASTRA_ENGINE / ASTRA_BROWSER select a browser. ASTRA_LAYOUT_BASELINE optionally
  * compares theme rendering with a Git checkpoint. Screenshots are opt-in and
  * written only to ASTRA_SCREENSHOTS; browser profiles and storage are isolated.
+ * --rubi-words runs just the word-break regressions. --rubi-words-corpus
+ * checks every released paper at phone, tablet and desktop widths.
  */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
 const browsers=require('playwright'),engine=process.env.ASTRA_ENGINE||'chromium';
@@ -369,6 +371,71 @@ async function checkN4ChoiceSuffix(browser){
     }
     assert.deepEqual(errors,[]);
   }finally{await page.close();}
+}
+// A split can leave the question and even the whole paper exactly the same height.
+// Measure the printed text itself. Ruby readings are on a different line by design.
+function measureRubiWords(expected){
+  const paper=document.querySelector('.paper'),range=document.createRange(),splits=[];
+  let checked=0,found=false;
+  for(const group of paper.querySelectorAll(':is(.wakachi,[data-bounded-word],.inline-note>.annotation-base):has(ruby)')){
+    if(getComputedStyle(group).whiteSpace!=='nowrap')continue; // deliberately reflowed long words
+    const walker=document.createTreeWalker(group,NodeFilter.SHOW_TEXT);
+    let first,text='',split=false;
+    while(walker.nextNode()){
+      const node=walker.currentNode;
+      if(!node.data.trim()||node.parentElement.closest('rt,rp,.sr-only,.annotation-label,.passage-marker'))continue;
+      range.selectNodeContents(node);
+      for(const rect of range.getClientRects()){
+        if(!rect.width||!rect.height)continue;
+        first??=rect;
+        // Digits and kanji can have different ascents on the same baseline.
+        if(rect.top>=first.bottom||rect.bottom<=first.top)split=true;
+      }
+      text+=node.data;
+    }
+    if(!first)continue;
+    checked++;
+    if(text===expected)found=true;
+    if(split)splits.push([group.closest('[id]')?.id,text]);
+  }
+  return {mode:document.body.dataset.rubi,checked,found,splits};
+}
+async function checkRubiWords(browser,corpus=false){
+  const examples=[
+    ['N4_07_2023',390,'3回ぐらい'],['N5_12_2012',390,'買い物を'],
+    ['N5_07_2013',375,'1時間くらい'],['N1_set_2011_2012',414,'くり貫いて'],
+    ['N2_2002',768,'どの声に対応するか'],['N2_2008',1280,'いい加減に']
+  ];
+  const units=Object.keys(JSON.parse(fs.readFileSync(path.join(root,'pdf-render/contracts/accepted-release.json'))).owners);
+  const jobs=corpus?[375,390,414,768,1280].flatMap(width=>units.map(unit=>[unit,width])):examples;
+  const failures=[],completed=new Map();
+  let next=0,checked=0;
+  async function worker(){
+    const page=await browser.newPage(),errors=await route(page);
+    try{
+      while(next<jobs.length){
+        const [unit,width]=jobs[next++],example=examples.find(([name,size])=>name===unit&&size===width);
+        await page.setViewportSize({width,height:844});
+        await page.goto(origin+'/papers/'+unit+'.html');
+        for(const action of example?['initial','hide','show','hide','show']:['initial','hide','show']){
+          if(action!=='initial')await page.locator('#rubi-'+action).evaluate(input=>input.click());
+          await settle(page);
+          const result=await page.evaluate(measureRubiWords,example?.[2]);
+          const label=unit+' at '+width+'px, '+action;
+          assert.equal(result.mode,action==='hide'?'hide':'show',label);
+          if(example)assert.ok(result.found,label+' must exercise '+example[2]);
+          checked+=result.checked;
+          if(result.splits.length)failures.push([label,result.splits]);
+        }
+        assert.deepEqual(errors,[],unit);
+        completed.set(width,(completed.get(width)||0)+1);
+        if(corpus&&completed.get(width)===units.length)console.log(engine,width+'px',units.length,'papers checked');
+      }
+    }finally{await page.close();}
+  }
+  await Promise.all(Array.from({length:corpus?4:1},worker));
+  assert.deepEqual(failures,[],'Protected words must stay on one line through rubi changes');
+  console.log('PASS',engine,jobs.length,'paper layouts,',checked,'protected word checks');
 }
 async function checkRubiMeasurements(browser){
   const page=await browser.newPage({viewport:{width:390,height:844}});
@@ -860,11 +927,14 @@ async function palette(page,id,scripting){
 (async()=>{
   const browser=await browsers[engine].launch({headless:true,...(process.env.ASTRA_BROWSER?{executablePath:process.env.ASTRA_BROWSER}:{})});let checks=0;
   try{
+    if(process.argv.includes('--rubi-words-corpus'))return await checkRubiWords(browser,true);
+    if(process.argv.includes('--rubi-words'))return await checkRubiWords(browser);
     await checkQuestionNumberEdges(browser);checks++;console.log('PASS visibility and thickness of boxed question numbers');
     await checkRubiFirstPaint(browser);checks++;console.log('PASS saved rubi readings and PDF in the first visible frame');
     await checkEnlargedHeadings(browser);checks++;console.log('PASS enlarged instruction headings fit the mobile paper');
     await checkExampleAnswerLabels(browser);checks++;console.log('PASS 157 kana answer-sheet labels and their bubbles in 31 readers');
     await checkN4ChoiceSuffix(browser);checks++;console.log('PASS N4 numbered choices keep から together at 390px and 250%');
+    await checkRubiWords(browser);checks++;
     await checkRubiMeasurements(browser);checks++;console.log('PASS warmed rubi option and table measurements');
     await checkNarrowWords(browser);checks++;console.log('PASS long Japanese groups fit their columns on narrow screens');
     await checkInstructionSpacing(browser);checks++;console.log('PASS instruction line spacing and workbook furigana at every preset');
@@ -937,6 +1007,22 @@ async function palette(page,id,scripting){
         const currentContext=await browser.newContext({javaScriptEnabled:scripting}),referenceContext=await browser.newContext({javaScriptEnabled:scripting});
         const current=await currentContext.newPage(),reference=await referenceContext.newPage(),errors=await route(current),oldErrors=await route(reference,true);
         await current.goto(origin+'/index.html');await reference.goto(origin+'/index.html');
+        if(!scripting){
+          // Only the original radios are available without scripts. Check that
+          // roster before probing all 190 CSS rules with a cached catalog.
+          const native=page=>page.locator('[name=theme]').evaluateAll(inputs=>inputs.filter(n=>!n.closest('.js-only')).map(n=>n.value));
+          assert.deepEqual(await native(current),await native(reference));
+          for(const page of [current,reference])await page.evaluate(ids=>{
+            const catalog=document.querySelector('.theme-catalog');
+            if(catalog.childElementCount)return;
+            for(const id of ids){
+              if(document.getElementById('theme-'+id))continue;
+              const input=document.createElement('input');
+              input.type='radio';input.name='theme';input.id='theme-'+id;
+              catalog.append(input);
+            }
+          },oldRules.map(([id])=>id));
+        }
         for(const [id]of oldRules)assert.deepEqual(await palette(current,id,scripting),await palette(reference,id,scripting),'Palette '+id+'; JS='+scripting);
         assert.deepEqual(errors,[]);assert.deepEqual(oldErrors,[]);await currentContext.close();await referenceContext.close();checks++;
         console.log('PASS all 190 palettes with JavaScript '+(scripting?'enabled':'disabled'));

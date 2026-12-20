@@ -8,12 +8,12 @@
 
 ![astraJLPT 級別選擇與閱讀設定](additional-assets/readme/site-overview.webp)
 
-這個 repo 整合了歷年JLPT 筆試（沒有聽力部分）的 HTML、PDF 和 JSON檔案 。
+這個 repo 整合了歷年JLPT 筆試的 HTML、PDF 和 JSON檔案 。
 你可以用瀏覽器開啟，嘗試過往的題目，進度也會得以保存；
 下載整理好，排版精緻的 PDF；
 或是把 JSON 丟給你的 LLM ，想問甚麼，想怎麼對待都悉隨君便。
 
-聽力練習請參考 [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook)。
+在 N1–N3 頁面選擇**聽力**。從筆試頁進入聽力頁時，正在運作的筆試計時器會暫停。聽力答案和播放進度會分開儲存。音訊來自 [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook)，需要連網播放。
 
 ## 我想打印 PDF！
 
