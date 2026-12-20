@@ -599,6 +599,8 @@ async function checkExport(browser) {
   assert.equal(ungraded.total_questions,await page.locator('.listen-choices[data-answer]').count());
   assert.equal(missing.result,'ungraded');assert.equal('key' in missing,false);
   assert.deepEqual(ungraded.sections[0].groups[0].notes,['図がないため、採点の対象外です。']);
+  assert.deepEqual(ungraded.sections[3].groups[0].figures,
+    [{path:'assets/listening-figures/54ee45de6166cb2c.png',alt:'問題4　1番の図'}]);
   await click('#rubi-hide');
   assert.deepEqual(await copy(),ungraded);
   await click('#rubi-show');
@@ -942,6 +944,45 @@ async function checkReaderParity(browser) {
   assert.deepEqual(requests,[]);
   await Promise.all(readers.map(p=>p.close()));
   console.log('PASS N1–N3 paper edges, transcript columns, question alignment, typography and detached zoom');
+}
+
+async function checkFigureFrames(browser) {
+  const page = await browser.newPage();
+  try {
+    await serve(page.context(),[]);
+    // Artwork bounds in the original scans, excluding duplicate question numbers.
+    for (const [unit,art] of [
+      ['N3_07_2026',[[55,52,899,747],[125,316,950,957],[13,64,865,575],[14,44,846,582]]],
+      ['N3_12_2021',[[80,56,392,376]]]
+    ]) {
+      await page.goto(origin+'listening/'+unit+'.html');
+      const frames = page.locator('.listen-crop');
+      assert.equal(await frames.count(),art.length);
+      await frames.locator('img').evaluateAll(images=>Promise.all(images.map(img=>{
+        img.loading='eager';
+        return img.decode();
+      })));
+      for (const width of [1280,320]) {
+        await page.setViewportSize({width,height:844});
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+        const sizes = await frames.evaluateAll((nodes,art)=>nodes.map((node,i)=>{
+          const box=node.getBoundingClientRect(), img=node.querySelector('img'), scan=img.getBoundingClientRect();
+          const [l,t,r,b]=art[i], sx=scan.width/img.naturalWidth, sy=scan.height/img.naturalHeight;
+          const margins=[l+(scan.left-box.left)/sx,t+(scan.top-box.top)/sy,
+            (box.right-scan.left)/sx-r,(box.bottom-scan.top)/sy-b];
+          const item=node.parentElement, gap=item.querySelector('.listen-choices').getBoundingClientRect().top-box.bottom;
+          return {margins,gap,height:box.height,overflow:getComputedStyle(node).overflow,
+            fits:box.width<=item.getBoundingClientRect().width+1};
+        }),art);
+        for (const {margins,gap,height,overflow,fits} of sizes) {
+          assert.ok(['clip','hidden'].includes(overflow));
+          assert.ok(margins.every(n=>n>0 && n<24),unit+' artwork margins '+margins);
+          assert.ok(fits && height<500 && gap>=0 && gap<32,unit+' layout at '+width);
+        }
+      }
+    }
+    console.log('PASS N3 listening artwork, margins and answer placement on desktop and mobile');
+  } finally { await page.close(); }
 }
 
 async function checkSizing(browser) {
@@ -1490,12 +1531,15 @@ async function check(browser, name, width) {
   inventory();
   if (process.argv.includes('--inventory')) return;
   const engine = require('playwright')[process.env.ASTRA_ENGINE || 'chromium'];
-  const browser = await engine.launch({executablePath:process.env.ASTRA_BROWSER, args:['--disk-cache-size=1']});
+  const args = engine.name() === 'chromium' ? ['--disk-cache-size=1'] : [];
+  const browser = await engine.launch({executablePath:process.env.ASTRA_BROWSER, args});
   try {
+    if (process.argv.includes('--figures')) return await checkFigureFrames(browser);
     await checkTranscriptLookup(browser);
     await checkTranscriptSetting(browser);
     await checkAudioRecovery(browser);
     if (process.argv.includes('--recovery')) return;
+    await checkFigureFrames(browser);
     await checkReaderParity(browser);
     if (process.argv.includes('--parity')) return;
     await checkExport(browser);

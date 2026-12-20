@@ -21,6 +21,20 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()[:16]
 
 
+# Visible rectangles in source pixels (left, top, width, height). Bind them to
+# the exact scans so a replacement image never inherits an old crop.
+FIGURE_FRAMES = {
+    # N3 July 2026, 問題4. The first two scans repeat the question number
+    # outside the illustration. Keep the complete picture borders and arrows.
+    '54ee45de6166cb2c': (46, 41, 866, 716),
+    'af4ca8d2acd8c358': (115, 302, 850, 667),
+    '46960693e3c85dc6': (5, 53, 871, 534),
+    'eafe4ff5031ddb53': (5, 33, 852, 559),
+    # N3 December 2021, 問題1 6番. Include all three kana labels.
+    'a4a18806b8672e2e': (65, 45, 338, 343),
+}
+
+
 def japanese_label(label):
     """Space only generated counters. Keep the underlying Japanese text intact."""
     def number(match):
@@ -179,7 +193,8 @@ def render(session, outputs, keys, settings, readings):
                     require(len(group['pictures']) == 1, 'Ambiguous figure replacement')
                     data = replacement.read_bytes()
                     filename = replacement.name
-                path = 'assets/listening-figures/' + digest(data) + Path(filename).suffix
+                image_id = digest(data)
+                path = 'assets/listening-figures/' + image_id + Path(filename).suffix
                 outputs[path] = data
                 # Typeset the two tables without printed readings so their kana
                 # follow the rubi setting. Exports keep the original figure.
@@ -193,7 +208,17 @@ def render(session, outputs, keys, settings, readings):
                 with Image.open(io.BytesIO(data)) as image:
                     image.load()
                     width, height = image.size
-                parts.append(f'<img src="../{path}" loading="lazy" width="{width}" height="{height}" lang="ja" dir="ltr" alt="{escape(alt)}">')
+                img = f'<img src="../{path}" loading="lazy" width="{width}" height="{height}"'
+                if image_id in FIGURE_FRAMES:
+                    x, y, w, h = FIGURE_FRAMES[image_id]
+                    require(0 <= x < x+w <= width and 0 <= y < y+h <= height, f'Invalid frame: {path}')
+                    # Reserve the cropped height before lazy loading. As with
+                    # typeset figures, exports still reference the original.
+                    parts.append(f'<figure class="listen-crop" data-src="../{path}" lang="ja" dir="ltr" '
+                                 f'aria-label="{escape(alt)}" style="width:{w}px;aspect-ratio:{w}/{h}">'
+                                 f'{img} alt="" style="width:{100*width/w:.5f}%;left:{-100*x/w:.5f}%;top:{-100*y/h:.5f}%"></figure>')
+                else:
+                    parts.append(f'{img} lang="ja" dir="ltr" alt="{escape(alt)}">')
             for n, note in enumerate(group['notes'], 1):
                 value = printed(readings, unit, f'{key}-n{n}', note)
                 parts.append(f'<p lang="ja" dir="ltr">{value}</p>')
