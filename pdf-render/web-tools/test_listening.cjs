@@ -16,6 +16,16 @@ function inventory() {
   const diagrams = {};
   let printed = 0, options = 0, annotated = 0, notes = 0, checks = 0, readings = 0;
   const catalogs = [1,2,3].map(n => read('levels/N' + n + '.html')).join('');
+  for (const unit of [...Object.keys(keys),'N1_07_2025']) {
+    const page = read((keys[unit] ? 'listening/' : 'papers/') + unit + '.html');
+    for (const suffix of ['','-norubi']) {
+      const file = 'assets/listening-pdfs' + suffix + '/' + unit + '.pdf';
+      const link = 'href="../' + file + '"';
+      assert.equal(catalogs.split(link).length,2,file);
+      assert.equal(page.split(link).length,2,file);
+      assert.ok(fs.statSync(path.join(site,file)).size > 0,file);
+    }
+  }
   let matched = 0, cues = 0, groups = 0, answers = 0, verified = 0;
   for (const folder of ['papers','listening']) {
     for (const file of fs.readdirSync(path.join(site,folder)).sort()) {
@@ -787,6 +797,8 @@ async function checkRubi(browser) {
     await page.goto(url);
     if (javaScriptEnabled) await page.evaluate(()=>document.fonts.ready);
     const original = await height();
+    const pdf = page.locator('.paper-nav .listen-pdf:visible');
+    assert.equal(await pdf.getAttribute('href'),'../assets/listening-pdfs/N1_12_2023.pdf');
     assert.ok(await readings.count());
     await page.locator('#settings>summary').click();
     await page.locator('[name=settings-view][value=reading]+span').click();
@@ -798,6 +810,7 @@ async function checkRubi(browser) {
     await page.keyboard.press('ArrowRight');
     assert.ok(await hide.isChecked());
     assert.ok(await hide.evaluate(n=>document.activeElement===n));
+    assert.equal(await pdf.getAttribute('href'),'../assets/listening-pdfs-norubi/N1_12_2023.pdf');
     assert.equal(await readings.count(),0);
     assert.equal(await height(),original);
     if (!javaScriptEnabled) {

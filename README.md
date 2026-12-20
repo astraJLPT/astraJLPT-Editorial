@@ -18,7 +18,11 @@ The six sessions without a matching written paper appear under **Listening only*
 
 ## I want to print the PDFs
 
-Download the [PDFs](astraJLPT/assets/pdfs/) or [PDFs without rubi](astraJLPT/assets/pdfs-norubi/).
+Download the written papers [with rubi](astraJLPT/assets/pdfs/) or [without rubi](astraJLPT/assets/pdfs-norubi/).
+
+The 95 N1–N3 listening booklets are available [with rubi](astraJLPT/assets/listening-pdfs/) and [without rubi](astraJLPT/assets/listening-pdfs-norubi/). Choose **Listening PDF ↗** on the level page, or **PDF ↗** in a listening paper. The link follows your rubi setting. The last page contains the answer key. Leave that page out when printing for practice.
+
+July 2025 N1 is available as a PDF only. The other 94 booklets have matching online listening sessions. The [listening scans and reconstruction notes](additional-assets/listening/) describe the source coverage.
 
 rubi is ふりがな.
 
@@ -85,7 +89,7 @@ Open the localhost URL printed by `serve.py`. “Remember this browser” is ena
 
 **Updating a local copy?** If you want the clock to stop during the update, pause your timer first. With "Remember this browser" enabled, close the old reader tabs, update the files, then reopen the same address in the same browser profile. Keep the same hostname and port. For example, `127.0.0.1` and `localhost` have separate saves. Running timers include time away. Your saved answers, bookmarks and custom limits carry over. [Sample timers and upgrade checks](pdf-render/README.md#sample-timing-and-local-upgrades)
 
-`verify.py` checks packaged hashes, all 408 installed PDFs, local website links, and the website size budget. It also rebuilds the five AI-ready downloads in memory and compares their bytes. See [PDF regeneration](pdf-render/README.md), [the editorial data contract](editorial-json/audit-method/record-contract.md), and [ruby replay](rubi-restore/README.md#replaying-the-frozen-release) for the supported maintenance workflows. Generated outputs, environments, caches, and local publishing notes are ignored.
+`verify.py` checks packaged hashes, the 408 written PDFs and 190 listening PDFs, local website links, and the website size budget. It also rebuilds the five AI-ready downloads in memory and compares their bytes. See [PDF regeneration](pdf-render/README.md), [the editorial data contract](editorial-json/audit-method/record-contract.md), and [ruby replay](rubi-restore/README.md#replaying-the-frozen-release) for the supported maintenance workflows. Generated outputs, environments, caches, and local publishing notes are ignored.
 
 ## Project glossary
 

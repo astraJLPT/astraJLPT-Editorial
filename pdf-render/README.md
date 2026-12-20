@@ -27,7 +27,7 @@ python pdf-render/render.py --all --variant both
 python pdf-render/install.py --all
 ```
 
-The first command validates composition and native TeX emission for all 204 paired owners. The second compiles them. Regular PDFs go to `output/`; no-rubi PDFs go to `outputnorubi/`. Both directories, intermediate TeX, font caches and diagnostics are ignored. The published accepted PDFs remain under `../astraJLPT/assets/pdfs/` and `../astraJLPT/assets/pdfs-norubi/`; rendering does not replace them automatically. Listening is outside this package's rendering scope.
+The first command validates composition and native TeX emission for all 204 paired owners. The second compiles them. Regular PDFs go to `output/`; no-rubi PDFs go to `outputnorubi/`. Both directories, intermediate TeX, font caches and diagnostics are ignored. The published accepted PDFs remain under `../astraJLPT/assets/pdfs/` and `../astraJLPT/assets/pdfs-norubi/`; rendering does not replace them automatically. The [listening booklets](#listening-booklets) have a separate renderer.
 
 The last command checks all 408 build receipts, file sizes and SHA-256 hashes against the accepted installation. Run it in a clean copy after compiling both variants. A discrepancy needs review before any installation. The installed inventory, collection and reader metadata must agree with the reviewed PDFs. `python -B verify.py` checks those bindings even on a checkout without local builds.
 
@@ -227,3 +227,20 @@ For an upgrade from `c9e92944`, keep the same browser profile and origin. Existi
 A running timer includes time away even when hidden. A completed paper keeps its displayed time frozen while real elapsed time can continue. Test the upgrade with `node pdf-render/web-tools/test_reader_runtime.cjs --upgrade` in a Git checkout containing that commit. The test uses isolated browser storage and checks saved answers, reading position, preferences and timer state.
 
 Run `node pdf-render/web-tools/test_reader_runtime.cjs --upgrade-main` for upgrades from the last written-only main commit, `7e812698`. It also checks a switch with full browser storage and a completed review with an older tab still open. The written timer keeps its existing key. A temporary `listeningReview` record identifies the frozen clock to resume if an older tab rewrites the timer during listening. Returning to the paper or forgetting saved data clears that record.
+
+## Listening booklets
+
+From the repository root, install the pinned Python packages in `pdf-render/requirements.txt` and run the following commands. The listening build works offline using the installed HTML, original illustrations, [reference scans](../additional-assets/listening/) and local fonts.
+
+```sh
+python -B pdf-render/web-tools/listening_pdf.py --write
+python -B pdf-render/web-tools/listening_pdf.py
+python -B pdf-render/tests/test_listening_pdf.py
+node pdf-render/web-tools/test_listening.cjs --inventory
+```
+
+The first command installs both editions together. The second checks for stale files without writing. Add `--unit N2_07_2018` to either command to target one sitting. The readback tests check the text of the choices, section bookmarks, image counts, scoring tables and page dimensions. The browser tests exercise the PDF links with and without JavaScript.
+
+After changing the audio reader inputs, rebuild the listening HTML with `python -B pdf-render/web-tools/listening.py --write` before building PDFs. The HTML builder also accepts `--cache PATH` for a pinned local copy of the EPUB and subtitle files. The PDF build reads only the questions, notes, figures and reviewed keys. It excludes the replay transcript and self-check from the question pages. The six listening-only dates use their own IDs, regardless of redirects on the written side.
+
+The [print data](web-src/listening-pdf/) holds the July 2025 N1 transcription, level examples and printed variants of individual choices. The remaining readings come from the reader. The renderer embeds subsets of the same Japanese and Latin font programs used by the written editions. It keeps each base line at the same coordinates when omitting rubi. Scanned labels inside an illustration remain part of that illustration in both editions.
