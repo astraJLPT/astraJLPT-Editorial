@@ -18,7 +18,7 @@ def json_text(value):
 DETAIL = re.compile(
     r'(<details><summary>(Assessment evidence and original source scores|Full published record · [^<]+)'
     r'</summary><pre>)(.*?)(</pre></details>)', re.DOTALL)
-IMAGE_LINK = re.compile(r'<a href="\.\./assets/illustrations/[0-9a-f]{20}\.[a-zA-Z0-9]+">'
+IMAGE_LINK = re.compile(r'<a href="(?:\.\./assets/|https://raw\.githubusercontent\.com/astraJLPT/astraJLPT-Assets/[0-9a-f]{40}/)illustrations/[0-9a-f]{20}\.[a-zA-Z0-9]+">'
                         r'(image SHA-256 [0-9a-f]{64})</a>')
 
 

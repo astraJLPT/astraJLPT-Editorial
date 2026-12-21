@@ -1,0 +1,53 @@
+/* Match the listening transcript's disclosure, rule and theme colours. */
+.study-explanation {
+  display: block;
+  max-width: 100%;
+  text-align: start;
+  text-indent: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font: clamp(14px, 1em, 24px)/1.65 var(--font-ui, system-ui), sans-serif;
+  letter-spacing: normal;
+  color: var(--text);
+}
+.study-explanation summary {
+  cursor: pointer;
+  color: var(--muted);
+  width: fit-content;
+  max-width: 100%;
+  font: 13px/2.4 var(--font-ui, system-ui);
+  scroll-margin-top: var(--listen-offset, 60px);
+}
+.study-explanation summary:hover, .study-explanation summary:focus-visible,
+.study-reference a { color: var(--accent) }
+.study-explanation :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.study-body {
+  border-inline-start: 2px solid var(--edge);
+  padding: .35em 0 .45em 1em;
+  margin-bottom: .75em;
+}
+.study-body .study-ja { font-family: Body, ListeningSupplement, serif; font-size: 1.07em }
+.study-answer, .study-right { color: var(--correct-ink, var(--correct)); font-weight: 600 }
+.study-wrong { color: var(--wrong-ink, var(--wrong)); font-weight: 600 }
+.study-answer { margin-block-end: .25em }
+.study-discrepancy { margin-block: .5em; padding: .7em; background: var(--raised) }
+.study-sentence { white-space: pre-line; margin-block: .55em }
+.study-choice, .study-word {
+  border-block-start: 1px solid var(--edge-soft);
+  padding-block: .65em;
+}
+.study-choice:first-of-type, .study-body > :not(.study-choice) + .study-choice { margin-block-start: .85em }
+.study-evidence { margin-block: .35em }
+.study-locator, .study-label, .study-trap, .study-source, .study-word dt {
+  color: var(--muted);
+  font-size: .9em;
+}
+.study-source, .study-label, .study-word dt { margin-block-start: .7em }
+.study-translation, .study-reference { font-size: .95em }
+.study-word :is(dl, dd) { margin: 0 }
+.study-word > .study-ja { color: var(--accent) }
+.study-body details { border-top: 1px solid var(--edge-soft) }
+.study-body details summary { color: var(--accent) }
+body:not([data-grades-hidden=false]) .study-explanation,
+.listen-paper[data-hide-transcripts] .study-explanation { display: none }
+@media print { .study-explanation { display: none } }

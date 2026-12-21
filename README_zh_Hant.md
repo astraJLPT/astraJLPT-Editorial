@@ -17,7 +17,7 @@
 
 ## 我想打印 PDF！
 
-下載 [PDF](astraJLPT/assets/pdfs/) 或[無假名注音 PDF](astraJLPT/assets/pdfs-norubi/)。
+下載 [PDF](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs) 或[無假名注音 PDF](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs-norubi)。
 
 rubi 就是 ふりがな。
 
@@ -26,8 +26,8 @@ rubi 就是 ふりがな。
 <details>
 <summary>網絡版顯示的PDF與主要參照 PDF的差異</summary>
 
-`astraJLPT/assets/pdfs/` 和 `astraJLPT/assets/pdfs-norubi/` 裏的 PDF 是用 `pdf-render/` 排版生成的版本。
-主要參照 PDF 是校訂時採用的主要參考檔案，位於 `astraJLPT/assets/principals` ，或者 `additional-assets/principals` （以避免網站超越 1GB ）。
+[`astraJLPT-Assets/pdfs/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs) 和 [`astraJLPT-Assets/pdfs-norubi/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs-norubi) 裏的 PDF 是用 `pdf-render/` 排版生成的版本。
+主要參照 PDF 是校訂時採用的主要參考檔案，位於 [`astraJLPT-Assets/principals/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/principals) ，或者 `additional-assets/principals` （以避免網站超越 1GB ）。
 可以經過網站的連結（都在 `levels/` 選單裏，部分要開啟開發者模式才會顯示），也可以直接從 GitHub 下載。
 
 </details>

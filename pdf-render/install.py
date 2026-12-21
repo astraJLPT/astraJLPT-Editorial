@@ -8,6 +8,8 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent
 sys.path[:0] = [str(ROOT), str(BASE / "tools")]
+sys.path.append(str(BASE / "web-tools"))
+import hosted_assets as hosted
 from generated_files import write_changed_files
 from public_paths import renderer_pdf, site_pdf
 from release_contract import checked_owner, contract
@@ -29,8 +31,10 @@ def prepare(units):
             expected = {"unit": unit, "variant": variant, "path": source.relative_to(ROOT).as_posix(), "sha256": digest}
             if result != expected:
                 raise ValueError(f"{unit} {variant}: compiled PDF does not match its renderer receipt")
-            path = ROOT / "astraJLPT" / site_pdf(unit, variant)
-            if inventory[path.relative_to(ROOT).as_posix()] != {"sha256": digest, "bytes": len(data)}:
+            name = site_pdf(unit, variant)
+            hosted.check(data, name)
+            path = hosted.CHECKOUT / name.removeprefix("assets/")
+            if inventory["astraJLPT/" + name] != {"sha256": digest, "bytes": len(data)}:
                 raise ValueError(f"{unit} {variant}: compiled PDF differs from the accepted installation")
             if not path.is_file() or path.read_bytes() != data:
                 updates[path] = data
@@ -47,6 +51,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     updates = prepare(contract()["owners"] if args.all else args.unit)
     if args.write:
+        if not (hosted.CHECKOUT / ".git").exists():
+            parser.error("Set ASTRAJLPT_ASSETS to the asset repository checkout before installing")
         write_changed_files(updates)
     print(f"{len(updates)} {'updated' if args.write else 'stale'} installed PDFs")
     raise SystemExit(bool(updates) and not args.write)

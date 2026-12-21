@@ -66,9 +66,11 @@ def from_reader(unit):
         if unit == N3_SCAN and key in SCAN_FIGURES:
             paper.figures[key] = SCAN_FIGURES[key]
         elif image:
-            path = image.get('data-src') or image['src']
-            require(path.startswith('../assets/listening-figures/'), f'Unexpected figure: {path}')
-            paper.figures[key] = SITE / path[3:]
+            import hosted_assets as hosted
+            source = image.get('data-src') or image['src']
+            path = hosted.logical(source) or source.removeprefix('../')
+            require(path.startswith('assets/listening-figures/'), f'Unexpected figure: {path}')
+            paper.figures[key] = hosted.asset_file(path)
         note = article.find('p', recursive=False)
         if note and key not in paper.figures:
             paper.notes[key] = note.get_text()

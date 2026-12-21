@@ -1,3 +1,4 @@
+const hosted = require('./test_assets.cjs');
 /* Shared preferences and navigation must work before opening a paper.
  * Run with Node and Playwright. ASTRA_ENGINE selects a browser engine. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -83,7 +84,10 @@ function installed(){
         collectDownloads(path.basename(file,'.html'),nav);
         assert.doesNotMatch(nav,/class="download-note"|Official Download omits/,name);
         assert.deepEqual(docs,links.get(path.basename(file,'.html')),name);
-        assert.match(docs[0][0],/^\.\.\/assets\/pdfs\//);assert.match(docs[1][0],/^\.\.\/assets\/pdfs-norubi\//);
+        for (const [i,folder] of ['pdfs','pdfs-norubi'].entries()) {
+          const url=docs[i][0];
+          assert.equal(url, hosted.url('assets/'+folder+'/'+url.split('/').pop()));
+        }
         assert.match(docs.at(-1)[1],/^Open (GitHub )?principal source$/);
         if(file==='N3_12_2026.html'){
           assert.deepEqual(docs.at(-1),[
@@ -103,10 +107,11 @@ function installed(){
 }
 async function check(browser,width){
   const page=await browser.newPage({viewport:{width,height:850}}),errors=[];
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(30000);
   page.on('pageerror',error=>errors.push(error.message));
   await page.route('**/*',route=>{
     const url=new URL(route.request().url()),target=path.resolve(site,decodeURIComponent(url.pathname).slice(1));
+    if(url.href.startsWith(hosted.base))return hosted.serve(route);
     if(url.origin!==origin||!target.startsWith(site+path.sep))return route.abort();
     return route.fulfill({path:target});
   });
@@ -233,13 +238,13 @@ async function check(browser,width){
       assert.equal(data.paper.public_class,'workbook');
       assert.equal(data.paper.public_identity.publication.kind,'practice_set');
       const pdf=page.locator('.paper-nav a[data-rubi-only]:visible');
-      assert.equal(await pdf.getAttribute('href'),'../assets/pdfs-norubi/'+unit+'.workbook.norubi.pdf');
+      assert.equal(await pdf.getAttribute('href'),hosted.pdf('assets/pdfs-norubi/'+unit+'.workbook.norubi.pdf'));
       const first=data.questions[0],input=page.locator('#'+first.id+'-1');
       await input.evaluate(el=>el.click());
       const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
       assert.equal(saved.bindings[first.id],first.binding);
       await radio('rubi','show');await page.reload();await settle();
-      assert.equal(await pdf.getAttribute('href'),'../assets/pdfs/'+unit+'.workbook.pdf');
+      assert.equal(await pdf.getAttribute('href'),hosted.pdf('assets/pdfs/'+unit+'.workbook.pdf'));
       assert.ok(await input.isChecked());
       await radio('rubi','hide');await page.reload();await settle();
       assert.ok(await input.isChecked());

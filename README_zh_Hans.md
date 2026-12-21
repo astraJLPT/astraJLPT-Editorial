@@ -16,7 +16,7 @@
 
 ## 我想打印 PDF
 
-下载 [PDF](astraJLPT/assets/pdfs/) 或[无注音 PDF](astraJLPT/assets/pdfs-norubi/)。
+下载 [PDF](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs) 或[无注音 PDF](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs-norubi)。
 
 rubi 就是 ふりがな。
 
@@ -25,7 +25,7 @@ rubi 就是 ふりがな。
 <details>
 <summary>解释一下 pdfs 和主要参照 PDF</summary>
 
-`astraJLPT/assets/pdfs/` 和 `astraJLPT/assets/pdfs-norubi/` 里的 PDF 是用 `pdf-render/` 排版生成的版本。主要参照 PDF 是放在 `astraJLPT/assets/principals` 或 `additional-assets/principals` 的参考文档，这样网站就能控制在 1GB 以内。网站的 `levels/` 菜单里有所有 PDF 的链接（部分链接要开启开发者模式才能看到），也可以直接从 GitHub 一份一份下载，怎么方便怎么来。
+[`astraJLPT-Assets/pdfs/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs) 和 [`astraJLPT-Assets/pdfs-norubi/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs-norubi) 里的 PDF 是用 `pdf-render/` 排版生成的版本。主要参照 PDF 是放在 [`astraJLPT-Assets/principals/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/principals) 或 `additional-assets/principals` 的参考文档，这样网站就能控制在 1GB 以内。网站的 `levels/` 菜单里有所有 PDF 的链接（部分链接要开启开发者模式才能看到），也可以直接从 GitHub 一份一份下载，怎么方便怎么来。
 
 </details>
 

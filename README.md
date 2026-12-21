@@ -16,11 +16,13 @@ Listening answers, playback position and reading position are saved separately f
 
 The six sessions without a matching written paper appear under **Listening only**. Audio streams on demand from [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook) and requires an internet connection. If your browser rejects the stream, the player downloads the full recording for a second attempt. If playback still fails, use **Open audio** and jump to the time shown beside the link.
 
+Choose **Show explanation** under a reviewed question to see the reasoning for every choice. Expand **Dictionary entries** for the contextual senses. [Coverage and editing instructions](pdf-render/web-tools/explanations.md) describe how to check which papers are ready.
+
 ## I want to print the PDFs
 
-Download the written papers [with rubi](astraJLPT/assets/pdfs/) or [without rubi](astraJLPT/assets/pdfs-norubi/).
+Download the written papers [with rubi](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs) or [without rubi](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs-norubi).
 
-The 95 N1–N3 listening booklets are available [with rubi](astraJLPT/assets/listening-pdfs/) and [without rubi](astraJLPT/assets/listening-pdfs-norubi/). Choose **Listening PDF ↗** on the level page, or **PDF ↗** in a listening paper. The link follows your rubi setting. The last page contains the answer key. Leave that page out when printing for practice.
+The 95 N1–N3 listening booklets are available [with rubi](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/listening-pdfs) and [without rubi](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/listening-pdfs-norubi). Choose **Listening PDF ↗** on the level page, or **PDF ↗** in a listening paper. The link follows your rubi setting. The last page contains the answer key. Leave that page out when printing for practice.
 
 July 2025 N1 is available as a PDF only. The other 94 booklets have matching online listening sessions. The [listening scans and reconstruction notes](additional-assets/listening/) describe the source coverage.
 
@@ -31,7 +33,7 @@ Alternatively, on the website, clicking the **PDF ↗** link opens the matching 
 <details>
 <summary>Explain pdfs vs Principal PDF</summary>
 
-The PDFs in `astraJLPT/assets/pdfs/` and `astraJLPT/assets/pdfs-norubi/` are typeset editions generated using `pdf-render/`. Principal PDFs are reference documents in `astraJLPT/assets/principals` or `additional-assets/principals` to fit the website within 1GB. All PDFs are exposed through hyperlinks on the website's `levels/` select (some are hidden under developer mode), or you can just download them individually from GitHub, either way is ok.
+Written PDFs are typeset from the editorial files using `pdf-render/`. Principal PDFs are the reference scans. Find them in [astraJLPT-Assets](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/principals) or in [the Editorial source archive](additional-assets/principals/). The level pages link to the reference scans in developer mode.
 
 </details>
 
@@ -52,7 +54,7 @@ Mistakes were fixed by the LLM, GPT-6 Astra, at max reasoning effort. That means
 ## Repository and developer details
 
 ```text
-astraJLPT/                    Static website, including both PDF editions
+astraJLPT/                    Static practice website and reader code
 pdf-render/                   Native generator, full fonts, schemas, and contracts
 ai-ready-json/                One shareable written-paper JSON per level for your LLM
 editorial-json/               Authoritative editorials, final ruby, public review records
@@ -66,7 +68,7 @@ rubi-restore/                 Frozen scorer, policy, decisions, and replay input
 
 Source paths beginning with `src/` refer to MY RAW 43.5GB OF FILES (still growing btw) used to create this. The torrent link is currently not available due to low demand. Feel free to open GitHub issues to request it if you want, telling us why you want it.
 
-Principal PDFs for Base units, the eight official workbook editions, and samples are in `astraJLPT/assets/principals/`. Principals for Restored units and the two expanded workbook sets are in `additional-assets/principals/`. This split keeps the website within its 1 GB budget. The website links to both locations. Files hosted on GitHub may load more slowly or require downloading. Review pages identify the repository files. For [December 2026 N3](additional-assets/principals/N3_12_2026/README.md), the principal consists of 25 Hujiang JPEGs. Review citations link directly to the relevant images. Principal filenames describe the source document itself; they can cover several levels or years. Separate workbook PDFs retain their section suffixes.
+Principal PDFs for Base units, the eight official workbook editions, and samples are in [`astraJLPT-Assets/principals/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/principals). Principals for Restored units and the two expanded workbook sets are in `additional-assets/principals/`. This split keeps the website within its 1 GB budget. The website links to both locations. Files hosted on GitHub may load more slowly or require downloading. Review pages identify the repository files. For [December 2026 N3](additional-assets/principals/N3_12_2026/README.md), the principal consists of 25 Hujiang JPEGs. Review citations link directly to the relevant images. Principal filenames describe the source document itself; they can cover several levels or years. Separate workbook PDFs retain their section suffixes.
 
 ### Identities and reproducibility
 
@@ -80,6 +82,10 @@ Frozen research and audit records retain their original identities and hashes. [
 
 ### Preview and validation
 
+The live site loads PDF editions, illustrations, covers and question explanations from [astraJLPT-Assets](https://github.com/astraJLPT/astraJLPT-Assets). The [asset inventory](pdf-render/contracts/hosted-assets.json) pins the Git revision, byte count and SHA-256 for each file. Browser previews need internet access. Standalone reader exports embed the required illustrations and explanations.
+
+For full verification, clone the asset repository beside Editorial or set `ASTRAJLPT_ASSETS` to its checkout path. Without a local copy, the tools fetch missing files individually and verify their hashes before caching them in `pdf-render/work/hosted-assets/`.
+
 ```sh
 python serve.py
 python verify.py
@@ -89,7 +95,7 @@ Open the localhost URL printed by `serve.py`. “Remember this browser” is ena
 
 **Updating a local copy?** If you want the clock to stop during the update, pause your timer first. With "Remember this browser" enabled, close the old reader tabs, update the files, then reopen the same address in the same browser profile. Keep the same hostname and port. For example, `127.0.0.1` and `localhost` have separate saves. Running timers include time away. Your saved answers, bookmarks and custom limits carry over. [Sample timers and upgrade checks](pdf-render/README.md#sample-timing-and-local-upgrades)
 
-`verify.py` checks packaged hashes, the 408 written PDFs and 190 listening PDFs, local website links, and the website size budget. It also rebuilds the five AI-ready downloads in memory and compares their bytes. See [PDF regeneration](pdf-render/README.md), [the editorial data contract](editorial-json/audit-method/record-contract.md), and [ruby replay](rubi-restore/README.md#replaying-the-frozen-release) for the supported maintenance workflows. Generated outputs, environments, caches, and local publishing notes are ignored.
+`verify.py` checks packaged hashes, the 408 written PDFs and 190 listening PDFs, local and hosted links, and the website size budget. It also rebuilds the five AI-ready downloads in memory and compares their bytes. See [PDF regeneration](pdf-render/README.md), [the editorial data contract](editorial-json/audit-method/record-contract.md), and [ruby replay](rubi-restore/README.md#replaying-the-frozen-release) for the supported maintenance workflows. Generated outputs, environments, caches, and local publishing notes are ignored.
 
 ## Project glossary
 

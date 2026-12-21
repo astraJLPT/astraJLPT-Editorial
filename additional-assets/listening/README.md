@@ -13,7 +13,7 @@ These six files preserve the supplied scans and their appended keys. The package
 
 ## Reconstructed papers
 
-The [print editions](../../astraJLPT/assets/listening-pdfs/) share an upright A4 grid. Two ordinary questions occupy one page. The option baselines are 10 mm apart. A large diagram and its answers stay together. Sections with no printed choices have space for notes. The running numbers follow the printed originals, including the jump from 8 to 10 where N1 and N2 scans omit the blank ninth page.
+The [print editions](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/listening-pdfs) share an upright A4 grid. Two ordinary questions occupy one page. The option baselines are 10 mm apart. A large diagram and its answers stay together. Sections with no printed choices have space for notes. The running numbers follow the printed originals, including the jump from 8 to 10 where N1 and N2 scans omit the blank ninth page.
 
 The common directions, examples and cover design come from the corresponding level above. For the 89 other sittings these are template reconstructions. The examples illustrate the printed format and may be absent from the accompanying recordings. The cover timings used for reconstruction are 60 minutes for earlier N1 papers, 55 for N1 from 2022, 50 for N2 and 40 for N3. The undated July 2025 N1 cover preserves the supplied 60-minute label. These labels describe the paper format. Individual recordings can be shorter.
 

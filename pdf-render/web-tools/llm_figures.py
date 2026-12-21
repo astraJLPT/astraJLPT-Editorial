@@ -1,4 +1,5 @@
 """Reviewed reader illustrations shared by the clipboard and offline level downloads."""
+import hosted_assets as hosted
 import base64
 import hashlib
 from pathlib import Path
@@ -23,7 +24,7 @@ def install_corrected_figures(compose):
         body_font = resource(compose(unit)['style']['fonts']['body'])
         for digest, target in figures.values():
             label = readings[digest]
-            source = SITE / 'assets/illustrations' / (digest[:20] + '.png')
+            source = hosted.asset_file('assets/illustrations/' + digest[:20] + '.png')
             if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
                 raise ValueError(f'Changed illustration for {unit}')
             with Image.open(source) as original:
@@ -36,9 +37,10 @@ def install_corrected_figures(compose):
             ImageDraw.Draw(patch).text((width * 2, (label['baseline'] - top) * 4),
                                        label['text'], font=font, anchor='ms', fill=0)
             image.paste(patch.resize((width, height), Image.Resampling.LANCZOS), (left, top))
-            output = SITE / target
-            output.parent.mkdir(exist_ok=True)
-            image.save(output, optimize=True)
+            from io import BytesIO
+            output = BytesIO()
+            image.save(output, format='PNG', optimize=True)
+            hosted.check(output.getvalue(), target)
 
 
 def embed_corrected_figures(unit):
@@ -51,7 +53,7 @@ def embed_corrected_figures(unit):
         html = content['html']
         for match in re.finditer(r'(?<=src=")data:image/png;base64,([^"]+)', html):
             if hashlib.sha256(base64.b64decode(match[1], validate=True)).hexdigest() == source_digest:
-                image = base64.b64encode((SITE / path).read_bytes()).decode('ascii')
+                image = base64.b64encode(hosted.asset_file(path).read_bytes()).decode('ascii')
                 items[owner]['content'] = {**content, 'html': html.replace(match[0], 'data:image/png;base64,' + image)}
                 break
         else:

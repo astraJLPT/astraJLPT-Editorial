@@ -4,6 +4,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from historical_label_answers import label_parts
 from image_html import asset
+import hosted_assets as hosted
 from llm_figures import FIGURES
 from question_data import answer_key, read_playable_editorial
 
@@ -25,8 +26,8 @@ def export_text(value, unit, owner):
         if correction and digest == correction[0]:
             path = correction[1]
         label = image.get('alt') or 'Figure'
-        if (ROOT / 'astraJLPT' / path).is_file():
-            image.attrs = {'src': PUBLIC_SITE + path, 'alt': label}
+        if path in hosted.records():
+            image.attrs = {'src': hosted.url(path), 'alt': label}
         else:
             # Some historical figures are rendered as native diagrams within the paper.
             image.name = 'a'

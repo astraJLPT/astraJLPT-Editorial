@@ -3,6 +3,7 @@
 No content rendering lives here. A standalone export inlines the very same
 generated HTML/CSS/JS/fonts used by the normal shared-asset website.
 """
+import hosted_assets as hosted
 import base64
 import html
 import json
@@ -22,7 +23,7 @@ def version_resources(markup, site=SITE):
     import hashlib
     if site == SITE:
         from locale_assets import prime
-        markup = prime(markup)
+        markup = hosted.rewrite(prime(markup))
     def version(match):
         name=match[2];path=Path(site)/name
         digest=hashlib.sha256(path.read_bytes()).hexdigest()[:12]
@@ -31,6 +32,9 @@ def version_resources(markup, site=SITE):
 
 
 def local_resource(page, url):
+    name = hosted.logical(html.unescape(url))
+    if name:
+        return hosted.asset_file(name)
     parsed = urlsplit(html.unescape(url))
     if parsed.scheme or parsed.netloc or not parsed.path or parsed.path.startswith('/'):
         raise ValueError('Expected a relative local resource: ' + url)
@@ -218,11 +222,17 @@ def inline_resources(markup, page):
             path = local_resource(page, attrs['src'])
             if 'async' in attrs or attrs.get('type','').lower() == 'module':
                 raise ValueError('Asynchronous/module script export is not supported')
+            embedded = ''
+            if attrs.get('id') == 'study-reader' and 'data-notes' in attrs:
+                notes = local_resource(page, attrs['data-notes'])
+                payload = notes.read_text(encoding='utf-8').replace('<', r'\u003c')
+                embedded = '<script id="study-data" type="application/json">' + payload + '</script>'
+                attrs = {key: value for key, value in attrs.items() if key != 'data-notes'}
             text = path.read_text(encoding='utf-8')
             if 'defer' in attrs and path.name == 'app.js':
                 text = "document.addEventListener('DOMContentLoaded',()=>{\n" + text + "\n},{once:true});"
             retained = _attributes(attrs, {'src','defer','integrity','crossorigin','referrerpolicy','fetchpriority'})
-            changes.append((start, entry['close_end'], '<script'+retained+'>'+text.replace('</script','<\\/script')+'</script>'))
+            changes.append((start, entry['close_end'], embedded+'<script'+retained+'>'+text.replace('</script','<\\/script')+'</script>'))
         elif tag in {'img','image'} or tag == 'link' and 'icon' in rel:
             key = 'src' if tag == 'img' else 'xlink:href' if 'xlink:href' in attrs else 'href'
             url = attrs.get(key)

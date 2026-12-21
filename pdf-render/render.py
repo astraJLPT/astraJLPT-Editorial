@@ -80,6 +80,9 @@ def main():
     units=list(contract()['owners']) if args.all else args.unit
     if not units:parser.error('Choose --unit or --all')
     variants=['regular','norubi'] if args.variant=='both' else [args.variant]
-    for unit in units:
-        for variant in variants:print(json.dumps(render(unit,variant,not args.no_compile)),flush=True)
+    sys.path.append(str(BASE/'web-tools'))
+    from hosted_assets import native_sources
+    with native_sources(units):
+        for unit in units:
+            for variant in variants:print(json.dumps(render(unit,variant,not args.no_compile)),flush=True)
 if __name__=='__main__':main()

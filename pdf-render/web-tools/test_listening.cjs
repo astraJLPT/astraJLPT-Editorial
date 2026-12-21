@@ -1,3 +1,4 @@
+const hosted = require('./test_assets.cjs');
 /* Static inventory plus browser tests. Set ASTRA_LIVE_AUDIO=1 to stream remote test clips. */
 const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
@@ -20,10 +21,10 @@ function inventory() {
     const page = read((keys[unit] ? 'listening/' : 'papers/') + unit + '.html');
     for (const suffix of ['','-norubi']) {
       const file = 'assets/listening-pdfs' + suffix + '/' + unit + '.pdf';
-      const link = 'href="../' + file + '"';
+      const link = 'href="' + hosted.url(file) + '"';
       assert.equal(catalogs.split(link).length,2,file);
       assert.equal(page.split(link).length,2,file);
-      assert.ok(fs.statSync(path.join(site,file)).size > 0,file);
+      assert.ok(fs.statSync(hosted.file(file)).size > 0,file);
     }
   }
   let matched = 0, cues = 0, groups = 0, answers = 0, verified = 0;
@@ -224,6 +225,7 @@ async function serve(context, requests) {
       const local = new URL(url).pathname.slice(new URL(origin).pathname.length);
       return route.fulfill({path:path.join(site,local)});
     }
+    if (url.startsWith(hosted.base)) return hosted.serve(route);
     requests.push(url);
     return live && url.startsWith('https://media.githubusercontent.com/media/astraJLPT/JLPT-Choukai-audiobook/')
       ? route.continue() : route.abort();
@@ -610,7 +612,7 @@ async function checkExport(browser) {
   assert.equal(missing.result,'ungraded');assert.equal('key' in missing,false);
   assert.deepEqual(ungraded.sections[0].groups[0].notes,['図がないため、採点の対象外です。']);
   assert.deepEqual(ungraded.sections[3].groups[0].figures,
-    [{path:'assets/listening-figures/54ee45de6166cb2c.png',alt:'問題4　1番の図'}]);
+    [{path:hosted.url('assets/listening-figures/54ee45de6166cb2c.png'),alt:'問題4　1番の図'}]);
   await click('#rubi-hide');
   assert.deepEqual(await copy(),ungraded);
   await click('#rubi-show');
@@ -636,7 +638,7 @@ async function checkExport(browser) {
     const diagram=page.locator('#listen-1-'+question+' figure');
     const full=await copy();
     assert.deepEqual(full.sections[0].groups[question-1].figures,
-      [{path:'assets/listening-figures/'+file,alt:'問題1　'+question+'番の図'}]);
+      [{path:hosted.url('assets/listening-figures/'+file),alt:'問題1　'+question+'番の図'}]);
     for (const width of [320,1280]) {
       await page.setViewportSize({width,height:860});
       await page.evaluate(()=>document.fonts.ready);
@@ -658,7 +660,7 @@ async function checkExport(browser) {
   }
   await page.goto(origin+'listening/N1_12_2025.html');
   const figures=(await copy()).sections.flatMap(s=>s.groups.flatMap(g=>g.figures));
-  assert.ok(figures.length && figures.every(f=>f.path.startsWith('assets/listening-figures/') && typeof f.alt==='string'));
+  assert.ok(figures.length && figures.every(f=>f.path===hosted.url('assets/listening-figures/'+f.path.split('/').pop()) && typeof f.alt==='string'));
   await click('#remember');await page.locator('#forget-dialog .warning-confirm').click();
   await page.locator('#llm-paper-prompt').fill('My "prompt"\n{unit_name}');
   await copy();assert.match(await page.evaluate(()=>window.copied),/^My "prompt"\nN1/);
@@ -798,7 +800,7 @@ async function checkRubi(browser) {
     if (javaScriptEnabled) await page.evaluate(()=>document.fonts.ready);
     const original = await height();
     const pdf = page.locator('.paper-nav .listen-pdf:visible');
-    assert.equal(await pdf.getAttribute('href'),'../assets/listening-pdfs/N1_12_2023.pdf');
+    assert.equal(await pdf.getAttribute('href'),hosted.pdf('assets/listening-pdfs/N1_12_2023.pdf'));
     assert.ok(await readings.count());
     await page.locator('#settings>summary').click();
     await page.locator('[name=settings-view][value=reading]+span').click();
@@ -810,7 +812,7 @@ async function checkRubi(browser) {
     await page.keyboard.press('ArrowRight');
     assert.ok(await hide.isChecked());
     assert.ok(await hide.evaluate(n=>document.activeElement===n));
-    assert.equal(await pdf.getAttribute('href'),'../assets/listening-pdfs-norubi/N1_12_2023.pdf');
+    assert.equal(await pdf.getAttribute('href'),hosted.pdf('assets/listening-pdfs-norubi/N1_12_2023.pdf'));
     assert.equal(await readings.count(),0);
     assert.equal(await height(),original);
     if (!javaScriptEnabled) {
@@ -963,6 +965,7 @@ async function checkFigureFrames(browser) {
   const {host,settle} = require('./test_font_performance.cjs');
   const server = await host(), page = await browser.newPage();
   server.select('candidate');
+  await page.route(hosted.base+'**', hosted.serve);
   // Source pixels that must remain visible. These include labels, arrows,
   // borders and the relevant half of the two December 2020 double scans.
   const artwork = {
@@ -980,7 +983,7 @@ async function checkFigureFrames(browser) {
   try {
     for (const unit of Object.keys(keys)) {
       const file = 'listening/'+unit+'.html';
-      if (!read(file).includes('assets/listening-figures/')) continue;
+      if (!read(file).includes('/listening-figures/')) continue;
       await page.goto(server.url+file);
       await page.locator('.listen-item img').evaluateAll(images=>Promise.all(images.map(img=>{
         img.loading='eager';

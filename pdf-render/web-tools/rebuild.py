@@ -12,6 +12,7 @@ import build as web
 from bs4 import BeautifulSoup
 from package_paths import resource
 from release_contract import contract
+import hosted_assets as hosted
 from public_paths import html_path,site_pdf
 
 def answer_marking_css():
@@ -92,7 +93,7 @@ def changed_outputs(outputs):
 
 def version_selected(markup,outputs):
     from locale_assets import prime
-    markup=prime(markup)
+    markup=hosted.rewrite(prime(markup))
     def version(match):
         name=match[2];data=outputs[name] if name in outputs else (web.SITE/name).read_bytes()
         return match[1]+name+'?v='+hashlib.sha256(data).hexdigest()[:12]+'"'
@@ -153,7 +154,7 @@ def prepare(units,refresh_reviews=False):
         if font_name in outputs and outputs[font_name]!=font_data:raise ValueError('Conflicting font profile')
         outputs[font_name]=font_data
         review=prepare_review(m,web) if refresh_reviews else None
-        pdf=web.SITE/site_pdf(unit)
+        pdf=hosted.asset_file(site_pdf(unit))
         m['web_metrics']=web.resolve_metrics(m,pdf)
         markup,nav,questions=web.paper(m,orders)
         fresh=parse_html(markup)
@@ -163,7 +164,7 @@ def prepare(units,refresh_reviews=False):
         images={node.get('src') or node.get('href') for node in fresh.find_all(['img','image'])} if vectors else set()
         for key,row in inventory(m).items():
             if key in vectors and '../'+row['path'] not in images:continue
-            target=web.SITE/row['path']
+            target=hosted.asset_file(row['path'])
             if not target.is_file() or target.read_bytes()!=row['data']:
                 raise ValueError('Installed illustration differs: '+str(target))
         name=html_path(unit);page=web.SITE/name
@@ -195,7 +196,7 @@ def prepare(units,refresh_reviews=False):
         data['paper']['public_path']=name
         data['paper']['pdf_path']=site_pdf(unit)
         data['paper']['release_sha256']=web.sha(pdf)
-        data['paper']['norubi_pdf_sha256']=web.sha(web.SITE/site_pdf(unit,'norubi'))
+        data['paper']['norubi_pdf_sha256']=web.sha(hosted.asset_file(site_pdf(unit,'norubi')))
         data['questions']=saved_questions
         result=reuse_site_styles(web.SITE,name,str(soup))
         outputs[name]=version_selected(reader_page_data(result,data,export_version),outputs).encode('utf-8')
@@ -238,10 +239,11 @@ def main():
     if args.refresh_shared_assets and (not args.write or args.unit):
         parser.error('--refresh-shared-assets requires --write without --unit')
     units=list(dict.fromkeys(canonical_unit(u) for u in args.unit)) if args.unit else list(contract()['owners'])
-    if args.reviews_only:
-        outputs, results = prepare_reviews(units), []
-    else:
-        outputs,results=prepare(units,args.refresh_reviews)
+    with hosted.native_sources(units):
+        if args.reviews_only:
+            outputs, results = prepare_reviews(units), []
+        else:
+            outputs,results=prepare(units,args.refresh_reviews)
     if args.write:install(outputs)
     if args.refresh_shared_assets:
         install_runtime_assets()

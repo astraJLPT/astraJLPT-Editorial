@@ -1538,6 +1538,15 @@ globalThis.AstraLlmExport = function(context) {
   return {apply, dirty, leave, localize};
 };
 
+// GitHub sends raw PDFs as downloads. Keep the native viewer and its page anchors.
+globalThis.AstraPdfLink = function(value) {
+  const base='https://raw.githubusercontent.com/astraJLPT/astraJLPT-Assets/';
+  if(!value.startsWith(base))return new URL(value, new URL('../', location.href)).href;
+  const path=value.slice(base.length);
+  if(!/^https?:$/.test(location.protocol) || !/\.pdf(?:#|$)/i.test(path))return value;
+  return '../pdf.html?file='+path;
+};
+
 /* Practice controls use the same browser-memory contract as the reader. */
 globalThis.AstraPracticeUI = function(context) {
   'use strict';
@@ -1786,7 +1795,7 @@ globalThis.AstraPracticeUI = function(context) {
     $('#score-explanation').innerText=notes.join('\n');
     $('#score-coverage').textContent=paper.partial?t('practice.partial'):'';
     const source=$('#score-source');source.replaceChildren();
-    if(paper.scoring?.source_path){const link=document.createElement('a');link.href='../'+paper.scoring.source_path;link.target='_blank';link.rel='noopener';link.textContent=t('practice.tables');source.append(link);}
+    if(paper.scoring?.source_path){const link=document.createElement('a');link.href=AstraPdfLink(paper.scoring.source_path);link.target='_blank';link.rel='noopener';link.textContent=t('practice.tables');source.append(link);}
     return score;
   }
   function grading(){
@@ -2120,6 +2129,9 @@ if (typeof document !== 'undefined' && document.getElementById('question-data') 
     if(!node||node.textContent===value)return;
     if(node.childNodes.length===1&&node.firstChild.nodeType===Node.TEXT_NODE)node.firstChild.data=value;
     else node.textContent=value;
+  }
+  for(const link of $$('a[href^="https://raw.githubusercontent.com/astraJLPT/astraJLPT-Assets/"]')){
+    link.href=AstraPdfLink(link.href);
   }
   const {t}=AstraLocale;
   let syncLanguage;

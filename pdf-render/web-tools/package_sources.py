@@ -7,6 +7,8 @@ SITE=ROOT/'astraJLPT'
 PATTERN=re.compile(r'<a\b(?P<attrs>[^>]*\bhref=(?P<quote>[\"\'])(?P<href>[^\"\']+)(?P=quote)[^>]*)>(?P<label>.*?)</a>',re.S|re.I)
 
 def rewrite_review(path,source):
+    from hosted_assets import rewrite
+    source=rewrite(source)
     count=0
     def replace(match):
         nonlocal count

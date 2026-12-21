@@ -10,6 +10,8 @@ STAR solutions are stored on scored questions in the editorial JSON; see [the ST
 
 Existing browser answer tokens remain in the installed HTML shells and are reused only after checking both the answer-token list hash and the accepted semantic question digest for that rendition. This preserves saved answers through metadata-only migration without storing a second question-token map. Later question or token changes require explicit review and refreshed reader bindings; harmless shell reserialization does not invalidate the tokens. The accepted contract's ruby release ID is unchanged because annotation contents and decisions are unchanged; `editorial_schema_version` separately identifies the v4 storage contract.
 
+Keep [astraJLPT-Assets](https://github.com/astraJLPT/astraJLPT-Assets) next to the Editorial checkout or set `ASTRAJLPT_ASSETS` to its location. Native and web builds temporarily restore the selected source files at the paths expected by the sealed renderer. The PDF installer checks builds against the pinned release and writes accepted PDFs to the companion checkout only when invoked with `--write`.
+
 Use Python 3.14 and LuaLaTeX (LuaHBTeX 1.24.0 / TeX Live 2026 for the recorded comparison). Install the pinned Python dependencies in an environment outside versioned files:
 
 ```sh
@@ -27,7 +29,7 @@ python pdf-render/render.py --all --variant both
 python pdf-render/install.py --all
 ```
 
-The first command validates composition and native TeX emission for all 204 paired owners. The second compiles them. Regular PDFs go to `output/`; no-rubi PDFs go to `outputnorubi/`. Both directories, intermediate TeX, font caches and diagnostics are ignored. The published accepted PDFs remain under `../astraJLPT/assets/pdfs/` and `../astraJLPT/assets/pdfs-norubi/`; rendering does not replace them automatically. The [listening booklets](#listening-booklets) have a separate renderer.
+The first command validates composition and native TeX emission for all 204 paired owners. The second compiles them. Regular PDFs go to `output/`; no-rubi PDFs go to `outputnorubi/`. Both directories, intermediate TeX, font caches and diagnostics are ignored. The published accepted PDFs remain under [`astraJLPT-Assets/pdfs/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs) and [`astraJLPT-Assets/pdfs-norubi/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs-norubi); rendering does not replace them automatically. The [listening booklets](#listening-booklets) have a separate renderer.
 
 The last command checks all 408 build receipts, file sizes and SHA-256 hashes against the accepted installation. Run it in a clean copy after compiling both variants. A discrepancy needs review before any installation. The installed inventory, collection and reader metadata must agree with the reviewed PDFs. `python -B verify.py` checks those bindings even on a checkout without local builds.
 

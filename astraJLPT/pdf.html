@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF · astraJLPT</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/site.css?v=f71e938c6323">
+<style>
+  body {height:100vh;height:100dvh;display:flex;flex-direction:column}
+  header {display:flex;gap:1.1rem;align-items:center;padding:.8rem 1.2rem;border-bottom:1px solid var(--edge)}
+  header a {white-space:nowrap}
+  #name {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.9rem}
+  #save {margin-left:auto;color:var(--accent)}
+  #status {align-self:center;text-align:center;margin:auto;padding:2rem;max-width:40rem}
+  #retry {color:var(--accent)}
+  iframe {width:100%;min-height:0;flex:1;border:0}
+  [hidden] {display:none}
+  @media(max-width:480px){header{gap:.6rem;padding:.8rem}.wordmark{font-size:19px}#name{font-size:.75rem}}
+</style>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="index.html">astra<span>JLPT</span></a>
+  <span id="name"></span>
+  <a id="save" hidden>Download PDF</a>
+</header>
+<p id="status" role="status"><span id="message">Opening the PDF…</span> <a href="" id="retry" hidden>Try again</a></p>
+<iframe title="Exam PDF" hidden></iframe>
+<script>
+(async () => {
+  const file = new URLSearchParams(location.search).get('file') || '';
+  const message = document.getElementById('message');
+  const save = document.getElementById('save');
+  const viewer = document.querySelector('iframe');
+  if (!/^[a-f0-9]{40}\/(?:principals|(?:listening-)?pdfs(?:-norubi)?)\/[\w-][\w.-]*\.pdf$/.test(file)) {
+    message.textContent = 'Invalid PDF link. Open the paper from the level page.';
+    return;
+  }
+  const source = 'https://raw.githubusercontent.com/astraJLPT/astraJLPT-Assets/' + file;
+  const name = file.split('/').pop();
+  document.title = name + ' · astraJLPT';
+  document.getElementById('name').textContent = name;
+  save.href = source;
+  save.download = name;
+  save.hidden = false;
+  if (navigator.pdfViewerEnabled === false) {
+    message.textContent = 'Use Download PDF to open this file in your PDF reader.';
+    return;
+  }
+  try {
+    const response = await fetch(source, {credentials:'omit'});
+    if (!response.ok) throw new Error('Unavailable');
+    const data = await response.blob();
+    if (await data.slice(0,5).text() !== '%PDF-') throw new Error('Invalid PDF');
+    const local = URL.createObjectURL(data.slice(0, data.size, 'application/pdf'));
+    save.href = local;
+    viewer.src = local + (/^#page=\d+$/.test(location.hash) ? location.hash : '');
+    viewer.hidden = false;
+    document.getElementById('status').hidden = true;
+  } catch {
+    message.textContent = 'The preview could not load. You can still try the direct download.';
+    const retry = document.getElementById('retry');
+    retry.href = location.href;
+    retry.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

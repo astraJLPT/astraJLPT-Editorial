@@ -8,6 +8,7 @@ from build_ai_ready_json import check_exports
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'pdf-render/web-tools'))
 sys.path.insert(0, str(ROOT / 'pdf-render/tools'))
+import hosted_assets as hosted
 from practice_rankings import ranking_changes
 SITE=ROOT/'astraJLPT'
 MANIFEST=ROOT/'pdf-render/contracts/package-files.json'
@@ -96,6 +97,7 @@ def check_principal_locations(files):
                 failures.append('Incorrect principal location or hash: ' + unit + ' -> ' + name)
     present = {p.relative_to(ROOT).as_posix() for folder in (SITE/'assets', ROOT/'additional-assets')
                for p in (folder/'principals').rglob('*') if p.is_file() and p.name != 'README.md'}
+    present.update('astraJLPT/' + name for name in hosted.records() if name.startswith('assets/principals/'))
     if present != expected:
         failures.append(f'Principal inventory differs: missing={sorted(expected-present)}, extra={sorted(present-expected)}')
     return failures
@@ -160,7 +162,7 @@ def check_listening_pdfs(files):
     failures = []
     for folder in PDF_FOLDERS.values():
         expected = {f'{unit}.pdf' for unit in sessions_by_id().keys() | PDF_ONLY}
-        present = {p.name for p in (SITE / folder).glob('*.pdf')}
+        present = {Path(n).name for n in hosted.records() if n.startswith(folder + '/') and n.endswith('.pdf')}
         recorded = {Path(name).name for name in files if name.startswith(f'astraJLPT/{folder}/')}
         if expected != present or expected != recorded:
             failures.append(f'Listening PDF roster differs in {folder}')
@@ -172,7 +174,7 @@ class Links(HTMLParser):
     def handle_starttag(self,tag,attrs):
         attrs=dict(attrs)
         if attrs.get('id'):self.ids.add(attrs['id'])
-        for key in ('src','href','data-src'):
+        for key in ('src','href','data-src','data-notes','xlink:href'):
             if attrs.get(key):self.targets.append(attrs[key])
 def main():
     manifest=json.loads(MANIFEST.read_text('utf-8'))
@@ -183,8 +185,18 @@ def main():
         ranking_failures = [f'Invalid practice rankings: {error}']
     failures = ranking_failures + export_failures
     failures.extend(check_workbook_downloads(manifest['files']))
-    failures.extend(check_principal_locations(manifest['files']))
-    failures.extend(check_listening_pdfs(manifest['files']))
+    published = {}
+    for name, record in hosted.records().items():
+        if (SITE / name).exists() or 'astraJLPT/' + name in manifest['files']:
+            failures.append('Duplicate hosted asset in website: ' + name)
+        try:
+            hosted.asset_file(name)
+        except (OSError, ValueError) as error:
+            failures.append(f'Cannot verify {name}: {error}')
+        published['astraJLPT/' + name] = record
+    files = manifest['files'] | published
+    failures.extend(check_principal_locations(files))
+    failures.extend(check_listening_pdfs(files))
     failures.extend(check_rubi_sources(manifest['files']))
     if (SITE/'papers-norubi').exists():failures.append('Retired papers-norubi HTML directory is present')
     for name,record in manifest['files'].items():
@@ -199,22 +211,27 @@ def main():
     failures.extend(check_registers(ROOT, contract()['owners']))
     expected={'astraJLPT/'+site_pdf(unit,mode) for unit in contract()['owners']
               for mode in ('regular','norubi')}
-    present={path.relative_to(ROOT).as_posix() for directory in ('pdfs','pdfs-norubi')
-             for path in (SITE/'assets'/directory).glob('*.pdf')}
+    present={name for name in published if name.startswith(('astraJLPT/assets/pdfs/', 'astraJLPT/assets/pdfs-norubi/'))}
     if len(expected)!=408:failures.append('Expected 408 distinct written PDF paths from the accepted roster')
     for label,names in [('inventory',set(installed)),('installation',present)]:
         if names!=expected:
             failures.append(f'PDF {label} differs from the roster: missing={sorted(expected-names)}, extra={sorted(names-expected)}')
     for name,record in installed.items():
-        path=ROOT/name
-        if not path.is_file() or path.stat().st_size!=record['bytes'] or digest(path)!=record['sha256']:
+        if any(published.get(name, {}).get(k) != record[k] for k in ('bytes', 'sha256')):
             failures.append('Installed PDF differs: '+name)
-    links=0
+    links=hosted_links=0
     anchors, fragments = {}, []
     for path in SITE.rglob('*.html'):
         parser=Links();parser.feed(path.read_text('utf-8'))
         anchors[path] = parser.ids
         for href in parser.targets:
+            if href.startswith(hosted.BASE):
+                try:
+                    hosted.logical(href)
+                    hosted_links += 1
+                except ValueError as error:
+                    failures.append(str(error))
+                continue
             u=urlsplit(href)
             if u.scheme or u.netloc:continue
             if u.fragment and (not u.path or u.path.endswith('.html')):
@@ -241,7 +258,9 @@ def main():
         'ai_ready_json': 'fail' if export_failures else 'pass',
         'packaged_files': len(manifest['files']),
         'paired_pdf_files': len(installed),
-        'listening_pdf_files': sum(1 for _ in (SITE/'assets').glob('listening-pdfs*/*.pdf')),
+        'listening_pdf_files': sum(n.startswith('astraJLPT/assets/listening-pdfs') for n in published),
+        'hosted_assets': len(published),
+        'hosted_html_links': hosted_links,
         'local_html_links': links,
         'website_bytes': size,
         'failures': failures[:30],

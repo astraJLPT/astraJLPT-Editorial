@@ -86,7 +86,7 @@ def changes():
             yield page, text.encode()
 
 
-def update_records(paths):
+def update_records(paths, removed=()):
     """Update only the accepted files and the three dependent package records."""
     inventory = ROOT / 'pdf-render/contracts/package-files.json'
 
@@ -97,6 +97,10 @@ def update_records(paths):
     validation_path = inventory.with_name('package-validation.json')
     manifest = json.loads(inventory.read_bytes())
     files = manifest['files']
+    for name in removed:
+        if (ROOT / name).exists():
+            raise ValueError('Removed package file still exists: ' + name)
+        files.pop(name, None)
     for path in sorted(paths):
         name = path.relative_to(ROOT).as_posix()
         content = path.read_bytes()

@@ -318,6 +318,8 @@ def link_written(page, unit):
 
 def build(cache):
     import build as web
+    import hosted_assets as hosted
+    from explanations import attach
     from practice_pages import settings_templates
     from shared_styles import reuse_site_styles
     from web_assets import THEME_PREFIX
@@ -354,6 +356,7 @@ def build(cache):
         path = f'listening/{unit}.html'
         page = web.shell(title, body, themes, '../', True, {'listening': unit}, nav)
         page = reuse_site_styles(SITE, path, page).replace('</head>', style + '</head>')
+        page = attach(page, Path(hosted.NOTES + unit + '.listening.json'))
         app = '<script src="../assets/app.js'
         require(page.count(app) == 1, 'Missing app')
         outputs[path] = page.replace(app, script + app).replace('class="reader-page"', 'class="reader-page listening-page"').encode()
@@ -375,12 +378,18 @@ def build(cache):
             require(shell.count(start) == 1, f'Missing catalog card: {unit}')
             link = listening_link(unit, catalog=True)
             audio = f'<a class="start-link listening-link" href="../listening/{unit}.html">Listening →</a>'
-            shell = shell.replace(link, '').replace(audio, '').replace(start, start + link)
+            shell = shell.replace(hosted.rewrite(link), '').replace(link, '').replace(audio, '').replace(start, start + link)
         links = unmatched_links(level)
         marker = '<section class="historical"'
         shell = re.sub(r'<section class="historical listening-only">.*?</section>', '', shell, flags=re.S)
         require(shell.count(marker) == 1, 'Unexpected level page')
         outputs[catalog] = shell.replace(marker, links + marker).encode()
+    for name, data in list(outputs.items()):
+        if name.endswith('.html'):
+            outputs[name] = hosted.rewrite(data.decode()).encode()
+        elif name.startswith('assets/listening-figures/'):
+            hosted.check(data, name)
+            del outputs[name]
     return outputs
 
 

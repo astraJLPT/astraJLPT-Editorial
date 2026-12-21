@@ -14,7 +14,7 @@ Pilih **Menyimak** di halaman N1–N3. Jika kamu membukanya dari soal tertulis, 
 
 ## Aku mau mencetak PDF-nya
 
-Unduh [PDF](astraJLPT/assets/pdfs/) atau [PDF tanpa rubi](astraJLPT/assets/pdfs-norubi/).
+Unduh [PDF](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs) atau [PDF tanpa rubi](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs-norubi).
 
 rubi adalah ふりがな.
 
@@ -23,7 +23,7 @@ Atau, klik tautan **PDF ↗** di website untuk membuka edisi PDF yang sesuai.
 <details>
 <summary>Jelaskan pdfs vs PDF acuan utama</summary>
 
-PDF di `astraJLPT/assets/pdfs/` dan `astraJLPT/assets/pdfs-norubi/` adalah edisi yang ditata menggunakan `pdf-render/`. PDF acuan utama adalah dokumen rujukan di `astraJLPT/assets/principals` atau `additional-assets/principals` supaya ukuran website tetap di bawah 1GB. Semua PDF bisa dibuka lewat tautan di menu `levels/` di website (beberapa tautan hanya muncul saat mode developer aktif), atau kamu bisa mengunduhnya satu per satu dari GitHub, boleh juga.
+PDF di [`astraJLPT-Assets/pdfs/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs) dan [`astraJLPT-Assets/pdfs-norubi/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs-norubi) adalah edisi yang ditata menggunakan `pdf-render/`. PDF acuan utama adalah dokumen rujukan di [`astraJLPT-Assets/principals/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/principals) atau `additional-assets/principals` supaya ukuran website tetap di bawah 1GB. Semua PDF bisa dibuka lewat tautan di menu `levels/` di website (beberapa tautan hanya muncul saat mode developer aktif), atau kamu bisa mengunduhnya satu per satu dari GitHub, boleh juga.
 
 </details>
 

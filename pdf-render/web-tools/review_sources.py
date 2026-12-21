@@ -45,7 +45,8 @@ def bundle(m,hub,copy,sha):
         return links
     links={'default':'../'+assets[0]['path']}
     for asset in assets:
-        target=ROOT/'astraJLPT'/asset['path']
+        import hosted_assets as hosted
+        target=hosted.asset_file(asset['path']) if asset['path'] in hosted.records() else ROOT/'astraJLPT'/asset['path']
         if not target.is_file():target=ROOT/'additional-assets/principals'/Path(asset['path']).name
         if sha(target)!=asset['sha256']:raise ValueError('Changed packaged principal')
         links[asset['role']]='../'+asset['path']

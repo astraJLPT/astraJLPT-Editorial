@@ -13,7 +13,8 @@ from review_json import json_text
 from source_links import IMAGE_TYPES
 
 SITE = Path(__file__).resolve().parents[2] / 'astraJLPT'
-ILLUSTRATIONS = SITE / 'assets/illustrations'
+import hosted_assets as hosted
+ILLUSTRATIONS = hosted.CHECKOUT / 'illustrations'
 IMAGE_DATA=re.compile(r"""data:image/[a-zA-Z0-9.+-]+;base64,([A-Za-z0-9+/=]+)(?=[\s\\"'&<>)]|$)""")
 
 def link_evidence_images(escaped,illustrations=ILLUSTRATIONS):

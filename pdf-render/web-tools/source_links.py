@@ -73,8 +73,9 @@ def principal_target(row, assets):
         if row['public_class'] != 'restored':
             raise ValueError('Unexpected class for a repository image set: ' + unit)
         return None
+    from hosted_assets import records
     pdfs = [a['path'] for a in assets[unit] if a['path'].lower().endswith('.pdf')]
-    if pdfs and all((ROOT/'astraJLPT'/path).is_file() for path in pdfs):
+    if pdfs and all(path in records() for path in pdfs):
         return pdfs[0] if len(pdfs) == 1 else 'sources/' + stem(unit) + '.html'
     if len(pdfs) == 1 and (ROOT/PRINCIPALS/Path(pdfs[0]).name).is_file():
         return None

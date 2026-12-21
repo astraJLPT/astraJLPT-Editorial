@@ -14,7 +14,7 @@
 
 ## أريد طباعة الاختبارات
 
-نزّل [ملفات PDF](astraJLPT/assets/pdfs/) أو [ملفات PDF بدون rubi](astraJLPT/assets/pdfs-norubi/).
+نزّل [ملفات PDF](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs) أو [ملفات PDF بدون rubi](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs-norubi).
 
 نستخدم كلمة rubi للدلالة على الفوريغانا (ふりがな)، وهي حروف صغيرة تبيّن كيف تُقرأ الكانجي.
 
@@ -23,7 +23,7 @@
 <details>
 <summary>ما الفرق بين هذه الملفات وملفات المرجع الأساسي؟</summary>
 
-الملفات في `astraJLPT/assets/pdfs/` و`astraJLPT/assets/pdfs-norubi/` نسخ أعدنا تنسيقها باستخدام `pdf-render/`. أمّا ملفات المرجع الأساسي فهي الوثائق التي اعتمدناها للمقارنة. وزّعناها بين `astraJLPT/assets/principals` و`additional-assets/principals` ليبقى حجم الموقع أقل من 1 غيغابايت. ستجد روابط الملفات في صفحات المستويات `levels/` على الموقع. تظهر بعض الروابط عند تفعيل وضع المطوّر فقط. ويمكنك تنزيل الملفات كلًّا على حدة من GitHub أيضًا.
+الملفات في [`astraJLPT-Assets/pdfs/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs) و[`astraJLPT-Assets/pdfs-norubi/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs-norubi) نسخ أعدنا تنسيقها باستخدام `pdf-render/`. أمّا ملفات المرجع الأساسي فهي الوثائق التي اعتمدناها للمقارنة. وزّعناها بين [`astraJLPT-Assets/principals/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/principals) و`additional-assets/principals` ليبقى حجم الموقع أقل من 1 غيغابايت. ستجد روابط الملفات في صفحات المستويات `levels/` على الموقع. تظهر بعض الروابط عند تفعيل وضع المطوّر فقط. ويمكنك تنزيل الملفات كلًّا على حدة من GitHub أيضًا.
 
 </details>
 

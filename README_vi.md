@@ -16,14 +16,14 @@ Chọn **Nghe hiểu** trên trang N1–N3. Khi bạn chuyển sang phần nghe 
 
 ## Muốn in PDF?
 
-Tải [PDF](astraJLPT/assets/pdfs/) hoặc [PDF không rubi](astraJLPT/assets/pdfs-norubi/) (rubi là ふりがな).
+Tải [PDF](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs) hoặc [PDF không rubi](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs-norubi) (rubi là ふりがな).
 
 Hoặc bấm link **PDF ↗** trên trang web để mở bản PDF tương ứng.
 
 <details>
 <summary>Giải thích pdfs và PDF nguồn chính</summary>
 
-Các PDF trong `astraJLPT/assets/pdfs/` và `astraJLPT/assets/pdfs-norubi/` là bản mình tự dàn lại bằng `pdf-render/`. Còn PDF nguồn chính là tài liệu tham chiếu, nằm trong `astraJLPT/assets/principals` hoặc `additional-assets/principals` cho vừa giới hạn 1GB của trang web. Bạn mở được tất cả qua các link ở trang chọn trình độ `levels/` (một số chỉ hiện khi bật chế độ nhà phát triển), hoặc tải từng tệp từ GitHub, cách nào cũng được.
+Các PDF trong [`astraJLPT-Assets/pdfs/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs) và [`astraJLPT-Assets/pdfs-norubi/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/pdfs-norubi) là bản mình tự dàn lại bằng `pdf-render/`. Còn PDF nguồn chính là tài liệu tham chiếu, nằm trong [`astraJLPT-Assets/principals/`](https://github.com/astraJLPT/astraJLPT-Assets/tree/main/principals) hoặc `additional-assets/principals` cho vừa giới hạn 1GB của trang web. Bạn mở được tất cả qua các link ở trang chọn trình độ `levels/` (một số chỉ hiện khi bật chế độ nhà phát triển), hoặc tải từng tệp từ GitHub, cách nào cũng được.
 
 </details>
 

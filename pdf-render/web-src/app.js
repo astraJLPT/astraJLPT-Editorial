@@ -11,6 +11,9 @@
     if(node.childNodes.length===1&&node.firstChild.nodeType===Node.TEXT_NODE)node.firstChild.data=value;
     else node.textContent=value;
   }
+  for(const link of $$('a[href^="https://raw.githubusercontent.com/astraJLPT/astraJLPT-Assets/"]')){
+    link.href=AstraPdfLink(link.href);
+  }
   const {t}=AstraLocale;
   let syncLanguage;
   const data = JSON.parse($('#page-data').textContent);

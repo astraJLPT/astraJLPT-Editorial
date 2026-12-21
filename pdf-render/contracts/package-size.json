@@ -1,34 +1,34 @@
 {
   "format": "editorial-package-size-v4",
-  "files": 6024,
-  "payload_bytes": 2300997056,
+  "files": 4094,
+  "payload_bytes": 1481187063,
   "baseline_payload_bytes": 2049421946,
-  "payload_bytes_saved": -251575110,
+  "payload_bytes_saved": 568234883,
   "editorial_json_bytes_saved": 5688018,
   "groups": {
     ".gitattributes": 1991,
-    ".github": 2888,
+    ".github": 2959,
     ".gitignore": 541,
-    "README.md": 19356,
-    "README_id.md": 3773,
-    "README_vi.md": 4253,
-    "README_zh_Hans.md": 3360,
-    "README_zh_Hant.md": 3391,
-    "additional-assets": 783034396,
+    "README.md": 20404,
+    "README_id.md": 4055,
+    "README_vi.md": 4535,
+    "README_zh_Hans.md": 3642,
+    "README_zh_Hant.md": 3673,
+    "additional-assets": 783034428,
     "ai-ready-json": 25294739,
-    "astraJLPT": 984419160,
+    "astraJLPT": 164483219,
     "build_ai_ready_json.py": 18786,
     "editorial-json": 235887648,
     "generated_files.py": 2874,
-    "pdf-render": 218212493,
+    "pdf-render": 218334922,
     "rubi-restore": 54067374,
     "serve.py": 632,
-    "verify.py": 13897,
-    "README_ar.md": 5504
+    "verify.py": 14855,
+    "README_ar.md": 5786
   },
   "preexisting_ignored_output_bytes_archived": 6548118,
-  "folder_bytes_saved_excluding_git": -245026992,
-  "website_bytes": 984419160,
+  "folder_bytes_saved_excluding_git": 574783001,
+  "website_bytes": 164483219,
   "conservative_website_limit": 1000000000,
   "full_fonts": 39,
   "full_font_bytes": 200129901,
@@ -39,20 +39,12 @@
       "path": "additional-assets/principals/N1_07_2015.pdf"
     },
     {
-      "bytes": 46633007,
-      "path": "astraJLPT/assets/principals/N_3-4_2004.pdf"
-    },
-    {
       "bytes": 35648516,
       "path": "additional-assets/principals/N1_12_2024.pdf"
     },
     {
       "bytes": 25274630,
       "path": "additional-assets/principals/N1_12_2019.pdf"
-    },
-    {
-      "bytes": 24073804,
-      "path": "astraJLPT/assets/principals/N2_12_2024.pdf"
     },
     {
       "bytes": 23893435,
@@ -63,31 +55,39 @@
       "path": "additional-assets/principals/N2_12_2013.pdf"
     },
     {
-      "bytes": 22176068,
-      "path": "astraJLPT/assets/principals/N3_12_2023.pdf"
-    },
-    {
-      "bytes": 22078227,
-      "path": "astraJLPT/assets/principals/N3_12_2024.pdf"
-    },
-    {
-      "bytes": 21197574,
-      "path": "astraJLPT/assets/principals/N4_12_2024.pdf"
-    },
-    {
       "bytes": 20995387,
       "path": "additional-assets/principals/N2_12_2012.pdf"
     },
     {
-      "bytes": 19736320,
-      "path": "astraJLPT/assets/principals/N2_07_2018.pdf"
+      "bytes": 19634563,
+      "path": "additional-assets/principals/N2_12_2026.pdf"
+    },
+    {
+      "bytes": 19540133,
+      "path": "additional-assets/principals/N2_1995_2009.pdf"
+    },
+    {
+      "bytes": 18070492,
+      "path": "pdf-render/fonts/120a51d2b14e-simsun.ttc"
+    },
+    {
+      "bytes": 15462677,
+      "path": "additional-assets/principals/N2_07_2019.pdf"
+    },
+    {
+      "bytes": 14522408,
+      "path": "pdf-render/fonts/15157483588f-YuGothB.ttc"
+    },
+    {
+      "bytes": 12637894,
+      "path": "additional-assets/principals/N1_07_2021.pdf"
     }
   ],
   "excluded": "Git history, gitignored_docs, ignored regeneration outputs, environments and caches.",
   "total_budget_decision": "Retained full fonts, source material, ruby research and private audit records; added documentation and a compressed README screenshot.",
   "maintenance_baseline": "2ad81c5cdec0a52ae52ed7dbd3f42bcc01592146",
   "maintenance_baseline_payload_bytes": 2043805380,
-  "maintenance_payload_bytes_saved": -257191676,
+  "maintenance_payload_bytes_saved": 562618317,
   "unit_identity_documentation_baseline": "55fbf34",
   "unit_identity_documentation_baseline_payload_bytes": 2043795198,
   "unit_identity_documentation_payload_bytes_added": -16050708,
