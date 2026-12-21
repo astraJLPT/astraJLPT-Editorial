@@ -52,6 +52,24 @@ def validate_recording(field, note, label):
                 raise ValueError('Missing or mismatched transcript evidence at ' + label)
 
 
+def matches_star_order(star, order, summary):
+    if star['order'] is not None:
+        return order == star['order']
+    # A printed worked solution can support practice without establishing
+    # where the star appeared on the original blank paper. Keep that hold.
+    reviews = star.get('order_evidence', [])
+    if (star['status'] != 'held' or 'practice' not in summary.lower()
+            or not star.get('question_sha256')
+            or len({r.get('reviewer') for r in reviews if r.get('reviewer')}) < 2):
+        return False
+    return all(r.get('method') == 'independent_linguistic_review'
+               and r.get('reviewed_question_sha256') == star['question_sha256']
+               and r.get('reviewed_order') == order for r in reviews) and any(
+        p.get('position_scope') == 'worked_constituent'
+        and p.get('observed_position') == star['star_position']
+        for p in star.get('position_evidence', []))
+
+
 def validate(pack, path, markup):
     data = read_page_data(markup)
     listening = 'listening' in data
@@ -93,8 +111,9 @@ def validate(pack, path, markup):
                 parts = re.findall(r'(★?)\s*(\d+)', note.get('order', ''))
                 order = [int(n) for _, n in parts]
                 stars = [i for i, (mark, _) in enumerate(parts, 1) if mark]
-                if not note.get('sentence') or order != star['order'] or stars != [star['star_position']] \
-                        or order[stars[0] - 1] != note['answer']:
+                if (not note.get('sentence') or sorted(order) != list(range(1, count + 1))
+                        or stars != [star['star_position']] or order[stars[0] - 1] != note['answer']
+                        or not matches_star_order(star, order, note['summary'])):
                     raise ValueError('Incorrect reconstruction or star position at ' + label)
         if not (len(note['options']) == len(note['choices']) == count and 1 <= note['answer'] <= count):
             raise ValueError('Incomplete choices at ' + label)
