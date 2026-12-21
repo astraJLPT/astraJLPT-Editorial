@@ -91,6 +91,8 @@ def pin_notes():
     published = set()
     for line in remote:
         mode, kind, blob, path = line.split()
+        if path == 'explanations/explaintions.md' and mode == '100644' and kind == 'blob':
+            continue  # Human handoff, never a reader payload.
         if (mode != '100644' or kind != 'blob'
                 or not re.fullmatch(r'explanations/N[1-5]_[A-Za-z0-9_]+(?:\.listening)?\.json', path)):
             raise ValueError('Unexpected explanation file: ' + path)

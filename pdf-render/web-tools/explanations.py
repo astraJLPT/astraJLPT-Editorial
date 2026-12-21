@@ -122,7 +122,7 @@ def catalog():
         page = SITE / 'levels' / (level + '.html')
         soup = BeautifulSoup(page.read_bytes(), 'html.parser')
         sections = {'papers': set(), 'listening': set()}
-        for anchor in soup.select('.paper-card a[href]'):
+        for anchor in soup.select('.paper-card a[href], .listening-only a[href]'):
             url = urlsplit(anchor['href'])
             match = re.fullmatch(r'\.\./(papers|listening)/(N[1-5]_[A-Za-z0-9_]+)\.html', url.path)
             if match and not url.netloc:
@@ -130,14 +130,15 @@ def catalog():
                 if not (SITE / section / (unit + '.html')).is_file():
                     raise ValueError(f'Missing {section} reader for {unit} on {page.name}')
                 sections[section].add(unit)
-        if not sections['papers'] or not sections['listening'] <= sections['papers']:
+        from listening_catalog import STANDALONE
+        if not sections['papers'] or sections['listening'] - sections['papers'] != {u for u in STANDALONE if u.startswith(level + '_')}:
             raise ValueError('Check the paper and listening links on ' + page.name)
         levels[level] = sections
     return levels
 
 
 def coverage(checked, levels):
-    """Count only readers linked from current N5 through N1 cards."""
+    """Count current N5 through N1 cards and the separate listening-only links."""
     total = Counter()
     keys = json.loads((ROOT / 'pdf-render/web-src/listening-keys.json').read_bytes())
     for level, readers in levels.items():
@@ -154,17 +155,36 @@ def coverage(checked, levels):
                           examples=len(examples), worked=len(examples & notes),
                           complete=int(bool(written) and (written | examples) <= notes))
         for unit in readers['listening']:
-            counts.update(listening=sum(map(len, keys[unit])), heard=len(checked.get(unit + '.listening', set())))
+            size = sum(map(len, keys[unit]))
+            heard = len(checked.get(unit + '.listening', set()))
+            counts.update(listening=size, heard=heard, sessions=1, complete_sessions=int(size == heard))
         print(level, f"{counts['complete']}/{counts['papers']} written papers, "
               f"{counts['explained']}/{counts['questions']} questions, "
               f"{counts['worked']}/{counts['examples']} examples, "
+              f"{counts['complete_sessions']}/{counts['sessions']} listening sessions, "
               f"{counts['heard']}/{counts['listening']} online listening items")
         total.update(counts)
     print(f"All levels  {total['complete']}/{total['papers']} written papers, "
           f"{total['explained']}/{total['questions']} questions, "
           f"{total['worked']}/{total['examples']} examples, "
+          f"{total['complete_sessions']}/{total['sessions']} listening sessions, "
           f"{total['heard']}/{total['listening']} online listening items")
     print('Listening totals include unscored online items. PDF-only booklets are outside this count.')
+
+
+def check_file(source, levels):
+    """Validate one candidate without changing the site, the lock or either repository."""
+    pack = json.loads(source.read_bytes(), object_pairs_hook=unique)
+    unit = pack['unit']
+    if not re.fullmatch(r'N[1-5]_[A-Za-z0-9_]+', unit) or source.stem not in (unit, unit + '.listening'):
+        raise ValueError('Invalid unit name ' + source.name)
+    section = 'listening' if source.stem.endswith('.listening') else 'papers'
+    if not any(unit in readers[section] for readers in levels.values()):
+        raise ValueError(f'{source.name} has no matching reader on the N5–N1 level pages')
+    page = SITE / section / (unit + '.html')
+    before = page.read_bytes().decode()
+    identifiers = validate(pack, source, before)
+    return pack, page, before, identifiers
 
 
 def install(write=False, report=False, pin=False):
@@ -176,21 +196,14 @@ def install(write=False, report=False, pin=False):
     paths = {Path(__file__).resolve(), NOTES / 'reader.css', NOTES / 'reader.js',
              Path(__file__).with_name('test_explanations.cjs').resolve(),
              Path(__file__).with_name('explanations.md').resolve(),
-             Path(__file__).with_name('web_assets.py').resolve()}
+             Path(__file__).with_name('web_assets.py').resolve(),
+             Path(__file__).with_name('explanation_progress.py').resolve(),
+             Path(hosted.__file__).resolve()}
     for name in sorted(hosted.records()):
         if not name.startswith(hosted.NOTES):
             continue
         path = Path(name)
-        pack = json.loads(hosted.asset_file(name).read_bytes(), object_pairs_hook=unique)
-        unit = pack['unit']
-        if not re.fullmatch(r'N[1-5]_[A-Za-z0-9_]+', unit) or path.stem not in (unit, unit + '.listening'):
-            raise ValueError('Invalid unit name ' + path.name)
-        section = 'listening' if path.stem.endswith('.listening') else 'papers'
-        if not any(unit in readers[section] for readers in levels.values()):
-            raise ValueError(f'{path.name} has no matching reader on the N5–N1 level pages')
-        page = SITE / section / (unit + '.html')
-        before = page.read_bytes().decode()
-        identifiers = validate(pack, path, before)
+        pack, page, before, identifiers = check_file(hosted.asset_file(name), levels)
         checked[path.stem] = set(pack['questions'])
         scored = len(identifiers & checked[path.stem])
         print(path.stem, f'{scored}/{len(identifiers)} questions and {len(pack["questions"]) - scored} examples')
@@ -215,7 +228,17 @@ if __name__ == '__main__':
     parser.add_argument('--write', action='store_true', help='Install the notes and refresh the package inventory')
     parser.add_argument('--coverage', action='store_true', help='Report completion against the full reader catalog')
     parser.add_argument('--pin', action='store_true', help='Read published notes from the asset checkout origin/main')
+    parser.add_argument('--check-file', type=Path, help='Validate a candidate JSON file before publishing it')
     args = parser.parse_args()
+    if args.check_file:
+        if args.pin or args.write or args.coverage:
+            parser.error('--check-file runs by itself')
+        if args.check_file.suffix != '.json':
+            parser.error('Expected an explanation JSON file')
+        pack, page, _, ids = check_file(args.check_file, catalog())
+        done = pack['questions'].keys()
+        print(f'{args.check_file.name} verified {len(ids & done)}/{len(ids)} questions and {len(done - ids)} examples')
+        raise SystemExit(0)
     if args.pin and not args.write:
         parser.error('--pin requires --write')
     install(args.write, args.coverage, args.pin)
