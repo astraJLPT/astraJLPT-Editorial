@@ -100,6 +100,7 @@ def snapshot():
                     continue
                 choices = [c for n in pack['questions'].values() for c in n['choices']]
                 counts.update(options=len(choices), entries=len(pack['dictionary']),
+                              unscored=sum(n.get('unscored') is True for n in pack['questions'].values()),
                               unavailable=sum('[Unavailable' in sense[1] for word in pack['dictionary'].values()
                                               for sense in word['senses']),
                               links=sum(len(n.get('links', [])) for n in pack['questions'].values()),
@@ -127,6 +128,10 @@ def snapshot():
               f"{t['excerpts']:,} reading or listening evidence rows. Counts include repeated citations and senses used by different papers. "
               f"{t['unavailable']:,} dictionary source fields contain an explicit unavailable marker. "
               'Completion measures question coverage. It does not imply an independent official answer grid exists or that unavailable sources were verified.',
+              *(['', f"Listening coverage includes {t['unscored']} unscored "
+                 f"{'item' if t['unscored'] == 1 else 'items'} with audio explanations. "
+                 'These notes describe the recorded evidence and leave the numbered choices ungraded.']
+                if t['unscored'] else []),
               '', '### Questions with explicit discrepancy notes', '',
               *(flags or ['No discrepancy flags in the current files.']), '',
               'Read each flag in its own JSON before editing. Some concern interpretation or printing. Preserve the distinction between the site’s scoring key and an independently justified answer.',

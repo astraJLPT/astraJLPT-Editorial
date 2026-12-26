@@ -70,6 +70,20 @@ def matches_star_order(star, order, summary):
         for p in star.get('position_evidence', []))
 
 
+def validate_unscored(field, html, unit, note, label):
+    """Bind a listening explanation to a confirmed gap in the numbered key."""
+    key = json.loads((ROOT / 'pdf-render/web-src/listening-keys.json').read_bytes())[unit]
+    fields = html.select('fieldset.listen-choices')
+    indexed = dict(zip((row['id'] for row in fields), ''.join(key), strict=True))
+    if (field.has_attr('data-answer') or indexed.get(field['id']) != '?'
+            or note['answer'] is not None or not note.get('source', '').strip()):
+        raise ValueError('Unscored note requires a missing key and a source at ' + label)
+    options = [item.get_text() for item in field.select('.option-text')]
+    if (not options or options != note['options'] or not note.get('words')
+            or any('trap' in c for c in note['choices'])):
+        raise ValueError('Unscored choices require the original labels and neutral analysis at ' + label)
+
+
 def validate(pack, path, markup):
     data = read_page_data(markup)
     listening = 'listening' in data
@@ -88,9 +102,16 @@ def validate(pack, path, markup):
     for qid, note in pack['questions'].items():
         label = f'{unit}/{qid}'
         question = questions.get(qid)
+        unscored = note.get('unscored') is True
+        if 'unscored' in note and not (listening and unscored):
+            raise ValueError('Invalid unscored flag at ' + label)
         if listening:
             field = html.find('fieldset', id=qid)
-            if not field or not field.get('data-answer') or int(field['data-answer']) != note['answer']:
+            if not field:
+                raise ValueError('Missing listening field at ' + label)
+            if unscored:
+                validate_unscored(field, html, unit, note, label)
+            elif not field.get('data-answer') or int(field['data-answer']) != note['answer']:
                 raise ValueError('Listening answer differs at ' + label)
             count = len(field.select('.answer-radio'))
             validate_recording(field, note, label)
@@ -115,8 +136,10 @@ def validate(pack, path, markup):
                         or stars != [star['star_position']] or order[stars[0] - 1] != note['answer']
                         or not matches_star_order(star, order, note['summary'])):
                     raise ValueError('Incorrect reconstruction or star position at ' + label)
-        if not (len(note['options']) == len(note['choices']) == count and 1 <= note['answer'] <= count):
+        if not len(note['options']) == len(note['choices']) == count:
             raise ValueError('Incomplete choices at ' + label)
+        if not unscored and (type(note['answer']) is not int or not 1 <= note['answer'] <= count):
+            raise ValueError('Numbered answer required at ' + label)
         if not note['summary'].strip() or any(not c['why'].strip() for c in note['choices']):
             raise ValueError('Missing explanation at ' + label)
         if listening or (question and question['domain'] == 'reading'):

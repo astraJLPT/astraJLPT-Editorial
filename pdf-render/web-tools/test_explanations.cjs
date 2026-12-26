@@ -39,7 +39,7 @@ async function check(browser, unit, width) {
   await panel.locator('.study-body').waitFor();
   assert.equal(await handle.textContent(), 'Hide explanation');
   assert.equal(await panel.locator('.study-choice').count(), note.choices.length);
-  assert.equal(await panel.locator('.study-right').count(), 1);
+  assert.equal(await panel.locator('.study-right').count(), note.unscored ? 0 : 1);
   assert.equal(await answers.count(), 0);
   if (listening) {
     const article = page.locator('article').filter({has: panel});
@@ -89,6 +89,19 @@ async function check(browser, unit, width) {
     e.scrollWidth > e.clientWidth + 2).map(e => e.parentNode.dataset.for));
   assert.deepEqual(sizes, [], 'horizontal overflow in ' + unit);
   assert.equal(await page.locator('.study-choice').count(), questions.reduce((n,[,q])=>n+q.choices.length,0));
+  const unscored = questions.filter(([, q]) => q.unscored);
+  assert.equal(await page.locator('.study-right').count(), questions.length - unscored.length);
+  assert.equal(await page.locator('.study-unscored').count(), unscored.length);
+  for (const [key, entry] of unscored) {
+    assert(listening);
+    assert.equal(entry.answer, null);
+    assert.equal(await page.locator('#' + key).getAttribute('data-answer'), null);
+    const review = page.locator('#' + key + ' + details.study-explanation');
+    assert.equal(await review.locator('.study-unscored').count(), 1);
+    assert.equal(await review.locator('.study-answer,.study-right,.study-wrong,.study-trap').count(), 0);
+    assert.deepEqual((await review.locator('.study-choice > div:first-child .study-ja').allTextContents())
+      .map(t => t.trim()), entry.options);
+  }
   assert.equal(await page.locator('.study-discrepancy').count(),questions.filter(([,q])=>q.discrepancy).length);
   assert.equal(await page.locator('.study-reference a[href^="https://"][rel~="noopener"]').count(),
     questions.reduce((n,[,q]) => n + (q.links?.length || 0), 0));

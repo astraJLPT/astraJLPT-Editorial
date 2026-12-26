@@ -14,6 +14,8 @@ Use `../astraJLPT-Assets/explanations/N5_workbook_2018.json` for a written examp
 - Each reading option has evidence in the form `[location, Japanese quotation, translation]`. Use a specific error description for each distractor.
 - Listening notes use `<unit>.listening.json`, matching the listening fieldset IDs. Include the actual audio observation in `audio` and timestamped, attributed transcript evidence in each choice after checking the recording. The installer checks the quoted text and cue times against that question’s own transcript. Cue times are player navigation points. They can precede the beginning of speech. Missing audio remains unreviewed. See `N3_07_2010.listening.json` for examples of illustrated prompts, spoken choices and quick responses.
 
+- When a printed listening item has a `?` in the key and no answer on the fieldset, use `"unscored": true` and `"answer": null`. Give the reason in the question's `source` and explain what the recording establishes. Preserve all printed labels and give each option neutral reasoning with transcript evidence. Omit `trap`. Include vocabulary. For July 2026 N3 問題1 Q1 the missing diagram prevents matching the actions to the letters. The note counts toward explanation coverage and never supplies a grade.
+
 Keep a checkout of the asset repository beside Editorial or set `ASTRAJLPT_ASSETS` to its path. Publish reviewed JSON in `explanations/` on that repository's main branch and fetch its latest main branch locally. From Editorial, run the following commands.
 
 ```sh

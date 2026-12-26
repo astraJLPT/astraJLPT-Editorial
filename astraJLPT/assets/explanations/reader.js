@@ -42,8 +42,12 @@
     const panel = text(parent, 'div', '', 'study-body');
     panel.lang = 'en';
     panel.dir = 'ltr';
-    const heading = text(panel, 'div', 'Correct answer  ' + note.answer + '　', 'study-answer');
-    ja(heading, note.options[note.answer - 1]);
+    if (note.unscored) {
+      text(panel, 'div', 'Unscored listening question', 'study-label study-unscored');
+    } else {
+      const heading = text(panel, 'div', 'Correct answer  ' + note.answer + '　', 'study-answer');
+      ja(heading, note.options[note.answer - 1]);
+    }
     if (note.discrepancy) {
       const warning = text(panel, 'div', '', 'study-discrepancy');
       text(warning, 'div', 'Key discrepancy', 'study-wrong');
@@ -67,8 +71,12 @@
       const right = i + 1 === note.answer;
       const option = text(panel, 'div', '', 'study-choice');
       const label = text(option, 'div');
-      text(label, 'span', (i + 1) + (right ? ' · Correct' : ' · Incorrect'),
-        right ? 'study-right' : 'study-wrong');
+      if (note.unscored) {
+        text(label, 'span', 'Option ' + (i + 1), 'study-label');
+      } else {
+        text(label, 'span', (i + 1) + (right ? ' · Correct' : ' · Incorrect'),
+          right ? 'study-right' : 'study-wrong');
+      }
       ja(label, '　' + note.options[i]);
       if (choice.trap) text(option, 'div', choice.trap, 'study-trap');
       for (const [location, quote, translation] of choice.evidence || []) {
@@ -117,7 +125,10 @@
       if (!host) continue;
       const question = questions.get(id);
       const listening = host.matches('.listen-choices');
-      if (listening) {
+      if (note.unscored) {
+        if (!listening || note.unscored !== true || note.answer !== null ||
+            host.hasAttribute('data-answer')) continue;
+      } else if (listening) {
         if (Number(host.dataset.answer) !== note.answer) continue;
       } else if (!host.matches('.worked-example') &&
                  (question?.key !== note.answer || question.binding !== note.binding)) continue;
