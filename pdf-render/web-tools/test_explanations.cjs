@@ -71,6 +71,19 @@ async function check(browser, unit, width) {
     await panel.locator('.study-word').first().waitFor();
     assert.equal(await panel.locator('dt').count(), note.words.length * 3);
   }
+  if (width === 1100) {
+    const ja = JSON.parse(fs.readFileSync(path.join(site, 'locale/ja.json')));
+    await page.selectOption('#language', 'ja');
+    await page.waitForFunction(() => document.querySelector('.study-explanation > summary').lang === 'ja');
+    assert.equal(await handle.textContent(), ja['reader.hideExplanation']);
+    if (!note.unscored) {
+      assert.equal(await panel.locator('.study-right').textContent(), ja['study.correct'].replace('{option}', note.answer));
+    }
+    if (note.words?.length) assert.equal(await panel.locator('.study-body details[open] > summary').textContent(), ja['study.dictionary']);
+    assert.ok((await panel.locator('.study-body').textContent()).includes(note.summary));
+    await page.selectOption('#language', 'en');
+    await page.waitForFunction(() => document.querySelector('.study-explanation > summary').lang === 'en');
+  }
   await handle.press('Space');
   await panel.locator('.study-body').waitFor({state: 'hidden'});
   await page.locator('#' + id + ' .answer-radio').first().evaluate(el => el.click());

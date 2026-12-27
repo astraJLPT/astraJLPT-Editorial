@@ -290,7 +290,7 @@ const prefix='astraJLPT:web:v1:';
       scrollTo(0,1000);
     });
     await page.waitForFunction(()=>Math.abs(scrollY-1000)<4);
-    for(const code of ['vi','zh-Hans','ar','zh-Hant','en','id']){
+    for(const code of ['vi','zh-Hans','ar','ja','zh-Hant','en','id']){
       const dict={...en,...dictionary(code)};
       // Change the control in place without scrolling to the banner.
       await page.evaluate(code=>{
@@ -480,6 +480,10 @@ const prefix='astraJLPT:web:v1:';
     for(const code of Object.keys(languages)){
       await select(code);
       assert.equal(await direction('.review-content'),'ltr');
+      if(code==='ja'){
+        assert.equal(await text('.review-content>a'),'← N5の問題一覧');
+        assert.equal(await text('.review-content>h1'),'N5 · 2025年7月');
+      }
       assert.equal(await direction('#review-filter'),languages[code].dir||'ltr');
       assert.equal(await text('#review-count'),dictionary(code)['caseReview.count']
         .replace('{shown}','1').replace('{total}',String(await page.locator('.review-record').count())));
@@ -491,7 +495,7 @@ const prefix='astraJLPT:web:v1:';
 
     await select('en');
     await go('papers/N3_12_2026.html','en');
-    for(const code of ['en','vi','ar','en']){
+    for(const code of ['en','vi','ar','ja','en']){
       if(await page.inputValue('#language')!==code)await select(code);
       for(const selector of ['.result-text','.answer-announcement','.star-unavailable','.developer-note']){
         assert.ok(await page.locator('.paper '+selector).evaluateAll((nodes,code)=>
@@ -538,6 +542,28 @@ const prefix='astraJLPT:web:v1:';
       assert.ok((await text('.catalog-warning')).includes('第 19、23 '));
       assert.ok((await text('.scope')).includes('、'));
     }
+    await select('ja');
+    const ja=dictionary('ja');
+    assert.ok((await text('.catalog-warning')).includes('文字・語彙の問19、23'));
+    assert.ok((await text('.paper-grid')).includes('2026年12月'));
+    assert.ok((await text('.scope')).includes('文字・語彙、文法、読解'));
+    assert.equal(await text('.paper-card .listen-pdf'),ja['listen.pdf']);
+    await go('listening/N3_12_2025.html','ja');
+    assert.equal(await text('#listen-date'),'2025年12月');
+    assert.ok((await page.title()).includes('2025年12月'));
+    assert.equal(await text('.listen-transcript summary'),ja['listen.transcript']);
+    assert.equal(await text('.paper-nav .listen-pdf'),ja['reader.pdf']);
+    const pdf=await page.getAttribute('.paper-nav .listen-pdf','href');
+    await page.goto(new URL(pdf,page.url()).href);
+    await page.waitForSelector('html[lang=ja]');
+    assert.equal(await text('#save'),ja['pdf.download']);
+    assert.equal(await page.getAttribute('iframe','title'),ja['pdf.title']);
+    await page.goto(origin+'pdf.html');
+    await page.waitForSelector('html[lang=ja]');
+    assert.equal(await text('#message'),ja['pdf.invalid']);
+    await go('papers/N4_2006.html','ja');
+    assert.equal(await text('.coverage-notice'),ja['paperNote.N4_2006']);
+    console.log('PASS Japanese dates, question lists, listening, PDF viewer and partial paper');
     await select('ar');
     await go('papers/N4_2006.html','ar');
     assert.equal(await text('.coverage-notice'),dictionary('ar')['paperNote.N4_2006']);
@@ -580,7 +606,7 @@ const prefix='astraJLPT:web:v1:';
     await page.setViewportSize({width:320,height:568});
     await go('papers/N1_1996.html','en');
     await click('[name=auto-grade][value=hide]');
-    for(const code of ['en','vi','id','ar','zh-Hans','zh-Hant']){
+    for(const code of Object.keys(languages)){
       if(code!=='en')await select(code);
       await click('[data-grade]');await waitFor(code);
       assert.ok(await page.locator('#score-dialog').evaluate(dialog=>{

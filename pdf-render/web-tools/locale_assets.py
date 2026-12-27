@@ -52,7 +52,8 @@ def bundles():
 
 def prime(markup):
     """Request in parallel with CSS/JS. Never depend on storage or fetch to read a paper."""
-    if 'assets/app.js' not in markup or ('</title>' not in markup and not START.search(markup)):
+    # The standalone PDF viewer opts in with a startup tag but has no app bundle.
+    if not START.search(markup) and ('assets/app.js' not in markup or '</title>' not in markup):
         return markup
     # Upgrade existing shells without reserializing settings or paper content.
     markup = CATALOG.sub(r'\1\3', markup, count=1)

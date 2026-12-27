@@ -32,8 +32,13 @@ html:not([lang=en]) .settings-panel .settings-tabs{flex-wrap:wrap;gap:8px 16px;j
 html:not([lang=en]) .settings-panel .segmented label{min-width:0}
 html:not([lang=en]) :is(.paper-launch-links,.paper-nav,.catalog-navigation,.entrance-foot){flex-wrap:wrap}
 html:not([lang=en]) .paper-nav>a{white-space:normal}
+html:not([lang=en]) .metadata .badge{white-space:normal;overflow-wrap:anywhere}
 html:not([lang=en]) .level-card-caption{letter-spacing:normal}
 html:not([lang=en]) .practice-dialog{overflow-wrap:anywhere}
+html[lang=ja] .level-card-caption{font-size:12px}
+@media(max-width:375px){
+  html[lang=ja] .entrance-title h1{font-size:clamp(20px,7.5vw,30px)}
+}
 @media(min-width:651px){
   .language-control{--label-start:24px;padding-inline-end:19px}
   .language-control svg{inset-inline-start:5px}

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF · astraJLPT</title>
+<script id="locale-startup">try{const p=JSON.parse(localStorage.getItem('astraJLPT:web:v1:preferences')),code=p?.remember===true?p.values?.language:null,v={"id":"596f261b7422","vi":"b99aeec4c80f","ja":"fb5fdccbe340","zh-Hans":"45b1e185851e","zh-Hant":"c43a44425e5c","ar":"d6b8335df411"};if(typeof code==='string'&&Object.hasOwn(v,code))window.astraLocaleRequest={code,response:fetch('locale/'+code+'.json?v='+v[code]).catch(()=>null)}}catch{}</script>
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/site.css?v=f71e938c6323">
+<link rel="stylesheet" href="assets/site.css?v=d0da2d65d2be">
 <style>
   body {height:100vh;height:100dvh;display:flex;flex-direction:column}
   header {display:flex;gap:1.1rem;align-items:center;padding:.8rem 1.2rem;border-bottom:1px solid var(--edge)}
@@ -25,7 +26,7 @@
   <span id="name"></span>
   <a id="save" hidden>Download PDF</a>
 </header>
-<p id="status" role="status"><span id="message">Opening the PDF…</span> <a href="" id="retry" hidden>Try again</a></p>
+<p id="status" role="status" dir="auto"><span id="message">Opening the PDF…</span> <a href="" id="retry" hidden>Try again</a></p>
 <iframe title="Exam PDF" hidden></iframe>
 <script>
 (async () => {
@@ -33,8 +34,27 @@
   const message = document.getElementById('message');
   const save = document.getElementById('save');
   const viewer = document.querySelector('iframe');
+  const retry = document.getElementById('retry');
+  // Loading the saved language and opening the PDF can finish in either order.
+  let labels = {}, status = 'pdf.opening';
+  function show(key, fallback) {
+    status = key;
+    message.textContent = labels[key] || fallback;
+  }
+  const pending = window.astraLocaleRequest;
+  pending?.response.then(async response => {
+    if (!response?.ok) return;
+    const data = await response.json();
+    if (!data?.['pdf.download']) return;
+    labels = data;
+    document.documentElement.lang = pending.code;
+    save.textContent = labels['pdf.download'];
+    retry.textContent = labels['pdf.retry'] || retry.textContent;
+    viewer.title = labels['pdf.title'] || viewer.title;
+    show(status, message.textContent);
+  }).catch(() => {}); // Keep the English controls if the dictionary is unavailable.
   if (!/^[a-f0-9]{40}\/(?:principals|(?:listening-)?pdfs(?:-norubi)?)\/[\w-][\w.-]*\.pdf$/.test(file)) {
-    message.textContent = 'Invalid PDF link. Open the paper from the level page.';
+    show('pdf.invalid', 'Invalid PDF link. Open the paper from the level page.');
     return;
   }
   const source = 'https://raw.githubusercontent.com/astraJLPT/astraJLPT-Assets/' + file;
@@ -45,7 +65,7 @@
   save.download = name;
   save.hidden = false;
   if (navigator.pdfViewerEnabled === false) {
-    message.textContent = 'Use Download PDF to open this file in your PDF reader.';
+    show('pdf.noViewer', 'Use Download PDF to open this file in your PDF reader.');
     return;
   }
   try {
@@ -59,8 +79,7 @@
     viewer.hidden = false;
     document.getElementById('status').hidden = true;
   } catch {
-    message.textContent = 'The preview could not load. You can still try the direct download.';
-    const retry = document.getElementById('retry');
+    show('pdf.failed', 'The preview could not load. You can still try the direct download.');
     retry.href = location.href;
     retry.hidden = false;
   }

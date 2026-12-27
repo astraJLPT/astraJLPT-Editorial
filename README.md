@@ -1,4 +1,4 @@
-**English** · [Bahasa Indonesia](README_id.md) · [Tiếng Việt](README_vi.md) · [简体中文](README_zh_Hans.md) · [繁體中文](README_zh_Hant.md) · [العربية](README_ar.md) · [pls help with translation work](astraJLPT/locale/README.md)
+**English** · [日本語](README_ja.md) · [Bahasa Indonesia](README_id.md) · [Tiếng Việt](README_vi.md) · [简体中文](README_zh_Hans.md) · [繁體中文](README_zh_Hant.md) · [العربية](README_ar.md) · [pls help with translation work](astraJLPT/locale/README.md)
 
 # astraJLPT-Editorial
 

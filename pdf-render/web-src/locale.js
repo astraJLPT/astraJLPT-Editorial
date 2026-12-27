@@ -55,10 +55,10 @@ globalThis.AstraLocale = (() => {
   // Keep dictionaries plain text. Only the existing markup in these two settings
   // supplies tags and colors. A translator can reorder the words or omit a term.
   const coloredWords={
-    'unclick-click':{id:'klik',vi:'click','zh-Hans':'点','zh-Hant':'點',ar:'اضغط'},
-    'unclick-clear':{id:'unclick',vi:'bỏ chọn','zh-Hans':'取消选择','zh-Hant':'取消選取',ar:'لإلغاء الاختيار'},
-    'score-wrong':{id:'salah',vi:'sai','zh-Hans':'错题','zh-Hant':'錯題',ar:'الأخطاء'},
-    'score-correct':{id:'benar',vi:'đúng','zh-Hans':'答对','zh-Hant':'答對',ar:'الصحيحة'}
+    'unclick-click':{id:'klik',vi:'click',ja:'クリック','zh-Hans':'点','zh-Hant':'點',ar:'اضغط'},
+    'unclick-clear':{id:'unclick',vi:'bỏ chọn',ja:'選択解除','zh-Hans':'取消选择','zh-Hant':'取消選取',ar:'لإلغاء الاختيار'},
+    'score-wrong':{id:'salah',vi:'sai',ja:'誤答','zh-Hans':'错题','zh-Hant':'錯題',ar:'الأخطاء'},
+    'score-correct':{id:'benar',vi:'đúng',ja:'正解','zh-Hans':'答对','zh-Hant':'答對',ar:'الصحيحة'}
   };
   function bindColored(node,key){
     if(!node)return;
@@ -271,7 +271,8 @@ globalThis.AstraLocale = (() => {
       grammar:'paper.grammar',reading:'paper.reading'}[value.toLowerCase()];
     return key?t(key+(lower?'Lower':'')):value;
   }
-  const joinList=items=>items.join(active==='ar'?'، ':active.startsWith('zh-')?'、':', ');
+  const usesCjkPunctuation=()=>active==='ja'||active.startsWith('zh-');
+  const joinList=items=>items.join(active==='ar'?'، ':usesCjkPunctuation()?'、':', ');
   function numbers(list){
     return joinList(list.split(', ').map(part=>{
       const [first,last]=part.slice(1).split('–');
@@ -284,7 +285,7 @@ globalThis.AstraLocale = (() => {
     if(parts){
       const [,count,total,domains,end]=parts;
       bind(summary,()=>t(total?'coverage.partialSummary':'coverage.summary',
-        {count,total,domains:joinList(domains.split(', ').map(v=>section(v)))})+(end&&active.startsWith('zh-')?'。':end));
+        {count,total,domains:joinList(domains.split(', ').map(v=>section(v)))})+(end&&usesCjkPunctuation()?'。':end));
     }
     for(const warning of card.querySelectorAll('.catalog-warning strong')){
       const label=warning.textContent;
@@ -311,11 +312,16 @@ globalThis.AstraLocale = (() => {
   }
   function bindCatalog(){
     all('.listening-link','listen.link');
+    all('[data-rubi-only] > .listen-pdf','listen.pdf');
     all('.listening-only h2','listen.only');
     all('.listen-written','listen.written');
     for(const node of document.querySelectorAll('.listening-only a,#listen-date')){
       const date=node.textContent.replace(/ →$/,'');
       bind(node,()=>sitting(date)+(node.matches('a')?' →':''));
+      if(node.id==='listen-date'){
+        const title=document.title;
+        bind(document.querySelector('title'),()=>title.replace(date,sitting(date)));
+      }
     }
     group(document,'catalog',{
       choose:'.entrance h1',written:'.entrance-foot>span',
@@ -379,19 +385,21 @@ globalThis.AstraLocale = (() => {
     all('.missing-questions summary','coverage.showMissing');
     for(const [stat,key] of [['original','rubiHint'],['restored','restoredHint'],['kanji-coverage','kanjiHint']])
       all('[data-ruby-stat="'+stat+'"]','catalog.'+key,'title');
-    const source=document.querySelector('.source-page h1');
+    const source=document.querySelector('.source-page h1,.review-content>h1');
     if(source){
       const [level,...parts]=source.textContent.split(' · ');
       const name=()=>t('paper.displayTitle',{level,sitting:sitting(parts.join(' · '))});
       bind(source,name);
-      bind(document.querySelector('title'),()=>t('catalog.sourceTitle',{paper:name()}));
+      if(source.closest('.source-page'))bind(document.querySelector('title'),()=>t('catalog.sourceTitle',{paper:name()}));
+      else bindings.push(()=>{source.lang=active;});
       for(const a of document.querySelectorAll('.source-page li a')){
         const part=a.textContent.split(' PDF')[0];
         bind(a,()=>t('catalog.partPdf',{section:section(part)}));
       }
     }
-    for(const link of document.querySelectorAll('.paper-launch-links a,.paper-nav a,.source-page>a,.source-page>p a')){
+    for(const link of document.querySelectorAll('.paper-launch-links a,.paper-nav a,.source-page>a,.source-page>p a,.review-content>a')){
       const label=link.textContent,back=label.match(/^← (.+) papers$/);
+      if(link.matches('.review-content>a'))bindings.push(()=>{link.lang=active;});
       if(back)bind(link,()=>t('catalog.back',{level:back[1]}));
       else if(link.hasAttribute('data-rubi-only'))bind(link,'reader.pdf');
       else if(label===english['reader.review'])bind(link,'reader.review');

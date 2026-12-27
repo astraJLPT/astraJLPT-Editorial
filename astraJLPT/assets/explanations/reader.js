@@ -15,13 +15,25 @@
   const ja = (parent, value) => {
     text(parent, 'span', value, 'study-ja').lang = 'ja';
   };
-  const toggle = (parent, title) => {
+  const toggle = parent => {
     const details = text(parent, 'details');
-    text(details, 'summary', title);
+    text(details, 'summary');
     return details;
   };
+  // Translate only interface labels. Preserve the notes, quotations and open panels.
+  const captions = [];
+  function caption(node, key, values) {
+    node.dir = 'auto';
+    const update = () => {
+      node.lang = AstraLocale.language;
+      node.textContent = AstraLocale.t('study.' + key, values);
+    };
+    update();
+    captions.push(update);
+  }
   function dictionary(parent, entries) {
-    const group = toggle(parent, 'Dictionary entries · 辞書');
+    const group = toggle(parent);
+    caption(group.firstElementChild, 'dictionary');
     for (const entry of entries) {
       const row = text(group, 'div', '', 'study-word');
       ja(row, entry.word);
@@ -43,10 +55,11 @@
     panel.lang = 'en';
     panel.dir = 'ltr';
     if (note.unscored) {
-      text(panel, 'div', 'Unscored listening question', 'study-label study-unscored');
+      caption(text(panel, 'div', '', 'study-label study-unscored'), 'unscored');
     } else {
-      const heading = text(panel, 'div', 'Correct answer  ' + note.answer + '　', 'study-answer');
-      ja(heading, note.options[note.answer - 1]);
+      const heading = text(panel, 'div', '', 'study-answer');
+      caption(text(heading, 'span'), 'answer', {answer: note.answer});
+      ja(heading, '　' + note.options[note.answer - 1]);
     }
     text(panel, 'div', note.summary);
     if (note.sentence) {
@@ -55,23 +68,20 @@
       ja(example, note.sentence);
     }
     if (note.pattern) {
-      text(panel, 'div', 'Grammar and connection · 接続', 'study-label');
+      caption(text(panel, 'div', '', 'study-label'), 'pattern');
       text(panel, 'div', note.pattern);
     }
     if (note.audio) {
-      text(panel, 'div', 'What to listen for', 'study-label');
+      caption(text(panel, 'div', '', 'study-label'), 'audio');
       text(panel, 'div', note.audio);
     }
     note.choices.forEach((choice, i) => {
       const right = i + 1 === note.answer;
       const option = text(panel, 'div', '', 'study-choice');
       const label = text(option, 'div');
-      if (note.unscored) {
-        text(label, 'span', 'Option ' + (i + 1), 'study-label');
-      } else {
-        text(label, 'span', (i + 1) + (right ? ' · Correct' : ' · Incorrect'),
-          right ? 'study-right' : 'study-wrong');
-      }
+      const style = note.unscored ? 'study-label' : right ? 'study-right' : 'study-wrong';
+      const key = note.unscored ? 'option' : right ? 'correct' : 'incorrect';
+      caption(text(label, 'span', '', style), key, {option: i + 1});
       ja(label, '　' + note.options[i]);
       if (choice.trap) text(option, 'div', choice.trap, 'study-trap');
       for (const [location, quote, translation] of choice.evidence || []) {
@@ -84,7 +94,7 @@
     });
     if (note.words?.length) dictionary(panel, note.words.map(key => pack.dictionary[key]));
     if (note.links?.length) {
-      text(panel, 'div', 'References', 'study-label');
+      caption(text(panel, 'div', '', 'study-label'), 'references');
       for (const [title, url, info] of note.links) {
         if (!url.startsWith('https://')) continue;
         const row = text(panel, 'div', '', 'study-reference');
@@ -117,7 +127,7 @@
         if (Number(host.dataset.answer) !== note.answer) continue;
       } else if (!host.matches('.worked-example') &&
                  (question?.key !== note.answer || question.binding !== note.binding)) continue;
-      const details = toggle(host, '');
+      const details = toggle(host);
       // A listening fieldset is an option grid. Keep its notes outside it.
       if (listening) host.after(details);
       details.className = 'study-explanation';
@@ -193,6 +203,7 @@
   }
   new MutationObserver(() => {
     disclosures.forEach(label);
+    captions.forEach(update => update());
     labelRetry();
   }).observe(document.documentElement, {attributeFilter: ['lang']});
   new MutationObserver(syncVisibility).observe(document.body, {

@@ -6,6 +6,7 @@ A single correction is welcome. Find the message in [en.json](en.json), edit the
 | --- | --- |
 | Arabic (Modern Standard) | [ar.json](ar.json) |
 | Indonesian | [id.json](id.json) |
+| Japanese | [ja.json](ja.json) |
 | Vietnamese | [vi.json](vi.json) |
 | Simplified Chinese (Mainland China) | [zh-Hans.json](zh-Hans.json) |
 | Traditional Chinese (Taiwan) | [zh-Hant.json](zh-Hant.json) |
@@ -29,6 +30,8 @@ The [review guide](REVIEW.md) suggests small groups of related messages and expl
 | --- | --- |
 | `language.*` | Selector label, loading and retry. |
 | `catalog.*`, `coverage.*`, `paper.*` | Level selection, paper titles, document links, rubi hints and missing-question lists. |
+| `listen.*`, `pdf.*` | Listening controls, booklet links and the PDF viewer. |
+| `study.*` | Headings and choice labels in explanations. Keep the original notes and quotations in their source languages. |
 | `paperNote.*` | Learner notices for individual papers. Preserve the distinction between missing scored questions and missing examples. |
 | `browser.*`, `settings.*`, `theme.*` | Saving, controls and appearance. The developer switch also reveals older papers. |
 | `grade.*`, `practice.*`, `export.*` | Answering, timers, grading and LLM export. Translate the prompt and the first-try notice. Keep machine-readable export field names unchanged. |

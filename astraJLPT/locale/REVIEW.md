@@ -10,6 +10,7 @@ All translations cover the keys in [en.json](en.json). Check a message in contex
 | --- | --- |
 | [ar.json](ar.json) | Modern Standard Arabic. AI translation available on the site, awaiting human proofreading. See also the [Arabic README](../../README_ar.md). |
 | [id.json](id.json) | Reviewed by the maintainer. Preserve the Indonesian distinction between a paper and a question, and the existing prompt terminology. |
+| [ja.json](ja.json) | AI translation awaiting human proofreading. See also the [Japanese README](../../README_ja.md). |
 | [vi.json](vi.json) | Incorporates [PR #2](https://github.com/astraJLPT/astraJLPT-Editorial/pull/2) and the subsequent Vietnamese proofreading pass. The technical review covered incomplete papers, time used, customization counts and option numbers. |
 | [zh-Hans.json](zh-Hans.json) | Approved after a first read. Check wording in context. |
 | [zh-Hant.json](zh-Hant.json) | Approved for use. A further proofreading pass is planned. |
@@ -36,13 +37,13 @@ Prioritize actions that delete data, disclose answers or change how a learner un
 
 On review pages, a settled question is decided for practice. Keep delegated verification separate from the owner’s own decision and from accepting a Codex recommendation. “Open” includes provisional fixes. Preserve both count placeholders when translating `caseReview.count`.
 
-| English | Indonesian | Vietnamese | Simplified Chinese | Traditional Chinese | Arabic |
-| --- | --- | --- | --- | --- | --- |
-| Grade now | Nilai sekarang | Chấm điểm ngay | 立即评分 | 立即評分 | صحّح الآن |
-| Clear answers | Hapus jawaban | Xóa câu trả lời | 清除答案 | 清除答案 | مسح الإجابات |
-| Export to LLM | Ekspor ke LLM | Xuất sang LLM | 导出给 LLM | 匯出給 LLM | تصدير إلى نموذج لغوي |
-| Official sample | Contoh resmi | Đề mẫu chính thức | 官方样题 | 官方樣題 | نموذج رسمي |
-| Principal source | Acuan utama | Nguồn đối chiếu chính | 主要参照来源 | 主要參照來源 | المرجع الأساسي |
+| English | Japanese | Indonesian | Vietnamese | Simplified Chinese | Traditional Chinese | Arabic |
+| --- | --- | --- | --- | --- | --- | --- |
+| Grade now | 今すぐ採点 | Nilai sekarang | Chấm điểm ngay | 立即评分 | 立即評分 | صحّح الآن |
+| Clear answers | 解答を消去 | Hapus jawaban | Xóa câu trả lời | 清除答案 | 清除答案 | مسح الإجابات |
+| Export to LLM | LLM用に書き出す | Ekspor ke LLM | Xuất sang LLM | 导出给 LLM | 匯出給 LLM | تصدير إلى نموذج لغوي |
+| Official sample | 公式問題例 | Contoh resmi | Đề mẫu chính thức | 官方样题 | 官方樣題 | نموذج رسمي |
+| Principal source | 参照資料 | Acuan utama | Nguồn đối chiếu chính | 主要参照来源 | 主要參照來源 | المرجع الأساسي |
 
 A principal source is the document selected for comparison. Its selection alone does not establish authenticity. The uncertainty index helps order practice papers. It does not measure difficulty or error rate.
 
