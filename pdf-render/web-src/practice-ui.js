@@ -136,7 +136,11 @@ globalThis.AstraPracticeUI = function(context) {
       <div class="setting-row"><div><h3>clear/spoil warning</h3><p>Shows the "are you sure?" screen when you click Clear answers or spoil all.</p></div>
       <div class="segmented grade-behavior" role="group" aria-label="clear/spoil warning">
       <label><input type="radio" name="clear-spoil-warning" value="show" checked><span>show<small>display warning first</small></span></label>
-      <label><input type="radio" name="clear-spoil-warning" value="hide"><span>hide<small>clear or spoil immediately</small></span></label></div></div>`);
+      <label><input type="radio" name="clear-spoil-warning" value="hide"><span>hide<small>clear or spoil immediately</small></span></label></div></div>
+      <div class="setting-row"><div><h3>explanations</h3><p>Add a “Show explanation” button where available. In exam mode, choose “Grade now” first.</p></div>
+      <div class="segmented grade-behavior" role="group" aria-label="explanations">
+      <label><input type="radio" name="explanations" value="show" checked><span>show</span></label>
+      <label><input type="radio" name="explanations" value="hide"><span>hide</span></label></div></div>`);
   }
   if(paper){
     const spoilButton='<button type="button" data-paper-action="spoil" hidden>spoil all</button>';
@@ -463,7 +467,8 @@ globalThis.AstraPracticeUI = function(context) {
   for(const input of $$('[name=timer-enabled]'))input.addEventListener('change',()=>{
     prefs().timerEnabled=input.value==='yes';persist();apply();
   });
-  for(const [name,key]of[['timer-controls','bannerTimerControls'],['timer-reset-warning','timerResetWarning'],['clear-spoil-warning','clearSpoilWarning']])for(const input of $$('[name='+name+']'))input.addEventListener('change',()=>{
+  for(const [name,key]of[['timer-controls','bannerTimerControls'],['timer-reset-warning','timerResetWarning'],
+    ['clear-spoil-warning','clearSpoilWarning'],['explanations','showExplanations']])for(const input of $$('[name='+name+']'))input.addEventListener('change',()=>{
     if(input.value==='hide')prefs()[key]=false;else delete prefs()[key];
     persist();apply();
   });
@@ -486,12 +491,15 @@ globalThis.AstraPracticeUI = function(context) {
   $('#catalog-sort')?.addEventListener('change',e=>{prefs().catalogSort=e.target.value;sortCatalog();persist();});
   function apply(){
     const showControls=prefs().bannerTimerControls!==false;
+    const showExplanations=prefs().showExplanations!==false;
+    document.body.dataset.explanationsHidden=String(!showExplanations);
     const choices=[
       ['auto-grade',prefs().autoGrade?'show':'hide'],
       ['unclick-answer',prefs().allowUnclick?'allow':'disable'],
       ['auto-spoil',prefs().autoSpoil?'yes':'no'],
       ['spoil-all',prefs().spoilAll?'yes':'no'],
       ['clear-spoil-warning',prefs().clearSpoilWarning===false?'hide':'show'],
+      ['explanations',showExplanations?'show':'hide'],
       ['timer-enabled',prefs().timerEnabled?'yes':'no'],
       ['timer-controls',showControls?'show':'hide'],
       ['timer-reset-warning',prefs().timerResetWarning===false?'hide':'show'],

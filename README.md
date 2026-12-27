@@ -16,7 +16,7 @@ Listening answers, playback position and reading position are saved separately f
 
 The six sessions without a matching written paper appear under **Listening only**. Audio streams on demand from [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook) and requires an internet connection. If your browser rejects the stream, the player downloads the full recording for a second attempt. If playback still fails, use **Open audio** and jump to the time shown beside the link.
 
-Choose **Show explanation** under a reviewed question to see the reasoning for every choice. Expand **Dictionary entries** for the contextual senses. [Coverage and editing instructions](pdf-render/web-tools/explanations.md) describe how to check which papers are ready.
+Choose **Show explanation** under a reviewed question to see the reasoning for every choice. Expand **Dictionary entries** for the contextual senses. To hide these controls, choose **Settings → Behavior → Explanations → Hide**. In exam mode, explanations appear after **Grade now**. [Coverage and editing instructions](pdf-render/web-tools/explanations.md) describe how to check which papers are ready.
 
 ## I want to print the PDFs
 

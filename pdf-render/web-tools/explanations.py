@@ -1,5 +1,6 @@
 """Check per-question study notes and version the two reader resources on covered pages."""
 import argparse
+import base64
 import hashlib
 import json
 import re
@@ -26,8 +27,10 @@ def attach(markup, path):
     if path.as_posix() not in hosted.records():
         return markup
     link = f'<link id="study-style" rel="stylesheet" href="{version(NOTES / "reader.css")}">'
+    digest = bytes.fromhex(hosted.records()[path.as_posix()]['sha256'])
+    integrity = 'sha256-' + base64.b64encode(digest).decode('ascii')
     script = (f'<script id="study-reader" defer src="{version(NOTES / "reader.js")}" '
-              f'data-notes="{hosted.url(path.as_posix())}"></script>')
+              f'data-notes="{hosted.url(path.as_posix())}" data-notes-integrity="{integrity}"></script>')
     return markup.replace('</head>', link + '</head>', 1).replace('</body>', script + '</body>', 1)
 
 

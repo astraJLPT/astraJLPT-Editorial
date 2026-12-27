@@ -20,6 +20,17 @@
 }
 .study-explanation summary:hover, .study-explanation summary:focus-visible,
 .study-reference a { color: var(--accent) }
+.study-retry {
+  margin: .5em auto;
+  padding: .6em 1em;
+  border: 1px solid var(--edge);
+  background: var(--raised);
+  color: var(--accent);
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  .study-explanation > summary { min-height: 44px; line-height: 44px }
+}
 .study-explanation :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 .study-body {
   border-inline-start: 2px solid var(--edge);
@@ -30,7 +41,6 @@
 .study-answer, .study-right { color: var(--correct-ink, var(--correct)); font-weight: 600 }
 .study-wrong { color: var(--wrong-ink, var(--wrong)); font-weight: 600 }
 .study-answer { margin-block-end: .25em }
-.study-discrepancy { margin-block: .5em; padding: .7em; background: var(--raised) }
 .study-sentence { white-space: pre-line; margin-block: .55em }
 .study-choice, .study-word {
   border-block-start: 1px solid var(--edge-soft);
@@ -38,16 +48,17 @@
 }
 .study-choice:first-of-type, .study-body > :not(.study-choice) + .study-choice { margin-block-start: .85em }
 .study-evidence { margin-block: .35em }
-.study-locator, .study-label, .study-trap, .study-source, .study-word dt {
+.study-locator, .study-label, .study-trap, .study-word dt {
   color: var(--muted);
   font-size: .9em;
 }
-.study-source, .study-label, .study-word dt { margin-block-start: .7em }
+.study-label, .study-word dt { margin-block-start: .7em }
 .study-translation, .study-reference { font-size: .95em }
 .study-word :is(dl, dd) { margin: 0 }
 .study-word > .study-ja { color: var(--accent) }
 .study-body details { border-top: 1px solid var(--edge-soft) }
 .study-body details summary { color: var(--accent) }
 body:not([data-grades-hidden=false]) .study-explanation,
+body[data-explanations-hidden=true] .study-explanation,
 .listen-paper[data-hide-transcripts] .study-explanation { display: none }
 @media print { .study-explanation { display: none } }

@@ -48,11 +48,6 @@
       const heading = text(panel, 'div', 'Correct answer  ' + note.answer + '　', 'study-answer');
       ja(heading, note.options[note.answer - 1]);
     }
-    if (note.discrepancy) {
-      const warning = text(panel, 'div', '', 'study-discrepancy');
-      text(warning, 'div', 'Key discrepancy', 'study-wrong');
-      text(warning, 'div', note.discrepancy);
-    }
     text(panel, 'div', note.summary);
     if (note.sentence) {
       const example = text(panel, 'div', '', 'study-sentence');
@@ -100,23 +95,13 @@
         if (info) row.append(' · ' + info);
       }
     }
-    text(panel, 'div', note.source || pack.source, 'study-source');
   }
-  const translations = {
-    en: ['Show explanation', 'Hide explanation'],
-    id: ['Tampilkan penjelasan', 'Sembunyikan penjelasan'],
-    vi: ['Hiện giải thích', 'Ẩn giải thích'],
-    'zh-Hans': ['显示解析', '隐藏解析'],
-    'zh-Hant': ['顯示解析', '隱藏解析'],
-    ar: ['عرض الشرح', 'إخفاء الشرح']
-  };
   const disclosures = [];
   function label(details) {
-    const lang = document.documentElement.lang;
     const summary = details.firstElementChild;
-    summary.lang = translations[lang] ? lang : 'en';
+    summary.lang = AstraLocale.language;
     summary.dir = 'auto';
-    summary.textContent = translations[summary.lang][Number(details.open)];
+    summary.textContent = AstraLocale.t(details.open ? 'reader.hideExplanation' : 'reader.showExplanation');
   }
   function mount(pack) {
     if (pack.unit !== unit) return;
@@ -144,20 +129,74 @@
       label(details);
       disclosures.push(details);
     }
-    new MutationObserver(() => disclosures.forEach(label))
-      .observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
-    new MutationObserver(() => {
-      if (document.body.dataset.gradesHidden === 'true')
-        for (const details of disclosures) details.open = false;
-    }).observe(document.body, {attributes: true, attributeFilter: ['data-grades-hidden']});
+  }
+  async function download(url) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(url, {
+        signal: controller.signal, integrity: script.dataset.notesIntegrity, referrerPolicy: 'no-referrer'
+      });
+      if (!response.ok) throw new Error(response.statusText);
+      return await response.json();
+    } finally {
+      clearTimeout(timer);
+    }
   }
   async function loadNotes() {
     const embedded = document.getElementById('study-data');
     if (embedded) return JSON.parse(embedded.textContent);
-    const response = await fetch(script.dataset.notes);
-    if (!response.ok) throw new Error(response.statusText);
-    return response.json();
+    const url = script.dataset.notes;
+    try {
+      return await download(url);
+    } catch (error) {
+      // Some networks block raw GitHub. Only try the same pinned file and digest.
+      const base = 'https://raw.githubusercontent.com/astraJLPT/astraJLPT-Assets/';
+      if (!url.startsWith(base) || !script.dataset.notesIntegrity) throw error;
+      return download('https://cdn.jsdelivr.net/gh/astraJLPT/astraJLPT-Assets@' + url.slice(base.length));
+    }
   }
-  // A network failure must never interfere with taking the test.
-  loadNotes().then(mount).catch(error => console.warn('Could not load study notes', unit, error));
+  let started = false, retry;
+  function labelRetry() {
+    if (retry) retry.textContent = AstraLocale.t(retry.disabled ? 'reader.loadingExplanations' : 'reader.retryExplanations');
+  }
+  async function load() {
+    if (retry) {
+      retry.disabled = true;
+      labelRetry();
+    }
+    try {
+      const pack = await loadNotes();
+      retry?.remove();
+      retry = null;
+      mount(pack);
+    } catch (error) {
+      console.warn('Could not load study notes', unit, error);
+      if (!retry) {
+        retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'study-explanation study-retry';
+        retry.addEventListener('click', load);
+        document.getElementById('content').prepend(retry);
+      }
+      retry.disabled = false;
+      labelRetry();
+    }
+  }
+  function syncVisibility() {
+    if (document.body.dataset.gradesHidden !== 'false' || document.body.dataset.explanationsHidden === 'true') {
+      for (const details of disclosures) if (details.open) details.open = false;
+    } else if (!started) {
+      started = true;
+      load();
+    }
+  }
+  new MutationObserver(() => {
+    disclosures.forEach(label);
+    labelRetry();
+  }).observe(document.documentElement, {attributeFilter: ['lang']});
+  new MutationObserver(syncVisibility).observe(document.body, {
+    attributeFilter: ['data-grades-hidden', 'data-explanations-hidden']
+  });
+  syncVisibility();
 })();

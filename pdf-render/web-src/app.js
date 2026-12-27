@@ -98,7 +98,7 @@
     // Old saves wrote timerControls=false even when untouched. Both controls
     // now default to show. Only an explicit hide needs space in the record.
     delete next.timerControls;
-    for(const key of ['bannerTimerControls','timerResetWarning','clearSpoilWarning'])if(next[key]!==false)delete next[key];
+    for(const key of ['bannerTimerControls','timerResetWarning','clearSpoilWarning','showExplanations'])if(next[key]!==false)delete next[key];
     for(const key of ['autoSpoil','spoilAll'])if(next[key]!==true)delete next[key];
     if(!['down','up'].includes(next.timerDirection))next.timerDirection='down';
     if(!['recommended','newest','oldest'].includes(next.catalogSort))next.catalogSort='recommended';

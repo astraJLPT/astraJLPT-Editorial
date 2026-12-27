@@ -170,6 +170,7 @@ globalThis.AstraLocale = (() => {
     all('#zoom-percent,#text-percent','reader.percentHint','title');
     row('[name=auto-grade]','settings.behavior','answerMode','autoGradeImmediatelyShowsWhetherYour',{show:'autoGrade',hide:'examMode'});
     row('#show-star-order','settings.behavior','starBehavior','showTheFullOrderWhenYou');
+    row('[name=explanations]','settings.behavior','explanations','explanationsHelp');
     all('[name=star-behavior][value=show]+span small:not(.star-sample)','settings.behavior.showTheFullOrderWhenYou');
     all('[name=star-behavior][value=hide]+span small','settings.behavior.keepTheOrderHidden');
     all('.grade-button.sample-button:not(.llm-export-button)','grade.gradeNow');
