@@ -1,0 +1,73 @@
+name: Release offline site
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+concurrency: offline-release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            astraJLPT
+            additional-assets/OfficialDownloads
+            additional-assets/principals
+            pdf-render/contracts
+            pdf-render/web-tools
+            pdf-render/web-src
+            offline
+      - name: Check out hosted assets
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: astraJLPT/astraJLPT-Assets
+          ref: 283369fad5fb12cfd9da84b73d59d94855c2bb55
+          path: _assets
+          persist-credentials: false
+      - name: Read the listening revision used by the website
+        id: audio
+        run: echo "revision=$(PYTHONPATH=pdf-render/web-tools python3 -c 'import listening_import as m; print(m.REV)')" >> "$GITHUB_OUTPUT"
+      - name: Check out original recordings, subtitles and books
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: astraJLPT/JLPT-Choukai-audiobook
+          ref: ${{ steps.audio.outputs.revision }}
+          path: _audio
+          lfs: true
+          persist-credentials: false
+      - name: Assemble the site, verify content and build ZIPs
+        env:
+          ASTRAJLPT_ASSETS: ${{ github.workspace }}/_assets
+        run: |
+          # Drop only the duplicate LFS cache on this disposable runner.
+          rm -rf _audio/.git/lfs/objects
+          python3 -u offline/build.py _release --audio _audio
+          for archive in _release/dist/*.zip; do unzip -tq "$archive"; done
+      - name: Test offline practice in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          python3 _release/unpacked/serve.py >"$RUNNER_TEMP/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ -o /dev/null
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" BROWSER=chrome node offline/test.cjs
+      - name: Verify uploaded ZIPs before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          date=$(date -u +%F)
+          tag="offline-$date-$GITHUB_RUN_NUMBER"
+          gh release create "$tag" --draft --target "$GITHUB_SHA" \
+            --title "astraJLPT offline · $date" --notes-file offline/README.md
+          gh release upload "$tag" _release/dist/*.zip _release/dist/SHA256SUMS.txt
+          gh release view "$tag" --json assets \
+            --jq '.assets[] | select(.name | endswith(".zip")) | "\(.digest | ltrimstr("sha256:"))  \(.name)"' \
+            | sort -k2 | diff -u _release/dist/SHA256SUMS.txt -
+          gh release edit "$tag" --draft=false --latest

@@ -6,6 +6,8 @@ if you're new here, check out the website.
 
 **Website:** https://astrajlpt.github.io/astraJLPT-Editorial/
 
+**[Download the offline ZIPs](https://github.com/astraJLPT/astraJLPT-Editorial/releases/latest)** for local practice or self-hosting. Extract all four parts into one folder. [Setup instructions](offline/README.md)
+
 ![astraJLPT level selection and reader settings](additional-assets/readme/site-overview.webp)
 
 this repo gives you JLPT written components in HTML, PDF and JSON. You can practice in your browser which saves your progress, download efficient and nicely typeset PDF, or give the JSON to your LLM agent to ask anything or do whatever you want.
@@ -14,7 +16,7 @@ Choose **Listening** on an N1–N3 level page, or use **Listening →** at the t
 
 Listening answers, playback position and reading position are saved separately from written practice. **Listening score** shows the number correct. In exam mode, use **Grade now** to see the results. The [listening review](pdf-render/web-src/listening-review.md) explains the one ungraded item and the corrected keys.
 
-The six sessions without a matching written paper appear under **Listening only**. Audio streams on demand from [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook) and requires an internet connection. If your browser rejects the stream, the player downloads the full recording for a second attempt. If playback still fails, use **Open audio** and jump to the time shown beside the link.
+The six sessions without a matching written paper appear under **Listening only**. On the live site, audio streams on demand from [JLPT Choukai audiobook](https://github.com/astraJLPT/JLPT-Choukai-audiobook) and requires an internet connection. If your browser rejects the stream, the player downloads the full recording for a second attempt. If playback still fails, use **Open audio** and jump to the time shown beside the link.
 
 Choose **Show explanation** under a reviewed question to see the reasoning for every choice. Expand **Dictionary entries** for the contextual senses. To hide these controls, choose **Settings → Behavior → Explanations → Hide**. In exam mode, explanations appear after **Grade now**. [Coverage and editing instructions](pdf-render/web-tools/explanations.md) describe how to check which papers are ready.
 
@@ -79,6 +81,10 @@ Publication-based IDs replace ten misleading sitting IDs. The versioned [unit al
 Printed PDF content, question IDs, annotation IDs, public case/difference IDs, and browser answer bindings are preserved. Earlier filenames under `papers/` and `reviews/` redirect to the current units, and renamed readers retain their earlier browser storage keys.
 
 Frozen research and audit records retain their original identities and hashes. [Resource bindings](pdf-render/contracts/resource-map.json) resolve packaged historical paths; reference-only evidence is explicitly distinguished from local rendering inputs. Reading a historical handoff does not activate its completed audit queue.
+
+### Offline releases
+
+Run [Release offline site](.github/workflows/offline.yml) manually from Actions on `main`. It verifies the pinned resources, checks links and runs Chrome with off-site requests blocked before publishing the ZIPs and checksums. The build works in a separate folder and leaves the Pages deployment unchanged.
 
 ### Preview and validation
 

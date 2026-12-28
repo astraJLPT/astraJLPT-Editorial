@@ -18,8 +18,8 @@
       "bytes": 541
     },
     "README.md": {
-      "sha256": "19bc3e37d203635e95d839caa010e9ce47ec58805e96b3b25ef87a05c026c077",
-      "bytes": 20572
+      "sha256": "04b9a3a6133909ee0a1c00f0adc3d210618a25ed166e788c139106fee1c6117e",
+      "bytes": 21141
     },
     "README_id.md": {
       "sha256": "bacb27d8a3df00c74b517f9f1fd08293298931c9a36eb860c58035c0aa0f49e3",
@@ -14126,8 +14126,8 @@
       "bytes": 949
     },
     "serve.py": {
-      "sha256": "83d07da8eb0e7a2025c8afd657d78368aee9d444eff53fabbfe59126d9b42527",
-      "bytes": 632
+      "sha256": "8dd9a774307d834c072f61d71402dc5d2edd0577f52c12b55e5568016ce17c4c",
+      "bytes": 2835
     },
     "verify.py": {
       "sha256": "ba2c6f0c77cc0c77f2bac23c3b68ef0b0af01bccf0c7e52ca655f50e6590d55a",
@@ -16372,6 +16372,22 @@
     "README_ja.md": {
       "sha256": "21df16c66a37f41353b1b7da866eb49f49ea54a528e4224b138d4f9090fbba96",
       "bytes": 6751
+    },
+    ".github/workflows/offline.yml": {
+      "sha256": "3336a2631da60c1b531ddffe7adf934dec957de1631c2e74a87b2a9dd0204a8f",
+      "bytes": 3081
+    },
+    "offline/README.md": {
+      "sha256": "b4d6d39a33bdba8dc9d41ee2b23685e5943146dd4a42bfded85494b929699c7f",
+      "bytes": 2154
+    },
+    "offline/build.py": {
+      "sha256": "a062274bce1b693585bf6d9ed4f7b4f73cbe203a15bf8a5f7de6940adc52414c",
+      "bytes": 9169
+    },
+    "offline/test.cjs": {
+      "sha256": "59350599ddd55408aa5602b253f72e8966f0934b25a1cc905871a8e3620d1008",
+      "bytes": 3302
     }
   }
 }
